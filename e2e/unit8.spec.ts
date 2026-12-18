@@ -67,3 +67,20 @@ test('max with a key marks the row it picked', async ({ page }) => {
   await expect(page.locator('.viz-pipeline .pipe-row.picked')).toContainText("('Sam', 95)")
   await expect(page.locator('.viz-pipeline .pipe-row.picked')).toContainText('largest key')
 })
+
+test('two names point at one function object', async ({ page }) => {
+  await page.goto('#/lesson/py-48-functions-are-values/examples')
+  await stepForward(page, 4)
+  const row = page.locator('.viz-refs .ref-row').filter({ hasText: '<function double>' })
+  await expect(row.locator('.ref-name')).toHaveCount(2)
+})
+
+test('a map makes nothing until list() asks, then each item goes through', async ({ page }) => {
+  await openExample(page, 'py-48-functions-are-values', 3)
+  await stepForward(page, 4)
+  await expect(page.locator('.viz-pipeline .pipe-lazy')).toContainText('Nothing made yet')
+  await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(0)
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(3)
+  await expect(page.locator('.viz-pipeline .pipe-out')).toHaveText(['7', '14', '10'])
+})

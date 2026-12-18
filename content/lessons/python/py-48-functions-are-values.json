@@ -1,0 +1,3326 @@
+{
+  "id": "py-48-functions-are-values",
+  "track": "python",
+  "unit": "py-u8",
+  "order": 48,
+  "title": "Functions are values",
+  "summary": "A function is an object like any other: give it a second name, pass it into another function, and let map and filter call it for every item.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "refs",
+    "pipeline"
+  ],
+  "intro": {
+    "text": "`def double(n):` makes a **function object** and stores it in the name `double`, just like `x = 5` stores a number in `x`. So a function can be used like any other value:\n\n- give it a second name: `twice = double`. Now both names point to the **same** function (the refs panel shows two arrows to one object).\n- pass it into another function, which calls it for you. You already did this with `key=len`.\n\nThe brackets make the difference. `double` is the function itself. `double(4)` **calls** it and gives the result.\n\nTwo built-in tools take a function and a list:\n\n```\nmap(add_fee, prices)       # add_fee of every price\nfilter(is_cheap, prices)   # only prices where is_cheap gives True\n```\n\nBoth are **lazy**: they make nothing until something asks. `list(...)` asks for every item. The **pipeline** panel shows \"nothing made yet\" until then, and the rows appear when they are asked for.\n\nA map or filter can only be used **once**. After one pass it is used up and gives nothing more.\n\nA comprehension can do the same job, and is often easier to read. Both are fine.",
+    "analogy": "A recipe card is not the cake. You can copy the card's name onto another label, or hand the card to a friend who bakes it for you. map is a friend who bakes the recipe once for every bag of flour, but only when you ask for the next cake."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def hi():",
+        "    return \"hi\"",
+        "",
+        "greet = hi",
+        "print(greet())"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "refs"
+      ],
+      "why": "greet and hi are two names for the same function.",
+      "gen": {
+        "hash": "36839c785f28a2d2ddadb0ce584f972e42e18051ae05d703c480406a733ddb5b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "hi": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "hi",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "hi": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "hi",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "hi": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "hi",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "hi",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "hi",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "hi",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "hi",
+                "value": {
+                  "repr": "'hi'",
+                  "type": "str",
+                  "text": "hi",
+                  "id": "o2"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "hi\n",
+            "vars": {
+              "hi": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "hi",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "hi"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def add_one(n):",
+        "    return n + 1",
+        "",
+        "print(list(map(add_one, [1, 2, 3])))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[2, 3, 4]",
+        "[1, 2, 3]",
+        "[add_one(1), add_one(2), add_one(3)]",
+        "6"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "map calls add_one on every item.",
+      "gen": {
+        "hash": "17853fe8aa24fcb68bb2369e2d47668df23102ef75394c157be43c02c203ed96",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "add_one": {
+                "repr": "<function add_one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_one",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_one": {
+                "repr": "<function add_one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_one",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "add_one",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_one",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "map",
+                "source": "[1, 2, 3]",
+                "func": "add_one",
+                "line": 4,
+                "by": "list",
+                "value": "[1, 2, 3]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "1",
+                "out": "2"
+              },
+              {
+                "kind": "call",
+                "func": "add_one",
+                "args": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add_one",
+                "value": {
+                  "repr": "2",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_one": {
+                "repr": "<function add_one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_one",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "add_one",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_one",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "out": "3"
+              },
+              {
+                "kind": "call",
+                "func": "add_one",
+                "args": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add_one",
+                "value": {
+                  "repr": "3",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_one": {
+                "repr": "<function add_one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_one",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "add_one",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_one",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "3",
+                "out": "4"
+              },
+              {
+                "kind": "call",
+                "func": "add_one",
+                "args": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add_one",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "[2, 3, 4]\n",
+            "vars": {
+              "add_one": {
+                "repr": "<function add_one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_one",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[2, 3, 4]"
+              }
+            ]
+          }
+        ],
+        "output": "[2, 3, 4]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "print(list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4])))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[2, 4]",
+        "[1, 3]",
+        "[False, True, False, True]",
+        "[1, 2, 3, 4]"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "filter keeps the items where the function gives True.",
+      "gen": {
+        "hash": "7741199e237512c86632ffe67c464b4be8710554fba7b86808b64f17491739da",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<lambda>",
+            "locals": {
+              "x": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "filter",
+                "source": "[1, 2, 3, 4]",
+                "func": "lambda x: x % 2 == 0",
+                "line": 1,
+                "by": "list",
+                "value": "[1, 2, 3, 4]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "1",
+                "ok": false,
+                "out": "False"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "x": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "False",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<lambda>",
+            "locals": {
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "ok": true,
+                "out": "True"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "True",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<lambda>",
+            "locals": {
+              "x": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "3",
+                "ok": false,
+                "out": "False"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "x": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "False",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<lambda>",
+            "locals": {
+              "x": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "4",
+                "ok": true,
+                "out": "True"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "x": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "True",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "[2, 4]\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[2, 4]"
+              }
+            ]
+          }
+        ],
+        "output": "[2, 4]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "m = map(abs, [-2, 3])",
+        "print(list(m))",
+        "print(list(m))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[2, 3]\n[]",
+        "[2, 3]\n[2, 3]",
+        "[-2, 3]\n[2, 3]",
+        "[2, 3]"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "The first list() uses up the map. The second gets nothing.",
+      "gen": {
+        "hash": "c89b4d71a933326769c8d950ee829d37827427ac12b0242051f9dde7983b3132",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "m": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "map",
+                "source": "[-2, 3]",
+                "func": "abs",
+                "line": 1,
+                "value": "[-2, 3]"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "[2, 3]\n",
+            "vars": {
+              "m": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "-2",
+                "out": "2"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "3",
+                "out": "3"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "[]\n",
+            "vars": {
+              "m": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            }
+          }
+        ],
+        "output": "[2, 3]\n[]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def apply(f, x):",
+        "    return f(x)",
+        "",
+        "print(apply(len, \"seven\"))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "refs"
+      ],
+      "why": "f is len inside apply, so f(x) is len(\"seven\").",
+      "gen": {
+        "hash": "0029112d5929188bbf37d372901ff39b8fa0e5acf24812d750be2523535851ee",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "apply": {
+                "repr": "<function apply>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "apply",
+                "params": [
+                  "f",
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "apply": {
+                "repr": "<function apply>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "apply",
+                "line": 2,
+                "locals": {
+                  "f": {
+                    "repr": "<function len>",
+                    "type": "builtin_function_or_method",
+                    "id": "o2"
+                  },
+                  "x": {
+                    "repr": "'seven'",
+                    "type": "str",
+                    "text": "seven",
+                    "id": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "apply",
+            "locals": {
+              "f": {
+                "repr": "<function len>",
+                "type": "builtin_function_or_method",
+                "id": "o2"
+              },
+              "x": {
+                "repr": "'seven'",
+                "type": "str",
+                "text": "seven",
+                "id": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "apply",
+                "params": [
+                  "f",
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "apply",
+                "args": {
+                  "f": {
+                    "repr": "<function len>",
+                    "type": "builtin_function_or_method",
+                    "id": "o2"
+                  },
+                  "x": {
+                    "repr": "'seven'",
+                    "type": "str",
+                    "text": "seven",
+                    "id": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "apply",
+                "value": {
+                  "repr": "5",
+                  "type": "int",
+                  "id": "o4"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "5\n",
+            "vars": {
+              "apply": {
+                "repr": "<function apply>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "apply",
+                "params": [
+                  "f",
+                  "x"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "5"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Two names, one function",
+      "visuals": [
+        "refs",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "def double(n):",
+          "explain": "def makes a function object and stores it in the name double. The refs panel shows double pointing to it.",
+          "task": "Start a function called double with a parameter n."
+        },
+        {
+          "code": "    return n * 2",
+          "explain": "Its body.",
+          "task": "Give back n times 2."
+        },
+        {
+          "code": "twice = double",
+          "explain": "No brackets: nothing is called. twice now points to the same function object. Two arrows, one function.",
+          "task": "Store double (the function itself) in twice.",
+          "circle": "double",
+          "note": "no brackets"
+        },
+        {
+          "code": "print(twice(5))",
+          "explain": "Calling it by its second name works the same: 10.",
+          "task": "Print twice called with 5."
+        },
+        {
+          "code": "print(twice is double)",
+          "explain": "True: both names point to one object.",
+          "task": "Print whether twice is double."
+        }
+      ],
+      "gen": {
+        "hash": "eb74e9a933190bdef8738d2da7d64e41aa082216f4e49b2a95ae0cf228042254",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "twice": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "twice": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "5",
+                "type": "int",
+                "id": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "10",
+                  "type": "int",
+                  "id": "o3"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "10\n",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "twice": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "True\n",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "twice": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Passing a function in",
+      "visuals": [
+        "stack",
+        "refs"
+      ],
+      "lines": [
+        {
+          "code": "def shout(text):",
+          "explain": "A function that makes text loud.",
+          "task": "Start a function called shout with a parameter text."
+        },
+        {
+          "code": "    return text.upper() + \"!\"",
+          "explain": "Upper case and an exclamation mark.",
+          "task": "Give back text in upper case plus an exclamation mark."
+        },
+        {
+          "code": "def whisper(text):",
+          "explain": "And one that makes it quiet.",
+          "task": "Start a function called whisper with a parameter text."
+        },
+        {
+          "code": "    return text.lower() + \"...\"",
+          "explain": "Lower case and three dots.",
+          "task": "Give back text in lower case plus three dots."
+        },
+        {
+          "code": "def speak(say, word):",
+          "explain": "speak takes a function as its first argument. It does not care which one.",
+          "task": "Start a function called speak with parameters say and word."
+        },
+        {
+          "code": "    return say(word)",
+          "explain": "It calls whatever function it was given. The stack shows what say is in this call.",
+          "task": "Give back say called with word.",
+          "circle": "say(word)",
+          "note": "call what you got"
+        },
+        {
+          "code": "print(speak(shout, \"hello\"))",
+          "explain": "Pass shout itself (no brackets). Prints HELLO!",
+          "task": "Print speak called with shout and hello."
+        },
+        {
+          "code": "print(speak(whisper, \"HELLO\"))",
+          "explain": "The same speak, a different function: hello...",
+          "task": "Print speak called with whisper and HELLO."
+        }
+      ],
+      "gen": {
+        "hash": "6bcc22ac10bff1f11261620de6fc0d3ad74377eff9a9d0d4b5bd0aeceb249df1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "speak",
+                "line": 6,
+                "locals": {
+                  "say": {
+                    "repr": "<function shout>",
+                    "type": "function",
+                    "ref": "o1"
+                  },
+                  "word": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello",
+                    "id": "o4"
+                  }
+                }
+              },
+              {
+                "func": "shout",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello",
+                    "id": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "shout",
+            "locals": {
+              "text": {
+                "repr": "'hello'",
+                "type": "str",
+                "text": "hello",
+                "id": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "speak",
+                "args": {
+                  "say": {
+                    "repr": "<function shout>",
+                    "type": "function",
+                    "ref": "o1"
+                  },
+                  "word": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello",
+                    "id": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "shout",
+                "args": {
+                  "text": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello",
+                    "id": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "shout",
+                "value": {
+                  "repr": "'HELLO!'",
+                  "type": "str",
+                  "text": "HELLO!",
+                  "id": "o5"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "speak",
+                "line": 6,
+                "locals": {
+                  "say": {
+                    "repr": "<function shout>",
+                    "type": "function",
+                    "ref": "o1"
+                  },
+                  "word": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello",
+                    "id": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "speak",
+            "locals": {
+              "say": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "word": {
+                "repr": "'hello'",
+                "type": "str",
+                "text": "hello",
+                "id": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "speak",
+                "value": {
+                  "repr": "'HELLO!'",
+                  "type": "str",
+                  "text": "HELLO!",
+                  "id": "o5"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "HELLO!\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "speak",
+                "line": 6,
+                "locals": {
+                  "say": {
+                    "repr": "<function whisper>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "word": {
+                    "repr": "'HELLO'",
+                    "type": "str",
+                    "text": "HELLO",
+                    "id": "o6"
+                  }
+                }
+              },
+              {
+                "func": "whisper",
+                "line": 4,
+                "locals": {
+                  "text": {
+                    "repr": "'HELLO'",
+                    "type": "str",
+                    "text": "HELLO",
+                    "id": "o6"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "whisper",
+            "locals": {
+              "text": {
+                "repr": "'HELLO'",
+                "type": "str",
+                "text": "HELLO",
+                "id": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "speak",
+                "args": {
+                  "say": {
+                    "repr": "<function whisper>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "word": {
+                    "repr": "'HELLO'",
+                    "type": "str",
+                    "text": "HELLO",
+                    "id": "o6"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "whisper",
+                "args": {
+                  "text": {
+                    "repr": "'HELLO'",
+                    "type": "str",
+                    "text": "HELLO",
+                    "id": "o6"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "whisper",
+                "value": {
+                  "repr": "'hello...'",
+                  "type": "str",
+                  "text": "hello...",
+                  "id": "o7"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "speak",
+                "line": 6,
+                "locals": {
+                  "say": {
+                    "repr": "<function whisper>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "word": {
+                    "repr": "'HELLO'",
+                    "type": "str",
+                    "text": "HELLO",
+                    "id": "o6"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "speak",
+            "locals": {
+              "say": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "word": {
+                "repr": "'HELLO'",
+                "type": "str",
+                "text": "HELLO",
+                "id": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "speak",
+                "value": {
+                  "repr": "'hello...'",
+                  "type": "str",
+                  "text": "hello...",
+                  "id": "o7"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "hello...\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "whisper": {
+                "repr": "<function whisper>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "speak": {
+                "repr": "<function speak>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "whisper",
+                "params": [
+                  "text"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "speak",
+                "params": [
+                  "say",
+                  "word"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "map and filter, made only when asked",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 8,
+          "find": "10",
+          "label": "cheaper than",
+          "kind": "number",
+          "min": 0,
+          "max": 20
+        }
+      ],
+      "lines": [
+        {
+          "code": "prices = [5, 12, 8]",
+          "explain": "Three prices.",
+          "task": "Store 5, 12 and 8 in a list called prices."
+        },
+        {
+          "code": "def add_fee(p):",
+          "explain": "A function that adds a fee of 2.",
+          "task": "Start a function called add_fee with a parameter p."
+        },
+        {
+          "code": "    return p + 2",
+          "explain": "map will call this, once per price, when asked.",
+          "task": "Give back p plus 2."
+        },
+        {
+          "code": "new = map(add_fee, prices)",
+          "explain": "map gets the function and the list, but makes nothing yet. The pipeline says nothing has been made.",
+          "task": "Store map of add_fee over prices in new.",
+          "note": "lazy"
+        },
+        {
+          "code": "print(type(new))",
+          "explain": "new is a map object, not a list: <class 'map'>.",
+          "task": "Print the type of new."
+        },
+        {
+          "code": "print(list(new))",
+          "explain": "list asks for every item, so now map calls add_fee three times. The rows fill in: [7, 14, 10].",
+          "task": "Print new as a list."
+        },
+        {
+          "code": "print(list(new))",
+          "explain": "Asked again, the map has nothing left: []. A map is used up after one pass.",
+          "task": "Print new as a list again.",
+          "note": "used up"
+        },
+        {
+          "code": "cheap = list(filter(lambda p: p < 10, prices))",
+          "explain": "filter keeps each price where the lambda gives True. Try the knob.",
+          "task": "Store the list of prices filtered by lambda p: p < 10 in cheap."
+        },
+        {
+          "code": "print(cheap)",
+          "explain": "Prints [5, 8].",
+          "task": "Print cheap."
+        }
+      ],
+      "gen": {
+        "hash": "9113705c04e4bdf4b0d71364538428d195f25b8d0f735daabdc9e95ad4eab6dc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "map",
+                "source": "prices",
+                "func": "add_fee",
+                "line": 4,
+                "value": "[5, 12, 8]"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "<class 'map'>\n",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_fee",
+                "line": 3,
+                "locals": {
+                  "p": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "add_fee",
+            "locals": {
+              "p": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "5",
+                "out": "7"
+              },
+              {
+                "kind": "call",
+                "func": "add_fee",
+                "args": {
+                  "p": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add_fee",
+                "value": {
+                  "repr": "7",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_fee",
+                "line": 3,
+                "locals": {
+                  "p": {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "add_fee",
+            "locals": {
+              "p": {
+                "repr": "12",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "12",
+                "out": "14"
+              },
+              {
+                "kind": "call",
+                "func": "add_fee",
+                "args": {
+                  "p": {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add_fee",
+                "value": {
+                  "repr": "14",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_fee",
+                "line": 3,
+                "locals": {
+                  "p": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "add_fee",
+            "locals": {
+              "p": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "8",
+                "out": "10"
+              },
+              {
+                "kind": "call",
+                "func": "add_fee",
+                "args": {
+                  "p": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add_fee",
+                "value": {
+                  "repr": "10",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "[7, 14, 10]\n",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "[]\n",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 8,
+                "locals": {
+                  "p": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "<lambda>",
+            "locals": {
+              "p": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p1.1",
+                "form": "filter",
+                "source": "prices",
+                "func": "lambda p: p < 10",
+                "line": 8,
+                "by": "list",
+                "value": "[5, 12, 8]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 0,
+                "item": "5",
+                "ok": true,
+                "out": "True"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "p": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "True",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 8,
+                "locals": {
+                  "p": {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "<lambda>",
+            "locals": {
+              "p": {
+                "repr": "12",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 1,
+                "item": "12",
+                "ok": false,
+                "out": "False"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "p": {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "False",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 8,
+                "locals": {
+                  "p": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "<lambda>",
+            "locals": {
+              "p": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 2,
+                "item": "8",
+                "ok": true,
+                "out": "True"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "p": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "True",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              },
+              "cheap": {
+                "repr": "[5, 8]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p1.1",
+                "value": "[5, 8]"
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "[5, 8]\n",
+            "vars": {
+              "prices": {
+                "repr": "[5, 12, 8]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "add_fee": {
+                "repr": "<function add_fee>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "new": {
+                "repr": "<map object>",
+                "type": "map"
+              },
+              "cheap": {
+                "repr": "[5, 8]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_fee",
+                "params": [
+                  "p"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What is stored in twice after line 3?",
+      "options": [
+        "<function double>",
+        "<function twice>",
+        "10",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "twice"
+      },
+      "why": "twice points to the function called double. Giving it a new name does not make a new function."
+    },
+    {
+      "id": "i2",
+      "example": 2,
+      "line": 8,
+      "q": "What is stored in cheap after line 8?",
+      "options": [
+        "[5, 8]",
+        "[12]",
+        "[True, False, True]",
+        "[7, 10]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 8,
+        "name": "cheap"
+      },
+      "why": "filter keeps the prices where p < 10 is True."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 6,
+      "q": "When line 7 calls speak, what is say inside it?",
+      "options": [
+        "The function shout",
+        "The text hello",
+        "The result HELLO!",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "speak(shout, \"hello\") passes the function shout into say."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints:\n[10, 20]",
+      "code": [
+        "print(list(___(lambda n: n * 10, [1, 2])))"
+      ],
+      "answers": [
+        "map"
+      ],
+      "gen": {
+        "hash": "1703ff505c720a804dfd7024b1e03c71694c884c4667b97ecdf39f130d05bab8",
+        "expected": {
+          "stdout": "[10, 20]",
+          "vars": {}
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints:\n[2, 4]",
+      "code": [
+        "def is_even(n):",
+        "    return n % 2 == 0",
+        "",
+        "print(list(filter(___, [1, 2, 3, 4])))"
+      ],
+      "answers": [
+        "is_even"
+      ],
+      "gen": {
+        "hash": "0e9d52eb229691128677f5acf85d2cae0d9c893f6cdbf4c6565cc48b8177a16c",
+        "expected": {
+          "stdout": "[2, 4]",
+          "vars": {
+            "is_even": {
+              "repr": "<function is_even>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n[3, 6, 9]",
+      "lines": [
+        "def triple(n):",
+        "    return n * 3",
+        "results = map(triple, [1, 2, 3])",
+        "print(list(results))"
+      ],
+      "gen": {
+        "hash": "11554a12aa9cb0b3022c64415f2c58a1c1c516d3b0d8e8089a74a560fa230188",
+        "expected": {
+          "stdout": "[3, 6, 9]",
+          "vars": {
+            "triple": {
+              "repr": "<function triple>",
+              "type": "function"
+            },
+            "results": {
+              "repr": "<map object>",
+              "type": "map"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\n[4, 10]\nIt stops with a TypeError instead. Fix it.",
+      "code": [
+        "def double(n):",
+        "    return n * 2",
+        "",
+        "print(list(map(double(), [2, 5])))"
+      ],
+      "solution": [
+        "def double(n):",
+        "    return n * 2",
+        "",
+        "print(list(map(double, [2, 5])))"
+      ],
+      "tests": [
+        {
+          "name": "prints [4, 10]",
+          "stdout": "[4, 10]"
+        }
+      ],
+      "hint": "map needs the function itself. The brackets call it right away, with no n.",
+      "gen": {
+        "hash": "f97dd85b981373cc37761ecf9b88e2c74039ff0908832e538c9e2ac884124395",
+        "error": "TypeError: double() missing 1 required positional argument: 'n'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the lambda so map gives the square of each number. The program should print:\n[1, 4, 9]",
+      "code": [
+        "nums = [1, 2, 3]",
+        "print(list(map(lambda n: n + 1, nums)))"
+      ],
+      "solution": [
+        "nums = [1, 2, 3]",
+        "print(list(map(lambda n: n * n, nums)))"
+      ],
+      "tests": [
+        {
+          "name": "prints the squares",
+          "stdout": "[1, 4, 9]"
+        }
+      ],
+      "hint": "The part after the colon is what each n becomes.",
+      "gen": {
+        "hash": "f05a9e0279bdf235fa8929022e14ffdb4847a3355e3766f1e0ccacad72b2450e"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Use filter with a lambda so only the words that start with b are printed. The program should print:\n['bat', 'bee']",
+      "code": [
+        "words = [\"bat\", \"cow\", \"bee\"]",
+        "print(words)"
+      ],
+      "solution": [
+        "words = [\"bat\", \"cow\", \"bee\"]",
+        "print(list(filter(lambda w: w.startswith(\"b\"), words)))"
+      ],
+      "tests": [
+        {
+          "name": "prints the b words",
+          "stdout": "['bat', 'bee']"
+        }
+      ],
+      "hint": "list(filter(lambda w: w.startswith(\"b\"), words))",
+      "gen": {
+        "hash": "e9064d27c4e357667c94b7f5bc8a79cbd67d23d573e80ac2d6af900c6bd00719"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function apply_twice with parameters f and x. It calls f on x, then calls f again on that result, and gives back the final value. Print apply_twice(lambda n: n + 3, 10), which should show:\n16",
+      "solution": [
+        "def apply_twice(f, x):",
+        "    return f(f(x))",
+        "",
+        "print(apply_twice(lambda n: n + 3, 10))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "16"
+        },
+        {
+          "name": "works with text",
+          "post": "assert apply_twice(lambda s: s + '!', 'hi') == 'hi!!', 'apply_twice(lambda s: s + \"!\", \"hi\") should give back hi!!'"
+        },
+        {
+          "name": "works with a def",
+          "post": "def dbl(n):\n    return n * 2\nassert apply_twice(dbl, 3) == 12, 'apply_twice(dbl, 3) should give back 12'"
+        }
+      ],
+      "hints": [
+        "f is a function, so f(x) calls it.",
+        "Call it again on what it gave back: f(f(x)).",
+        "return f(f(x))"
+      ],
+      "gen": {
+        "hash": "305f5a1b5122e58c5ccce9e62b5eecea753002d50bd3dae24daf5226f42e59b8"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `g = len` do?",
+      "options": [
+        "Gives the function len a second name",
+        "Calls len",
+        "Makes a copy of len's result",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "No brackets, so nothing runs. g and len point to the same function."
+    },
+    {
+      "q": "What is the difference between `double` and `double(3)`?",
+      "options": [
+        "The function itself, and the result of calling it",
+        "None, they are the same",
+        "double(3) makes a new function",
+        "double is a string"
+      ],
+      "answer": 0,
+      "why": "Brackets call the function."
+    },
+    {
+      "q": "What does `map(f, items)` do?",
+      "options": [
+        "Calls f on every item, when asked",
+        "Calls f once on the whole list",
+        "Keeps the items where f is True",
+        "Sorts items by f"
+      ],
+      "answer": 0,
+      "why": "map gives f of each item, one at a time."
+    },
+    {
+      "q": "What does `filter(f, items)` do?",
+      "options": [
+        "Keeps the items where f gives True",
+        "Changes every item",
+        "Removes the first item",
+        "Counts the items"
+      ],
+      "answer": 0,
+      "why": "filter is a gate made from a function."
+    },
+    {
+      "q": "Why use `list(map(...))` to see the result?",
+      "options": [
+        "map is lazy and makes nothing until asked",
+        "map gives a string",
+        "list sorts the result",
+        "print cannot show numbers"
+      ],
+      "answer": 0,
+      "why": "list asks for every item at once."
+    },
+    {
+      "q": "A map was already turned into a list once. What does a second `list(m)` give?",
+      "options": [
+        "[]",
+        "The same list again",
+        "An error",
+        "None"
+      ],
+      "answer": 0,
+      "why": "A map is used up after one pass."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Calling the function instead of passing it",
+      "code": [
+        "def double(n):",
+        "    return n * 2",
+        "print(list(map(double(), [1, 2])))"
+      ],
+      "explain": "double() runs right away with no n. Pass the function itself: map(double, [1, 2]).",
+      "fix": [
+        "def double(n):",
+        "    return n * 2",
+        "print(list(map(double, [1, 2])))"
+      ],
+      "gen": {
+        "hash": "10e6cd6790bf1dd41017a7a75aa7b8e5f5fe2786f4800f02f820bef68d5faeb5",
+        "error": "TypeError: double() missing 1 required positional argument: 'n'",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "The function goes first",
+      "code": [
+        "evens = filter([1, 2, 3, 4], lambda n: n % 2 == 0)"
+      ],
+      "explain": "filter (and map) take the function first, then the items.",
+      "fix": [
+        "evens = filter(lambda n: n % 2 == 0, [1, 2, 3, 4])"
+      ],
+      "gen": {
+        "hash": "9eb1220a931e6f19c7991bbc292f878133842bb5b146b8efaa3ce81e6044f021",
+        "error": "TypeError: 'function' object is not iterable",
+        "line": 1
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Using [ ] on a map",
+      "code": [
+        "m = map(abs, [-1, -2])",
+        "print(m[0])"
+      ],
+      "explain": "A map makes items one at a time and has no positions. Make a list first.",
+      "fix": [
+        "m = list(map(abs, [-1, -2]))",
+        "print(m[0])"
+      ],
+      "gen": {
+        "hash": "e0785231cc5a0bc5b70abeba9bbc7ad799ff854bf65c644ececebbe2cb2b1ae5",
+        "error": "TypeError: 'map' object is not subscriptable",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Built-in functions: map()",
+      "url": "https://docs.python.org/3/library/functions.html#map"
+    },
+    {
+      "title": "Built-in functions: filter()",
+      "url": "https://docs.python.org/3/library/functions.html#filter"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 19. Advanced Function Topics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 14. Iterations and Comprehensions"
+    }
+  ]
+}
