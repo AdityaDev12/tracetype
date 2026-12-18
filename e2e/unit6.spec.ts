@@ -23,3 +23,28 @@ test('unpacking shows which value went into which name, and a swap crosses over'
   await expect(page.locator('.unpack')).toContainText('the values cross over')
   await expect(page.locator('.unpack .unpack-item').first()).toContainText("'pen'")
 })
+
+test('the dict table lights the key a line looks up', async ({ page }) => {
+  await page.goto('#/lesson/py-33-dictionaries/examples')
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-dict .dict-row')).toHaveCount(3)
+  await expect(page.locator('.viz-dict .dict-row.hit')).toContainText("'tea'")
+  await expect(page.locator('.viz-dict')).toContainText("looked up: 'tea'")
+})
+
+test('a new key slides in as a new row, an old key changes its value', async ({ page }) => {
+  await openExample(page, 'py-33-dictionaries', 2)
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-dict .dict-row.new')).toContainText("'clips'")
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-dict .dict-row.changed')).toContainText('was 10')
+})
+
+test('the key knob reruns the code and a missing key shows the KeyError', async ({ page }) => {
+  test.setTimeout(150_000)
+  await page.goto('#/lesson/py-33-dictionaries/examples')
+  await stepForward(page, 2)
+  await page.locator('.knob-text').fill('pie')
+  await expect(page.locator('.tcode')).toContainText('menu["pie"]', { timeout: 120_000 })
+  await expect(page.locator('.viz-dict .dict-missing')).toContainText('KeyError', { timeout: 120_000 })
+})

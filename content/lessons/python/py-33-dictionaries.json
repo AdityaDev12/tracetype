@@ -1,0 +1,1746 @@
+{
+  "id": "py-33-dictionaries",
+  "track": "python",
+  "unit": "py-u6",
+  "order": 33,
+  "title": "Dictionaries",
+  "summary": "A dictionary finds a value by its key instead of by a position. Look values up, add and change pairs, and check a key with in before you use it.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "dict",
+    "memory"
+  ],
+  "intro": {
+    "text": "A list finds things by **position**. A **dictionary** finds them by **key**: a label you choose.\n\n```\nmenu = {\"tea\": 2, \"cake\": 5}\n```\n\nCurly brackets, and each item is a **pair**: `key: value`. Here the key `\"tea\"` leads to the value `2`. `{}` is an empty dictionary.\n\n- `menu[\"tea\"]` looks up the value for that key: 2\n- `menu[\"soup\"] = 7` **adds** a pair when the key is new\n- `menu[\"tea\"] = 3` **changes** the value when the key is already there\n- `len(menu)` counts the pairs\n\nEach key is there at most once, so storing under an old key replaces its value.\n\nLooking up a key that is not there stops the program with a **KeyError**. Keys must match exactly: `\"Tea\"` is a different key from `\"tea\"`. To check first, use `in`. It looks at the **keys only**, never the values:\n\n```\nif \"soup\" in menu:\n```\n\nKeys must be values that never change, like text, numbers or tuples. Values can be anything.\n\nThe **dictionary** panel shows each pair as a row, key on the left, value on the right, and lights up the key the line used.",
+    "analogy": "A dictionary is like the contacts in your phone. You do not scroll to contact number 37: you type the name, and the number comes up. Two contacts cannot have exactly the same name, and saving a name again replaces its old number."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "colors = {\"sky\": \"blue\", \"grass\": \"green\"}",
+        "print(colors[\"grass\"])"
+      ],
+      "kind": "choice",
+      "options": [
+        "green",
+        "blue",
+        "grass",
+        "{'grass': 'green'}"
+      ],
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "why": "The key \"grass\" leads to the value \"green\", and print shows the value.",
+      "gen": {
+        "hash": "470f233e9851ee75fc57e3ab827f372a112a34d110f7f76b5c7b0c6f60f82bcf",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "colors": {
+                "repr": "{'sky': 'blue', 'grass': 'green'}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sky'",
+                      "type": "str",
+                      "text": "sky"
+                    },
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'grass'",
+                      "type": "str",
+                      "text": "grass"
+                    },
+                    {
+                      "repr": "'green'",
+                      "type": "str",
+                      "text": "green"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "green\n",
+            "vars": {
+              "colors": {
+                "repr": "{'sky': 'blue', 'grass': 'green'}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sky'",
+                      "type": "str",
+                      "text": "sky"
+                    },
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'grass'",
+                      "type": "str",
+                      "text": "grass"
+                    },
+                    {
+                      "repr": "'green'",
+                      "type": "str",
+                      "text": "green"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "green",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "score = {\"Ann\": 3}",
+        "score[\"Ann\"] = 5",
+        "score[\"Bo\"] = 2",
+        "print(len(score))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "why": "Line 2 changes Ann's value (the key was there). Line 3 adds a new key. Two keys in all.",
+      "gen": {
+        "hash": "2e89f79263c5b681b31a0291018118f0cef312d4e27bea6179ac11f4bc24a9bd",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "{'Ann': 3}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "{'Ann': 5}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "{'Ann': 5, 'Bo': 2}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "2\n",
+            "vars": {
+              "score": {
+                "repr": "{'Ann': 5, 'Bo': 2}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "2"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "pets = {\"cat\": 2, \"dog\": 1}",
+        "print(pets[\"Cat\"])"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "2",
+        "KeyError",
+        "None",
+        "0"
+      ],
+      "visuals": [
+        "dict",
+        "halt"
+      ],
+      "why": "Keys must match exactly. \"Cat\" with a capital C is not a key, so Python stops with a KeyError.",
+      "gen": {
+        "hash": "c2cba56dbb06b1a52b13cbc5b31f1480f7b583f26c79c4006932a785bc0b4e9d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pets": {
+                "repr": "{'cat': 2, 'dog': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'cat'",
+                      "type": "str",
+                      "text": "cat"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'dog'",
+                      "type": "str",
+                      "text": "dog"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "KeyError",
+        "error": {
+          "type": "KeyError",
+          "message": "KeyError: 'Cat'",
+          "line": 2
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "KeyError",
+            "message": "KeyError: 'Cat'",
+            "line": 2,
+            "func": "<module>"
+          }
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "colors = {\"sky\": \"blue\"}",
+        "print(\"blue\" in colors, \"sky\" in colors)"
+      ],
+      "kind": "choice",
+      "options": [
+        "False True",
+        "True True",
+        "True False",
+        "False False"
+      ],
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "why": "in looks at the keys only. \"blue\" is a value, not a key, so the first test is False.",
+      "gen": {
+        "hash": "dcfe80189a5700484b6eccf8fd176ac5d26717ee9c284ae8d0e24cb481a0f40d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "colors": {
+                "repr": "{'sky': 'blue'}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sky'",
+                      "type": "str",
+                      "text": "sky"
+                    },
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "False True\n",
+            "vars": {
+              "colors": {
+                "repr": "{'sky': 'blue'}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sky'",
+                      "type": "str",
+                      "text": "sky"
+                    },
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "False True",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Look a value up by its key",
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "\"tea\"",
+          "label": "key",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "menu = {\"tea\": 2, \"cake\": 5, \"soup\": 7}",
+          "explain": "Three pairs in curly brackets. The dictionary panel shows each key with its value.",
+          "task": "Store a dictionary called menu: tea costs 2, cake 5 and soup 7.",
+          "note": "key: value",
+          "circle": "\"tea\": 2"
+        },
+        {
+          "code": "price = menu[\"tea\"]",
+          "explain": "Square brackets with a key look up its value: 2. Try the key knob: cake works, and a key that is not there stops the program with a KeyError.",
+          "task": "Store the price of tea from menu in price.",
+          "note": "look up by key",
+          "circle": "[\"tea\"]"
+        },
+        {
+          "code": "print(\"tea costs\", price)",
+          "explain": "Prints tea costs 2.",
+          "task": "Print tea costs and price."
+        },
+        {
+          "code": "print(menu[\"soup\"] + price)",
+          "explain": "A lookup gives a plain value, so you can do math with it: 7 + 2 is 9.",
+          "task": "Print the price of soup plus price."
+        },
+        {
+          "code": "print(len(menu))",
+          "explain": "len counts the pairs: 3.",
+          "task": "Print how many pairs menu has."
+        }
+      ],
+      "gen": {
+        "hash": "0fb933eab660fcac875fdfe280360fc554c43a7dee6e81c4381a21fd70c8f528",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "menu": {
+                "repr": "{'tea': 2, 'cake': 5, 'soup': 7}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'soup'",
+                      "type": "str",
+                      "text": "soup"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "menu": {
+                "repr": "{'tea': 2, 'cake': 5, 'soup': 7}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "price": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'soup'",
+                      "type": "str",
+                      "text": "soup"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "tea costs 2\n",
+            "vars": {
+              "menu": {
+                "repr": "{'tea': 2, 'cake': 5, 'soup': 7}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "price": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'soup'",
+                      "type": "str",
+                      "text": "soup"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "9\n",
+            "vars": {
+              "menu": {
+                "repr": "{'tea': 2, 'cake': 5, 'soup': 7}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "price": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'soup'",
+                      "type": "str",
+                      "text": "soup"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "3\n",
+            "vars": {
+              "menu": {
+                "repr": "{'tea': 2, 'cake': 5, 'soup': 7}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "price": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'soup'",
+                      "type": "str",
+                      "text": "soup"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Add a pair or change a value",
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "stock = {\"pens\": 10}",
+          "explain": "A dictionary with one pair.",
+          "task": "Store a dictionary called stock with 10 pens."
+        },
+        {
+          "code": "stock[\"clips\"] = 40",
+          "explain": "clips is a new key, so this adds a new pair. Watch the new row slide in.",
+          "task": "Add 40 clips to stock.",
+          "note": "new key: adds",
+          "circle": "[\"clips\"]"
+        },
+        {
+          "code": "stock[\"pens\"] = 8",
+          "explain": "pens is already a key, so this replaces its value. The same line shape, a different effect.",
+          "task": "Change the number of pens in stock to 8.",
+          "note": "old key: replaces"
+        },
+        {
+          "code": "stock[\"pens\"] = stock[\"pens\"] - 3",
+          "explain": "The right side looks up 8, takes 3 away, and stores 5 back under pens.",
+          "task": "Take 3 away from the pens in stock."
+        },
+        {
+          "code": "print(stock)",
+          "explain": "Prints {'pens': 5, 'clips': 40}. A dictionary keeps the order the keys were added.",
+          "task": "Print stock."
+        },
+        {
+          "code": "print(len(stock))",
+          "explain": "Two keys, so 2. Changing a value never adds a pair.",
+          "task": "Print how many pairs stock has."
+        }
+      ],
+      "gen": {
+        "hash": "9e2c3179f5cdd89cb48c7ae72af69436ff41d0bdc89721abbbb36d57c56454ab",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pens': 10}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pens'",
+                      "type": "str",
+                      "text": "pens"
+                    },
+                    {
+                      "repr": "10",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pens': 10, 'clips': 40}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pens'",
+                      "type": "str",
+                      "text": "pens"
+                    },
+                    {
+                      "repr": "10",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'clips'",
+                      "type": "str",
+                      "text": "clips"
+                    },
+                    {
+                      "repr": "40",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pens': 8, 'clips': 40}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pens'",
+                      "type": "str",
+                      "text": "pens"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'clips'",
+                      "type": "str",
+                      "text": "clips"
+                    },
+                    {
+                      "repr": "40",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pens': 5, 'clips': 40}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pens'",
+                      "type": "str",
+                      "text": "pens"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'clips'",
+                      "type": "str",
+                      "text": "clips"
+                    },
+                    {
+                      "repr": "40",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "{'pens': 5, 'clips': 40}\n",
+            "vars": {
+              "stock": {
+                "repr": "{'pens': 5, 'clips': 40}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pens'",
+                      "type": "str",
+                      "text": "pens"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'clips'",
+                      "type": "str",
+                      "text": "clips"
+                    },
+                    {
+                      "repr": "40",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "2\n",
+            "vars": {
+              "stock": {
+                "repr": "{'pens': 5, 'clips': 40}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pens'",
+                      "type": "str",
+                      "text": "pens"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'clips'",
+                      "type": "str",
+                      "text": "clips"
+                    },
+                    {
+                      "repr": "40",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Check with in before looking up",
+      "visuals": [
+        "dict",
+        "branch",
+        "stdin"
+      ],
+      "stdin": [
+        "Raj"
+      ],
+      "lines": [
+        {
+          "code": "ages = {\"Ann\": 34, \"Raj\": 29}",
+          "explain": "Names as keys, ages as values.",
+          "task": "Store a dictionary called ages: Ann is 34 and Raj is 29."
+        },
+        {
+          "code": "who = input(\"Name? \")",
+          "explain": "The user types a name. Here it is Raj.",
+          "task": "Ask Name? and store the answer in who."
+        },
+        {
+          "code": "if who in ages:",
+          "explain": "in checks whether who is one of the keys. Raj is, so the test is True.",
+          "task": "Check whether who is a key of ages.",
+          "note": "keys only",
+          "circle": "who in ages"
+        },
+        {
+          "code": "    print(who, \"is\", ages[who])",
+          "explain": "Safe to look up now: prints Raj is 29. The key comes from a name, so the dictionary panel lights the row for Raj.",
+          "task": "Print who, the word is, and the age of who."
+        },
+        {
+          "code": "else:",
+          "explain": "For a name that is not a key.",
+          "task": "Otherwise:"
+        },
+        {
+          "code": "    print(\"no age for\", who)",
+          "explain": "This would run for a name like Zoe, instead of a KeyError.",
+          "task": "Print no age for and who."
+        }
+      ],
+      "gen": {
+        "hash": "f512099eefff47228c13963299974a03762c471abc36d63cec75e6248db4178f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Ann': 34, 'Raj': 29}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "29",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Name? Raj\n",
+            "vars": {
+              "ages": {
+                "repr": "{'Ann': 34, 'Raj': 29}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "who": {
+                "repr": "'Raj'",
+                "type": "str",
+                "text": "Raj"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "29",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "input",
+                "prompt": "Name? ",
+                "value": "Raj",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Ann': 34, 'Raj': 29}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "who": {
+                "repr": "'Raj'",
+                "type": "str",
+                "text": "Raj"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "29",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Raj is 29\n",
+            "vars": {
+              "ages": {
+                "repr": "{'Ann': 34, 'Raj': 29}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "who": {
+                "repr": "'Raj'",
+                "type": "str",
+                "text": "Raj"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "29",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is stored in price after line 2?",
+      "options": [
+        "2",
+        "'tea'",
+        "5",
+        "{'tea': 2}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "price"
+      },
+      "why": "The lookup gives the value for the key \"tea\", which is 2."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 3,
+      "q": "What is stored in stock after line 3?",
+      "options": [
+        "{'pens': 8, 'clips': 40}",
+        "{'pens': 10, 'clips': 40, 'pens': 8}",
+        "{'clips': 40, 'pens': 8}",
+        "{'pens': 18, 'clips': 40}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "stock"
+      },
+      "why": "pens was already a key, so its value was replaced. It keeps its place, and a key is never there twice."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 4,
+      "q": "What is stored in stock after line 4?",
+      "options": [
+        "{'pens': 5, 'clips': 40}",
+        "{'pens': 8, 'clips': 40}",
+        "{'pens': 5, 'clips': 37}",
+        "{'pens': -3, 'clips': 40}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "stock"
+      },
+      "why": "8 was looked up, 3 taken away, and 5 stored back under pens."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints 7",
+      "code": [
+        "sizes = {\"S\": 5, \"M\": 7}",
+        "print(sizes[___])"
+      ],
+      "answers": [
+        "\"M\""
+      ],
+      "gen": {
+        "hash": "17531556e1ec6022480dcdbfda07931db29dfb0043ad89c0a3bec200440231c5",
+        "expected": {
+          "stdout": "7",
+          "vars": {
+            "sizes": {
+              "repr": "{'S': 5, 'M': 7}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks so a new pair is added and the program prints {'red': 1, 'blue': 4}",
+      "code": [
+        "paint = {\"red\": 1}",
+        "paint[___] = ___",
+        "print(paint)"
+      ],
+      "answers": [
+        "\"blue\"",
+        "4"
+      ],
+      "gen": {
+        "hash": "db8448980729faad9f21d7535e8e5da5d7c28e75c74e485561999c0869600eef",
+        "expected": {
+          "stdout": "{'red': 1, 'blue': 4}",
+          "vars": {
+            "paint": {
+              "repr": "{'red': 1, 'blue': 4}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so India is added first, and the program prints:\nyes\n3",
+      "lines": [
+        "codes = {\"UK\": 44, \"FR\": 33}",
+        "codes[\"IN\"] = 91",
+        "if \"IN\" in codes:",
+        "    print(\"yes\")",
+        "print(len(codes))"
+      ],
+      "gen": {
+        "hash": "2ef6fede2d3410e7331c984cce7b7b6f28334a9ceffd613f690ab41005abdd93",
+        "expected": {
+          "stdout": "yes\n3",
+          "vars": {
+            "codes": {
+              "repr": "{'UK': 44, 'FR': 33, 'IN': 91}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should add up the two prices and print:\n7\nIt stops with a KeyError instead. Fix it.",
+      "code": [
+        "prices = {\"apple\": 3, \"pear\": 4}",
+        "print(prices[\"Apple\"] + prices[\"pear\"])"
+      ],
+      "solution": [
+        "prices = {\"apple\": 3, \"pear\": 4}",
+        "print(prices[\"apple\"] + prices[\"pear\"])"
+      ],
+      "tests": [
+        {
+          "name": "prints 7",
+          "stdout": "7"
+        }
+      ],
+      "hint": "Read the KeyError: which key is not there? Compare it letter by letter with the keys.",
+      "gen": {
+        "hash": "610cab473dbcf72952f573653220da4b439751cfe8f4c8a5f79e033aee6f8633",
+        "error": "KeyError: 'Apple'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Add one line so fruit gets a new pair, kiwi with 6, before it is counted. It should print:\n3",
+      "code": [
+        "fruit = {\"fig\": 2, \"lime\": 1}",
+        "print(len(fruit))"
+      ],
+      "solution": [
+        "fruit = {\"fig\": 2, \"lime\": 1}",
+        "fruit[\"kiwi\"] = 6",
+        "print(len(fruit))"
+      ],
+      "tests": [
+        {
+          "name": "three pairs",
+          "stdout": "3",
+          "post": "assert fruit.get('kiwi') == 6, 'fruit should have kiwi with 6'"
+        }
+      ],
+      "hint": "fruit[\"kiwi\"] = 6 adds a pair because kiwi is a new key.",
+      "gen": {
+        "hash": "bd5110635ee1d649a40623432bebc6cebe214886ee0ad2f35a551caf75af43c6"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the program so a room that is not in rooms prints no such room instead of stopping with an error. With C:\nRoom? C\nno such room\nWith B it still prints:\nRoom? B\nbusy",
+      "code": [
+        "rooms = {\"A\": \"free\", \"B\": \"busy\"}",
+        "want = input(\"Room? \")",
+        "print(rooms[want])"
+      ],
+      "solution": [
+        "rooms = {\"A\": \"free\", \"B\": \"busy\"}",
+        "want = input(\"Room? \")",
+        "if want in rooms:",
+        "    print(rooms[want])",
+        "else:",
+        "    print(\"no such room\")"
+      ],
+      "tests": [
+        {
+          "name": "a room that is there",
+          "stdin": [
+            "B"
+          ],
+          "stdout": "Room? B\nbusy"
+        },
+        {
+          "name": "a room that is not there",
+          "stdin": [
+            "C"
+          ],
+          "stdout": "Room? C\nno such room"
+        }
+      ],
+      "hint": "Check want in rooms with an if before you look it up.",
+      "gen": {
+        "hash": "2422f6583049795316a2fc6b93cc7564d3e660f731ee29c35395fc5a80a9d4c4"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Make a dictionary called capitals with France: Paris, Japan: Tokyo and Peru: Lima. Ask Country? and if it is a key, print The capital of <country> is <capital>. If not, ask Capital? and store the answer under that country, then print Saved. I know <n> countries now. For example:\nCountry? Japan\nThe capital of Japan is Tokyo\nor:\nCountry? Chile\nCapital? Santiago\nSaved. I know 4 countries now",
+      "solution": [
+        "capitals = {\"France\": \"Paris\", \"Japan\": \"Tokyo\", \"Peru\": \"Lima\"}",
+        "country = input(\"Country? \")",
+        "if country in capitals:",
+        "    print(\"The capital of\", country, \"is\", capitals[country])",
+        "else:",
+        "    capitals[country] = input(\"Capital? \")",
+        "    print(\"Saved. I know\", len(capitals), \"countries now\")"
+      ],
+      "tests": [
+        {
+          "name": "a country it knows",
+          "stdin": [
+            "Japan"
+          ],
+          "stdout": "Country? Japan\nThe capital of Japan is Tokyo"
+        },
+        {
+          "name": "another one it knows",
+          "stdin": [
+            "Peru"
+          ],
+          "stdout": "Country? Peru\nThe capital of Peru is Lima"
+        },
+        {
+          "name": "a new country",
+          "stdin": [
+            "Chile",
+            "Santiago"
+          ],
+          "stdout": "Country? Chile\nCapital? Santiago\nSaved. I know 4 countries now"
+        }
+      ],
+      "hints": [
+        "capitals = {\"France\": \"Paris\", ...} with a colon between each key and value",
+        "if country in capitals: checks the keys",
+        "capitals[country] = input(\"Capital? \") adds the new pair"
+      ],
+      "gen": {
+        "hash": "67520ad7c85a2c153c396451e948525028c940f5dd5e38e372d3e7e9636c1fd1"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `d[\"x\"]` do when \"x\" is not a key of d?",
+      "options": [
+        "Stops with a KeyError",
+        "Gives None",
+        "Gives 0",
+        "Adds \"x\" to d"
+      ],
+      "answer": 0,
+      "why": "Looking up a missing key is an error. Check with in first."
+    },
+    {
+      "q": "With `d = {\"a\": 1}`, what is d after `d[\"a\"] = 9`?",
+      "options": [
+        "{'a': 9}",
+        "{'a': 1, 'a': 9}",
+        "{'a': 10}",
+        "{'a': [1, 9]}"
+      ],
+      "answer": 0,
+      "why": "\"a\" is already a key, so its value is replaced. A key is there only once."
+    },
+    {
+      "q": "What does `in` check on a dictionary?",
+      "options": [
+        "Whether something is one of the keys",
+        "Whether something is one of the values",
+        "Keys and values both",
+        "Whether the dictionary is empty"
+      ],
+      "answer": 0,
+      "why": "in looks at the keys only."
+    },
+    {
+      "q": "Which of these can NOT be a key?",
+      "options": [
+        "[1, 2]",
+        "\"id\"",
+        "7",
+        "(1, 2)"
+      ],
+      "answer": 0,
+      "why": "A list can change, so it cannot be a key. Text, numbers and tuples can."
+    },
+    {
+      "q": "How many pairs does `{\"x\": 1, \"x\": 2}` have?",
+      "options": [
+        "1",
+        "2",
+        "0",
+        "It is an error"
+      ],
+      "answer": 0,
+      "why": "The second \"x\" replaces the first, so there is one pair: {'x': 2}."
+    },
+    {
+      "q": "What does `{}` make?",
+      "options": [
+        "An empty dictionary",
+        "An empty list",
+        "An empty tuple",
+        "Nothing, it is an error"
+      ],
+      "answer": 0,
+      "why": "Curly brackets with nothing inside are an empty dictionary."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Looking up a key that is not there",
+      "code": [
+        "days = {\"Mon\": 1}",
+        "print(days[\"Tue\"])"
+      ],
+      "explain": "The KeyError shows the missing key. Check with in before the lookup, or add the key first.",
+      "fix": [
+        "days = {\"Mon\": 1}",
+        "if \"Tue\" in days:",
+        "    print(days[\"Tue\"])"
+      ],
+      "gen": {
+        "hash": "4f7acd675664c95a8f341fe2d1e95c74289dff194e4df426ddb7a469b781d7af",
+        "error": "KeyError: 'Tue'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Using a position instead of a key",
+      "code": [
+        "ages = {\"Ann\": 34}",
+        "print(ages[0])"
+      ],
+      "explain": "A dictionary has no positions. ages[0] looks for the key 0, which is not there. Use the key itself.",
+      "fix": [
+        "ages = {\"Ann\": 34}",
+        "print(ages[\"Ann\"])"
+      ],
+      "gen": {
+        "hash": "cfe0626bef32f89b1aac0b47e9f0fa9d20772ca02ee6144d566a99e5bd31e690",
+        "error": "KeyError: 0",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "A list as a key",
+      "code": [
+        "spots = {}",
+        "spots[[1, 2]] = \"tree\""
+      ],
+      "explain": "Keys must never change, and a list can. Use a tuple for a key made of several values.",
+      "fix": [
+        "spots = {}",
+        "spots[(1, 2)] = \"tree\""
+      ],
+      "gen": {
+        "hash": "9b0b841132a12f645be3415d07654ba249a38f3ebb411cf9b1aa67eda78f6f45",
+        "error": "TypeError: cannot use 'list' as a dict key (unhashable type: 'list')",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: dictionaries",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "title": "Python docs: dict",
+      "url": "https://docs.python.org/3/builtins/stdtypes.html#dict"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 8. Lists and Dictionaries"
+    }
+  ]
+}

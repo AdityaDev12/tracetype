@@ -77,7 +77,8 @@
       "title": "Tuples, dictionaries and sets",
       "summary": "The right container for the job: tuples and unpacking, dictionaries for lookups and counting, sets for unique items, and data nested inside data.",
       "lessons": [
-        "py-32-tuples"
+        "py-32-tuples",
+        "py-33-dictionaries"
       ]
     }
   ]
