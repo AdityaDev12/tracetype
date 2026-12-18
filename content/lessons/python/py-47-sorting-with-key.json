@@ -1,0 +1,5772 @@
+{
+  "id": "py-47-sorting-with-key",
+  "track": "python",
+  "unit": "py-u8",
+  "order": 47,
+  "title": "Sorting by a key and lambda",
+  "summary": "Sort by length, by a field or by any rule with key=, write small one-line functions with lambda, and find the smallest or largest by a key.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "pipeline"
+  ],
+  "intro": {
+    "text": "`sorted` puts numbers by size and text in letter order. To sort by **something else**, give it a `key`: a function that Python calls once for every item.\n\n```\nsorted(words, key=len)\n```\n\nPython works out `len` of each word (the **key**), sorts by those keys, and gives back the **items** (not the keys) in the new order. Pass the function's name with no brackets: `key=len`, not `key=len()`.\n\nWhen two items have the same key, they stay in the order they were in before.\n\n**lambda** writes a small function in one line, with no name:\n\n```\nlambda r: r[\"age\"]\n```\n\nThis takes `r` and gives back `r[\"age\"]`. It is the same as a def with one return line, but it fits right inside the call:\n\n```\nsorted(people, key=lambda r: r[\"age\"])\n```\n\n- `reverse=True` still works: biggest key first.\n- `min(items, key=...)` and `max(items, key=...)` give back the **item** with the smallest or largest key.\n\nThe **pipeline** panel shows every item with its key, then the items in their new order. The **call stack** shows the lambda being called once for each item.",
+    "analogy": "Lining people up by height: you measure each person (the key), then line up the people, not the measurements. lambda is a quick sticky note with the rule written on it."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "print(sorted([\"ccc\", \"a\", \"bb\"], key=len))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "The keys are 3, 1 and 2, so the items come out a, bb, ccc.",
+      "gen": {
+        "hash": "9e5affe45a521c88250fc2f62bc0d94736a1e0dcf620b2a8001eb5f2152de5a6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "['a', 'bb', 'ccc']\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "sorted",
+                "source": "['ccc', 'a', 'bb']",
+                "key": "len",
+                "line": 1,
+                "value": "['ccc', 'a', 'bb']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'ccc'",
+                "key": "3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'a'",
+                "key": "1"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'bb'",
+                "key": "2"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "['a', 'bb', 'ccc']",
+                "order": [
+                  1,
+                  2,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "output": "['a', 'bb', 'ccc']"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "triple = lambda x: x * 3",
+        "print(triple(4))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "12",
+        "4",
+        "x * 3",
+        "444"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "The lambda takes 4 and gives back 4 * 3.",
+      "gen": {
+        "hash": "76ab6d95f00fd1d9728e656b7402a9c9f07a7bda2919b42141b69f132b02f658",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "triple": {
+                "repr": "<function <lambda>>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "<lambda>",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "triple": {
+                "repr": "<function <lambda>>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<lambda>",
+            "locals": {
+              "x": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "<lambda>",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "x": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "12",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "12\n",
+            "vars": {
+              "triple": {
+                "repr": "<function <lambda>>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "<lambda>",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "12",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "print(max([\"pear\", \"fig\", \"melon\"], key=len))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "melon",
+        "pear",
+        "5",
+        "fig"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "max gives back the item with the largest key: melon has 5 letters.",
+      "gen": {
+        "hash": "ed99ec14dd1d38c5464de6f7ba39da159c74d6dddf3019131d80ccdaed04b6f1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "melon\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "max",
+                "source": "['pear', 'fig', 'melon']",
+                "key": "len",
+                "line": 1,
+                "value": "['pear', 'fig', 'melon']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'pear'",
+                "key": "4"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'fig'",
+                "key": "3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'melon'",
+                "key": "5"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "'melon'",
+                "pick": 2
+              }
+            ]
+          }
+        ],
+        "output": "melon",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "nums = [-5, 2, -1]",
+        "print(sorted(nums, key=abs))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "abs gives the keys 5, 2 and 1. The items themselves come out, minus signs and all.",
+      "gen": {
+        "hash": "641d907b4849aa66f64def1a43c66a53c71896a977e8d3a51e49dd19a5a25a38",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[-5, 2, -1]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-1",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "[-1, 2, -5]\n",
+            "vars": {
+              "nums": {
+                "repr": "[-5, 2, -1]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-1",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "sorted",
+                "source": "nums",
+                "key": "abs",
+                "line": 2,
+                "value": "[-5, 2, -1]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "-5",
+                "key": "5"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "key": "2"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "-1",
+                "key": "1"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[-1, 2, -5]",
+                "order": [
+                  2,
+                  1,
+                  0
+                ]
+              }
+            ]
+          }
+        ],
+        "output": "[-1, 2, -5]"
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "print(sorted([\"bat\", \"ox\", \"cow\", \"go\"], key=len))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "['ox', 'go', 'bat', 'cow']",
+        "['go', 'ox', 'bat', 'cow']",
+        "['bat', 'cow', 'go', 'ox']",
+        "['ox', 'go', 'cow', 'bat']"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "Equal keys keep their old order: ox was before go, and bat before cow.",
+      "gen": {
+        "hash": "0f89aee115e85c5aebb3307524e772c8d9bee52420e1400a837c1b118d147e71",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "['ox', 'go', 'bat', 'cow']\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "sorted",
+                "source": "['bat', 'ox', 'cow', 'go']",
+                "key": "len",
+                "line": 1,
+                "value": "['bat', 'ox', 'cow', 'go']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'bat'",
+                "key": "3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'ox'",
+                "key": "2"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'cow'",
+                "key": "3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "'go'",
+                "key": "2"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "['ox', 'go', 'bat', 'cow']",
+                "order": [
+                  1,
+                  3,
+                  0,
+                  2
+                ]
+              }
+            ]
+          }
+        ],
+        "output": "['ox', 'go', 'bat', 'cow']",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Sort by length with key=len",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "words = [\"kiwi\", \"fig\", \"banana\", \"plum\"]",
+          "explain": "Four words, not in any order.",
+          "task": "Store kiwi, fig, banana and plum in a list called words."
+        },
+        {
+          "code": "by_len = sorted(words, key=len)",
+          "explain": "Python calls len on every word to get its key: 4, 3, 6, 4. Then it puts the words in order of their keys. kiwi and plum both have key 4, so they keep their old order.",
+          "task": "Store words sorted with the key len in by_len.",
+          "circle": "key=len",
+          "note": "the rule"
+        },
+        {
+          "code": "print(by_len)",
+          "explain": "Prints ['fig', 'kiwi', 'plum', 'banana']: the words, not the numbers.",
+          "task": "Print by_len."
+        },
+        {
+          "code": "print(words)",
+          "explain": "sorted made a new list. words is unchanged.",
+          "task": "Print words."
+        }
+      ],
+      "gen": {
+        "hash": "4819adf2373660f4d105096793df3945f1ef504b2873cbe1a412d3c0aff669bc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['kiwi', 'fig', 'banana', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['kiwi', 'fig', 'banana', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "by_len": {
+                "repr": "['fig', 'kiwi', 'plum', 'banana']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "sorted",
+                "source": "words",
+                "key": "len",
+                "line": 2,
+                "value": "['kiwi', 'fig', 'banana', 'plum']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'kiwi'",
+                "key": "4"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'fig'",
+                "key": "3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'banana'",
+                "key": "6"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "'plum'",
+                "key": "4"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "['fig', 'kiwi', 'plum', 'banana']",
+                "order": [
+                  1,
+                  0,
+                  3,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "['fig', 'kiwi', 'plum', 'banana']\n",
+            "vars": {
+              "words": {
+                "repr": "['kiwi', 'fig', 'banana', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "by_len": {
+                "repr": "['fig', 'kiwi', 'plum', 'banana']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "['kiwi', 'fig', 'banana', 'plum']\n",
+            "vars": {
+              "words": {
+                "repr": "['kiwi', 'fig', 'banana', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "by_len": {
+                "repr": "['fig', 'kiwi', 'plum', 'banana']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  },
+                  {
+                    "repr": "'banana'",
+                    "type": "str",
+                    "text": "banana"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A lambda key on a list of dicts",
+      "visuals": [
+        "pipeline",
+        "stack"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "19",
+          "label": "Tom's age",
+          "kind": "number",
+          "min": 1,
+          "max": 99
+        }
+      ],
+      "lines": [
+        {
+          "code": "ivy = {\"name\": \"Ivy\", \"age\": 34}",
+          "explain": "Three people, each a small dict.",
+          "task": "Store a dict with name Ivy and age 34 in ivy."
+        },
+        {
+          "code": "tom = {\"name\": \"Tom\", \"age\": 19}",
+          "explain": "Tom is 19. Try the knob.",
+          "task": "Store a dict with name Tom and age 19 in tom."
+        },
+        {
+          "code": "ada = {\"name\": \"Ada\", \"age\": 27}",
+          "explain": "Ada is 27.",
+          "task": "Store a dict with name Ada and age 27 in ada."
+        },
+        {
+          "code": "people = [ivy, tom, ada]",
+          "explain": "A list of the three dicts. Dicts cannot be compared, so sorting them needs a key.",
+          "task": "Store ivy, tom and ada in a list called people."
+        },
+        {
+          "code": "by_age = sorted(people, key=lambda r: r[\"age\"])",
+          "explain": "lambda r: r[\"age\"] is a tiny function: give it a person, it gives back their age. The call stack shows it called once per person, and the pipeline shows each key and the new order.",
+          "task": "Store people sorted with the key lambda r: r[\"age\"] in by_age.",
+          "circle": "lambda r: r[\"age\"]",
+          "note": "one-line function"
+        },
+        {
+          "code": "for p in by_age:",
+          "explain": "Go through the people, youngest first.",
+          "task": "Loop over by_age with p."
+        },
+        {
+          "code": "    print(p[\"name\"], p[\"age\"])",
+          "explain": "Prints each name and age.",
+          "task": "Print the name and the age of p."
+        }
+      ],
+      "gen": {
+        "hash": "ab288e61aca0eab9f56e92aba480b2aaa8b4e647419b828a27de58bd6b33d27a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 5,
+                "locals": {
+                  "r": {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "<lambda>",
+            "locals": {
+              "r": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "sorted",
+                "source": "people",
+                "key": "lambda r: r['age']",
+                "line": 5,
+                "value": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "{'name': 'Ivy', 'age': 34}",
+                "key": "34"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "r": {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "34",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 5,
+                "locals": {
+                  "r": {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "<lambda>",
+            "locals": {
+              "r": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "{'name': 'Tom', 'age': 19}",
+                "key": "19"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "r": {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "19",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 5,
+                "locals": {
+                  "r": {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "<lambda>",
+            "locals": {
+              "r": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "{'name': 'Ada', 'age': 27}",
+                "key": "27"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "r": {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "27",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "order": [
+                  1,
+                  2,
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Tom 19\n",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Ada 27\n",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Ivy 34\n",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "ivy": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "tom": {
+                "repr": "{'name': 'Tom', 'age': 19}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "ada": {
+                "repr": "{'name': 'Ada', 'age': 27}",
+                "type": "dict",
+                "ref": "o3"
+              },
+              "people": {
+                "repr": "[{'name': 'Ivy', 'age': 34}, {'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "by_age": {
+                "repr": "[{'name': 'Tom', 'age': 19}, {'name': 'Ada', 'age': 27}, {'name': 'Ivy', 'age': 34}]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "p": {
+                "repr": "{'name': 'Ivy', 'age': 34}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ivy'",
+                      "type": "str",
+                      "text": "Ivy"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "34",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Tom'",
+                      "type": "str",
+                      "text": "Tom"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "19",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ada'",
+                      "type": "str",
+                      "text": "Ada"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Tom', 'age': 19}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'name': 'Ada', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "{'name': 'Ivy', 'age': 34}",
+                    "type": "dict",
+                    "ref": "o1"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Biggest first, and min and max with a key",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "scores = [(\"Lia\", 82), (\"Sam\", 95), (\"Noa\", 78)]",
+          "explain": "Names with scores, as tuples.",
+          "task": "Store the tuples Lia 82, Sam 95 and Noa 78 in a list called scores."
+        },
+        {
+          "code": "ranked = sorted(scores, key=lambda s: s[1], reverse=True)",
+          "explain": "The key is s[1], the score. reverse=True puts the biggest key first.",
+          "task": "Store scores sorted by the key lambda s: s[1], reversed, in ranked.",
+          "note": "highest first"
+        },
+        {
+          "code": "print(ranked)",
+          "explain": "Sam, then Lia, then Noa.",
+          "task": "Print ranked."
+        },
+        {
+          "code": "best = max(scores, key=lambda s: s[1])",
+          "explain": "max with a key gives back the whole item with the largest key: the tuple ('Sam', 95). The pipeline marks the row it picked.",
+          "task": "Store the max of scores by the key lambda s: s[1] in best."
+        },
+        {
+          "code": "print(\"Best:\", best[0])",
+          "explain": "Best: Sam.",
+          "task": "Print Best: and the first part of best."
+        },
+        {
+          "code": "low = min(scores, key=lambda s: s[1])",
+          "explain": "min does the same with the smallest key.",
+          "task": "Store the min of scores by the key lambda s: s[1] in low."
+        },
+        {
+          "code": "print(\"Lowest:\", low[0])",
+          "explain": "Lowest: Noa.",
+          "task": "Print Lowest: and the first part of low."
+        }
+      ],
+      "gen": {
+        "hash": "648e200f90691e05ebb5df08174d189013e772d64eac655e24e4733ea385ea80",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 2,
+                "locals": {
+                  "s": {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Lia', 82)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "sorted",
+                "source": "scores",
+                "key": "lambda s: s[1]",
+                "reverse": "True",
+                "line": 2,
+                "value": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "('Lia', 82)",
+                "key": "82"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "82",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 2,
+                "locals": {
+                  "s": {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "('Sam', 95)",
+                "key": "95"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "95",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 2,
+                "locals": {
+                  "s": {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Noa', 78)",
+                "type": "tuple",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "('Noa', 78)",
+                "key": "78"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "78",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "order": [
+                  1,
+                  0,
+                  2
+                ]
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]\n",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 4,
+                "locals": {
+                  "s": {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Lia', 82)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p1.1",
+                "form": "max",
+                "source": "scores",
+                "key": "lambda s: s[1]",
+                "line": 4,
+                "value": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 0,
+                "item": "('Lia', 82)",
+                "key": "82"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "82",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 4,
+                "locals": {
+                  "s": {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 1,
+                "item": "('Sam', 95)",
+                "key": "95"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "95",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 4,
+                "locals": {
+                  "s": {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Noa', 78)",
+                "type": "tuple",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 2,
+                "item": "('Noa', 78)",
+                "key": "78"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "78",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p1.1",
+                "value": "('Sam', 95)",
+                "pick": 1
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "Best: Sam\n",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 6,
+                "locals": {
+                  "s": {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Lia', 82)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p2.1",
+                "form": "min",
+                "source": "scores",
+                "key": "lambda s: s[1]",
+                "line": 6,
+                "value": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p2.1",
+                "n": 0,
+                "item": "('Lia', 82)",
+                "key": "82"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "82",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 6,
+                "locals": {
+                  "s": {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p2.1",
+                "n": 1,
+                "item": "('Sam', 95)",
+                "key": "95"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "95",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "<lambda>",
+                "line": 6,
+                "locals": {
+                  "s": {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "<lambda>",
+            "locals": {
+              "s": {
+                "repr": "('Noa', 78)",
+                "type": "tuple",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipeitem",
+                "id": "p2.1",
+                "n": 2,
+                "item": "('Noa', 78)",
+                "key": "78"
+              },
+              {
+                "kind": "call",
+                "func": "<lambda>",
+                "args": {
+                  "s": {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "<lambda>",
+                "value": {
+                  "repr": "78",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              },
+              "low": {
+                "repr": "('Noa', 78)",
+                "type": "tuple",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p2.1",
+                "value": "('Noa', 78)",
+                "pick": 2
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Lowest: Noa\n",
+            "vars": {
+              "scores": {
+                "repr": "[('Lia', 82), ('Sam', 95), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "ranked": {
+                "repr": "[('Sam', 95), ('Lia', 82), ('Noa', 78)]",
+                "type": "list",
+                "ref": "o5"
+              },
+              "best": {
+                "repr": "('Sam', 95)",
+                "type": "tuple",
+                "ref": "o3"
+              },
+              "low": {
+                "repr": "('Noa', 78)",
+                "type": "tuple",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Sam', 95)",
+                    "type": "tuple",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "('Lia', 82)",
+                    "type": "tuple",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "('Noa', 78)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Sam'",
+                    "type": "str",
+                    "text": "Sam"
+                  },
+                  {
+                    "repr": "95",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Noa'",
+                    "type": "str",
+                    "text": "Noa"
+                  },
+                  {
+                    "repr": "78",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lia'",
+                    "type": "str",
+                    "text": "Lia"
+                  },
+                  {
+                    "repr": "82",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is stored in by_len after line 2?",
+      "options": [
+        "['fig', 'kiwi', 'plum', 'banana']",
+        "[3, 4, 4, 6]",
+        "['fig', 'plum', 'kiwi', 'banana']",
+        "['banana', 'fig', 'kiwi', 'plum']"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "by_len"
+      },
+      "why": "Sorted by length, and kiwi stays before plum because their keys are equal."
+    },
+    {
+      "id": "i2",
+      "example": 2,
+      "line": 4,
+      "q": "What is stored in best after line 4?",
+      "options": [
+        "('Sam', 95)",
+        "95",
+        "'Sam'",
+        "('Lia', 82)"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "best"
+      },
+      "why": "max gives back the whole item, not just its key."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 5,
+      "q": "On line 5, what does the lambda give back when it gets ada?",
+      "options": [
+        "27",
+        "'Ada'",
+        "ada",
+        "True"
+      ],
+      "answer": 0,
+      "why": "It gives back r[\"age\"], and Ada's age is 27."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the names are sorted by length and the program prints:\n['Al', 'Cyd', 'Bree']",
+      "code": [
+        "names = [\"Cyd\", \"Al\", \"Bree\"]",
+        "print(sorted(names, key=___))"
+      ],
+      "answers": [
+        "len"
+      ],
+      "gen": {
+        "hash": "1090183ac9e56a9116a2e6c7101350860b78248072986c062a690793e63b35f4",
+        "expected": {
+          "stdout": "['Al', 'Cyd', 'Bree']",
+          "vars": {
+            "names": {
+              "repr": "['Cyd', 'Al', 'Bree']",
+              "type": "list"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints the cheapest item:\njam",
+      "code": [
+        "items = [(\"tea\", 3), (\"jam\", 2)]",
+        "cheapest = min(items, key=lambda i: i[___])",
+        "print(cheapest[0])"
+      ],
+      "answers": [
+        "1"
+      ],
+      "gen": {
+        "hash": "fe2da4dcc4c857339bfcd2affc3033498fcdbf716dba957784aa50230f1f1b54",
+        "expected": {
+          "stdout": "jam",
+          "vars": {
+            "items": {
+              "repr": "[('tea', 3), ('jam', 2)]",
+              "type": "list"
+            },
+            "cheapest": {
+              "repr": "('jam', 2)",
+              "type": "tuple"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\nCoraline 162\nDune 412\nEmma 474",
+      "lines": [
+        "books = [(\"Dune\", 412), (\"Emma\", 474), (\"Coraline\", 162)]",
+        "short_first = sorted(books, key=lambda b: b[1])",
+        "for title, pages in short_first:",
+        "    print(title, pages)"
+      ],
+      "gen": {
+        "hash": "73db0757e69f65147b820376183fbf4b614b6e763bd4ce85dbd3e969fc164bc8",
+        "expected": {
+          "stdout": "Coraline 162\nDune 412\nEmma 474",
+          "vars": {
+            "books": {
+              "repr": "[('Dune', 412), ('Emma', 474), ('Coraline', 162)]",
+              "type": "list"
+            },
+            "short_first": {
+              "repr": "[('Coraline', 162), ('Dune', 412), ('Emma', 474)]",
+              "type": "list"
+            },
+            "title": {
+              "repr": "'Emma'",
+              "type": "str"
+            },
+            "pages": {
+              "repr": "474",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the words from shortest to longest:\n['to', 'see', 'you']\nIt stops with a TypeError instead. Fix it.",
+      "code": [
+        "words = [\"see\", \"you\", \"to\"]",
+        "print(sorted(words, key=len()))"
+      ],
+      "solution": [
+        "words = [\"see\", \"you\", \"to\"]",
+        "print(sorted(words, key=len))"
+      ],
+      "tests": [
+        {
+          "name": "prints the words by length",
+          "stdout": "['to', 'see', 'you']"
+        }
+      ],
+      "hint": "Give sorted the function itself. Brackets would call it right away, with nothing to measure.",
+      "gen": {
+        "hash": "9df62b2196c32223ff5ba2c30786ac2a5ca95b95ffd2e6b7014826ad88e37760",
+        "error": "TypeError: len() takes exactly one argument (0 given)"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the sort so the most expensive item comes first. The program should print:\n[('bag', 15), ('cap', 8), ('pen', 2)]",
+      "code": [
+        "items = [(\"pen\", 2), (\"bag\", 15), (\"cap\", 8)]",
+        "print(sorted(items, key=lambda i: i[1]))"
+      ],
+      "solution": [
+        "items = [(\"pen\", 2), (\"bag\", 15), (\"cap\", 8)]",
+        "print(sorted(items, key=lambda i: i[1], reverse=True))"
+      ],
+      "tests": [
+        {
+          "name": "most expensive first",
+          "stdout": "[('bag', 15), ('cap', 8), ('pen', 2)]"
+        }
+      ],
+      "hint": "Add reverse=True inside the brackets of sorted.",
+      "gen": {
+        "hash": "5936ddc155763b370ee2937f160239741a584b27a491df4f78b474739414c9f1"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Capitals come before small letters, so this sort looks wrong. Add a key with a lambda that sorts by the lower case version of each name. The program should print:\n['Alice', 'bob', 'Carl', 'dan']",
+      "code": [
+        "names = [\"bob\", \"Alice\", \"dan\", \"Carl\"]",
+        "print(sorted(names))"
+      ],
+      "solution": [
+        "names = [\"bob\", \"Alice\", \"dan\", \"Carl\"]",
+        "print(sorted(names, key=lambda n: n.lower()))"
+      ],
+      "tests": [
+        {
+          "name": "ignores capitals",
+          "stdout": "['Alice', 'bob', 'Carl', 'dan']"
+        }
+      ],
+      "hint": "key=lambda n: n.lower() compares alice, bob, carl, dan, but gives back the names as they were.",
+      "gen": {
+        "hash": "5224e58c96050a8b04b3d2b2945e8cda9b2e7215bc18ad1255242739d1fc2b5b"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function longest_first with a parameter words. It gives back a new list of the words sorted by length, longest first (words of the same length keep their order). Print longest_first([\"hi\", \"hello\", \"hey\", \"yo\"]), which should show:\n['hello', 'hey', 'hi', 'yo']",
+      "solution": [
+        "def longest_first(words):",
+        "    return sorted(words, key=len, reverse=True)",
+        "",
+        "print(longest_first([\"hi\", \"hello\", \"hey\", \"yo\"]))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "['hello', 'hey', 'hi', 'yo']"
+        },
+        {
+          "name": "an empty list",
+          "post": "assert longest_first([]) == [], 'longest_first([]) should give back []'"
+        },
+        {
+          "name": "the list is not changed",
+          "post": "w = ['a', 'abc']\nlongest_first(w)\nassert w == ['a', 'abc'], 'longest_first should not change the list it gets'"
+        }
+      ],
+      "hints": [
+        "sorted makes a new list, so the original is safe.",
+        "key=len sorts by length.",
+        "reverse=True puts the longest first."
+      ],
+      "gen": {
+        "hash": "611e892cc8d9f41a29da0cb68e22599bb8846a678e6de8b6b8f6c190b8b4f6bc"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `key=len` tell sorted?",
+      "options": [
+        "Sort the items by their length",
+        "Sort the lengths",
+        "Count the items",
+        "Sort only items of the same length"
+      ],
+      "answer": 0,
+      "why": "sorted calls len on each item and sorts by those keys."
+    },
+    {
+      "q": "What does `sorted(words, key=len)` give back?",
+      "options": [
+        "The words in a new order",
+        "The lengths in order",
+        "Pairs of word and length",
+        "None"
+      ],
+      "answer": 0,
+      "why": "The keys are only used to compare. The items come out."
+    },
+    {
+      "q": "What is `lambda x: x + 1`?",
+      "options": [
+        "A small function that gives back x + 1",
+        "A loop",
+        "A list",
+        "A variable called lambda"
+      ],
+      "answer": 0,
+      "why": "lambda writes a one-line function with no name."
+    },
+    {
+      "q": "What does `max(items, key=f)` give back?",
+      "options": [
+        "The item with the largest key",
+        "The largest key",
+        "The last item",
+        "The keys sorted"
+      ],
+      "answer": 0,
+      "why": "Like sorted, it compares keys but gives back an item."
+    },
+    {
+      "q": "Two items have the same key. What does sorted do?",
+      "options": [
+        "Keeps them in their old order",
+        "Puts them in letter order",
+        "Drops one",
+        "Raises an error"
+      ],
+      "answer": 0,
+      "why": "Python's sort keeps the order of items with equal keys."
+    },
+    {
+      "q": "Why can a lambda not contain `return`?",
+      "options": [
+        "Its body is one expression, given back automatically",
+        "It always gives back None",
+        "return only works in loops",
+        "It can, with brackets"
+      ],
+      "answer": 0,
+      "why": "Whatever the expression after the colon works out to is the result."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Calling the key function",
+      "code": [
+        "words = [\"aa\", \"b\"]",
+        "print(sorted(words, key=len()))"
+      ],
+      "explain": "len() with brackets runs straight away with nothing to measure. Pass the function itself: key=len.",
+      "fix": [
+        "words = [\"aa\", \"b\"]",
+        "print(sorted(words, key=len))"
+      ],
+      "gen": {
+        "hash": "95a7b95081a905d62a2e8f13dc68508e449d250853c5b298349b3ef530c20029",
+        "error": "TypeError: len() takes exactly one argument (0 given)",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "return inside a lambda",
+      "code": [
+        "double = lambda x: return x * 2"
+      ],
+      "explain": "A lambda's body is just an expression. It is given back on its own, so leave out return.",
+      "fix": [
+        "double = lambda x: x * 2"
+      ],
+      "gen": {
+        "hash": "f3f84ffa87d401a3fe8d60978c409f003c6ea01ea22f9f7d64ab5be8a8a6e51b",
+        "error": "SyntaxError: invalid syntax",
+        "line": 1
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Sorting dicts without a key",
+      "code": [
+        "rows = [{\"age\": 40}, {\"age\": 22}]",
+        "print(sorted(rows))"
+      ],
+      "explain": "Python cannot tell which of two dicts comes first. Say what to compare with a key.",
+      "fix": [
+        "rows = [{\"age\": 40}, {\"age\": 22}]",
+        "print(sorted(rows, key=lambda r: r[\"age\"]))"
+      ],
+      "gen": {
+        "hash": "8f064101b88376e3068233fb47ed1e2ccb9c8ecdb8be981c4715f346cd2fac5e",
+        "error": "TypeError: '<' not supported between instances of 'dict' and 'dict'",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Sorting techniques: key functions",
+      "url": "https://docs.python.org/3/howto/sorting.html#key-functions"
+    },
+    {
+      "title": "Python tutorial: lambda expressions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#lambda-expressions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 19. Advanced Function Topics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 18. Arguments"
+    }
+  ]
+}

@@ -107,7 +107,8 @@
       "lessons": [
         "py-44-enumerate-zip",
         "py-45-list-comprehensions",
-        "py-46-dict-set-comprehensions"
+        "py-46-dict-set-comprehensions",
+        "py-47-sorting-with-key"
       ]
     }
   ]

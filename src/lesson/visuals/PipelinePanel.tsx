@@ -84,7 +84,7 @@ function Pipe({ p }: { p: PipeView }) {
                 <li key={n} className="pipe-order-item" style={{ animationDelay: `${i * 120}ms` }}>
                   <code>{r?.item}</code>
                   <span className="pipe-order-key">{r?.key}</span>
-                  {n !== i && <span className="pipe-moved">{`was ${n}`}</span>}
+                  {n !== i && <span className="pipe-moved">{`was at ${n}`}</span>}
                 </li>
               )
             })}

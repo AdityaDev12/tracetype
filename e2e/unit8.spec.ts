@@ -46,3 +46,24 @@ test('on a phone a long line keeps its note on the page', async ({ page }) => {
   await expect(page.locator('.anno-note')).toContainText('gate, then change')
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(400)
 })
+
+test('a lambda key is called once per item, then the items line up by key', async ({ page }) => {
+  await openExample(page, 'py-47-sorting-with-key', 2)
+  await stepForward(page, 5)
+  await expect(page.locator('.viz-stack .stack-frame.top')).toContainText('<lambda>()')
+  await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(1)
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-pipeline .pipe-order-item')).toHaveCount(3)
+  await expect(page.locator('.viz-pipeline .pipe-order-item').first()).toContainText("'Tom'")
+  await expect(page.locator('.viz-pipeline .pipe-order-item').first()).toContainText('was at 1')
+})
+
+test('max with a key marks the row it picked', async ({ page }) => {
+  await openExample(page, 'py-47-sorting-with-key', 3)
+  await stepForward(page, 4 + 3 + 3)
+  await expect(page.locator('.viz-pipeline .pipe-station.result')).toHaveText('max()')
+  await expect(page.locator('.viz-pipeline .pipe-row.picked')).toContainText("('Sam', 95)")
+  await expect(page.locator('.viz-pipeline .pipe-row.picked')).toContainText('largest key')
+})
