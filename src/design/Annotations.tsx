@@ -67,10 +67,20 @@ function markShape(a: Anno, b: Box, seed: number) {
   }
 }
 
-function notePlacement(a: Anno, m: Box): { note: Pt; from: Pt; to: Pt; align: 'left' | 'right' | 'center' } {
+/** Room a note needs beside its mark before it moves below it (px). */
+const NOTE_ROOM = 130
+
+function notePlacement(a: Anno, m: Box, limit?: number): { note: Pt; from: Pt; to: Pt; align: 'left' | 'right' | 'center' } {
   const cx = m.x + m.w / 2
   const cy = m.y + m.h / 2
   const side = a.side ?? 'right'
+  if (side === 'right' && limit !== undefined && m.x + m.w + (a.dx ?? 40) + NOTE_ROOM > limit) {
+    // A long line on a narrow screen: no room on the right, so write the note
+    // under the start of the mark instead of off the edge of the page.
+    const x = Math.max(8, Math.min(m.x + 24, limit - NOTE_ROOM - 20))
+    const note = { x, y: m.y + m.h + 18 }
+    return { note, from: { x: note.x - 4, y: note.y + 6 }, to: { x: x - 10, y: m.y + m.h + 2 }, align: 'left' }
+  }
   if (side === 'right') {
     const note = { x: m.x + m.w + (a.dx ?? 40), y: cy + (a.dy ?? -30) }
     return { note, from: { x: note.x - 6, y: note.y + 18 }, to: { x: m.x + m.w + 4, y: cy }, align: 'left' }
@@ -87,12 +97,12 @@ function notePlacement(a: Anno, m: Box): { note: Pt; from: Pt; to: Pt; align: 'l
   return { note, from: { x: note.x - 4, y: note.y + 6 }, to: { x: cx + 6, y: m.y + m.h + 4 }, align: 'left' }
 }
 
-function Annotation({ a, box }: { a: Anno; box: Box }) {
+function Annotation({ a, box, limit }: { a: Anno; box: Box; limit?: number }) {
   const seed = a.seed ?? hash(a.id)
   const color = a.color ?? 'blue'
   const delay = a.delay ?? 0
   const shape = markShape(a, box, seed)
-  const place = a.note ? notePlacement(a, shape.bounds) : null
+  const place = a.note ? notePlacement(a, shape.bounds, limit) : null
   const arr = place && a.arrow !== false ? arrow(place.from, place.to, seed + 1, place.align === 'right' ? -0.25 : 0.25) : null
   return (
     <>
@@ -136,11 +146,13 @@ export function AnnotationLayer({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [boxes, setBoxes] = useState<Record<string, Box>>({})
+  const [limit, setLimit] = useState<number | undefined>(undefined)
 
   const measure = useCallback(() => {
     const root = ref.current
     if (!root) return
     const base = root.getBoundingClientRect()
+    setLimit(Math.round(base.width))
     const next: Record<string, Box> = {}
     for (const a of annotations) {
       const el = root.querySelector(`[data-anno="${a.target}"]`)
@@ -170,7 +182,7 @@ export function AnnotationLayer({
   return (
     <div ref={ref} className={`anno-layer${className ? ` ${className}` : ''}`}>
       {children}
-      {annotations.map((a) => (boxes[a.id] ? <Annotation key={a.id} a={a} box={boxes[a.id]} /> : null))}
+      {annotations.map((a) => (boxes[a.id] ? <Annotation key={a.id} a={a} box={boxes[a.id]} limit={limit} /> : null))}
     </div>
   )
 }

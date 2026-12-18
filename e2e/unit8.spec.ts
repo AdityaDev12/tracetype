@@ -28,3 +28,21 @@ test('a comprehension sends each item through the gate, and the knob moves the g
   await expect(page.locator('.viz-pipeline .pipe-row.dropped')).toHaveCount(1, { timeout: 120_000 })
   await expect(page.locator('.viz-pipeline .pipe-result')).toContainText('[12, 25, 18, 30]')
 })
+
+test('a dict comprehension makes key: value pairs, and the dict panel shows the result', async ({ page }) => {
+  await openExample(page, 'py-46-dict-set-comprehensions', 3)
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-pipeline .pipe-station.source')).toHaveText('for k, v in stock.items()')
+  await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(3)
+  await expect(page.locator('.viz-pipeline .pipe-row.dropped')).toContainText("('ink', 0)")
+  await expect(page.locator('.viz-pipeline .pipe-out').first()).toContainText("'pen': 12")
+  await expect(page.locator('.viz-dict')).toContainText('in_stock')
+})
+
+test('on a phone a long line keeps its note on the page', async ({ page }) => {
+  await page.setViewportSize({ width: 400, height: 900 })
+  await openExample(page, 'py-45-list-comprehensions', 3)
+  await stepForward(page, 2)
+  await expect(page.locator('.anno-note')).toContainText('gate, then change')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(400)
+})

@@ -106,7 +106,8 @@
       "summary": "The power tools for data: enumerate and zip, list, dict and set comprehensions, sorting by a key with lambda, functions as values with map and filter, and generators that make one item at a time.",
       "lessons": [
         "py-44-enumerate-zip",
-        "py-45-list-comprehensions"
+        "py-45-list-comprehensions",
+        "py-46-dict-set-comprehensions"
       ]
     }
   ]

@@ -1,0 +1,2118 @@
+{
+  "id": "py-46-dict-set-comprehensions",
+  "track": "python",
+  "unit": "py-u8",
+  "order": 46,
+  "title": "Dict and set comprehensions",
+  "summary": "Build a dictionary or a set in one line, filter a dictionary, and flip its keys and values.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "pipeline",
+    "dict"
+  ],
+  "intro": {
+    "text": "Comprehensions work with curly brackets too.\n\nWith a colon, they make a **dictionary**. The part before the colon is the key, the part after it is the value:\n\n```\nsizes = {w: len(w) for w in words}\n```\n\nWithout a colon, they make a **set**, so every item is kept only once:\n\n```\nfirsts = {w[0] for w in words}\n```\n\nThe same `for` and `if` parts work as in a list comprehension.\n\nTo go through a dictionary, use `.items()`. It hands out `(key, value)` pairs, and two names unpack each pair:\n\n- **filter** a dict: `{k: v for k, v in stock.items() if v > 0}`\n- **change** the values: `{k: v * 2 for k, v in prices.items()}`\n- **flip** it: `{v: k for k, v in d.items()}`. If two keys had the same value, only the last one survives, because a key can be in a dict only once.\n\nA set has no fixed order, so print `sorted(s)` to see the items in order. And remember: `{}` is an empty **dict**. An empty set is `set()`.\n\nThe **pipeline** panel shows each key and value being made, and the dict or set panel shows the result.",
+    "analogy": "A label maker on the sorting belt: for every parcel it prints a label (the key) and sticks it on (the value). A set is a box that refuses a parcel it already has."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "print({n: n * n for n in [2, 3]})"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "Each n becomes the key, and n * n its value.",
+      "gen": {
+        "hash": "03c9a98c363704ef648e096a54bb1de9f89c87a7fd0ce77348268124928e07c6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "{2: 4, 3: 9}\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "dict",
+                "source": "[2, 3]",
+                "var": "n",
+                "tests": [],
+                "out": "n: n * n",
+                "line": 1,
+                "value": "[2, 3]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "2",
+                "outKey": "2",
+                "out": "4"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "3",
+                "outKey": "3",
+                "out": "9"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{2: 4, 3: 9}"
+              }
+            ]
+          }
+        ],
+        "output": "{2: 4, 3: 9}"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "letters = {c for c in \"banana\"}",
+        "print(sorted(letters))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "['a', 'b', 'n']",
+        "['b', 'a', 'n', 'a', 'n', 'a']",
+        "['a', 'a', 'a', 'b', 'n', 'n']",
+        "{'b', 'a', 'n'}"
+      ],
+      "visuals": [
+        "pipeline",
+        "venn"
+      ],
+      "why": "A set keeps each letter once, and sorted puts them in order.",
+      "gen": {
+        "hash": "ec093943b72cf087baa939b09f281485aab02105d35a113979fe23d8aeb4448a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "letters": {
+                "repr": "{'a', 'b', 'n'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b"
+                  },
+                  {
+                    "repr": "'n'",
+                    "type": "str",
+                    "text": "n"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "set",
+                "source": "'banana'",
+                "var": "c",
+                "tests": [],
+                "out": "c",
+                "line": 1,
+                "value": "'banana'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'b'",
+                "out": "'b'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'a'",
+                "out": "'a'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'n'",
+                "out": "'n'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "'a'",
+                "out": "'a'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 4,
+                "item": "'n'",
+                "out": "'n'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 5,
+                "item": "'a'",
+                "out": "'a'"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{'a', 'b', 'n'}"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "['a', 'b', 'n']\n",
+            "vars": {
+              "letters": {
+                "repr": "{'a', 'b', 'n'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b"
+                  },
+                  {
+                    "repr": "'n'",
+                    "type": "str",
+                    "text": "n"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "['a', 'b', 'n']",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "d = {\"a\": 1, \"b\": 1}",
+        "print({v: k for k, v in d.items()})"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "{1: 'b'}",
+        "{1: 'a'}",
+        "{1: 'a', 1: 'b'}",
+        "{1: ['a', 'b']}"
+      ],
+      "visuals": [
+        "pipeline",
+        "dict"
+      ],
+      "why": "Both pairs flip to the key 1. The second one replaces the first.",
+      "gen": {
+        "hash": "99adb8ea67bffc20b4dca0901f3629b84418a9bea8bbacd15e87f250dae2c968",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "d": {
+                "repr": "{'a': 1, 'b': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "{1: 'b'}\n",
+            "vars": {
+              "d": {
+                "repr": "{'a': 1, 'b': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "dict",
+                "source": "d.items()",
+                "var": "k, v",
+                "tests": [],
+                "out": "v: k",
+                "line": 2
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "('a', 1)",
+                "outKey": "1",
+                "out": "'a'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "('b', 1)",
+                "outKey": "1",
+                "out": "'b'"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{1: 'b'}"
+              }
+            ]
+          }
+        ],
+        "output": "{1: 'b'}",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "ages = {\"Al\": 30, \"Bo\": 17}",
+        "print({k: v for k, v in ages.items() if v >= 18})"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline",
+        "dict"
+      ],
+      "why": "Only Al passes the gate v >= 18.",
+      "gen": {
+        "hash": "c6fc81f21f25f88b73eab3024197eea625575973bf258b2888e581163de32d71",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Al': 30, 'Bo': 17}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Al'",
+                      "type": "str",
+                      "text": "Al"
+                    },
+                    {
+                      "repr": "30",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "17",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "{'Al': 30}\n",
+            "vars": {
+              "ages": {
+                "repr": "{'Al': 30, 'Bo': 17}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Al'",
+                      "type": "str",
+                      "text": "Al"
+                    },
+                    {
+                      "repr": "30",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "17",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "dict",
+                "source": "ages.items()",
+                "var": "k, v",
+                "tests": [
+                  "v >= 18"
+                ],
+                "out": "k: v",
+                "line": 2
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "('Al', 30)",
+                "ok": true,
+                "outKey": "'Al'",
+                "out": "30"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "('Bo', 17)",
+                "ok": false
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{'Al': 30}"
+              }
+            ]
+          }
+        ],
+        "output": "{'Al': 30}"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A dictionary from a list",
+      "visuals": [
+        "pipeline",
+        "dict"
+      ],
+      "lines": [
+        {
+          "code": "words = [\"sun\", \"moon\", \"star\"]",
+          "explain": "Three words.",
+          "task": "Store sun, moon and star in a list called words."
+        },
+        {
+          "code": "sizes = {w: len(w) for w in words}",
+          "explain": "For every w: the key is w and the value is len(w). The pipeline shows each pair being made, and the dict panel shows the new dictionary.",
+          "task": "Store w mapped to the length of w for every w in words in sizes.",
+          "circle": "w: len(w)",
+          "note": "key: value"
+        },
+        {
+          "code": "print(sizes)",
+          "explain": "Prints {'sun': 3, 'moon': 4, 'star': 4}.",
+          "task": "Print sizes."
+        },
+        {
+          "code": "print(sizes[\"moon\"])",
+          "explain": "A normal lookup: 4.",
+          "task": "Print the value for moon in sizes."
+        }
+      ],
+      "gen": {
+        "hash": "348c694c9750c15eaeaa5540e6f6c41ad926549d8c5288b50f9643663e68b8f1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['sun', 'moon', 'star']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sun'",
+                    "type": "str",
+                    "text": "sun"
+                  },
+                  {
+                    "repr": "'moon'",
+                    "type": "str",
+                    "text": "moon"
+                  },
+                  {
+                    "repr": "'star'",
+                    "type": "str",
+                    "text": "star"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['sun', 'moon', 'star']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "sizes": {
+                "repr": "{'sun': 3, 'moon': 4, 'star': 4}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sun'",
+                    "type": "str",
+                    "text": "sun"
+                  },
+                  {
+                    "repr": "'moon'",
+                    "type": "str",
+                    "text": "moon"
+                  },
+                  {
+                    "repr": "'star'",
+                    "type": "str",
+                    "text": "star"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sun'",
+                      "type": "str",
+                      "text": "sun"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'moon'",
+                      "type": "str",
+                      "text": "moon"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'star'",
+                      "type": "str",
+                      "text": "star"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "dict",
+                "source": "words",
+                "var": "w",
+                "tests": [],
+                "out": "w: len(w)",
+                "line": 2,
+                "value": "['sun', 'moon', 'star']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'sun'",
+                "outKey": "'sun'",
+                "out": "3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'moon'",
+                "outKey": "'moon'",
+                "out": "4"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'star'",
+                "outKey": "'star'",
+                "out": "4"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{'sun': 3, 'moon': 4, 'star': 4}"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "{'sun': 3, 'moon': 4, 'star': 4}\n",
+            "vars": {
+              "words": {
+                "repr": "['sun', 'moon', 'star']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "sizes": {
+                "repr": "{'sun': 3, 'moon': 4, 'star': 4}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sun'",
+                    "type": "str",
+                    "text": "sun"
+                  },
+                  {
+                    "repr": "'moon'",
+                    "type": "str",
+                    "text": "moon"
+                  },
+                  {
+                    "repr": "'star'",
+                    "type": "str",
+                    "text": "star"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sun'",
+                      "type": "str",
+                      "text": "sun"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'moon'",
+                      "type": "str",
+                      "text": "moon"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'star'",
+                      "type": "str",
+                      "text": "star"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "4\n",
+            "vars": {
+              "words": {
+                "repr": "['sun', 'moon', 'star']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "sizes": {
+                "repr": "{'sun': 3, 'moon': 4, 'star': 4}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sun'",
+                    "type": "str",
+                    "text": "sun"
+                  },
+                  {
+                    "repr": "'moon'",
+                    "type": "str",
+                    "text": "moon"
+                  },
+                  {
+                    "repr": "'star'",
+                    "type": "str",
+                    "text": "star"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'sun'",
+                      "type": "str",
+                      "text": "sun"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'moon'",
+                      "type": "str",
+                      "text": "moon"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'star'",
+                      "type": "str",
+                      "text": "star"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A set keeps each item once",
+      "visuals": [
+        "pipeline",
+        "venn"
+      ],
+      "lines": [
+        {
+          "code": "emails = [\"ana@x.com\", \"bo@y.org\", \"cy@x.com\"]",
+          "explain": "Three email addresses.",
+          "task": "Store ana@x.com, bo@y.org and cy@x.com in a list called emails."
+        },
+        {
+          "code": "domains = {e.split(\"@\")[1] for e in emails}",
+          "explain": "No colon, so this makes a set. Each email gives the part after the @. x.com comes twice, but a set keeps it once.",
+          "task": "Store the part after the @ of every e in emails, as a set, in domains.",
+          "note": "repeats vanish"
+        },
+        {
+          "code": "print(sorted(domains))",
+          "explain": "A set has no fixed order, so sorted makes a list in order: ['x.com', 'y.org'].",
+          "task": "Print domains sorted."
+        },
+        {
+          "code": "print(len(domains), \"domains\")",
+          "explain": "2 domains, from 3 emails.",
+          "task": "Print the length of domains and domains."
+        }
+      ],
+      "gen": {
+        "hash": "2ed204178716b1088f18131c025c45081abaac2906b2c779b18ba006541d48dd",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "emails": {
+                "repr": "['ana@x.com', 'bo@y.org', 'cy@x.com']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana@x.com'",
+                    "type": "str",
+                    "text": "ana@x.com"
+                  },
+                  {
+                    "repr": "'bo@y.org'",
+                    "type": "str",
+                    "text": "bo@y.org"
+                  },
+                  {
+                    "repr": "'cy@x.com'",
+                    "type": "str",
+                    "text": "cy@x.com"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "emails": {
+                "repr": "['ana@x.com', 'bo@y.org', 'cy@x.com']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "domains": {
+                "repr": "{'x.com', 'y.org'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana@x.com'",
+                    "type": "str",
+                    "text": "ana@x.com"
+                  },
+                  {
+                    "repr": "'bo@y.org'",
+                    "type": "str",
+                    "text": "bo@y.org"
+                  },
+                  {
+                    "repr": "'cy@x.com'",
+                    "type": "str",
+                    "text": "cy@x.com"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x.com'",
+                    "type": "str",
+                    "text": "x.com"
+                  },
+                  {
+                    "repr": "'y.org'",
+                    "type": "str",
+                    "text": "y.org"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "set",
+                "source": "emails",
+                "var": "e",
+                "tests": [],
+                "out": "e.split('@')[1]",
+                "line": 2,
+                "value": "['ana@x.com', 'bo@y.org', 'cy@x.com']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'ana@x.com'",
+                "out": "'x.com'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'bo@y.org'",
+                "out": "'y.org'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'cy@x.com'",
+                "out": "'x.com'"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{'x.com', 'y.org'}"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "['x.com', 'y.org']\n",
+            "vars": {
+              "emails": {
+                "repr": "['ana@x.com', 'bo@y.org', 'cy@x.com']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "domains": {
+                "repr": "{'x.com', 'y.org'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana@x.com'",
+                    "type": "str",
+                    "text": "ana@x.com"
+                  },
+                  {
+                    "repr": "'bo@y.org'",
+                    "type": "str",
+                    "text": "bo@y.org"
+                  },
+                  {
+                    "repr": "'cy@x.com'",
+                    "type": "str",
+                    "text": "cy@x.com"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x.com'",
+                    "type": "str",
+                    "text": "x.com"
+                  },
+                  {
+                    "repr": "'y.org'",
+                    "type": "str",
+                    "text": "y.org"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "2 domains\n",
+            "vars": {
+              "emails": {
+                "repr": "['ana@x.com', 'bo@y.org', 'cy@x.com']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "domains": {
+                "repr": "{'x.com', 'y.org'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana@x.com'",
+                    "type": "str",
+                    "text": "ana@x.com"
+                  },
+                  {
+                    "repr": "'bo@y.org'",
+                    "type": "str",
+                    "text": "bo@y.org"
+                  },
+                  {
+                    "repr": "'cy@x.com'",
+                    "type": "str",
+                    "text": "cy@x.com"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x.com'",
+                    "type": "str",
+                    "text": "x.com"
+                  },
+                  {
+                    "repr": "'y.org'",
+                    "type": "str",
+                    "text": "y.org"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Filter a dictionary, then flip it",
+      "visuals": [
+        "pipeline",
+        "dict"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "0",
+          "label": "more than",
+          "kind": "number",
+          "min": 0,
+          "max": 15
+        }
+      ],
+      "lines": [
+        {
+          "code": "stock = {\"pen\": 12, \"ink\": 0, \"pad\": 5}",
+          "explain": "How many of each thing are left.",
+          "task": "Store pen 12, ink 0 and pad 5 in a dict called stock."
+        },
+        {
+          "code": "in_stock = {k: v for k, v in stock.items() if v > 0}",
+          "explain": ".items() hands out (key, value) pairs, unpacked into k and v. The gate v > 0 drops ink. Try the knob.",
+          "task": "Store k mapped to v for every k, v in stock's items if v is greater than 0 in in_stock.",
+          "circle": ".items()",
+          "note": "pairs"
+        },
+        {
+          "code": "print(in_stock)",
+          "explain": "Prints {'pen': 12, 'pad': 5}.",
+          "task": "Print in_stock."
+        },
+        {
+          "code": "by_count = {v: k for k, v in in_stock.items()}",
+          "explain": "Flip it: each value becomes a key, and each key a value.",
+          "task": "Store v mapped to k for every k, v in in_stock's items in by_count.",
+          "note": "flipped"
+        },
+        {
+          "code": "print(by_count)",
+          "explain": "Prints {12: 'pen', 5: 'pad'}. Now you can look up a thing by its count.",
+          "task": "Print by_count."
+        }
+      ],
+      "gen": {
+        "hash": "85a78f5340833eeb497a0e095f6cedf7ff26388ffb19cc32ca13817756337efa",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pen': 12, 'ink': 0, 'pad': 5}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pen': 12, 'ink': 0, 'pad': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "in_stock": {
+                "repr": "{'pen': 12, 'pad': 5}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "dict",
+                "source": "stock.items()",
+                "var": "k, v",
+                "tests": [
+                  "v > 0"
+                ],
+                "out": "k: v",
+                "line": 2
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "('pen', 12)",
+                "ok": true,
+                "outKey": "'pen'",
+                "out": "12"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "('ink', 0)",
+                "ok": false
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "('pad', 5)",
+                "ok": true,
+                "outKey": "'pad'",
+                "out": "5"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "{'pen': 12, 'pad': 5}"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "{'pen': 12, 'pad': 5}\n",
+            "vars": {
+              "stock": {
+                "repr": "{'pen': 12, 'ink': 0, 'pad': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "in_stock": {
+                "repr": "{'pen': 12, 'pad': 5}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'pen': 12, 'ink': 0, 'pad': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "in_stock": {
+                "repr": "{'pen': 12, 'pad': 5}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "by_count": {
+                "repr": "{12: 'pen', 5: 'pad'}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p1.1",
+                "form": "dict",
+                "source": "in_stock.items()",
+                "var": "k, v",
+                "tests": [],
+                "out": "v: k",
+                "line": 4
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 0,
+                "item": "('pen', 12)",
+                "outKey": "12",
+                "out": "'pen'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 1,
+                "item": "('pad', 5)",
+                "outKey": "5",
+                "out": "'pad'"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p1.1",
+                "value": "{12: 'pen', 5: 'pad'}"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "{12: 'pen', 5: 'pad'}\n",
+            "vars": {
+              "stock": {
+                "repr": "{'pen': 12, 'ink': 0, 'pad': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "in_stock": {
+                "repr": "{'pen': 12, 'pad': 5}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "by_count": {
+                "repr": "{12: 'pen', 5: 'pad'}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'pad'",
+                      "type": "str",
+                      "text": "pad"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is stored in sizes after line 2?",
+      "options": [
+        "{'sun': 3, 'moon': 4, 'star': 4}",
+        "{3: 'sun', 4: 'star'}",
+        "[3, 4, 4]",
+        "{'sun', 'moon', 'star'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "sizes"
+      },
+      "why": "Each word is a key, its length is the value."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 2,
+      "q": "What is stored in domains after line 2?",
+      "options": [
+        "{'x.com', 'y.org'}",
+        "{'x.com', 'y.org', 'x.com'}",
+        "['x.com', 'y.org', 'x.com']",
+        "{'ana': 'x.com'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "domains"
+      },
+      "why": "A set keeps x.com only once."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 2,
+      "q": "What is stored in in_stock after line 2?",
+      "options": [
+        "{'pen': 12, 'pad': 5}",
+        "{'pen': 12, 'ink': 0, 'pad': 5}",
+        "{'ink': 0}",
+        "['pen', 'pad']"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "in_stock"
+      },
+      "why": "ink has 0, and 0 > 0 is False, so it is dropped."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints:\n{'a': 'A', 'b': 'B'}",
+      "code": [
+        "print({w: w.upper() ___ w in [\"a\", \"b\"]})"
+      ],
+      "answers": [
+        "for"
+      ],
+      "gen": {
+        "hash": "6e68bff243017ef6ba3e5bebc3e994c82d95d6a34eae5ad56a08fa21ea8918d2",
+        "expected": {
+          "stdout": "{'a': 'A', 'b': 'B'}",
+          "vars": {}
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints:\n{'tea': 6, 'cake': 10}",
+      "code": [
+        "prices = {\"tea\": 3, \"cake\": 5}",
+        "print({k: v * 2 for k, v in prices.___()})"
+      ],
+      "answers": [
+        "items"
+      ],
+      "gen": {
+        "hash": "589f0035a3a1b0a8193c2a44258c1b0a418e9e36d8400bf19984198e7fa2fe6e",
+        "expected": {
+          "stdout": "{'tea': 6, 'cake': 10}",
+          "vars": {
+            "prices": {
+              "repr": "{'tea': 3, 'cake': 5}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so the program prints:\n{'Ana': 9, 'Cat': 7}\n2",
+      "lines": [
+        "scores = {\"Ana\": 9, \"Ben\": 4, \"Cat\": 7}",
+        "passed = {k: v for k, v in scores.items() if v >= 5}",
+        "print(passed)",
+        "print(len(passed))"
+      ],
+      "gen": {
+        "hash": "a3d63601c35432aaaf491e44d22c8aecc195642081a250cc4117701b4195a432",
+        "expected": {
+          "stdout": "{'Ana': 9, 'Cat': 7}\n2",
+          "vars": {
+            "scores": {
+              "repr": "{'Ana': 9, 'Ben': 4, 'Cat': 7}",
+              "type": "dict"
+            },
+            "passed": {
+              "repr": "{'Ana': 9, 'Cat': 7}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should keep the cheap fruit and print:\n{'fig': 2}\nIt stops with a ValueError instead. Fix it.",
+      "code": [
+        "prices = {\"fig\": 2, \"yam\": 6}",
+        "cheap = {k: v for k, v in prices if v < 5}",
+        "print(cheap)"
+      ],
+      "solution": [
+        "prices = {\"fig\": 2, \"yam\": 6}",
+        "cheap = {k: v for k, v in prices.items() if v < 5}",
+        "print(cheap)"
+      ],
+      "tests": [
+        {
+          "name": "prints the cheap fruit",
+          "stdout": "{'fig': 2}"
+        }
+      ],
+      "hint": "Looping over a dict gives only its keys. Which method gives the pairs?",
+      "gen": {
+        "hash": "7782d5c4557d7a6a906f0fa5e446bfa3780ddd60a9b3026ff206c6d4680d9d50",
+        "error": "ValueError: too many values to unpack (expected 2)"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the list comprehension into a set comprehension, so each tag is kept once. The program should print:\n['blue', 'red']",
+      "code": [
+        "tags = [\"red\", \"blue\", \"red\"]",
+        "unique = [t for t in tags]",
+        "print(sorted(unique))"
+      ],
+      "solution": [
+        "tags = [\"red\", \"blue\", \"red\"]",
+        "unique = {t for t in tags}",
+        "print(sorted(unique))"
+      ],
+      "tests": [
+        {
+          "name": "prints each tag once",
+          "stdout": "['blue', 'red']"
+        },
+        {
+          "name": "unique is a set",
+          "post": "assert isinstance(unique, set), 'unique should be a set'"
+        }
+      ],
+      "hint": "Swap the square brackets for curly ones.",
+      "gen": {
+        "hash": "80d5aca5d59001b1001a064f9d6aaa0a3a782c1cac03d56d1f38a688986a4524"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the comprehension so every price goes up by 1. The program should print:\n{'tea': 3, 'pie': 5}",
+      "code": [
+        "menu = {\"tea\": 2, \"pie\": 4}",
+        "new = {k: v for k, v in menu.items()}",
+        "print(new)"
+      ],
+      "solution": [
+        "menu = {\"tea\": 2, \"pie\": 4}",
+        "new = {k: v + 1 for k, v in menu.items()}",
+        "print(new)"
+      ],
+      "tests": [
+        {
+          "name": "prints the new prices",
+          "stdout": "{'tea': 3, 'pie': 5}"
+        }
+      ],
+      "hint": "Change only the value part, after the colon.",
+      "gen": {
+        "hash": "f622aaff2696e239f205c3a13e7b25a1e3a73a97b2eb9522258db2b3f4b0b7f3"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function word_lengths with a parameter text. It gives back a dictionary from each word, in lower case, to its length, but only for words with more than 1 letter. Use a dict comprehension. Print word_lengths(\"I like big Cats\"), which should show:\n{'like': 4, 'big': 3, 'cats': 4}",
+      "solution": [
+        "def word_lengths(text):",
+        "    return {w.lower(): len(w) for w in text.split() if len(w) > 1}",
+        "",
+        "print(word_lengths(\"I like big Cats\"))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "{'like': 4, 'big': 3, 'cats': 4}"
+        },
+        {
+          "name": "no words",
+          "post": "assert word_lengths(\"\") == {}, 'word_lengths(\"\") should give back {}'"
+        },
+        {
+          "name": "lower case keys",
+          "post": "assert word_lengths(\"Go Home\") == {'go': 2, 'home': 4}, 'word_lengths(\"Go Home\") should give back {\"go\": 2, \"home\": 4}'"
+        }
+      ],
+      "hints": [
+        "text.split() gives the words.",
+        "The key is w.lower(), the value is len(w).",
+        "Add the gate if len(w) > 1 at the end."
+      ],
+      "gen": {
+        "hash": "d4525630eb43b81175cec6473559287f1ad5a5694c242b42783977bbb7d31911"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `{x: x * 2 for x in [1, 2]}` make?",
+      "options": [
+        "{1: 2, 2: 4}",
+        "{2, 4}",
+        "[2, 4]",
+        "{1, 2, 2, 4}"
+      ],
+      "answer": 0,
+      "why": "With a colon it is a dict: key x, value x * 2."
+    },
+    {
+      "q": "What does `{x % 3 for x in [1, 4, 7]}` make?",
+      "options": [
+        "{1}",
+        "{1, 4, 7}",
+        "[1, 1, 1]",
+        "{1: 1}"
+      ],
+      "answer": 0,
+      "why": "Every item gives 1, and a set keeps it once."
+    },
+    {
+      "q": "Why use `.items()` in a dict comprehension?",
+      "options": [
+        "To get (key, value) pairs",
+        "To sort the dict",
+        "To copy the values",
+        "It is needed to make a set"
+      ],
+      "answer": 0,
+      "why": "Looping over a dict alone gives only the keys."
+    },
+    {
+      "q": "What is `{}`?",
+      "options": [
+        "An empty dict",
+        "An empty set",
+        "An error",
+        "An empty list"
+      ],
+      "answer": 0,
+      "why": "Use set() for an empty set."
+    },
+    {
+      "q": "Flipping `{'a': 5, 'b': 5}` gives what?",
+      "options": [
+        "{5: 'b'}",
+        "{5: 'a'}",
+        "{5: ['a', 'b']}",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "Both become the key 5, and the last one wins."
+    },
+    {
+      "q": "Why print `sorted(s)` for a set s?",
+      "options": [
+        "A set has no fixed order",
+        "print cannot show sets",
+        "To remove repeats",
+        "Sets must be sorted to be used"
+      ],
+      "answer": 0,
+      "why": "sorted gives a list in order, so the output is always the same."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Forgetting .items()",
+      "code": [
+        "prices = {\"tea\": 3}",
+        "d = {k: v for k, v in prices}"
+      ],
+      "explain": "Looping over a dict gives only the keys. Python tries to unpack the key 'tea' into two names. Use prices.items().",
+      "fix": [
+        "prices = {\"tea\": 3}",
+        "d = {k: v for k, v in prices.items()}"
+      ],
+      "gen": {
+        "hash": "d07b2f46340054c6b1f1749389e53d031c41c4162ed9c2eb7bc508c5c1628f71",
+        "error": "ValueError: too many values to unpack (expected 2)",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "{} is not an empty set",
+      "code": [
+        "seen = {}",
+        "seen.add(\"x\")"
+      ],
+      "explain": "Empty curly brackets make a dict, which has no add. Use set().",
+      "fix": [
+        "seen = set()",
+        "seen.add(\"x\")"
+      ],
+      "gen": {
+        "hash": "afb2b81bb12c3c2646049528fdc801c4c0ce025c4c913539e76d000e65153c38",
+        "error": "AttributeError: 'dict' object has no attribute 'add'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Lists inside a set",
+      "code": [
+        "pairs = {p for p in [[1, 2], [3, 4]]}"
+      ],
+      "explain": "A set can only hold things that never change, like numbers, strings and tuples. Turn each list into a tuple.",
+      "fix": [
+        "pairs = {tuple(p) for p in [[1, 2], [3, 4]]}"
+      ],
+      "gen": {
+        "hash": "8fef83677c5a30aa8f1c9d432cc1b302f3908546718207dcb0072d4e9900350f",
+        "error": "TypeError: cannot use 'list' as a set element (unhashable type: 'list')",
+        "line": 1
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: dictionaries",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries"
+    },
+    {
+      "title": "Python tutorial: sets",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 14. Iterations and Comprehensions"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 20. Comprehensions and Generations"
+    }
+  ]
+}
