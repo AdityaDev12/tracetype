@@ -1,0 +1,2299 @@
+{
+  "id": "py-39-return-values",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 39,
+  "title": "Return values",
+  "summary": "Send a result back from a function with return, use the call like a value, and know when you get None.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "stack"
+  ],
+  "intro": {
+    "text": "So far our functions printed things. Often you want the function to **hand a value back** so the rest of the program can use it. That is `return`:\n\n```\ndef add(a, b):\n    return a + b\n\ntotal = add(2, 3) * 10\n```\n\n- `return value` ends the call **at once** and sends the value back to the line that called it.\n- The call `add(2, 3)` then **stands for** that value, 5. So it can be stored, printed, or used in more math: `add(2, 3) * 10` is 50.\n\n**print vs return.** print shows text on the screen, for a person. return hands a value to the code, for the program. A function that only prints gives the caller nothing to work with.\n\n**No return means None.** When the body ends without a return, the call gives back `None`, Python's value for \"nothing\". Storing that result is a common surprise.\n\n**Return early.** Because return stops the function, an `if` with a return can handle a special case first. Lines after a return in the same block never run.\n\nIn the **call stack** panel, the value given back appears as a bubble that flies back to the calling line.",
+    "analogy": "Sending someone to the shop. If they come back and only tell you the price out loud (print), you have nothing in your hand. If they bring back the change (return), you can count it, store it, or spend it."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def plus(a, b):",
+        "    return a + b",
+        "",
+        "x = plus(4, 1)",
+        "print(x * 10)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "plus(4, 1) gives back 5, which is stored in x. 5 * 10 is 50.",
+      "gen": {
+        "hash": "e5e79dcc2dd950c357a78c3f5fa8ce988609a1a993277d4f7f9dd80c30a47a5f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "plus": {
+                "repr": "<function plus>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "plus": {
+                "repr": "<function plus>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "plus",
+                "line": 2,
+                "locals": {
+                  "a": {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "plus",
+            "locals": {
+              "a": {
+                "repr": "4",
+                "type": "int"
+              },
+              "b": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "plus",
+                "args": {
+                  "a": {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "plus",
+                "value": {
+                  "repr": "5",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "plus": {
+                "repr": "<function plus>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "50\n",
+            "vars": {
+              "plus": {
+                "repr": "<function plus>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "50"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def shout(word):",
+        "    print(word.upper())",
+        "",
+        "r = shout(\"hi\")",
+        "print(r)"
+      ],
+      "kind": "choice",
+      "options": [
+        "HI\nNone",
+        "HI\nHI",
+        "None\nHI",
+        "HI"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "shout prints HI but has no return, so it gives back None, and r is None.",
+      "gen": {
+        "hash": "d344fdc914d84facf1c89e01371279d95be09f7bcfa40165e71b9017dd251c8b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "HI\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "shout",
+                "line": 2,
+                "locals": {
+                  "word": {
+                    "repr": "'hi'",
+                    "type": "str",
+                    "text": "hi"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "shout",
+            "locals": {
+              "word": {
+                "repr": "'hi'",
+                "type": "str",
+                "text": "hi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "shout",
+                "args": {
+                  "word": {
+                    "repr": "'hi'",
+                    "type": "str",
+                    "text": "hi"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "shout",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "None\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "HI\nNone",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def sign(n):",
+        "    if n < 0:",
+        "        return \"neg\"",
+        "    return \"pos\"",
+        "",
+        "print(sign(-4), sign(0))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "-4 is below 0, so the first return gives neg. 0 is not, so the call goes on to return pos.",
+      "gen": {
+        "hash": "36c626e07be53eae21b2534424295d2526ee2713cbc24cceff4607a89a512343",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "sign": {
+                "repr": "<function sign>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "sign",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "sign": {
+                "repr": "<function sign>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "sign",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "-4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "sign",
+            "locals": {
+              "n": {
+                "repr": "-4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "sign",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "sign",
+                "args": {
+                  "n": {
+                    "repr": "-4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "sign": {
+                "repr": "<function sign>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "sign",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "-4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "sign",
+            "locals": {
+              "n": {
+                "repr": "-4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "sign",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "sign",
+                "value": {
+                  "repr": "'neg'",
+                  "type": "str",
+                  "text": "neg"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "sign": {
+                "repr": "<function sign>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "sign",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "sign",
+            "locals": {
+              "n": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "sign",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "sign",
+                "args": {
+                  "n": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "sign": {
+                "repr": "<function sign>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "sign",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "sign",
+            "locals": {
+              "n": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "sign",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "sign",
+                "value": {
+                  "repr": "'pos'",
+                  "type": "str",
+                  "text": "pos"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "neg pos\n",
+            "vars": {
+              "sign": {
+                "repr": "<function sign>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "sign",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "neg pos"
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def ping():",
+        "    return \"pong\"",
+        "    print(\"never\")",
+        "",
+        "print(ping())"
+      ],
+      "kind": "choice",
+      "options": [
+        "pong",
+        "never\npong",
+        "pong\nnever",
+        "None"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "return ends the call at once, so the print after it never runs.",
+      "gen": {
+        "hash": "64065c85fc71405d1bf0da0570f8857671fd401bce7b3654c79699a27b4a33e0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ping": {
+                "repr": "<function ping>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "ping",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "ping": {
+                "repr": "<function ping>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "ping",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "ping",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "ping",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "ping",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "ping",
+                "value": {
+                  "repr": "'pong'",
+                  "type": "str",
+                  "text": "pong"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "pong\n",
+            "vars": {
+              "ping": {
+                "repr": "<function ping>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "ping",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "pong",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def half(n):",
+        "    return n / 2",
+        "",
+        "print(half(9) + half(1))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "half(9) is 4.5 and half(1) is 0.5. Added they make 5.0 (a float, because / always gives a float).",
+      "gen": {
+        "hash": "4de31b9f29aedcc2c75dc4085bfa4929ba1dfe9cb6ba59f9d0d99e365e2b819c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "half",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "half",
+            "locals": {
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "half",
+                "args": {
+                  "n": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "half",
+                "value": {
+                  "repr": "4.5",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "half",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "half",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "half",
+                "args": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "half",
+                "value": {
+                  "repr": "0.5",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "5.0\n",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "5.0"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Give a value back",
+      "visuals": [
+        "stack",
+        "expr"
+      ],
+      "lines": [
+        {
+          "code": "def add(a, b):",
+          "explain": "A function with two parameters.",
+          "task": "Start a function called add with parameters a and b."
+        },
+        {
+          "code": "    return a + b",
+          "explain": "return works out a + b and sends it back. The call ends here. Watch the bubble in the call stack: it carries the value back to line 3.",
+          "task": "Give back a plus b.",
+          "note": "sends 5 back"
+        },
+        {
+          "code": "total = add(2, 3) * 10",
+          "explain": "First the call runs and gives back 5. Then the line carries on as if it said 5 * 10. The working it out panel shows each step: total is 50.",
+          "task": "Store add of 2 and 3, times 10, in total.",
+          "circle": "add(2, 3)",
+          "expr": true
+        },
+        {
+          "code": "print(total)",
+          "explain": "Prints 50.",
+          "task": "Print total."
+        }
+      ],
+      "gen": {
+        "hash": "b2633aec9be3c6e752ce9cc6acf8739b932a3db05dbddaeac4e2687aca42f1c9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "add": {
+                "repr": "<function add>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add": {
+                "repr": "<function add>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add",
+                "line": 2,
+                "locals": {
+                  "a": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 3,
+            "func": "add",
+            "locals": {
+              "a": {
+                "repr": "2",
+                "type": "int"
+              },
+              "b": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add",
+                "args": {
+                  "a": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add",
+                "value": {
+                  "repr": "5",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "add": {
+                "repr": "<function add>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 3,
+                "steps": [
+                  {
+                    "text": "total = add(2, 3) * 10"
+                  },
+                  {
+                    "text": "total = 5 * 10",
+                    "part": "add(2, 3)",
+                    "value": "5"
+                  },
+                  {
+                    "text": "total = 50",
+                    "part": "5 * 10",
+                    "value": "50"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "50\n",
+            "vars": {
+              "add": {
+                "repr": "<function add>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "print shows, return gives back",
+      "visuals": [
+        "stack",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "def show_tax(price):",
+          "explain": "This one only prints.",
+          "task": "Start a function called show_tax with a parameter price."
+        },
+        {
+          "code": "    print(price * 0.2)",
+          "explain": "It shows the tax on the screen, and that is all. No return.",
+          "task": "Print price times 0.2."
+        },
+        {
+          "code": "def get_tax(price):",
+          "explain": "This one gives the value back.",
+          "task": "Start a function called get_tax with a parameter price."
+        },
+        {
+          "code": "    return price * 0.2",
+          "explain": "It sends the tax back to the caller.",
+          "task": "Give back price times 0.2."
+        },
+        {
+          "code": "a = show_tax(50)",
+          "explain": "10.0 appears on the screen, but the call gives back None, so a is None.",
+          "task": "Store show_tax of 50 in a.",
+          "note": "a is None"
+        },
+        {
+          "code": "b = get_tax(50)",
+          "explain": "Nothing is printed, but b gets 10.0, a value the program can use.",
+          "task": "Store get_tax of 50 in b."
+        },
+        {
+          "code": "print(a, b)",
+          "explain": "Prints None 10.0.",
+          "task": "Print a and b."
+        }
+      ],
+      "gen": {
+        "hash": "7e28c886bfdd8a742d182c8ec5269f3583aab9a518126158ba7ac093bb02e8cd",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "get_tax": {
+                "repr": "<function get_tax>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "get_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "10.0\n",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "get_tax": {
+                "repr": "<function get_tax>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "show_tax",
+                "line": 2,
+                "locals": {
+                  "price": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "show_tax",
+            "locals": {
+              "price": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "get_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "show_tax",
+                "args": {
+                  "price": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "show_tax",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "get_tax": {
+                "repr": "<function get_tax>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "a": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "get_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "get_tax": {
+                "repr": "<function get_tax>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "a": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "stack": [
+              {
+                "func": "get_tax",
+                "line": 4,
+                "locals": {
+                  "price": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "get_tax",
+            "locals": {
+              "price": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "get_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "get_tax",
+                "args": {
+                  "price": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "get_tax",
+                "value": {
+                  "repr": "10.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "get_tax": {
+                "repr": "<function get_tax>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "a": {
+                "repr": "None",
+                "type": "NoneType"
+              },
+              "b": {
+                "repr": "10.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "get_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "None 10.0\n",
+            "vars": {
+              "show_tax": {
+                "repr": "<function show_tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "get_tax": {
+                "repr": "<function get_tax>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "a": {
+                "repr": "None",
+                "type": "NoneType"
+              },
+              "b": {
+                "repr": "10.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "show_tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "get_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Return early",
+      "visuals": [
+        "stack",
+        "branch"
+      ],
+      "knobs": [
+        {
+          "line": 5,
+          "find": "72",
+          "label": "score",
+          "kind": "number",
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "lines": [
+        {
+          "code": "def grade(score):",
+          "explain": "A function that turns a score into a word.",
+          "task": "Start a function called grade with a parameter score."
+        },
+        {
+          "code": "    if score >= 50:",
+          "explain": "The special case first.",
+          "task": "Check whether score is at least 50."
+        },
+        {
+          "code": "        return \"pass\"",
+          "explain": "If the test is True, the call ends right here and gives back pass. Line 4 never runs for this call.",
+          "task": "Give back pass.",
+          "note": "ends the call"
+        },
+        {
+          "code": "    return \"fail\"",
+          "explain": "Only reached when the test was False.",
+          "task": "After the if, give back fail."
+        },
+        {
+          "code": "print(grade(72))",
+          "explain": "72 passes: pass. Try the score knob with a number under 50.",
+          "task": "Print grade of 72."
+        },
+        {
+          "code": "print(grade(31))",
+          "explain": "31 does not pass, so the call goes on to line 4: fail.",
+          "task": "Print grade of 31."
+        }
+      ],
+      "gen": {
+        "hash": "0b28008ea81c1c235694c8b1bb99a7544ccde5568dae51271fd0d89a9bc63230",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "grade",
+                "line": 2,
+                "locals": {
+                  "score": {
+                    "repr": "72",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "grade",
+            "locals": {
+              "score": {
+                "repr": "72",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "grade",
+                "args": {
+                  "score": {
+                    "repr": "72",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "grade",
+                "line": 3,
+                "locals": {
+                  "score": {
+                    "repr": "72",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "grade",
+            "locals": {
+              "score": {
+                "repr": "72",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "grade",
+                "value": {
+                  "repr": "'pass'",
+                  "type": "str",
+                  "text": "pass"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "pass\n",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "grade",
+                "line": 2,
+                "locals": {
+                  "score": {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "grade",
+            "locals": {
+              "score": {
+                "repr": "31",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "grade",
+                "args": {
+                  "score": {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "grade",
+                "line": 4,
+                "locals": {
+                  "score": {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "grade",
+            "locals": {
+              "score": {
+                "repr": "31",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "grade",
+                "value": {
+                  "repr": "'fail'",
+                  "type": "str",
+                  "text": "fail"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "fail\n",
+            "vars": {
+              "grade": {
+                "repr": "<function grade>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "grade",
+                "params": [
+                  "score"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What is stored in total after line 3?",
+      "options": [
+        "50",
+        "5",
+        "add(2, 3) * 10",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "total"
+      },
+      "why": "add(2, 3) gives back 5, then 5 * 10 is 50."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 5,
+      "q": "What is stored in a after line 5?",
+      "options": [
+        "None",
+        "10.0",
+        "50",
+        "0.2"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 5,
+        "name": "a"
+      },
+      "why": "show_tax prints the tax but has no return, so the call gives back None."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 6,
+      "q": "In the call grade(31) on line 6, which line gives back the result?",
+      "options": [
+        "Line 4",
+        "Line 3",
+        "Line 2",
+        "Line 6"
+      ],
+      "answer": 0,
+      "why": "31 >= 50 is False, so line 3 is skipped and line 4 returns fail."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so cube gives its result back and the program prints:\n27",
+      "code": [
+        "def cube(n):",
+        "    ___ n * n * n",
+        "",
+        "print(cube(3))"
+      ],
+      "answers": [
+        "return"
+      ],
+      "gen": {
+        "hash": "47b2a2a3453e1de4f25160dc89ca9555bc7f7c2f0e3fe2f794c2943fe63df9d1",
+        "expected": {
+          "stdout": "27",
+          "vars": {
+            "cube": {
+              "repr": "<function cube>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so bigger gives back the larger number and the program prints:\n9",
+      "code": [
+        "def bigger(a, b):",
+        "    if a > b:",
+        "        return a",
+        "    return ___",
+        "",
+        "print(bigger(4, 9))"
+      ],
+      "answers": [
+        "b"
+      ],
+      "gen": {
+        "hash": "f98a24565265d4f82a3e6f2d1197e80a8fb8a3e279d3106eb41e1660f4e4f847",
+        "expected": {
+          "stdout": "9",
+          "vars": {
+            "bigger": {
+              "repr": "<function bigger>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n14",
+      "lines": [
+        "def area(w, h):",
+        "    return w * h",
+        "room = area(3, 4)",
+        "print(room + 2)"
+      ],
+      "gen": {
+        "hash": "1d66bb02d7125075557bf387961779d7cd28b2fc6cba68f4d4889c558812ff15",
+        "expected": {
+          "stdout": "14",
+          "vars": {
+            "area": {
+              "repr": "<function area>",
+              "type": "function"
+            },
+            "room": {
+              "repr": "12",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nmiddle: 6.0\nIt prints 6.0 and then middle: None instead. Fix the function.",
+      "code": [
+        "def average(x, y):",
+        "    print((x + y) / 2)",
+        "",
+        "mid = average(4, 8)",
+        "print(\"middle:\", mid)"
+      ],
+      "solution": [
+        "def average(x, y):",
+        "    return (x + y) / 2",
+        "",
+        "mid = average(4, 8)",
+        "print(\"middle:\", mid)"
+      ],
+      "tests": [
+        {
+          "name": "prints the middle once",
+          "stdout": "middle: 6.0"
+        },
+        {
+          "name": "average gives its result back",
+          "post": "assert average(1, 2) == 1.5, 'average(1, 2) should give back 1.5'"
+        }
+      ],
+      "hint": "The function shows the value instead of giving it back. Which word sends a value back?",
+      "gen": {
+        "hash": "c00f9a9ae1c0c15144c4299b3d165da027bd89351fccb7ffd8af29d228a4894b",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change final_price so it gives back the price minus 10. The program should print:\n70",
+      "code": [
+        "def final_price(price):",
+        "    return price",
+        "",
+        "print(final_price(80))"
+      ],
+      "solution": [
+        "def final_price(price):",
+        "    return price - 10",
+        "",
+        "print(final_price(80))"
+      ],
+      "tests": [
+        {
+          "name": "80 becomes 70",
+          "stdout": "70"
+        },
+        {
+          "name": "works for other prices",
+          "post": "assert final_price(25) == 15, 'final_price(25) should give back 15'"
+        }
+      ],
+      "hint": "Change what comes after return.",
+      "gen": {
+        "hash": "66b51672ab561e27c8b1203d293ccad94b29e428eac1dde03ba271d76aca5daa"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "safe_div crashes when bottom is 0. Change it so that when bottom is 0 it gives back None before dividing. The program should print:\n4.0\nNone",
+      "code": [
+        "def safe_div(top, bottom):",
+        "    return top / bottom",
+        "",
+        "print(safe_div(8, 2))",
+        "print(safe_div(5, 0))"
+      ],
+      "solution": [
+        "def safe_div(top, bottom):",
+        "    if bottom == 0:",
+        "        return None",
+        "    return top / bottom",
+        "",
+        "print(safe_div(8, 2))",
+        "print(safe_div(5, 0))"
+      ],
+      "tests": [
+        {
+          "name": "no crash for 0",
+          "stdout": "4.0\nNone"
+        }
+      ],
+      "hint": "Add an if at the top of the body that checks bottom == 0 and returns early.",
+      "gen": {
+        "hash": "af356a64e3d542881067e4ec5022a7b7152e5ca897526b89b8eb385eca5548c3"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function called largest with three parameters a, b and c. It gives back the biggest of the three (do not print inside it, and do not use max). Then print largest(4, 9, 2). The program prints:\n9",
+      "solution": [
+        "def largest(a, b, c):",
+        "    if a >= b and a >= c:",
+        "        return a",
+        "    if b >= c:",
+        "        return b",
+        "    return c",
+        "",
+        "print(largest(4, 9, 2))"
+      ],
+      "tests": [
+        {
+          "name": "prints 9",
+          "stdout": "9"
+        },
+        {
+          "name": "the first is biggest",
+          "post": "assert largest(7, 1, 3) == 7, 'largest(7, 1, 3) should give back 7'"
+        },
+        {
+          "name": "the last is biggest",
+          "post": "assert largest(1, 2, 8) == 8, 'largest(1, 2, 8) should give back 8'"
+        },
+        {
+          "name": "gives back, not prints",
+          "post": "assert largest(5, 5, 1) == 5, 'largest(5, 5, 1) should give back 5'"
+        }
+      ],
+      "hints": [
+        "Check whether a is at least as big as both others, and return it early",
+        "Then compare b with c",
+        "Print only outside the function: print(largest(4, 9, 2))"
+      ],
+      "gen": {
+        "hash": "5c748b034a63d0fb2ee3019884acd689a940ed466bcc3a4d8fbe877c54f43adc"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `return` do?",
+      "options": [
+        "Ends the call and sends a value back to the caller",
+        "Prints a value",
+        "Starts the function again",
+        "Stores a value in a global"
+      ],
+      "answer": 0,
+      "why": "The call then stands for the returned value."
+    },
+    {
+      "q": "A function has no return line. What does a call give back?",
+      "options": [
+        "None",
+        "0",
+        "An empty string",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "When the body ends without a return, the result is None."
+    },
+    {
+      "q": "`def f(): return 3` is defined. What is `f() + f()`?",
+      "options": [
+        "6",
+        "33",
+        "f()f()",
+        "None"
+      ],
+      "answer": 0,
+      "why": "Each call gives back 3, so it is 3 + 3."
+    },
+    {
+      "q": "What happens to lines after a return in the same block?",
+      "options": [
+        "They never run",
+        "They run after the value is sent back",
+        "They run before the return",
+        "Python skips the return"
+      ],
+      "answer": 0,
+      "why": "return ends the call at once."
+    },
+    {
+      "q": "Why return a value instead of printing it?",
+      "options": [
+        "So the rest of the program can store and use it",
+        "print is slower",
+        "return also prints it",
+        "print does not work in functions"
+      ],
+      "answer": 0,
+      "why": "print is for people. return hands the value to the code."
+    },
+    {
+      "q": "`def check(n):` has `if n > 0: return \"yes\"` and nothing else. What does `check(-1)` give back?",
+      "options": [
+        "None",
+        "\"no\"",
+        "\"yes\"",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "The if is False and there is no other return, so the body ends and the call gives back None."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Using the result of a function that only prints",
+      "code": [
+        "def twice(n):",
+        "    print(n * 2)",
+        "x = twice(3) + 1"
+      ],
+      "explain": "twice prints 6 but gives back None, and None + 1 does not work. Return the value instead.",
+      "fix": [
+        "def twice(n):",
+        "    return n * 2",
+        "x = twice(3) + 1"
+      ],
+      "gen": {
+        "hash": "43302aa844d6392e1128aec63ad1932101b0d58341572168aff8a7745f54f29e",
+        "error": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "return outside a function",
+      "code": [
+        "price = 4",
+        "return price * 2"
+      ],
+      "explain": "return only works inside a def. In the main program, store or print the value.",
+      "fix": [
+        "price = 4",
+        "print(price * 2)"
+      ],
+      "gen": {
+        "hash": "5559a6ba8a9762155e90e08fde76f9403d03b02a9e8d143539ad08ce7dc24559",
+        "error": "SyntaxError: 'return' outside function",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Forgetting the brackets",
+      "code": [
+        "def answer():",
+        "    return \"yes\"",
+        "reply = answer",
+        "print(reply.upper())"
+      ],
+      "explain": "answer without brackets is the function itself, not its result. Call it with ().",
+      "fix": [
+        "def answer():",
+        "    return \"yes\"",
+        "reply = answer()",
+        "print(reply.upper())"
+      ],
+      "gen": {
+        "hash": "f013549f9a73fae711ef0e6f828fd4f8fb2579ba2865e4e32dddc3818a8899e9",
+        "error": "AttributeError: 'function' object has no attribute 'upper'",
+        "line": 4
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: defining functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    },
+    {
+      "title": "The return statement",
+      "url": "https://docs.python.org/3/reference/simple_stmts.html#the-return-statement"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 16. Function Basics"
+    }
+  ]
+}

@@ -1759,7 +1759,7 @@
   padding: 0 8px;
   margin: 0 4px;
   border-radius: 999px;
-  background: var(--phosphor-soft);
+  background: var(--phosphor);
   color: var(--on-phosphor);
   animation: bubble-fly 700ms var(--ease) both;
 }

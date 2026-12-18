@@ -28,3 +28,14 @@ test('arguments flow into parameters in order, and the knob reruns the call', as
   await expect(page.locator('.tcode')).toContainText('total_cost(7, 2)', { timeout: 120_000 })
   await expect(page.locator('.viz-stack .frame-arg').first()).toContainText('7', { timeout: 120_000 })
 })
+
+test('return sends a value back in a bubble, and the calling line carries on with it', async ({ page }) => {
+  await page.goto('#/lesson/py-39-return-values/examples')
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-stack .frame-return')).toContainText('back to line 3')
+  await expect(page.locator('.viz-stack .frame-return .frame-bubble')).toHaveText('5')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-stack .stack-popped')).toContainText('gave back 5 to line 3')
+  await expect(page.locator('.viz-expr .expr-step')).toHaveCount(3)
+  await expect(page.locator('.viz-expr .expr-step').nth(1)).toContainText('total = 5 * 10')
+})

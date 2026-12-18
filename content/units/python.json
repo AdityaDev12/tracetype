@@ -91,7 +91,8 @@
       "summary": "Name a piece of work and reuse it: def and calls, parameters, return values, defaults and keywords, local and global names, and small functions working together.",
       "lessons": [
         "py-37-defining-functions",
-        "py-38-parameters"
+        "py-38-parameters",
+        "py-39-return-values"
       ]
     }
   ]
