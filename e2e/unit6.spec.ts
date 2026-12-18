@@ -48,3 +48,18 @@ test('the key knob reruns the code and a missing key shows the KeyError', async 
   await expect(page.locator('.tcode')).toContainText('menu["pie"]', { timeout: 120_000 })
   await expect(page.locator('.viz-dict .dict-missing')).toContainText('KeyError', { timeout: 120_000 })
 })
+
+test('a loop over items points at the pair it is on', async ({ page }) => {
+  await openExample(page, 'py-34-working-with-dicts', 2)
+  await stepForward(page, 6)
+  await expect(page.locator('.viz-dict .dict-row.at')).toContainText("'Tue'")
+  await expect(page.locator('.viz-loop')).toContainText('round 2')
+})
+
+test('counting with get: a seen letter goes up, the trace table grows', async ({ page }) => {
+  await openExample(page, 'py-34-working-with-dicts', 3)
+  await stepForward(page, 10)
+  await expect(page.locator('.viz-dict .dict-row.changed')).toContainText("'a'")
+  await expect(page.locator('.viz-dict .dict-row.changed')).toContainText('was 1')
+  await expect(page.locator('.viz-tracetable tbody tr')).toHaveCount(4)
+})

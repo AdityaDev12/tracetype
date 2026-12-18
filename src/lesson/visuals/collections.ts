@@ -87,6 +87,22 @@ export type KeyUse = 'read' | 'write' | 'get' | 'in' | 'del' | 'pop'
 export function dictKeyUse(codeLine: string | undefined, name: string, vars: Vars): { key: string; how: KeyUse } | null {
   if (!codeLine) return null
   const n = esc(name)
+  let sub: { key: string; how: KeyUse } | null = null
+  const sm = new RegExp(`(?<![\\w.])${n}\\[`).exec(codeLine)
+  if (sm) {
+    const arg = inside(codeLine, sm.index + sm[0].length - 1)
+    const key = arg ? keyRepr(arg.text, vars) : null
+    if (arg && key) {
+      const rest = codeLine.slice(arg.end + 1)
+      const before = codeLine.slice(0, sm.index)
+      let how: KeyUse = 'read'
+      if (/^\s*del\s+$/.test(before)) how = 'del'
+      else if (/^\s*$/.test(before) && /^\s*([-+*/%]?)=(?!=)/.test(rest)) how = 'write'
+      sub = { key, how }
+    }
+  }
+  // A store (counts[w] = counts.get(w, 0) + 1) says more than the get inside it.
+  if (sub && sub.how !== 'read') return sub
   const meth = new RegExp(`(?<![\\w.])${n}\\.(get|pop)\\(`).exec(codeLine)
   if (meth) {
     const arg = inside(codeLine, meth.index + meth[0].length - 1)
@@ -94,20 +110,7 @@ export function dictKeyUse(codeLine: string | undefined, name: string, vars: Var
     const key = first ? keyRepr(first, vars) : null
     if (key) return { key, how: meth[1] as KeyUse }
   }
-  const sub = new RegExp(`(?<![\\w.])${n}\\[`).exec(codeLine)
-  if (sub) {
-    const arg = inside(codeLine, sub.index + sub[0].length - 1)
-    const key = arg ? keyRepr(arg.text, vars) : null
-    if (arg && key) {
-      const rest = codeLine.slice(arg.end + 1)
-      const before = codeLine.slice(0, sub.index)
-      let how: KeyUse = 'read'
-      if (/^\s*del\s+$/.test(before)) how = 'del'
-      else if (/^\s*=(?!=)/.test(rest) && /^\s*$/.test(before)) how = 'write'
-      else if (/^\s*[-+*/%]=/.test(rest) && /^\s*$/.test(before)) how = 'write'
-      return { key, how }
-    }
-  }
+  if (sub) return sub
   const isIn = new RegExp(`(?:^|[\\s(,=:])([^\\s()=,:]+|"[^"]*"|'[^']*')\\s+(?:not\\s+)?in\\s+${n}(?![\\w.(\\[])`).exec(codeLine)
   if (isIn && !/^\s*for\b/.test(codeLine)) {
     const key = keyRepr(isIn[1], vars)

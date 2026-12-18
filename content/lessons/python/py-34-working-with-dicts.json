@@ -1,0 +1,3875 @@
+{
+  "id": "py-34-working-with-dicts",
+  "track": "python",
+  "unit": "py-u6",
+  "order": 34,
+  "title": "Working with dictionaries",
+  "summary": "get with a default, keys, values and items, looping over pairs, removing pairs, and the most useful pattern of all: counting things with a dictionary.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "dict",
+    "memory"
+  ],
+  "intro": {
+    "text": "Dictionaries come with tools that make them easy to use every day.\n\n**get** looks up a key without the risk of a KeyError:\n\n- `d.get(key)` gives the value, or **None** when the key is not there\n- `d.get(key, 0)` gives **0** (or any default you pass) when the key is not there\n\n**Seeing everything**: `d.keys()`, `d.values()` and `d.items()`. items gives each pair as a `(key, value)` tuple. Put `list(...)` around them to print them as a list. `sum(d.values())` and `max(d.values())` work too.\n\n**Looping**: `for k in d:` goes over the **keys**. To get both parts, unpack each pair:\n\n```\nfor name, score in scores.items():\n```\n\n**Removing**: `del d[key]` takes a pair out. `d.pop(key)` takes it out and gives back its value.\n\n**Counting** is the pattern you will use most:\n\n```\ncounts[w] = counts.get(w, 0) + 1\n```\n\nThe first time a word is seen, get gives 0, so it is stored as 1. Every later time it goes up by one. No if needed, and no KeyError.\n\nThe **dictionary** panel points at the pair a loop is on, and the **trace table** shows the counts growing round by round.",
+    "analogy": "Counting with a dictionary is like a tally sheet at a vote. The first time a name comes up you write it down with one mark. Every time after, you find the name and add a mark."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "d = {\"a\": 1}",
+        "print(d.get(\"b\", 5), d.get(\"a\", 5))"
+      ],
+      "kind": "choice",
+      "options": [
+        "5 1",
+        "5 5",
+        "None 1",
+        "1 5"
+      ],
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "why": "\"b\" is not a key, so get gives the default 5. \"a\" is a key, so get gives its value 1 and the default is not used.",
+      "gen": {
+        "hash": "17543bcd4a6ff155179cdf0288f8034b8eccb1568d06461d90f8bc238924009a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "d": {
+                "repr": "{'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "5 1\n",
+            "vars": {
+              "d": {
+                "repr": "{'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "5 1",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "stock = {\"nuts\": 3, \"figs\": 0, \"dates\": 7}",
+        "print(sum(stock.values()))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "why": "values() gives 3, 0 and 7, and sum adds them up: 10.",
+      "gen": {
+        "hash": "7399928e9c6399ae97f7b1d53cf211455d7ba527be8aa74837c028bd3e03d705",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'nuts': 3, 'figs': 0, 'dates': 7}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'nuts'",
+                      "type": "str",
+                      "text": "nuts"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'figs'",
+                      "type": "str",
+                      "text": "figs"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'dates'",
+                      "type": "str",
+                      "text": "dates"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "10\n",
+            "vars": {
+              "stock": {
+                "repr": "{'nuts': 3, 'figs': 0, 'dates': 7}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'nuts'",
+                      "type": "str",
+                      "text": "nuts"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'figs'",
+                      "type": "str",
+                      "text": "figs"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'dates'",
+                      "type": "str",
+                      "text": "dates"
+                    },
+                    {
+                      "repr": "7",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "10"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "ages = {\"Kim\": 9, \"Lu\": 12}",
+        "for k in ages:",
+        "    print(k)"
+      ],
+      "kind": "choice",
+      "options": [
+        "Kim\nLu",
+        "9\n12",
+        "Kim 9\nLu 12",
+        "('Kim', 9)\n('Lu', 12)"
+      ],
+      "visuals": [
+        "dict",
+        "loop"
+      ],
+      "why": "A for loop over a dictionary goes over its keys, in the order they were added.",
+      "gen": {
+        "hash": "fc32beaf1bd530a6707593c7664217a85d436620b98c2d6e7451af8bad7eefbc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 9, 'Lu': 12}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "9",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Lu'",
+                      "type": "str",
+                      "text": "Lu"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 9, 'Lu': 12}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "k": {
+                "repr": "'Kim'",
+                "type": "str",
+                "text": "Kim"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "9",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Lu'",
+                      "type": "str",
+                      "text": "Lu"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "Kim\n",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 9, 'Lu': 12}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "k": {
+                "repr": "'Kim'",
+                "type": "str",
+                "text": "Kim"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "9",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Lu'",
+                      "type": "str",
+                      "text": "Lu"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 9, 'Lu': 12}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "k": {
+                "repr": "'Lu'",
+                "type": "str",
+                "text": "Lu"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "9",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Lu'",
+                      "type": "str",
+                      "text": "Lu"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "Lu\n",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 9, 'Lu': 12}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "k": {
+                "repr": "'Lu'",
+                "type": "str",
+                "text": "Lu"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "9",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Lu'",
+                      "type": "str",
+                      "text": "Lu"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 9, 'Lu': 12}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "k": {
+                "repr": "'Lu'",
+                "type": "str",
+                "text": "Lu"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "9",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Lu'",
+                      "type": "str",
+                      "text": "Lu"
+                    },
+                    {
+                      "repr": "12",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ],
+        "output": "Kim\nLu",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "x = {\"a\": 1}",
+        "print(x.get(\"z\"))"
+      ],
+      "kind": "choice",
+      "options": [
+        "None",
+        "0",
+        "KeyError",
+        "z"
+      ],
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "why": "get with no default gives None for a missing key. It never stops the program.",
+      "gen": {
+        "hash": "72cd0f1b0fad593ff297ce2e74cbbef4ee09a4dd8ff19f13cc078e91fbed03ba",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "{'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "None\n",
+            "vars": {
+              "x": {
+                "repr": "{'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "None",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "tally = {}",
+        "for c in \"abca\":",
+        "    tally[c] = tally.get(c, 0) + 1",
+        "print(tally[\"a\"], len(tally))"
+      ],
+      "kind": "choice",
+      "options": [
+        "2 3",
+        "1 3",
+        "2 4",
+        "4 3"
+      ],
+      "visuals": [
+        "dict",
+        "tracetable"
+      ],
+      "why": "a is seen twice, b and c once. So tally is {'a': 2, 'b': 1, 'c': 1}: a is 2, and there are 3 keys.",
+      "gen": {
+        "hash": "fe15435ac80b14917efe896c5b045da9376da335f273ac7ccd384253d83b7b1a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'b'",
+                "type": "str",
+                "text": "b"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 1, 'b': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'b'",
+                "type": "str",
+                "text": "b"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 1, 'b': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'c'",
+                "type": "str",
+                "text": "c"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 1, 'b': 1, 'c': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'c'",
+                "type": "str",
+                "text": "c"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'c'",
+                      "type": "str",
+                      "text": "c"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 1, 'b': 1, 'c': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'c'",
+                      "type": "str",
+                      "text": "c"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 4
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 2, 'b': 1, 'c': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'c'",
+                      "type": "str",
+                      "text": "c"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 2, 'b': 1, 'c': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'c'",
+                      "type": "str",
+                      "text": "c"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 4,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "2 3\n",
+            "vars": {
+              "tally": {
+                "repr": "{'a': 2, 'b': 1, 'c': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'c'",
+                      "type": "str",
+                      "text": "c"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "2 3",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "get never crashes",
+      "visuals": [
+        "dict",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 3,
+          "find": "\"green\"",
+          "label": "key",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "votes = {\"red\": 4, \"blue\": 2}",
+          "explain": "Two colors with their votes.",
+          "task": "Store a dictionary called votes: red has 4 and blue has 2."
+        },
+        {
+          "code": "r = votes.get(\"red\", 0)",
+          "explain": "red is a key, so get gives its value, 4. The default 0 is not used.",
+          "task": "Store the votes for red in r, using get with a default of 0."
+        },
+        {
+          "code": "g = votes.get(\"green\", 0)",
+          "explain": "green is not a key. votes[\"green\"] would stop with a KeyError, but get gives the default instead: 0. Try the key knob with blue.",
+          "task": "Store the votes for green in g, using get with a default of 0.",
+          "note": "no KeyError",
+          "circle": ", 0"
+        },
+        {
+          "code": "print(r, g)",
+          "explain": "Prints 4 0.",
+          "task": "Print r and g."
+        },
+        {
+          "code": "print(votes.get(\"green\"))",
+          "explain": "With no default, get gives None for a missing key.",
+          "task": "Print what get gives for green with no default."
+        },
+        {
+          "code": "del votes[\"blue\"]",
+          "explain": "del takes the pair for blue out of the dictionary. The panel shows it removed.",
+          "task": "Remove blue from votes.",
+          "note": "removes a pair"
+        },
+        {
+          "code": "print(votes)",
+          "explain": "Prints {'red': 4}.",
+          "task": "Print votes."
+        }
+      ],
+      "gen": {
+        "hash": "896cf73c14f54109a8b938c972614da2e9decad5d62f3096994db7ebdb2abe81",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4, 'blue': 2}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4, 'blue': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4, 'blue': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "4",
+                "type": "int"
+              },
+              "g": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "4 0\n",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4, 'blue': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "4",
+                "type": "int"
+              },
+              "g": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "None\n",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4, 'blue': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "4",
+                "type": "int"
+              },
+              "g": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blue'",
+                      "type": "str",
+                      "text": "blue"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "4",
+                "type": "int"
+              },
+              "g": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "{'red': 4}\n",
+            "vars": {
+              "votes": {
+                "repr": "{'red': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "4",
+                "type": "int"
+              },
+              "g": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'red'",
+                      "type": "str",
+                      "text": "red"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Loop over the pairs",
+      "visuals": [
+        "dict",
+        "loop",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "hours = {\"Mon\": 6, \"Tue\": 8, \"Wed\": 5}",
+          "explain": "Hours worked on three days.",
+          "task": "Store a dictionary called hours: Mon 6, Tue 8 and Wed 5."
+        },
+        {
+          "code": "total = 0",
+          "explain": "A running total, as in Unit 3.",
+          "task": "Start total at 0."
+        },
+        {
+          "code": "for day, h in hours.items():",
+          "explain": "items() gives each pair as a tuple, and the loop unpacks it into day and h. The dictionary panel points at the pair the loop is on.",
+          "task": "Loop over the pairs of hours, unpacking each into day and h.",
+          "note": "key and value",
+          "circle": "hours.items()"
+        },
+        {
+          "code": "    print(day, h)",
+          "explain": "Prints the day and its hours.",
+          "task": "Print day and h."
+        },
+        {
+          "code": "    total += h",
+          "explain": "Adds this day's hours to the total.",
+          "task": "Add h to total."
+        },
+        {
+          "code": "print(\"total\", total, \"max\", max(hours.values()))",
+          "explain": "values() gives just the numbers, so max finds the biggest: total 19 max 8.",
+          "task": "Print total and the biggest value in hours, with labels."
+        }
+      ],
+      "gen": {
+        "hash": "f0ba21d6781331f2c978e3c148f9fffdcd066d5250d9ff8ed9d429350da5466d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              },
+              "h": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Mon 6\n",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              },
+              "h": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "6",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              },
+              "h": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "6",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              },
+              "h": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Tue 8\n",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "6",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              },
+              "h": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "14",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              },
+              "h": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "14",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Wed 5\n",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "14",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "19",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "19",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "total 19 max 8\n",
+            "vars": {
+              "hours": {
+                "repr": "{'Mon': 6, 'Tue': 8, 'Wed': 5}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "19",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Mon'",
+                      "type": "str",
+                      "text": "Mon"
+                    },
+                    {
+                      "repr": "6",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Tue'",
+                      "type": "str",
+                      "text": "Tue"
+                    },
+                    {
+                      "repr": "8",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Wed'",
+                      "type": "str",
+                      "text": "Wed"
+                    },
+                    {
+                      "repr": "5",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Counting with a dictionary",
+      "visuals": [
+        "dict",
+        "tracetable"
+      ],
+      "focus": [
+        "ch",
+        "counts"
+      ],
+      "lines": [
+        {
+          "code": "word = \"banana\"",
+          "explain": "The text to count letters in.",
+          "task": "Store banana in word."
+        },
+        {
+          "code": "counts = {}",
+          "explain": "An empty dictionary: no letters seen yet.",
+          "task": "Start counts as an empty dictionary."
+        },
+        {
+          "code": "for ch in word:",
+          "explain": "One round per letter.",
+          "task": "Loop over each letter ch of word."
+        },
+        {
+          "code": "    counts[ch] = counts.get(ch, 0) + 1",
+          "explain": "get gives 0 for a letter not seen yet, so it is stored as 1. A letter seen before goes up by one. Watch new rows appear and old ones change.",
+          "task": "Add one to the count for ch, starting from 0 when it is new.",
+          "note": "the counting pattern",
+          "circle": "counts.get(ch, 0) + 1"
+        },
+        {
+          "code": "print(counts)",
+          "explain": "Prints {'b': 1, 'a': 3, 'n': 2}: the keys are in the order each letter was first seen.",
+          "task": "Print counts."
+        },
+        {
+          "code": "print(counts.get(\"z\", 0))",
+          "explain": "A letter that never came up was never stored. get still answers: 0.",
+          "task": "Print the count for z, giving 0 when it is missing."
+        }
+      ],
+      "gen": {
+        "hash": "4441166115bdfc39c50d9ece2df3e213f89ae32352626b429b8dc270b8966cfe",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'b'",
+                "type": "str",
+                "text": "b"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'b'",
+                "type": "str",
+                "text": "b"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'n'",
+                "type": "str",
+                "text": "n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 1, 'n': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'n'",
+                "type": "str",
+                "text": "n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 1, 'n': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 4
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 2, 'n': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 2, 'n': 1}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'n'",
+                "type": "str",
+                "text": "n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 5
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 2, 'n': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'n'",
+                "type": "str",
+                "text": "n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 2, 'n': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 6
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 3, 'n': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 3, 'n': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 6,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "{'b': 1, 'a': 3, 'n': 2}\n",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 3, 'n': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "0\n",
+            "vars": {
+              "word": {
+                "repr": "'banana'",
+                "type": "str",
+                "text": "banana"
+              },
+              "counts": {
+                "repr": "{'b': 1, 'a': 3, 'n': 2}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "ch": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'n'",
+                      "type": "str",
+                      "text": "n"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What is stored in g after line 3?",
+      "options": [
+        "0",
+        "None",
+        "2",
+        "'green'"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "g"
+      },
+      "why": "green is not a key, so get gave the default, 0."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 6,
+      "q": "What is stored in votes after line 6?",
+      "options": [
+        "{'red': 4}",
+        "{'red': 4, 'blue': 2}",
+        "{'blue': 2}",
+        "{}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 6,
+        "name": "votes"
+      },
+      "why": "del removed the pair for blue, so only red is left."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 5,
+      "q": "What is stored in counts after line 5?",
+      "options": [
+        "{'b': 1, 'a': 3, 'n': 2}",
+        "{'a': 3, 'b': 1, 'n': 2}",
+        "{'b': 1, 'a': 1, 'n': 1}",
+        "{'banana': 1}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 5,
+        "name": "counts"
+      },
+      "why": "Each letter went up once per time it was seen. The keys keep the order they were first added: b, a, n."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints 0 instead of stopping with an error",
+      "code": [
+        "seen = {\"x\": 2}",
+        "print(seen.___(\"y\", 0))"
+      ],
+      "answers": [
+        "get"
+      ],
+      "gen": {
+        "hash": "445b63a72d580adea70508bc5ed843beb6c022212260cfffd48ac8d83f92a89b",
+        "expected": {
+          "stdout": "0",
+          "vars": {
+            "seen": {
+              "repr": "{'x': 2}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the loop gets each key with its value, and the program prints:\nA 1\nB 2",
+      "code": [
+        "grades = {\"A\": 1, \"B\": 2}",
+        "for letter, n in grades.___():",
+        "    print(letter, n)"
+      ],
+      "answers": [
+        "items"
+      ],
+      "gen": {
+        "hash": "c0576220db3a8b8de1b649db2eddbefa40186a85b85e96d1964db337d5dcc52d",
+        "expected": {
+          "stdout": "A 1\nB 2",
+          "vars": {
+            "grades": {
+              "repr": "{'A': 1, 'B': 2}",
+              "type": "dict"
+            },
+            "letter": {
+              "repr": "'B'",
+              "type": "str"
+            },
+            "n": {
+              "repr": "2",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so the program counts the words and prints:\n{'up': 2, 'down': 1}",
+      "lines": [
+        "words = [\"up\", \"down\", \"up\"]",
+        "count = {}",
+        "for w in words:",
+        "    count[w] = count.get(w, 0) + 1",
+        "print(count)"
+      ],
+      "gen": {
+        "hash": "d9cf8e0cca4e92ab804d7ed66c578736f4448baf20f218a6080e0e6b93d87aff",
+        "expected": {
+          "stdout": "{'up': 2, 'down': 1}",
+          "vars": {
+            "words": {
+              "repr": "['up', 'down', 'up']",
+              "type": "list"
+            },
+            "count": {
+              "repr": "{'up': 2, 'down': 1}",
+              "type": "dict"
+            },
+            "w": {
+              "repr": "'up'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should count the fruit and print:\n{'fig': 2, 'kiwi': 1}\nIt stops with a KeyError instead. Fix it.",
+      "code": [
+        "fruit = [\"fig\", \"kiwi\", \"fig\"]",
+        "n = {}",
+        "for f in fruit:",
+        "    n[f] += 1",
+        "print(n)"
+      ],
+      "solution": [
+        "fruit = [\"fig\", \"kiwi\", \"fig\"]",
+        "n = {}",
+        "for f in fruit:",
+        "    n[f] = n.get(f, 0) + 1",
+        "print(n)"
+      ],
+      "tests": [
+        {
+          "name": "counts the fruit",
+          "stdout": "{'fig': 2, 'kiwi': 1}"
+        }
+      ],
+      "hint": "n[f] += 1 needs n[f] to be there already. The first time, it is not. Use get with a default of 0.",
+      "gen": {
+        "hash": "9f945292d3bc8dc90116fe047e16227be706039b5e49e12143ca95a6c7f938c2",
+        "error": "KeyError: 'fig'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change line 2 so it prints the total of all the values:\n50",
+      "code": [
+        "spent = {\"food\": 30, \"bus\": 12, \"fun\": 8}",
+        "print(spent[\"food\"])"
+      ],
+      "solution": [
+        "spent = {\"food\": 30, \"bus\": 12, \"fun\": 8}",
+        "print(sum(spent.values()))"
+      ],
+      "tests": [
+        {
+          "name": "prints the total",
+          "stdout": "50"
+        }
+      ],
+      "hint": "spent.values() gives all the numbers. sum adds them up.",
+      "gen": {
+        "hash": "5cfa00007559b205bbf75e0431c8c30d9929c274087a50e8389166a56f8fac1d"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the loop so it prints each key with its value, like this:\npy: 1991\njs: 1995",
+      "code": [
+        "langs = {\"py\": 1991, \"js\": 1995}",
+        "for name in langs:",
+        "    print(name)"
+      ],
+      "solution": [
+        "langs = {\"py\": 1991, \"js\": 1995}",
+        "for name, year in langs.items():",
+        "    print(f\"{name}: {year}\")"
+      ],
+      "tests": [
+        {
+          "name": "key and value",
+          "stdout": "py: 1991\njs: 1995"
+        }
+      ],
+      "hint": "Loop over langs.items() and unpack each pair into two names. Then use an f-string.",
+      "gen": {
+        "hash": "9618652281415a53821dff100090cd01ce0d6fde6abb90d05e2b510ac4f8caf6"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Ask Sentence? and count how many times each word appears (split the sentence at spaces). Then ask Word? and print the word with its count, like the: 2. A word that is not in the sentence has a count of 0. For example:\nSentence? the cat and the hat\nWord? the\nthe: 2",
+      "solution": [
+        "sentence = input(\"Sentence? \")",
+        "counts = {}",
+        "for w in sentence.split():",
+        "    counts[w] = counts.get(w, 0) + 1",
+        "word = input(\"Word? \")",
+        "print(f\"{word}: {counts.get(word, 0)}\")"
+      ],
+      "tests": [
+        {
+          "name": "a word seen twice",
+          "stdin": [
+            "the cat and the hat",
+            "the"
+          ],
+          "stdout": "Sentence? the cat and the hat\nWord? the\nthe: 2"
+        },
+        {
+          "name": "a word seen once",
+          "stdin": [
+            "to be or not to be",
+            "or"
+          ],
+          "stdout": "Sentence? to be or not to be\nWord? or\nor: 1"
+        },
+        {
+          "name": "a word not there",
+          "stdin": [
+            "a b",
+            "z"
+          ],
+          "stdout": "Sentence? a b\nWord? z\nz: 0"
+        }
+      ],
+      "hints": [
+        "sentence.split() gives the words as a list",
+        "counts[w] = counts.get(w, 0) + 1 inside the loop",
+        "counts.get(word, 0) gives 0 for a word that is not there"
+      ],
+      "gen": {
+        "hash": "e0bf87c8327d32b6c37136a868043a1bbeeac62c0e743b8cedcdb14ae66ce56d"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `d.get(\"k\")` give when \"k\" is not a key?",
+      "options": [
+        "None",
+        "0",
+        "A KeyError",
+        "\"k\""
+      ],
+      "answer": 0,
+      "why": "get never stops the program. With no default it gives None."
+    },
+    {
+      "q": "What does `for k in d:` loop over?",
+      "options": [
+        "The keys",
+        "The values",
+        "The pairs",
+        "The positions 0, 1, 2..."
+      ],
+      "answer": 0,
+      "why": "Looping over a dictionary gives its keys. Use items() for pairs and values() for values."
+    },
+    {
+      "q": "What does `d.items()` give?",
+      "options": [
+        "Each pair as a (key, value) tuple",
+        "Only the keys",
+        "Only the values",
+        "The number of pairs"
+      ],
+      "answer": 0,
+      "why": "items() gives the pairs, ready to unpack in a for loop."
+    },
+    {
+      "q": "Which line counts a word w safely, even the first time it is seen?",
+      "options": [
+        "c[w] = c.get(w, 0) + 1",
+        "c[w] += 1",
+        "c[w] = 1",
+        "c.get(w) + 1"
+      ],
+      "answer": 0,
+      "why": "get gives 0 for a new word, so it is stored as 1. c[w] += 1 fails the first time."
+    },
+    {
+      "q": "What does `del d[\"x\"]` do when \"x\" is not a key?",
+      "options": [
+        "Stops with a KeyError",
+        "Nothing",
+        "Removes the last pair",
+        "Gives None"
+      ],
+      "answer": 0,
+      "why": "del needs the key to be there. Check with in first."
+    },
+    {
+      "q": "With `d = {\"a\": 3}`, what does `d.pop(\"a\")` give back?",
+      "options": [
+        "3",
+        "\"a\"",
+        "('a', 3)",
+        "None"
+      ],
+      "answer": 0,
+      "why": "pop removes the pair and gives back its value."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Adding one to a key that is not there yet",
+      "code": [
+        "hits = {}",
+        "hits[\"home\"] += 1"
+      ],
+      "explain": "+= has to look up the old value first, and the first time there is none. Start from get with a default of 0.",
+      "fix": [
+        "hits = {}",
+        "hits[\"home\"] = hits.get(\"home\", 0) + 1"
+      ],
+      "gen": {
+        "hash": "5c167e3d1aaf2ec03d5b1cd89ef2043691f9bbdc21734c65fc1dfb62e0c10ae5",
+        "error": "KeyError: 'home'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Using a position on keys()",
+      "code": [
+        "team = {\"Ana\": 9, \"Bo\": 7}",
+        "print(team.keys()[0])"
+      ],
+      "explain": "keys() gives a view with no positions. Turn it into a list first.",
+      "fix": [
+        "team = {\"Ana\": 9, \"Bo\": 7}",
+        "print(list(team.keys())[0])"
+      ],
+      "gen": {
+        "hash": "c3f0422327c9dfbc5959d76498c4df562a3e6fa4d182ac1358e91ffa16b83741",
+        "error": "TypeError: 'dict_keys' object is not subscriptable",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Removing pairs while looping over the same dictionary",
+      "code": [
+        "stock = {\"pens\": 0, \"pads\": 2}",
+        "for k in stock:",
+        "    if stock[k] == 0:",
+        "        del stock[k]"
+      ],
+      "explain": "A dictionary cannot change size while a loop is going over it. Loop over a list of its keys instead.",
+      "fix": [
+        "stock = {\"pens\": 0, \"pads\": 2}",
+        "for k in list(stock):",
+        "    if stock[k] == 0:",
+        "        del stock[k]"
+      ],
+      "gen": {
+        "hash": "629a1a0ea84bc85c3f2314e81a6e80936a3758020f65680971c0a28235c90a53",
+        "error": "RuntimeError: dictionary changed size during iteration",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: looping techniques",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#looping-techniques"
+    },
+    {
+      "title": "Python docs: dict.get",
+      "url": "https://docs.python.org/3/builtins/stdtypes.html#dict.get"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 8. Lists and Dictionaries"
+    }
+  ]
+}

@@ -43,6 +43,8 @@ describe('keys written in code', () => {
     expect(dictKeyUse('if "fig" in d:', 'd', {})).toEqual({ key: "'fig'", how: 'in' })
     expect(dictKeyUse('print("ice cream" not in d)', 'd', {})).toEqual({ key: "'ice cream'", how: 'in' })
     expect(dictKeyUse('del d["fig"]', 'd', {})).toEqual({ key: "'fig'", how: 'del' })
+    expect(dictKeyUse('d[c] = d.get(c, 0) + 1', 'd', { c: str('a') })).toEqual({ key: "'a'", how: 'write' })
+    expect(dictKeyUse('x = d.pop("fig")', 'd', {})).toEqual({ key: "'fig'", how: 'pop' })
     expect(dictKeyUse('print(dd["fig"])', 'd', {})).toBeNull()
     expect(dictKeyUse('for k in d:', 'd', {})).toBeNull()
   })
