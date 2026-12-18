@@ -429,5 +429,67 @@ class Grading(unittest.TestCase):
         self.assertEqual(out["steps"][0]["vars"]["x"]["text"], "7")
 
 
+class Pipes(unittest.TestCase):
+    """The pipeline panel: items through comprehensions, keys, map and filter."""
+
+    def test_off_unless_asked(self):
+        r = trace("d = [x for x in [1, 2]]\n")
+        self.assertEqual(events(r, "pipe"), [])
+
+    def test_list_comprehension_rows_and_result(self):
+        r = trace("nums = [3, 8, 1]\nd = [x * 2 for x in nums if x > 2]\n", pipes=True)
+        head = events(r, "pipe")[0]
+        self.assertEqual((head["form"], head["source"], head["var"], head["tests"], head["out"]), ("list", "nums", "x", ["x > 2"], "x * 2"))
+        rows = events(r, "pipeitem")
+        self.assertEqual([(e["item"], e["ok"], e.get("out")) for e in rows], [("3", True, "6"), ("8", True, "16"), ("1", False, None)])
+        self.assertEqual(events(r, "piperesult")[0]["value"], "[6, 16]")
+        self.assertEqual(r["vars"]["d"]["repr"], "[6, 16]")
+        self.assertNotIn("__tt_p", r["vars"])
+
+    def test_dict_comprehension_records_key_and_value(self):
+        r = trace("d = {k: v * 10 for k, v in [('a', 1), ('b', 2)]}\n", pipes=True)
+        self.assertEqual(events(r, "pipe")[0]["var"], "k, v")
+        self.assertEqual([(e["outKey"], e["out"]) for e in events(r, "pipeitem")], [("'a'", "10"), ("'b'", "20")])
+
+    def test_sorted_key_and_new_order(self):
+        r = trace("w = sorted(['ccc', 'a', 'bb'], key=len)\n", pipes=True)
+        self.assertEqual([e["key"] for e in events(r, "pipeitem")], ["3", "1", "2"])
+        self.assertEqual(events(r, "piperesult")[0]["order"], [1, 2, 0])
+
+    def test_max_with_key_picks_a_row(self):
+        r = trace("w = max(['ccc', 'a', 'dddd'], key=len)\n", pipes=True)
+        self.assertEqual(events(r, "piperesult")[0]["pick"], 2)
+
+    def test_map_is_lazy(self):
+        r = trace("m = map(abs, [-1, 2])\nx = 1\nout = list(m)\n", pipes=True)
+        steps = r["steps"]
+        self.assertEqual([e["kind"] for e in steps[0]["events"]], ["pipe"])
+        self.assertNotIn("events", steps[1])
+        self.assertEqual([e["out"] for e in steps[2]["events"] if e["kind"] == "pipeitem"], ["1", "2"])
+
+    def test_filter_rows_say_kept_or_not(self):
+        r = trace("f = list(filter(lambda v: v > 1, [3, 1]))\n", pipes=True)
+        self.assertEqual([e["ok"] for e in events(r, "pipeitem")], [True, False])
+        self.assertEqual(events(r, "pipe")[0]["by"], "list")
+
+    def test_generator_expression_streams_into_sum(self):
+        r = trace("t = sum(x * x for x in [1, 2, 3])\n", pipes=True)
+        self.assertEqual(events(r, "pipe")[0]["by"], "sum")
+        self.assertEqual(events(r, "piperesult")[0]["value"], "14")
+        self.assertEqual(r["vars"]["t"]["repr"], "14")
+
+    def test_yield_events_name_their_generator(self):
+        r = trace("def g():\n    yield 1\n    yield 2\nit = g()\na = next(it)\nb = next(it)\n", pipes=True)
+        ref = r["steps"][-1]["vars"]["it"]["ref"]
+        self.assertEqual([e["gen"] for e in events(r, "yield")], [ref, ref])
+
+    def test_generator_states(self):
+        r = trace("def g():\n    yield 1\nit = g()\na = next(it)\nrest = list(it)\n")
+        states = [s["heap"][s["vars"]["it"]["ref"]]["state"] for s in r["steps"] if "it" in s["vars"]]
+        self.assertEqual(states[0], "new")
+        self.assertIn("paused", states)
+        self.assertEqual(states[-1], "done")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TraceEvent, TraceStep } from '../../engine/types.ts'
-import { gridAt, loopRunAt, loopVar, loopVars, outerLoop } from './loops.ts'
+import { gridAt, loopRunAt, loopVar, loopVars, outerLoop, pairedNames } from './loops.ts'
 
 const v = (repr: string) => ({ repr, type: 'int' })
 const s = (line: number, vars: Record<string, string>, events: TraceEvent[] = []): TraceStep => ({
@@ -109,5 +109,14 @@ describe('grid for nested loops', () => {
       [0, 1, false],
       [1, 0, true],
     ])
+  })
+})
+
+describe('lists walked side by side', () => {
+  it('reads the names inside zip and enumerate on a for line', () => {
+    expect(pairedNames('for n, s in zip(names, scores):')).toEqual(['names', 'scores'])
+    expect(pairedNames('    for i, w in enumerate(words, start=1):')).toEqual(['words'])
+    expect(pairedNames('for x in nums:')).toEqual([])
+    expect(pairedNames('for a, b in zip(xs, ys[1:]):')).toEqual(['xs'])
   })
 })

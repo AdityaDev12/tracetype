@@ -66,6 +66,8 @@ def options(item, code_lines=None):
         opts["expr"] = expr
     if "refs" in item.get("visuals", []):
         opts["ids"] = True  # the refs panel follows objects by id
+    if "pipeline" in item.get("visuals", []):
+        opts["pipes"] = True  # the pipeline panel follows items through comprehensions
     return opts
 
 

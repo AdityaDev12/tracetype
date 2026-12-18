@@ -1,0 +1,3441 @@
+{
+  "id": "py-44-enumerate-zip",
+  "track": "python",
+  "unit": "py-u8",
+  "order": 44,
+  "title": "enumerate and zip",
+  "summary": "Get each item together with its position, walk two lists side by side, and build a dictionary from two lists.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "cells",
+    "loop"
+  ],
+  "intro": {
+    "text": "Two helpers make loops over lists much tidier.\n\n**enumerate** hands out each item together with its position, as a pair `(position, item)`. Unpack the pair in the for line:\n\n```\nfor i, task in enumerate(tasks):\n    print(i, task)\n```\n\nThe counting starts at 0, like indexes. Add `start=1` to count from 1, which is nicer for numbered lists on screen. No more `range(len(tasks))` and `tasks[i]`.\n\n**zip** walks two lists side by side. Each round it hands out one item from each list as a pair:\n\n```\nfor city, t in zip(cities, temps):\n    print(city, t)\n```\n\nzip stops at the end of the **shorter** list, with no error. The extra items are just left out.\n\nBoth hand out their pairs one at a time. To see them all at once, wrap them in `list(...)`. And `dict(zip(keys, values))` turns two lists into a dictionary in one go.\n\nThe **cells** panel shows each list as boxes with their positions, and the loop's pointer moves along both lists together.",
+    "analogy": "zip is like a zip on a coat: it joins two sides one tooth at a time, and when one side runs out, it stops. enumerate is a ticket machine that stamps a number on every item as it goes past."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "colors = [\"red\", \"blue\"]",
+        "for i, c in enumerate(colors):",
+        "    print(i, c)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "cells",
+        "loop"
+      ],
+      "focus": [
+        "colors"
+      ],
+      "why": "enumerate counts from 0: the pairs are (0, 'red') and (1, 'blue').",
+      "gen": {
+        "hash": "005ec3c88fa557aa90ef6dcb2944c6a8f036567ff626f45fe64be5fe69b15e6f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "colors": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "colors": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              },
+              "c": {
+                "repr": "'red'",
+                "type": "str",
+                "text": "red"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "0 red\n",
+            "vars": {
+              "colors": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              },
+              "c": {
+                "repr": "'red'",
+                "type": "str",
+                "text": "red"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "colors": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              },
+              "c": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "1 blue\n",
+            "vars": {
+              "colors": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              },
+              "c": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "colors": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              },
+              "c": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ],
+        "output": "0 red\n1 blue"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "a = [1, 2, 3]",
+        "b = [\"x\", \"y\"]",
+        "print(list(zip(a, b)))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[(1, 'x'), (2, 'y')]",
+        "[(1, 'x'), (2, 'y'), (3, None)]",
+        "[1, 'x', 2, 'y']",
+        "[(1, 2, 3), ('x', 'y')]"
+      ],
+      "visuals": [
+        "cells"
+      ],
+      "why": "zip stops when the shorter list runs out, so 3 has no partner and is left out.",
+      "gen": {
+        "hash": "51d0ea26b14465f3c831ba1251924d1c4c5c667c7772d6188864f7d2904462d8",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "[1, 2, 3]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "[1, 2, 3]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "['x', 'y']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y'",
+                    "type": "str",
+                    "text": "y"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[(1, 'x'), (2, 'y')]\n",
+            "vars": {
+              "a": {
+                "repr": "[1, 2, 3]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "['x', 'y']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y'",
+                    "type": "str",
+                    "text": "y"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[(1, 'x'), (2, 'y')]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "for n, day in enumerate([\"Mon\", \"Tue\"], start=1):",
+        "    print(n, day)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "loop"
+      ],
+      "why": "start=1 makes the counter begin at 1. The items are the same.",
+      "gen": {
+        "hash": "a56d6b87e0b183d42ab38653fcf117ce7f9527ff9f418481ecab12b44fc53c0c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "1 Mon\n",
+            "vars": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "2 Tue\n",
+            "vars": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ],
+        "output": "1 Mon\n2 Tue"
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "keys = [\"a\", \"b\"]",
+        "vals = [10, 20]",
+        "d = dict(zip(keys, vals))",
+        "print(d[\"b\"])"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "20",
+        "10",
+        "b",
+        "('b', 20)"
+      ],
+      "visuals": [
+        "cells",
+        "memory"
+      ],
+      "why": "dict(zip(...)) pairs a with 10 and b with 20, so d['b'] is 20.",
+      "gen": {
+        "hash": "c4510c80af5c2fbdec2350623b5aeff75fbeaca3564fd95b7e968455821ede76",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "keys": {
+                "repr": "['a', 'b']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "keys": {
+                "repr": "['a', 'b']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "vals": {
+                "repr": "[10, 20]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "keys": {
+                "repr": "['a', 'b']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "vals": {
+                "repr": "[10, 20]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "d": {
+                "repr": "{'a': 10, 'b': 20}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "10",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "20",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "20\n",
+            "vars": {
+              "keys": {
+                "repr": "['a', 'b']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "vals": {
+                "repr": "[10, 20]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "d": {
+                "repr": "{'a': 10, 'b': 20}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'a'",
+                      "type": "str",
+                      "text": "a"
+                    },
+                    {
+                      "repr": "10",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'b'",
+                      "type": "str",
+                      "text": "b"
+                    },
+                    {
+                      "repr": "20",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "20",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Positions with enumerate",
+      "visuals": [
+        "cells",
+        "loop"
+      ],
+      "focus": [
+        "tasks"
+      ],
+      "knobs": [
+        {
+          "line": 4,
+          "find": "1",
+          "label": "start",
+          "kind": "number",
+          "min": 0,
+          "max": 10
+        }
+      ],
+      "lines": [
+        {
+          "code": "tasks = [\"wash\", \"cook\", \"shop\"]",
+          "explain": "A list of three jobs. The cells panel shows their positions 0, 1 and 2.",
+          "task": "Store wash, cook and shop in a list called tasks."
+        },
+        {
+          "code": "for i, task in enumerate(tasks):",
+          "explain": "enumerate hands out pairs: (0, 'wash'), then (1, 'cook'), then (2, 'shop'). i gets the position and task gets the item. Watch the pointer move along the cells.",
+          "task": "Loop over enumerate of tasks, unpacking each pair into i and task.",
+          "circle": "i, task",
+          "note": "position, item"
+        },
+        {
+          "code": "    print(i, task)",
+          "explain": "Prints the position and the job.",
+          "task": "Print i and task."
+        },
+        {
+          "code": "for n, task in enumerate(tasks, start=1):",
+          "explain": "start=1 counts from 1 instead of 0. The items are the same, only the numbers change. Try the start knob.",
+          "task": "Loop again with enumerate of tasks starting at 1, into n and task.",
+          "note": "count from 1"
+        },
+        {
+          "code": "    print(f\"{n}. {task}\")",
+          "explain": "A numbered list for people: 1. wash, 2. cook, 3. shop.",
+          "task": "Print n, a dot and a space, then task, with an f-string."
+        }
+      ],
+      "gen": {
+        "hash": "9778ab10a8139162379bfe758c889133e3564d70683612d36156006b1e3837e0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'wash'",
+                "type": "str",
+                "text": "wash"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "0 wash\n",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'wash'",
+                "type": "str",
+                "text": "wash"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'cook'",
+                "type": "str",
+                "text": "cook"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "1 cook\n",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'cook'",
+                "type": "str",
+                "text": "cook"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'shop'",
+                "type": "str",
+                "text": "shop"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "2 shop\n",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'shop'",
+                "type": "str",
+                "text": "shop"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'shop'",
+                "type": "str",
+                "text": "shop"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'wash'",
+                "type": "str",
+                "text": "wash"
+              },
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "1. wash\n",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'wash'",
+                "type": "str",
+                "text": "wash"
+              },
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'cook'",
+                "type": "str",
+                "text": "cook"
+              },
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "2. cook\n",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'cook'",
+                "type": "str",
+                "text": "cook"
+              },
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'shop'",
+                "type": "str",
+                "text": "shop"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "3. shop\n",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'shop'",
+                "type": "str",
+                "text": "shop"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "tasks": {
+                "repr": "['wash', 'cook', 'shop']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              },
+              "task": {
+                "repr": "'shop'",
+                "type": "str",
+                "text": "shop"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'wash'",
+                    "type": "str",
+                    "text": "wash"
+                  },
+                  {
+                    "repr": "'cook'",
+                    "type": "str",
+                    "text": "cook"
+                  },
+                  {
+                    "repr": "'shop'",
+                    "type": "str",
+                    "text": "shop"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Two lists side by side with zip",
+      "visuals": [
+        "cells",
+        "loop"
+      ],
+      "focus": [
+        "cities",
+        "temps"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "9",
+          "label": "Oslo temperature",
+          "kind": "number",
+          "min": -20,
+          "max": 40
+        }
+      ],
+      "lines": [
+        {
+          "code": "cities = [\"Rome\", \"Oslo\", \"Lima\"]",
+          "explain": "Three cities.",
+          "task": "Store Rome, Oslo and Lima in a list called cities."
+        },
+        {
+          "code": "temps = [24, 9, 19]",
+          "explain": "Their temperatures, in the same order.",
+          "task": "Store 24, 9 and 19 in a list called temps."
+        },
+        {
+          "code": "for city, t in zip(cities, temps):",
+          "explain": "zip takes one item from each list per round: ('Rome', 24), then ('Oslo', 9), then ('Lima', 19). The pointer is on the same position in both lists.",
+          "task": "Loop over zip of cities and temps, unpacking into city and t.",
+          "circle": "zip(cities, temps)",
+          "note": "side by side"
+        },
+        {
+          "code": "    print(city, t)",
+          "explain": "Prints each city with its temperature.",
+          "task": "Print city and t."
+        },
+        {
+          "code": "pairs = list(zip(cities, temps))",
+          "explain": "list asks zip for every pair at once, so you can see them all.",
+          "task": "Store the list of zip of cities and temps in pairs."
+        },
+        {
+          "code": "print(pairs)",
+          "explain": "A list of three tuples.",
+          "task": "Print pairs."
+        }
+      ],
+      "gen": {
+        "hash": "54630fdabfd67c135fce0bc26e84264123799cdaa484c8fb5472f9b65a3da97e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Rome'",
+                "type": "str",
+                "text": "Rome"
+              },
+              "t": {
+                "repr": "24",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Rome 24\n",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Rome'",
+                "type": "str",
+                "text": "Rome"
+              },
+              "t": {
+                "repr": "24",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Oslo'",
+                "type": "str",
+                "text": "Oslo"
+              },
+              "t": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Oslo 9\n",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Oslo'",
+                "type": "str",
+                "text": "Oslo"
+              },
+              "t": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Lima'",
+                "type": "str",
+                "text": "Lima"
+              },
+              "t": {
+                "repr": "19",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Lima 19\n",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Lima'",
+                "type": "str",
+                "text": "Lima"
+              },
+              "t": {
+                "repr": "19",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Lima'",
+                "type": "str",
+                "text": "Lima"
+              },
+              "t": {
+                "repr": "19",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Lima'",
+                "type": "str",
+                "text": "Lima"
+              },
+              "t": {
+                "repr": "19",
+                "type": "int"
+              },
+              "pairs": {
+                "repr": "[('Rome', 24), ('Oslo', 9), ('Lima', 19)]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Rome', 24)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "('Oslo', 9)",
+                    "type": "tuple",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "('Lima', 19)",
+                    "type": "tuple",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "[('Rome', 24), ('Oslo', 9), ('Lima', 19)]\n",
+            "vars": {
+              "cities": {
+                "repr": "['Rome', 'Oslo', 'Lima']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "temps": {
+                "repr": "[24, 9, 19]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "city": {
+                "repr": "'Lima'",
+                "type": "str",
+                "text": "Lima"
+              },
+              "t": {
+                "repr": "19",
+                "type": "int"
+              },
+              "pairs": {
+                "repr": "[('Rome', 24), ('Oslo', 9), ('Lima', 19)]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "('Rome', 24)",
+                    "type": "tuple",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "('Oslo', 9)",
+                    "type": "tuple",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "('Lima', 19)",
+                    "type": "tuple",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "24",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "19",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "A dictionary from two lists",
+      "visuals": [
+        "cells",
+        "memory"
+      ],
+      "focus": [
+        "fruits",
+        "prices"
+      ],
+      "lines": [
+        {
+          "code": "fruits = [\"fig\", \"kiwi\", \"lime\", \"plum\"]",
+          "explain": "Four fruits.",
+          "task": "Store fig, kiwi, lime and plum in a list called fruits."
+        },
+        {
+          "code": "prices = [3, 2, 4]",
+          "explain": "Only three prices. One is missing.",
+          "task": "Store 3, 2 and 4 in a list called prices."
+        },
+        {
+          "code": "stock = dict(zip(fruits, prices))",
+          "explain": "zip makes the pairs and dict turns each pair into a key and its value. zip stops after three pairs, so plum gets no entry at all.",
+          "task": "Store the dict of zip of fruits and prices in stock.",
+          "note": "no plum"
+        },
+        {
+          "code": "print(stock)",
+          "explain": "Prints {'fig': 3, 'kiwi': 2, 'lime': 4}.",
+          "task": "Print stock."
+        },
+        {
+          "code": "print(len(stock), \"of\", len(fruits))",
+          "explain": "3 of 4: one fruit was left out without any error. Check list lengths when that matters.",
+          "task": "Print the length of stock, of, and the length of fruits."
+        }
+      ],
+      "gen": {
+        "hash": "8f5ede8cbf3582e792b07823108c1804f723160f99b0c84aa09971c4b0492c0b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "fruits": {
+                "repr": "['fig', 'kiwi', 'lime', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'lime'",
+                    "type": "str",
+                    "text": "lime"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "fruits": {
+                "repr": "['fig', 'kiwi', 'lime', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "prices": {
+                "repr": "[3, 2, 4]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'lime'",
+                    "type": "str",
+                    "text": "lime"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "fruits": {
+                "repr": "['fig', 'kiwi', 'lime', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "prices": {
+                "repr": "[3, 2, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "stock": {
+                "repr": "{'fig': 3, 'kiwi': 2, 'lime': 4}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'lime'",
+                    "type": "str",
+                    "text": "lime"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'fig'",
+                      "type": "str",
+                      "text": "fig"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'kiwi'",
+                      "type": "str",
+                      "text": "kiwi"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'lime'",
+                      "type": "str",
+                      "text": "lime"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "{'fig': 3, 'kiwi': 2, 'lime': 4}\n",
+            "vars": {
+              "fruits": {
+                "repr": "['fig', 'kiwi', 'lime', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "prices": {
+                "repr": "[3, 2, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "stock": {
+                "repr": "{'fig': 3, 'kiwi': 2, 'lime': 4}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'lime'",
+                    "type": "str",
+                    "text": "lime"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'fig'",
+                      "type": "str",
+                      "text": "fig"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'kiwi'",
+                      "type": "str",
+                      "text": "kiwi"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'lime'",
+                      "type": "str",
+                      "text": "lime"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "3 of 4\n",
+            "vars": {
+              "fruits": {
+                "repr": "['fig', 'kiwi', 'lime', 'plum']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "prices": {
+                "repr": "[3, 2, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "stock": {
+                "repr": "{'fig': 3, 'kiwi': 2, 'lime': 4}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'lime'",
+                    "type": "str",
+                    "text": "lime"
+                  },
+                  {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'fig'",
+                      "type": "str",
+                      "text": "fig"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'kiwi'",
+                      "type": "str",
+                      "text": "kiwi"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'lime'",
+                      "type": "str",
+                      "text": "lime"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 1,
+      "line": 5,
+      "q": "What is stored in pairs after line 5?",
+      "options": [
+        "[('Rome', 24), ('Oslo', 9), ('Lima', 19)]",
+        "['Rome', 24, 'Oslo', 9, 'Lima', 19]",
+        "[('Rome', 'Oslo', 'Lima'), (24, 9, 19)]",
+        "<zip object>"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 5,
+        "name": "pairs"
+      },
+      "why": "One tuple per round, one item from each list."
+    },
+    {
+      "id": "i2",
+      "example": 2,
+      "line": 3,
+      "q": "What is stored in stock after line 3?",
+      "options": [
+        "{'fig': 3, 'kiwi': 2, 'lime': 4}",
+        "{'fig': 3, 'kiwi': 2, 'lime': 4, 'plum': None}",
+        "[('fig', 3), ('kiwi', 2), ('lime', 4)]",
+        "{3: 'fig', 2: 'kiwi', 4: 'lime'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "stock"
+      },
+      "why": "zip stops at the shorter list, so plum is left out."
+    },
+    {
+      "id": "i3",
+      "example": 0,
+      "line": 2,
+      "q": "In line 2, which name gets the position?",
+      "options": [
+        "i",
+        "task",
+        "tasks",
+        "enumerate"
+      ],
+      "answer": 0,
+      "why": "The pair is (position, item), so the first name gets the position."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints:\n1 pen\n2 ink",
+      "code": [
+        "items = [\"pen\", \"ink\"]",
+        "for n, item in enumerate(items, start=___):",
+        "    print(n, item)"
+      ],
+      "answers": [
+        "1"
+      ],
+      "gen": {
+        "hash": "ac6ed97eceeb110148328001d2264e3d447257fc3ff4e6a2d632485403eabc57",
+        "expected": {
+          "stdout": "1 pen\n2 ink",
+          "vars": {
+            "items": {
+              "repr": "['pen', 'ink']",
+              "type": "list"
+            },
+            "n": {
+              "repr": "2",
+              "type": "int"
+            },
+            "item": {
+              "repr": "'ink'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints:\n{'ana': 7, 'ben': 5}",
+      "code": [
+        "names = [\"ana\", \"ben\"]",
+        "scores = [7, 5]",
+        "print(dict(___(names, scores)))"
+      ],
+      "answers": [
+        "zip"
+      ],
+      "gen": {
+        "hash": "aa132d64b17300beeb96e7b27ee942253ec3f0b639625161580fe8f7c6ca62a5",
+        "expected": {
+          "stdout": "{'ana': 7, 'ben': 5}",
+          "vars": {
+            "names": {
+              "repr": "['ana', 'ben']",
+              "type": "list"
+            },
+            "scores": {
+              "repr": "[7, 5]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\ntea 2\njam 4",
+      "lines": [
+        "shop = [\"tea\", \"jam\"]",
+        "qty = [2, 4]",
+        "for item, q in zip(shop, qty):",
+        "    print(item, q)"
+      ],
+      "gen": {
+        "hash": "e753fa4a0afb6fdf609e76e854b14b9843de44fab94ae5bf66867f142c22274e",
+        "expected": {
+          "stdout": "tea 2\njam 4",
+          "vars": {
+            "shop": {
+              "repr": "['tea', 'jam']",
+              "type": "list"
+            },
+            "qty": {
+              "repr": "[2, 4]",
+              "type": "list"
+            },
+            "item": {
+              "repr": "'jam'",
+              "type": "str"
+            },
+            "q": {
+              "repr": "4",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print each runner with their place:\n1 Kai\n2 Mo\nIt prints the places one too low. Fix it.",
+      "code": [
+        "runners = [\"Kai\", \"Mo\"]",
+        "for place, name in enumerate(runners):",
+        "    print(place, name)"
+      ],
+      "solution": [
+        "runners = [\"Kai\", \"Mo\"]",
+        "for place, name in enumerate(runners, start=1):",
+        "    print(place, name)"
+      ],
+      "tests": [
+        {
+          "name": "prints the places from 1",
+          "stdout": "1 Kai\n2 Mo"
+        }
+      ],
+      "hint": "enumerate counts from 0 unless you tell it where to start.",
+      "gen": {
+        "hash": "f81e38ae3e20bcd4aaaeff6d67c422488c11c32b96e923e057b854c9e6c4c13f",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the loop so it uses zip to print each name with its age, like this:\nAva 31\nLeo 25",
+      "code": [
+        "names = [\"Ava\", \"Leo\"]",
+        "ages = [31, 25]",
+        "for name in names:",
+        "    print(name)"
+      ],
+      "solution": [
+        "names = [\"Ava\", \"Leo\"]",
+        "ages = [31, 25]",
+        "for name, age in zip(names, ages):",
+        "    print(name, age)"
+      ],
+      "tests": [
+        {
+          "name": "prints names and ages",
+          "stdout": "Ava 31\nLeo 25"
+        }
+      ],
+      "hint": "for name, age in zip(names, ages):",
+      "gen": {
+        "hash": "bbe1bae6d4888e4dc986f11eca715f440852deb055882be37bc2022a37bf528f"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the program so it builds a dictionary called book from the two lists with dict and zip, and prints it. It should print:\n{'Ana': '555-01', 'Raj': '555-02'}",
+      "code": [
+        "people = [\"Ana\", \"Raj\"]",
+        "phones = [\"555-01\", \"555-02\"]",
+        "print(people)"
+      ],
+      "solution": [
+        "people = [\"Ana\", \"Raj\"]",
+        "phones = [\"555-01\", \"555-02\"]",
+        "book = dict(zip(people, phones))",
+        "print(book)"
+      ],
+      "tests": [
+        {
+          "name": "prints the dictionary",
+          "stdout": "{'Ana': '555-01', 'Raj': '555-02'}"
+        },
+        {
+          "name": "book is a dict",
+          "post": "assert book == {'Ana': '555-01', 'Raj': '555-02'}, 'book should be the dict made from people and phones'"
+        }
+      ],
+      "hint": "book = dict(zip(people, phones))",
+      "gen": {
+        "hash": "be690877cd04081574cee6f2fc336f67724ae111decb25bdb62acd5be6a83b92"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Two lists hold the items on a bill and their prices:\nitems = [\"soup\", \"bread\", \"cake\"]\nprices = [4, 2, 5]\nPrint a numbered line for each item, counting from 1, and then the total, like this:\n1. soup 4\n2. bread 2\n3. cake 5\nTotal: 11",
+      "solution": [
+        "items = [\"soup\", \"bread\", \"cake\"]",
+        "prices = [4, 2, 5]",
+        "total = 0",
+        "for n, (item, price) in enumerate(zip(items, prices), start=1):",
+        "    print(f\"{n}. {item} {price}\")",
+        "    total += price",
+        "print(\"Total:\", total)"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "1. soup 4\n2. bread 2\n3. cake 5\nTotal: 11"
+        }
+      ],
+      "hints": [
+        "Keep a total starting at 0 and add each price.",
+        "zip(items, prices) gives (item, price) pairs.",
+        "You can number the pairs too: enumerate(zip(items, prices), start=1) gives (n, (item, price)). Or keep a counter of your own."
+      ],
+      "gen": {
+        "hash": "0ad22b562a9b358496481220c9eb8da91a429cbac569ffb7c9a68056c66fd455"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `enumerate([\"a\", \"b\"])` hand out?",
+      "options": [
+        "(0, 'a') then (1, 'b')",
+        "'a' then 'b'",
+        "(1, 'a') then (2, 'b')",
+        "0 then 1"
+      ],
+      "answer": 0,
+      "why": "Pairs of position and item, counting from 0."
+    },
+    {
+      "q": "What does `start=1` change in enumerate?",
+      "options": [
+        "Only the numbers: they count from 1",
+        "It skips the first item",
+        "It starts at the second item",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "The items stay the same, only the counter starts at 1."
+    },
+    {
+      "q": "What does `zip([1, 2, 3], [\"a\", \"b\"])` do with the 3?",
+      "options": [
+        "Leaves it out",
+        "Pairs it with None",
+        "Raises an error",
+        "Pairs it with 'a'"
+      ],
+      "answer": 0,
+      "why": "zip stops when the shorter list runs out."
+    },
+    {
+      "q": "What does `print(zip(a, b))` show?",
+      "options": [
+        "A zip object, not the pairs",
+        "A list of pairs",
+        "Both lists",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "zip hands out pairs one at a time. Use list(zip(a, b)) to see them."
+    },
+    {
+      "q": "What does `dict(zip([\"x\", \"y\"], [1, 2]))` make?",
+      "options": [
+        "{'x': 1, 'y': 2}",
+        "{1: 'x', 2: 'y'}",
+        "[('x', 1), ('y', 2)]",
+        "{'x': [1, 2]}"
+      ],
+      "answer": 0,
+      "why": "The first list gives the keys, the second the values."
+    },
+    {
+      "q": "In `for i, item in enumerate(xs):`, why two names?",
+      "options": [
+        "Each pair is unpacked: position and item",
+        "enumerate needs two lists",
+        "To loop twice",
+        "i is a copy of item"
+      ],
+      "answer": 0,
+      "why": "enumerate hands out a (position, item) pair each round."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Too many names for the pair",
+      "code": [
+        "names = [\"Zoe\", \"Ian\"]",
+        "for i, name, extra in enumerate(names):",
+        "    print(i, name)"
+      ],
+      "explain": "enumerate gives a pair: two values, so use two names.",
+      "fix": [
+        "names = [\"Zoe\", \"Ian\"]",
+        "for i, name in enumerate(names):",
+        "    print(i, name)"
+      ],
+      "gen": {
+        "hash": "1ddd2df0ffcefe6930f91633982d2821364fc1ab8a6611c8cccbc158c70b9a5e",
+        "error": "ValueError: not enough values to unpack (expected 3, got 2)",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Using [ ] on a zip",
+      "code": [
+        "a = [1, 2]",
+        "b = [3, 4]",
+        "pairs = zip(a, b)",
+        "print(pairs[0])"
+      ],
+      "explain": "A zip object hands out pairs one at a time and has no positions. Make a list first.",
+      "fix": [
+        "a = [1, 2]",
+        "b = [3, 4]",
+        "pairs = list(zip(a, b))",
+        "print(pairs[0])"
+      ],
+      "gen": {
+        "hash": "d01d6899eb838f6453856f8d218dfe08b9f0fd135c45f9204f2cf40d46917b8f",
+        "error": "TypeError: 'zip' object is not subscriptable",
+        "line": 4
+      }
+    },
+    {
+      "id": "c3",
+      "title": "dict with only one list",
+      "code": [
+        "keys = [\"a\", \"b\"]",
+        "d = dict(zip(keys))"
+      ],
+      "explain": "zip with one list makes one-item tuples, but dict needs pairs. Give zip both lists.",
+      "fix": [
+        "keys = [\"a\", \"b\"]",
+        "d = dict(zip(keys, [1, 2]))"
+      ],
+      "gen": {
+        "hash": "54c634bb8289fcf5b57bbfd9a45bf1dfde180af7605ff6f15fd8277e61c21746",
+        "error": "ValueError: dictionary update sequence element #0 has length 1; 2 is required",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: looping techniques",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#looping-techniques"
+    },
+    {
+      "title": "Built-in functions: zip()",
+      "url": "https://docs.python.org/3/library/functions.html#zip"
+    },
+    {
+      "title": "Built-in functions: enumerate()",
+      "url": "https://docs.python.org/3/library/functions.html#enumerate"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 13. while and for Loops"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 14. Iterations and Comprehensions"
+    }
+  ]
+}

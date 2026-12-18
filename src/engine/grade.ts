@@ -116,7 +116,8 @@ export async function gradeRecall(
   return gradeByResult(runner, code, expected, options)
 }
 
-/** Only the run options from an item (stdin, files, expr, ids for the refs panel), or undefined. */
+/** Only the run options from an item (stdin, files, expr, ids for the refs panel,
+ * pipes for the pipeline panel), or undefined. */
 export function runOptions(item?: RunOptions & { visuals?: string[]; lines?: unknown[] }): RunOptions | undefined {
   if (!item) return undefined
   const out: RunOptions = {}
@@ -126,6 +127,7 @@ export function runOptions(item?: RunOptions & { visuals?: string[]; lines?: unk
   const expr = [...(item.expr ?? []), ...(item.lines ?? []).flatMap((l, i) => (typeof l === 'object' && l !== null && (l as { expr?: boolean }).expr ? [i + 1] : []))]
   if (expr.length) out.expr = expr
   if (item.ids || item.visuals?.includes('refs')) out.ids = true
+  if (item.pipes || item.visuals?.includes('pipeline')) out.pipes = true
   return Object.keys(out).length ? out : undefined
 }
 

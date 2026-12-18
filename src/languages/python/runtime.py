@@ -16,7 +16,8 @@ Trace v2, per step (one step per finished line):
   heap    {id: object}               lists, dicts, sets, objects... by stable id
   events  [{kind, ...}]              what happened: call, return, yield, test,
                                      loop, break, continue, raise, unwind,
-                                     caught, finally, input, expr
+                                     caught, finally, input, expr (and pipe,
+                                     pipeitem, piperesult with the pipes option)
   files   {path: text}               the virtual folder, only when it changed
 Values are {repr, type} plus "ref" (heap id) for containers and objects, and
 "text" (the real characters) for strings.
@@ -25,6 +26,9 @@ Options (all optional), the same for trace, run and tests:
   stdin   ["typed", "answers"]   what input() returns, in order
   files   {"name.txt": "text"}   seed the virtual folder (and record it)
   expr    [line numbers]         record expression steps for these lines
+  pipes   true                   record how items go through comprehensions,
+                                 sorted/min/max with a key, map and filter
+                                 (events pipe, pipeitem, piperesult)
 """
 
 import ast
@@ -32,6 +36,7 @@ import builtins
 import copy
 import dis
 import hashlib
+import inspect
 import io
 import json
 import os
@@ -58,6 +63,7 @@ MAX_EXPR_STEPS = 40
 HELPER = "__tt_v"
 SUB_HELPER = "__tt_s"
 FMT_HELPER = "__tt_f"
+PIPE_HELPER = "__tt_p"
 _ADDRESS = re.compile(r" at 0x[0-9a-fA-F]+")
 CO_OPTIMIZED = 0x1
 
@@ -229,7 +235,8 @@ class Heap:
             o["name"] = v.__name__
         elif kind == "generator":
             frame = v.gi_frame
-            o.update(name=v.__name__, state=_gen_state(v), line=frame.f_lineno if frame else None)
+            state = _gen_state(v)
+            o.update(name=v.__name__, state=state, line=frame.f_lineno if frame and state != "new" else None)
         elif kind == "file":
             o.update(name=str(getattr(v, "name", "")), mode=getattr(v, "mode", ""), closed=v.closed)
             if not v.closed:
@@ -267,12 +274,11 @@ class Heap:
         return heap
 
 
+_GEN_STATES = {"GEN_CREATED": "new", "GEN_RUNNING": "running", "GEN_SUSPENDED": "paused", "GEN_CLOSED": "done"}
+
+
 def _gen_state(g):
-    if g.gi_running:
-        return "running"
-    if g.gi_frame is None:
-        return "done"
-    return "paused" if g.gi_frame.f_lasti > 0 else "new"
+    return _GEN_STATES.get(inspect.getgeneratorstate(g), "paused")
 
 
 def snapshot(namespace):
@@ -662,6 +668,118 @@ _AUG = {
 }
 
 
+# ---------------------------------------------------------------- pipelines
+
+
+def _as_load(target):
+    """A for target (x, or k, v) as an expression that reads it, or None."""
+    if isinstance(target, ast.Name):
+        return ast.Name(id=target.id, ctx=ast.Load())
+    if isinstance(target, (ast.Tuple, ast.List)):
+        parts = [_as_load(t) for t in target.elts]
+        if any(p is None for p in parts):
+            return None
+        return ast.Tuple(elts=parts, ctx=ast.Load())
+    return None
+
+
+def _target_text(target):
+    if isinstance(target, ast.Tuple):
+        return ", ".join(ast.unparse(t) for t in target.elts)
+    return ast.unparse(target)
+
+
+_COMP_FORMS = {ast.ListComp: "list", ast.SetComp: "set", ast.DictComp: "dict", ast.GeneratorExp: "gen"}
+
+
+class _Pipes(ast.NodeTransformer):
+    """For the pipeline panel: wraps parts of comprehensions, sorted/min/max
+    with a key, and map/filter in __tt_p(op, pipe id, value) so each item's
+    trip (item, filter test, new value, key) is recorded as it happens.
+    Every call gives its value back unchanged, so the program runs the same."""
+
+    def __init__(self):
+        self.info = {}  # pipe id -> what the code says (source, tests, ...)
+        self.lazy = {}  # id(node) -> pipe id, for pipes that make items only when asked
+
+    def _new(self, node, info):
+        pid = len(self.info)
+        info["line"] = node.lineno
+        self.info[pid] = info
+        return pid
+
+    def _h(self, op, pid, value, like):
+        call = ast.Call(func=ast.Name(id=PIPE_HELPER, ctx=ast.Load()), args=[ast.Constant(op), ast.Constant(pid), value], keywords=[])
+        return ast.copy_location(call, like)
+
+    def _comp(self, node):
+        gens = node.generators
+        target = _as_load(gens[0].target) if len(gens) == 1 and not gens[0].is_async else None
+        if target is None:
+            return self.generic_visit(node)
+        g = gens[0]
+        form = _COMP_FORMS[type(node)]
+        info = {"form": form, "source": ast.unparse(g.iter), "var": _target_text(g.target), "tests": [ast.unparse(t) for t in g.ifs]}
+        if form == "dict":
+            info["out"] = f"{ast.unparse(node.key)}: {ast.unparse(node.value)}"
+        else:
+            info["out"] = ast.unparse(node.elt)
+        pid = self._new(node, info)
+        node = self.generic_visit(node)
+        g = node.generators[0]
+        g.iter = self._h("begin", pid, g.iter, g.iter)
+        ast.copy_location(target, g.target)
+        g.ifs = [self._h("item", pid, target, g.target)] + [self._h("test", pid, t, t) for t in g.ifs]
+        if form == "dict":
+            node.key = self._h("okey", pid, node.key, node.key)
+            node.value = self._h("out", pid, node.value, node.value)
+        else:
+            node.elt = self._h("out", pid, node.elt, node.elt)
+        if form == "gen":
+            self.lazy[id(node)] = pid
+            return node
+        return self._h("result", pid, node, node)
+
+    visit_ListComp = visit_SetComp = visit_DictComp = visit_GeneratorExp = _comp
+
+    def visit_Call(self, node):
+        name = node.func.id if isinstance(node.func, ast.Name) else None
+        kw = {k.arg: k for k in node.keywords if k.arg}
+        info = None
+        if name in ("sorted", "min", "max") and len(node.args) == 1 and "key" in kw:
+            info = {"form": name, "source": ast.unparse(node.args[0]), "key": ast.unparse(kw["key"].value)}
+            if "reverse" in kw:
+                info["reverse"] = ast.unparse(kw["reverse"].value)
+        elif name in ("map", "filter") and len(node.args) >= 2 and not (
+            name == "filter" and isinstance(node.args[0], ast.Constant) and node.args[0].value is None
+        ):
+            info = {"form": name, "source": ", ".join(ast.unparse(a) for a in node.args[1:]), "func": ast.unparse(node.args[0])}
+        pid = self._new(node, info) if info else None
+        by = ast.unparse(node.func)
+        node = self.generic_visit(node)
+        if pid is not None and name in ("sorted", "min", "max"):
+            node.args[0] = self._h("begin", pid, node.args[0], node.args[0])
+            k = next(k for k in node.keywords if k.arg == "key")
+            k.value = self._h("fn", pid, k.value, k.value)
+            return self._h("result", pid, node, node)
+        if pid is not None:
+            node.args[0] = self._h("fn", pid, node.args[0], node.args[0])
+            node.args[1] = self._h("begin", pid, node.args[1], node.args[1])
+            self.lazy[id(node)] = pid
+            return node
+        out = node
+        for a in node.args:
+            inner = self.lazy.get(id(a))
+            if inner is not None:
+                # list(map(...)), sum(x for x in ...): this call asks for every item.
+                self.info[inner]["by"] = by
+                out = self._h("result", inner, out, node)
+        return out
+
+
+_SHOWN = (list, tuple, str, range, dict, set, frozenset)
+
+
 # ---------------------------------------------------------------- tracing
 
 
@@ -696,6 +814,10 @@ def run_trace(source, options=None):
         return {"version": TRACE_VERSION, "steps": [], "stdout": "", "vars": {}, "error": error_info(exc)}
     shape = Shape(tree, lines)
     plan = ExprPlan(tree, lines, set(options.get("expr") or []))
+    pipes = None
+    if options.get("pipes"):
+        pipes = _Pipes()
+        tree = ast.fix_missing_locations(pipes.visit(tree))
     if plan.lines:
         tree = ast.fix_missing_locations(_Wrap().visit(tree))
     code = compile(tree, FILENAME, "exec")
@@ -761,9 +883,96 @@ def run_trace(source, options=None):
         holes_done.setdefault((id(frame), jid), []).append(hole)
         return value
 
+    pipe_runs = {}  # pipe id -> the run in progress
+
+    def new_row(run, item):
+        run["count"] += 1
+        if run["count"] > MAX_ITEMS:
+            run["row"] = None
+            return None
+        row = {"kind": "pipeitem", "id": run["id"], "n": run["count"] - 1, "item": safe_repr(item)}
+        run["objs"].append(item)
+        run["row"] = row
+        emit(row)
+        return row
+
+    def tt_p(op, pid, value):
+        if op == "begin":
+            prev = pipe_runs.get(pid)
+            n = prev["n"] + 1 if prev else 1
+            ev = {"kind": "pipe", "id": f"p{pid}.{n}", **pipes.info[pid]}
+            if "tests" in ev:
+                ev["tests"] = list(ev["tests"])
+            if type(value) in _SHOWN:
+                ev["value"] = safe_repr(value)
+            pipe_runs[pid] = {"n": n, "id": ev["id"], "form": ev["form"], "count": 0, "objs": [], "row": None}
+            emit(ev)
+            return value
+        if op == "fn":
+            func = value
+
+            def wrapper(*args, **kwargs):
+                # Looked up at call time: map(f, xs) wraps f before xs begins.
+                run = pipe_runs.get(pid)
+                r = new_row(run, args[0] if len(args) == 1 else args) if run else None
+                res = func(*args, **kwargs)
+                if r is not None:
+                    if run["form"] == "filter":
+                        try:
+                            r["ok"] = bool(res)
+                        except Exception:  # noqa: BLE001
+                            pass
+                    r["key" if run["form"] in ("sorted", "min", "max") else "out"] = safe_repr(res)
+                return res
+
+            return wrapper
+        run = pipe_runs.get(pid)
+        if run is None:
+            return True if op == "item" else value
+        if op == "item":
+            new_row(run, value)
+            return True
+        row = run["row"]
+        if op == "test":
+            if row is not None:
+                try:
+                    row["ok"] = bool(value)
+                except Exception:  # noqa: BLE001 - the real if raises the same error
+                    pass
+            return value
+        if op in ("out", "okey"):
+            if row is not None:
+                row["out" if op == "out" else "outKey"] = safe_repr(value)
+            return value
+        if op == "result":
+            ev = {"kind": "piperesult", "id": run["id"], "value": safe_repr(value)}
+            objs = run["objs"]
+            if run["form"] == "sorted" and isinstance(value, list):
+                used, order = set(), []
+                for v in value[:MAX_ITEMS]:
+                    hit = next((i for i, o in enumerate(objs) if o is v and i not in used), None)
+                    if hit is None:
+                        order = None
+                        break
+                    used.add(hit)
+                    order.append(hit)
+                if order is not None:
+                    ev["order"] = order
+            elif run["form"] in ("min", "max"):
+                hit = next((i for i, o in enumerate(objs) if o is value), None)
+                if hit is not None:
+                    ev["pick"] = hit
+            if run["count"] > MAX_ITEMS:
+                ev["more"] = run["count"] - MAX_ITEMS
+            emit(ev)
+            return value
+        return value
+
     namespace[HELPER] = tt_v
     namespace[SUB_HELPER] = tt_s
     namespace[FMT_HELPER] = tt_f
+    if pipes is not None:
+        namespace[PIPE_HELPER] = tt_p
 
     def emit(ev):
         events.append(ev)
@@ -900,7 +1109,11 @@ def run_trace(source, options=None):
             func = frame.f_code.co_name
             if func != "<module>" and not failed:
                 if _is_yield(frame):
-                    emit_last({"kind": "yield", "func": func, "value": heap.value(arg)})
+                    ev = {"kind": "yield", "func": func, "value": heap.value(arg)}
+                    g = getattr(frame, "f_generator", None)
+                    if g is not None:
+                        ev["gen"] = heap.ref(g)
+                    emit_last(ev)
                 else:
                     emit_last({"kind": "return", "func": func, "value": heap.value(arg)})
             raised.discard(key)
@@ -918,13 +1131,20 @@ def run_trace(source, options=None):
             if not c.co_flags & CO_OPTIMIZED:
                 return None  # a class body: its step is the class line itself
             key = id(frame)
+            g = getattr(frame, "f_generator", None) if c.co_flags & 0x20 else None
             if key in gen_frames:
-                emit({"kind": "resume", "func": c.co_name})
+                ev = {"kind": "resume", "func": c.co_name}
+                if g is not None:
+                    ev["gen"] = heap.ref(g)
+                emit(ev)
             else:
                 if c.co_flags & 0x20:  # generator
                     gen_frames.add(key)
                 todo = []
-                emit({"kind": "call", "func": c.co_name, "args": heap.names(dict(frame.f_locals), todo)})
+                ev = {"kind": "call", "func": c.co_name, "args": heap.names(dict(frame.f_locals), todo)}
+                if g is not None:
+                    ev["gen"] = heap.ref(g)
+                emit(ev)
         return local_tracer
 
     error_holder = []
@@ -951,7 +1171,7 @@ def run_trace(source, options=None):
         error = error_info(error_holder[0])
         if isinstance(error_holder[0], StepLimit):
             error = {"type": "Timeout", "message": str(error_holder[0]), "line": None}
-    for name in (HELPER, SUB_HELPER, FMT_HELPER):
+    for name in (HELPER, SUB_HELPER, FMT_HELPER, PIPE_HELPER):
         namespace.pop(name, None)
     out = {
         "version": TRACE_VERSION,

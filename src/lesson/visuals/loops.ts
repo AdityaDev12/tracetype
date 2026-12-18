@@ -171,3 +171,15 @@ export function gridAt(trace: TraceStep[], index: number, code: string[]): Grid 
   cells[cells.length - 1].current = true
   return { rowLabels, colLabels, cells }
 }
+
+/** The lists a for loop walks side by side: the plain names inside zip(...)
+ * or enumerate(...) on the loop line ("for n, s in zip(names, scores):" gives
+ * names and scores). Empty for any other loop. */
+export function pairedNames(line: string | undefined): string[] {
+  const m = line && /^\s*for\s.+?\sin\s+(zip|enumerate)\s*\((.*)\)\s*:\s*$/.exec(line)
+  if (!m) return []
+  return m[2]
+    .split(',')
+    .map((a) => a.trim())
+    .filter((a) => /^[A-Za-z_]\w*$/.test(a))
+}

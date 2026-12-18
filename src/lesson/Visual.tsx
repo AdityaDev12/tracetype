@@ -5,8 +5,9 @@ import type { RunError } from '../engine/grade.ts'
 import type { StepView } from '../engine/trace.ts'
 import type { TraceStep, VisualKind } from '../engine/types.ts'
 import { matrixOf } from './visuals/collections.ts'
-import { loopRunAt } from './visuals/loops.ts'
+import { loopRunAt, pairedNames } from './visuals/loops.ts'
 import { ScopePanel, StackPanel } from './visuals/CallPanels.tsx'
+import { PipelinePanel } from './visuals/PipelinePanel.tsx'
 import { DictPanel, MatrixGrid, TreePanel, UnpackStrip, VennPanel } from './visuals/CollectionPanels.tsx'
 import { FormatPanel, RefsPanel } from './visuals/StringPanels.tsx'
 import { BranchPanel, CellsPanel, ExprPanel, GridPanel, HaltPanel, HistoryPanel, LoopPanel, StdinPanel, TraceTablePanel, TypesPanel } from './visuals/panels.tsx'
@@ -38,6 +39,8 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
   // The cells panel points at the current item of a running for loop.
   const run = list.includes('cells') ? loopRunAt(t, view.index, code) : null
   const pointer = run && !run.done && run.stmt === 'for' && run.current > 0 ? run.current - 1 : undefined
+  // zip(a, b) and enumerate(a): every list the loop walks gets the pointer.
+  const paired = run && pointer !== undefined ? pairedNames(code[run.line - 1]) : []
   const panels = list.map((k) => {
     switch (k) {
       case 'memory':
@@ -53,7 +56,7 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
       case 'stdin':
         return <StdinPanel key={k} trace={t} index={view.index} stdin={stdin} />
       case 'cells':
-        return <CellsPanel key={k} view={view} focus={focus} pointer={pointer} trace={t} code={code} />
+        return <CellsPanel key={k} view={view} focus={focus} pointer={pointer} paired={paired} trace={t} code={code} />
       case 'branch':
         return <BranchPanel key={k} trace={t} index={view.index} code={code} />
       case 'loop':
@@ -76,6 +79,8 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
         return <StackPanel key={k} trace={t} index={view.index} code={code} />
       case 'scope':
         return <ScopePanel key={k} trace={t} index={view.index} code={code} error={error} />
+      case 'pipeline':
+        return <PipelinePanel key={k} trace={t} index={view.index} />
     }
   })
   return (

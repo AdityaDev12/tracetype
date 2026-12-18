@@ -83,9 +83,9 @@ export interface FormatHole {
 
 /** What happened during a step (trace v2). */
 export type TraceEvent =
-  | { kind: 'call'; func: string; args: Record<string, VarValue> }
-  | { kind: 'resume'; func: string }
-  | { kind: 'return' | 'yield'; func: string; value: VarValue }
+  | { kind: 'call'; func: string; args: Record<string, VarValue>; /** Heap id, when a generator starts. */ gen?: string }
+  | { kind: 'resume'; func: string; /** Heap id of the generator. */ gen?: string }
+  | { kind: 'return' | 'yield'; func: string; value: VarValue; /** Heap id of the generator (yield). */ gen?: string }
   | { kind: 'test'; line: number; stmt: 'if' | 'elif' | 'while' | 'case'; result: boolean }
   | { kind: 'loop'; line: number; stmt: 'for' | 'while'; round: number; done?: boolean }
   | { kind: 'break' | 'continue'; line: number; loop: number }
@@ -112,6 +112,47 @@ export type TraceEvent =
       error?: boolean
     }
   | { kind: 'format'; line: number; template: string; holes: FormatHole[]; text: string | null }
+  | PipeEvent
+  | PipeItemEvent
+  | { kind: 'piperesult'; id: string; value: string; /** sorted: the rows in their new order. */ order?: number[]; /** min, max: the row picked. */ pick?: number; more?: number }
+
+/** A comprehension, sorted/min/max with a key, map or filter starts (pipes run option). */
+export interface PipeEvent {
+  kind: 'pipe'
+  /** Pipe and run, e.g. "p0.1" (the same code run again gets "p0.2"). */
+  id: string
+  line: number
+  form: 'list' | 'set' | 'dict' | 'gen' | 'sorted' | 'min' | 'max' | 'map' | 'filter'
+  /** Code of the source (the iterable). */
+  source: string
+  /** Its value, when it is a list, tuple, str, range, dict or set. */
+  value?: string
+  /** Comprehensions: the loop name(s), the if tests and the new value's code. */
+  var?: string
+  tests?: string[]
+  out?: string
+  /** sorted, min, max: the key function's code (and reverse=...). */
+  key?: string
+  reverse?: string
+  /** map, filter: the function's code. */
+  func?: string
+  /** The call that asked for every item of a lazy pipe: list(map(...)), sum(x for ...). */
+  by?: string
+}
+
+/** One item going through a pipe. Filled in as it goes: ok after the tests
+ * (or filter's function), out (and outKey for a dict) or key after its function. */
+export interface PipeItemEvent {
+  kind: 'pipeitem'
+  id: string
+  /** Row number, from 0. */
+  n: number
+  item: string
+  ok?: boolean
+  out?: string
+  outKey?: string
+  key?: string
+}
 
 export interface TraceStep {
   /** 1-based source line that just finished running. */
@@ -143,6 +184,8 @@ export interface RunOptions {
   expr?: number[]
   /** Give plain values an object id too (the refs panel). */
   ids?: boolean
+  /** Record items going through comprehensions, keys, map and filter (the pipeline panel). */
+  pipes?: boolean
 }
 
 /** Lines of code. */
@@ -334,7 +377,7 @@ export interface Mistake extends WithRunOptions {
 }
 
 /** Visual panels (docs: content/syllabus.md "Visuals"). Output is always shown. */
-export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope'] as const
+export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
 export interface Lesson {

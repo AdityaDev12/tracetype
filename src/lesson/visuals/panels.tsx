@@ -303,7 +303,7 @@ const mark = (change: ListChange | undefined, i: number) => (change && change.ma
 
 /** Sequence cells: each character of a string (or item of a list) in its own
  * numbered cell. */
-export function CellsPanel({ view, focus, pointer, trace = [], code = [] }: { view: StepView; focus?: string[]; pointer?: number; trace?: TraceStep[]; code?: string[] }) {
+export function CellsPanel({ view, focus, pointer, paired = [], trace = [], code = [] }: { view: StepView; focus?: string[]; pointer?: number; paired?: string[]; trace?: TraceStep[]; code?: string[] }) {
   const negatives = usesNegatives(trace)
   const rows: { name: string; items: string[]; change?: ListChange; text?: boolean; locked?: boolean }[] = []
   for (const v of view.vars) {
@@ -332,7 +332,7 @@ export function CellsPanel({ view, focus, pointer, trace = [], code = [] }: { vi
             key={`${r.name}:${r.items.join('\u0000')}`}
             name={r.name}
             items={r.items}
-            pointer={k === 0 && focus?.length ? pointer : undefined}
+            pointer={paired.length ? (paired.includes(r.name) ? pointer : undefined) : k === 0 && focus?.length ? pointer : undefined}
             uses={indexUsesAt(trace, view.index, r.name)}
             line={view.line ?? undefined}
             negatives={negatives}

@@ -1,0 +1,1222 @@
+{
+ "comp": {
+  "code": [
+   "nums = [3, 8, 1]",
+   "d = [x * 2 for x in nums if x > 2]",
+   "print(d)"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "nums": {
+      "repr": "[3, 8, 1]",
+      "type": "list",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "3",
+        "type": "int"
+       },
+       {
+        "repr": "8",
+        "type": "int"
+       },
+       {
+        "repr": "1",
+        "type": "int"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "nums": {
+      "repr": "[3, 8, 1]",
+      "type": "list",
+      "ref": "o1"
+     },
+     "d": {
+      "repr": "[6, 16]",
+      "type": "list",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "3",
+        "type": "int"
+       },
+       {
+        "repr": "8",
+        "type": "int"
+       },
+       {
+        "repr": "1",
+        "type": "int"
+       }
+      ]
+     },
+     "o2": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "6",
+        "type": "int"
+       },
+       {
+        "repr": "16",
+        "type": "int"
+       }
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "pipe",
+      "id": "p0.1",
+      "form": "list",
+      "source": "nums",
+      "var": "x",
+      "tests": [
+       "x > 2"
+      ],
+      "out": "x * 2",
+      "line": 2,
+      "value": "[3, 8, 1]"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 0,
+      "item": "3",
+      "ok": true,
+      "out": "6"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 1,
+      "item": "8",
+      "ok": true,
+      "out": "16"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 2,
+      "item": "1",
+      "ok": false
+     },
+     {
+      "kind": "piperesult",
+      "id": "p0.1",
+      "value": "[6, 16]"
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "[6, 16]\n",
+    "vars": {
+     "nums": {
+      "repr": "[3, 8, 1]",
+      "type": "list",
+      "ref": "o1"
+     },
+     "d": {
+      "repr": "[6, 16]",
+      "type": "list",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "3",
+        "type": "int"
+       },
+       {
+        "repr": "8",
+        "type": "int"
+       },
+       {
+        "repr": "1",
+        "type": "int"
+       }
+      ]
+     },
+     "o2": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "6",
+        "type": "int"
+       },
+       {
+        "repr": "16",
+        "type": "int"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ },
+ "sorted": {
+  "code": [
+   "words = ['ccc', 'a', 'bb']",
+   "s = sorted(words, key=len)",
+   "m = max(words, key=len)"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "words": {
+      "repr": "['ccc', 'a', 'bb']",
+      "type": "list",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "'ccc'",
+        "type": "str",
+        "text": "ccc"
+       },
+       {
+        "repr": "'a'",
+        "type": "str",
+        "text": "a"
+       },
+       {
+        "repr": "'bb'",
+        "type": "str",
+        "text": "bb"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "words": {
+      "repr": "['ccc', 'a', 'bb']",
+      "type": "list",
+      "ref": "o1"
+     },
+     "s": {
+      "repr": "['a', 'bb', 'ccc']",
+      "type": "list",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "'ccc'",
+        "type": "str",
+        "text": "ccc"
+       },
+       {
+        "repr": "'a'",
+        "type": "str",
+        "text": "a"
+       },
+       {
+        "repr": "'bb'",
+        "type": "str",
+        "text": "bb"
+       }
+      ]
+     },
+     "o2": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "'a'",
+        "type": "str",
+        "text": "a"
+       },
+       {
+        "repr": "'bb'",
+        "type": "str",
+        "text": "bb"
+       },
+       {
+        "repr": "'ccc'",
+        "type": "str",
+        "text": "ccc"
+       }
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "pipe",
+      "id": "p0.1",
+      "form": "sorted",
+      "source": "words",
+      "key": "len",
+      "line": 2,
+      "value": "['ccc', 'a', 'bb']"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 0,
+      "item": "'ccc'",
+      "key": "3"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 1,
+      "item": "'a'",
+      "key": "1"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 2,
+      "item": "'bb'",
+      "key": "2"
+     },
+     {
+      "kind": "piperesult",
+      "id": "p0.1",
+      "value": "['a', 'bb', 'ccc']",
+      "order": [
+       1,
+       2,
+       0
+      ]
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "words": {
+      "repr": "['ccc', 'a', 'bb']",
+      "type": "list",
+      "ref": "o1"
+     },
+     "s": {
+      "repr": "['a', 'bb', 'ccc']",
+      "type": "list",
+      "ref": "o2"
+     },
+     "m": {
+      "repr": "'ccc'",
+      "type": "str",
+      "text": "ccc"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "'ccc'",
+        "type": "str",
+        "text": "ccc"
+       },
+       {
+        "repr": "'a'",
+        "type": "str",
+        "text": "a"
+       },
+       {
+        "repr": "'bb'",
+        "type": "str",
+        "text": "bb"
+       }
+      ]
+     },
+     "o2": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "'a'",
+        "type": "str",
+        "text": "a"
+       },
+       {
+        "repr": "'bb'",
+        "type": "str",
+        "text": "bb"
+       },
+       {
+        "repr": "'ccc'",
+        "type": "str",
+        "text": "ccc"
+       }
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "pipe",
+      "id": "p1.1",
+      "form": "max",
+      "source": "words",
+      "key": "len",
+      "line": 3,
+      "value": "['ccc', 'a', 'bb']"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p1.1",
+      "n": 0,
+      "item": "'ccc'",
+      "key": "3"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p1.1",
+      "n": 1,
+      "item": "'a'",
+      "key": "1"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p1.1",
+      "n": 2,
+      "item": "'bb'",
+      "key": "2"
+     },
+     {
+      "kind": "piperesult",
+      "id": "p1.1",
+      "value": "'ccc'",
+      "pick": 0
+     }
+    ]
+   }
+  ]
+ },
+ "lazy": {
+  "code": [
+   "m = map(abs, [-1, 2])",
+   "x = 1",
+   "out = list(m)"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "m": {
+      "repr": "<map object>",
+      "type": "map"
+     }
+    },
+    "events": [
+     {
+      "kind": "pipe",
+      "id": "p0.1",
+      "form": "map",
+      "source": "[-1, 2]",
+      "func": "abs",
+      "line": 1,
+      "value": "[-1, 2]"
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "m": {
+      "repr": "<map object>",
+      "type": "map"
+     },
+     "x": {
+      "repr": "1",
+      "type": "int"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "m": {
+      "repr": "<map object>",
+      "type": "map"
+     },
+     "x": {
+      "repr": "1",
+      "type": "int"
+     },
+     "out": {
+      "repr": "[1, 2]",
+      "type": "list",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "1",
+        "type": "int"
+       },
+       {
+        "repr": "2",
+        "type": "int"
+       }
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 0,
+      "item": "-1",
+      "out": "1"
+     },
+     {
+      "kind": "pipeitem",
+      "id": "p0.1",
+      "n": 1,
+      "item": "2",
+      "out": "2"
+     }
+    ]
+   }
+  ]
+ },
+ "gen": {
+  "code": [
+   "def count(n):",
+   "    while n > 0:",
+   "        yield n",
+   "        n -= 1",
+   "g = count(2)",
+   "a = next(g)",
+   "b = next(g)",
+   "rest = list(g)"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "new",
+      "line": null
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 2,
+      "locals": {
+       "n": {
+        "repr": "2",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 6,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 3
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "count",
+      "args": {
+       "n": {
+        "repr": "2",
+        "type": "int"
+       }
+      },
+      "gen": "o2"
+     },
+     {
+      "kind": "test",
+      "line": 2,
+      "stmt": "while",
+      "result": true
+     },
+     {
+      "kind": "loop",
+      "line": 2,
+      "stmt": "while",
+      "round": 1
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 3,
+      "locals": {
+       "n": {
+        "repr": "2",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 6,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 3
+     }
+    },
+    "events": [
+     {
+      "kind": "yield",
+      "func": "count",
+      "value": {
+       "repr": "2",
+       "type": "int"
+      },
+      "gen": "o2"
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "paused",
+      "line": 3
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 4,
+      "locals": {
+       "n": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 7,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 2
+     }
+    },
+    "events": [
+     {
+      "kind": "resume",
+      "func": "count",
+      "gen": "o2"
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 2,
+      "locals": {
+       "n": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 7,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 3
+     }
+    },
+    "events": [
+     {
+      "kind": "test",
+      "line": 2,
+      "stmt": "while",
+      "result": true
+     },
+     {
+      "kind": "loop",
+      "line": 2,
+      "stmt": "while",
+      "round": 2
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 3,
+      "locals": {
+       "n": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 7,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 3
+     }
+    },
+    "events": [
+     {
+      "kind": "yield",
+      "func": "count",
+      "value": {
+       "repr": "1",
+       "type": "int"
+      },
+      "gen": "o2"
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "paused",
+      "line": 3
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 4,
+      "locals": {
+       "n": {
+        "repr": "0",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "0",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 2
+     }
+    },
+    "events": [
+     {
+      "kind": "resume",
+      "func": "count",
+      "gen": "o2"
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "count",
+      "line": 2,
+      "locals": {
+       "n": {
+        "repr": "0",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "count",
+    "locals": {
+     "n": {
+      "repr": "0",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "running",
+      "line": 2
+     }
+    },
+    "events": [
+     {
+      "kind": "test",
+      "line": 2,
+      "stmt": "while",
+      "result": false
+     },
+     {
+      "kind": "loop",
+      "line": 2,
+      "stmt": "while",
+      "round": 2,
+      "done": true
+     },
+     {
+      "kind": "return",
+      "func": "count",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "<function count>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<generator object count>",
+      "type": "generator",
+      "ref": "o2"
+     },
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "1",
+      "type": "int"
+     },
+     "rest": {
+      "repr": "[]",
+      "type": "list",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "count",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "generator",
+      "type": "generator",
+      "name": "count",
+      "state": "done",
+      "line": null
+     },
+     "o3": {
+      "kind": "list",
+      "type": "list",
+      "items": []
+     }
+    }
+   }
+  ]
+ }
+}
