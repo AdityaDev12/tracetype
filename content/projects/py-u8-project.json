@@ -1,0 +1,128 @@
+{
+  "id": "py-u8-project",
+  "unit": "py-u8",
+  "title": "Word frequency counter",
+  "summary": "Find the most common words in a piece of text: clean it up with a comprehension, count with a dictionary, and rank the words with sorted and a key.",
+  "language": "python",
+  "prompt": "Write a program that asks Text? and shows how often each word appears, built from small functions (each with a docstring). Only main prints.\n\n- clean_words(text): takes out every . , ! and ?, and gives back the words in lower case, made with a list comprehension.\n- count_words(words): a dictionary from each word to how many times it appears.\n- top_words(counts, n): the n most common (word, count) pairs, most common first. Use sorted with a key on counts.items(). Words with the same count stay in the order they first appeared.\n- main(): asks for the text and prints how many words there are, how many different words, and the top 3, numbered from 1 with enumerate. If there are no words, it prints No words. and stops early.\n\nThe last line of the program is main().",
+  "output": "Text? The cat saw the dog. The dog ran!\nWords: 8\nDifferent words: 5\nTop 3:\n1. the (3)\n2. dog (2)\n3. cat (1)",
+  "steps": [
+    {
+      "text": "Write clean_words with a docstring. Loop over the marks \".,!?\" and replace each one in text with nothing. Then give back a list comprehension of every word of text.split() in lower case.",
+      "hint": "for mark in \".,!?\": text = text.replace(mark, \"\") and then return [w.lower() for w in text.split()]"
+    },
+    {
+      "text": "Write main(): store clean_words(input(\"Text? \")) in words, print No words. and return if it is empty, otherwise print Words: and how many there are. Call main() on the last line.",
+      "hint": "if len(words) == 0: then print and a bare return."
+    },
+    {
+      "text": "Write count_words: start with an empty dict and add 1 to each word's count. In main, print Different words: and the number of keys.",
+      "hint": "counts[w] = counts.get(w, 0) + 1, and len(counts) is the number of different words."
+    },
+    {
+      "text": "Write top_words: sort counts.items() by the count (the second part of each pair), biggest first, and give back the first n pairs.",
+      "hint": "sorted(counts.items(), key=lambda pair: pair[1], reverse=True)[:n]"
+    },
+    {
+      "text": "In main, print Top 3: and then each pair from top_words(counts, 3) numbered from 1, like 1. the (3).",
+      "hint": "for rank, (word, times) in enumerate(top_words(counts, 3), start=1): with an f-string. Or unpack the pair on the next line."
+    }
+  ],
+  "starter": [
+    "# Word frequency counter",
+    ""
+  ],
+  "solution": [
+    "# Word frequency counter",
+    "",
+    "def clean_words(text):",
+    "    \"\"\"Give back the words in lower case, without . , ! or ?\"\"\"",
+    "    for mark in \".,!?\":",
+    "        text = text.replace(mark, \"\")",
+    "    return [w.lower() for w in text.split()]",
+    "",
+    "",
+    "def count_words(words):",
+    "    \"\"\"Give back a dict from each word to how many times it appears.\"\"\"",
+    "    counts = {}",
+    "    for w in words:",
+    "        counts[w] = counts.get(w, 0) + 1",
+    "    return counts",
+    "",
+    "",
+    "def top_words(counts, n):",
+    "    \"\"\"Give back the n most common (word, count) pairs, most common first.\"\"\"",
+    "    pairs = sorted(counts.items(), key=lambda pair: pair[1], reverse=True)",
+    "    return pairs[:n]",
+    "",
+    "",
+    "def main():",
+    "    words = clean_words(input(\"Text? \"))",
+    "    if len(words) == 0:",
+    "        print(\"No words.\")",
+    "        return",
+    "    counts = count_words(words)",
+    "    print(\"Words:\", len(words))",
+    "    print(\"Different words:\", len(counts))",
+    "    print(\"Top 3:\")",
+    "    for rank, (word, times) in enumerate(top_words(counts, 3), start=1):",
+    "        print(f\"{rank}. {word} ({times})\")",
+    "",
+    "",
+    "main()"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "stdin": [
+        "The cat saw the dog. The dog ran!"
+      ],
+      "stdout": "Text? The cat saw the dog. The dog ran!\nWords: 8\nDifferent words: 5\nTop 3:\n1. the (3)\n2. dog (2)\n3. cat (1)"
+    },
+    {
+      "name": "fewer than 3 different words",
+      "stdin": [
+        "Hi hi!"
+      ],
+      "stdout": "Text? Hi hi!\nWords: 2\nDifferent words: 1\nTop 3:\n1. hi (2)"
+    },
+    {
+      "name": "no words at all",
+      "stdin": [
+        ""
+      ],
+      "stdout": "Text? \nNo words."
+    },
+    {
+      "name": "clean_words takes out marks and capitals",
+      "stdin": [
+        "a"
+      ],
+      "post": "assert clean_words(\"Yes, NO!\") == [\"yes\", \"no\"], 'clean_words(\"Yes, NO!\") should give back [\"yes\", \"no\"]'"
+    },
+    {
+      "name": "count_words counts each word",
+      "stdin": [
+        "a"
+      ],
+      "post": "assert count_words([\"a\", \"b\", \"a\"]) == {\"a\": 2, \"b\": 1}, 'count_words([\"a\", \"b\", \"a\"]) should give back {\"a\": 2, \"b\": 1}'"
+    },
+    {
+      "name": "top_words keeps the first of equal counts",
+      "stdin": [
+        "a"
+      ],
+      "post": "assert top_words({\"x\": 1, \"y\": 5, \"z\": 5}, 2) == [(\"y\", 5), (\"z\", 5)], 'top_words({\"x\": 1, \"y\": 5, \"z\": 5}, 2) should give back [(\"y\", 5), (\"z\", 5)]'"
+    },
+    {
+      "name": "every function has a docstring",
+      "stdin": [
+        "a"
+      ],
+      "post": "for f in (clean_words, count_words, top_words):\n    assert f.__doc__, f.__name__ + ' needs a docstring'"
+    }
+  ],
+  "gen": {
+    "hash": "ceb10616a4f627655597934bf4c20ab3048211765beb2358a515d8b4ba4cafc0"
+  }
+}

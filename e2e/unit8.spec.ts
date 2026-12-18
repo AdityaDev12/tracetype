@@ -108,3 +108,13 @@ test('a generator starts on next(), pauses at its yield, and is used up after on
   await expect(page.locator('.viz-pipeline .gen-state')).toHaveText('used up: it has nothing more to give')
   await expect(page.locator('.viz-pipeline .gen-value')).toHaveText(['0', '2', '4', '6'])
 })
+
+test('the word frequency project opens', async ({ page }) => {
+  await page.goto('#/project/py-u8-project')
+  await expect(page.getByText('Word frequency counter').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the collections unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u8')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: working with collections')
+})

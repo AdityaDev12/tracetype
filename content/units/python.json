@@ -111,7 +111,8 @@
         "py-47-sorting-with-key",
         "py-48-functions-are-values",
         "py-49-generators"
-      ]
+      ],
+      "project": "py-u8-project"
     }
   ]
 }
