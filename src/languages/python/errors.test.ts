@@ -88,4 +88,11 @@ describe('explainPythonError', () => {
     expect(explainPythonError('SyntaxError: parameter without a default follows parameter with a default')).toMatch(/must come after/)
     expect(explainPythonError("SyntaxError: 'return' outside function")).toMatch(/inside a def/)
   })
+
+  it('explains the errors of lazy tools and generators', () => {
+    expect(explainPythonError("TypeError: 'zip' object is not subscriptable")).toContain('no positions')
+    expect(explainPythonError("TypeError: object of type 'generator' has no len()")).toContain('len(list(...))')
+    expect(explainPythonError("TypeError: 'function' object is not iterable")).toContain('the function comes first')
+    expect(explainPythonError('StopIteration')).toContain('used up')
+  })
 })

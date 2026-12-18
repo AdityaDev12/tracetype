@@ -1,0 +1,4320 @@
+{
+  "id": "py-49-generators",
+  "track": "python",
+  "unit": "py-u8",
+  "order": 49,
+  "title": "Generators: one item at a time",
+  "summary": "Make values only when they are asked for: generator expressions in sum(), functions with yield, next(), and why a generator is used up after one pass.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "pipeline",
+    "stack"
+  ],
+  "intro": {
+    "text": "A list holds all its items at once. A **generator** makes each item only when something asks for the next one. Nothing is stored up front.\n\n**Generator expressions** look like a list comprehension with round brackets. Inside a call you can even drop the extra brackets:\n\n```\ntotal = sum(n * n for n in nums)\n```\n\n`sum` asks for one value, adds it, asks for the next... and no list is ever built.\n\n**Generator functions** use `yield` instead of `return`:\n\n```\ndef countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n```\n\n- Calling `countdown(3)` runs **none** of the body. It gives back a generator, ready to start.\n- `next(timer)` runs the body until it reaches a `yield`. That value is handed back, and the function **pauses** right there, keeping its local names.\n- The next `next(timer)` carries on from just after the yield.\n- A for loop calls next for you, and stops quietly when the generator has nothing left.\n- After one full pass a generator is **used up**: asking again gives nothing (or a StopIteration error from `next`). Call the function again for a fresh one.\n\nThe **pipeline** panel shows the generator as a belt: the values made so far, and where it is paused. The **call stack** shows its frame coming back each time it is asked.",
+    "analogy": "A sandwich bar that makes each sandwich when you order it, instead of making them all in the morning. Between orders the cook stops mid-recipe and waits. When the bread runs out, the bar is closed for the day."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "print(sum(x * 2 for x in [1, 2, 3]))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "sum asks for 2, 4 and 6, one at a time, and adds them.",
+      "gen": {
+        "hash": "abf39ceb9430e67564a6308cf400b1e69f74cfec2f3b0769330a564e1b459269",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<genexpr>",
+            "locals": {
+              "x": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "gen",
+                "source": "[1, 2, 3]",
+                "var": "x",
+                "tests": [],
+                "out": "x * 2",
+                "line": 1,
+                "by": "sum",
+                "value": "[1, 2, 3]"
+              },
+              {
+                "kind": "call",
+                "func": "<genexpr>",
+                "args": {},
+                "gen": "o1"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "1",
+                "out": "2"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "2",
+                  "type": "int"
+                },
+                "gen": "o1"
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<genexpr>",
+            "locals": {
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o1"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "out": "4"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                },
+                "gen": "o1"
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<genexpr>",
+            "locals": {
+              "x": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o1"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "3",
+                "out": "6"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "6",
+                  "type": "int"
+                },
+                "gen": "o1"
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "x": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 1,
+            "func": "<genexpr>",
+            "locals": {
+              "x": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o1"
+              },
+              {
+                "kind": "return",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "12\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "12"
+              }
+            ]
+          }
+        ],
+        "output": "12"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def two():",
+        "    yield \"a\"",
+        "    yield \"b\"",
+        "",
+        "g = two()",
+        "print(next(g))",
+        "print(next(g))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "a\nb",
+        "a\na",
+        "['a', 'b']",
+        "b\nb"
+      ],
+      "visuals": [
+        "pipeline",
+        "stack"
+      ],
+      "why": "Each next carries on from where the last yield paused.",
+      "gen": {
+        "hash": "f4e86c4cf7d9b86f0cc63890546a353bdc37718dca269855bcac5a7cfc1e44f9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "two": {
+                "repr": "<function two>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "two",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "two": {
+                "repr": "<function two>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object two>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "two",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "two",
+                "state": "new",
+                "line": null
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "two": {
+                "repr": "<function two>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object two>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "two",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 6,
+            "func": "two",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "two",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "two",
+                "state": "running",
+                "line": 2
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "two",
+                "args": {},
+                "gen": "o2"
+              },
+              {
+                "kind": "yield",
+                "func": "two",
+                "value": {
+                  "repr": "'a'",
+                  "type": "str",
+                  "text": "a"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "a\n",
+            "vars": {
+              "two": {
+                "repr": "<function two>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object two>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "two",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "two",
+                "state": "paused",
+                "line": 2
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "two": {
+                "repr": "<function two>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object two>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "two",
+                "line": 3,
+                "locals": {}
+              }
+            ],
+            "main": 7,
+            "func": "two",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "two",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "two",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "two",
+                "gen": "o2"
+              },
+              {
+                "kind": "yield",
+                "func": "two",
+                "value": {
+                  "repr": "'b'",
+                  "type": "str",
+                  "text": "b"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "b\n",
+            "vars": {
+              "two": {
+                "repr": "<function two>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object two>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "two",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "two",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          }
+        ],
+        "output": "a\nb",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def noisy():",
+        "    print(\"start\")",
+        "    yield 1",
+        "",
+        "g = noisy()",
+        "print(\"made\")"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "made",
+        "start\nmade",
+        "start",
+        "made\nstart"
+      ],
+      "visuals": [
+        "pipeline",
+        "stack"
+      ],
+      "why": "Calling a generator function runs none of its body, so start is never printed.",
+      "gen": {
+        "hash": "41321c535db9c3f903987d430beab1c4971d294028fa324269867ce83127af5a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "noisy": {
+                "repr": "<function noisy>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "noisy",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "noisy": {
+                "repr": "<function noisy>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object noisy>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "noisy",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "noisy",
+                "state": "new",
+                "line": null
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "made\n",
+            "vars": {
+              "noisy": {
+                "repr": "<function noisy>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object noisy>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "noisy",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "noisy",
+                "state": "new",
+                "line": null
+              }
+            }
+          }
+        ],
+        "output": "made",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "squares = (n * n for n in [1, 2])",
+        "print(list(squares))",
+        "print(list(squares))"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[1, 4]\n[]",
+        "[1, 4]\n[1, 4]",
+        "[1, 4]",
+        "(1, 4)\n(1, 4)"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "The first pass uses the generator up.",
+      "gen": {
+        "hash": "4e3a8a1dcfb1c196e6ee06509664aeaa197f1be5b95cf6ed9849a1ffe54e1915",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "squares": {
+                "repr": "<generator object <genexpr>>",
+                "type": "generator",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "<genexpr>",
+                "state": "new",
+                "line": null
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "gen",
+                "source": "[1, 2]",
+                "var": "n",
+                "tests": [],
+                "out": "n * n",
+                "line": 1,
+                "value": "[1, 2]"
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "squares": {
+                "repr": "<generator object <genexpr>>",
+                "type": "generator",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "<genexpr>",
+                "state": "running",
+                "line": 1
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "<genexpr>",
+                "args": {},
+                "gen": "o1"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "1",
+                "out": "1"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                },
+                "gen": "o1"
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "squares": {
+                "repr": "<generator object <genexpr>>",
+                "type": "generator",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "<genexpr>",
+                "state": "running",
+                "line": 1
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o1"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "out": "4"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                },
+                "gen": "o1"
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "squares": {
+                "repr": "<generator object <genexpr>>",
+                "type": "generator",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 1,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "<genexpr>",
+                "state": "running",
+                "line": 1
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o1"
+              },
+              {
+                "kind": "return",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "[1, 4]\n",
+            "vars": {
+              "squares": {
+                "repr": "<generator object <genexpr>>",
+                "type": "generator",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "<genexpr>",
+                "state": "done",
+                "line": null
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[]\n",
+            "vars": {
+              "squares": {
+                "repr": "<generator object <genexpr>>",
+                "type": "generator",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "<genexpr>",
+                "state": "done",
+                "line": null
+              }
+            }
+          }
+        ],
+        "output": "[1, 4]\n[]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def one():",
+        "    yield 1",
+        "",
+        "g = one()",
+        "print(next(g))",
+        "print(next(g))"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "1\nStopIteration",
+        "1\nNone",
+        "1\n1",
+        "1\nValueError"
+      ],
+      "visuals": [
+        "pipeline",
+        "halt"
+      ],
+      "why": "There is no second yield, so the second next has nothing to give: StopIteration.",
+      "gen": {
+        "hash": "ab1be03bee5a2ad00faa2871364c44a27ab421a66dc03055dec54d0015c23be1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "one": {
+                "repr": "<function one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "one",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "one": {
+                "repr": "<function one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object one>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "one",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "one",
+                "state": "new",
+                "line": null
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "one": {
+                "repr": "<function one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object one>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "one",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "one",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "one",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "one",
+                "state": "running",
+                "line": 2
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "one",
+                "args": {},
+                "gen": "o2"
+              },
+              {
+                "kind": "yield",
+                "func": "one",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "1\n",
+            "vars": {
+              "one": {
+                "repr": "<function one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object one>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "one",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "one",
+                "state": "paused",
+                "line": 2
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "one": {
+                "repr": "<function one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "g": {
+                "repr": "<generator object one>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "one",
+                "params": []
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "one",
+                "state": "done",
+                "line": null
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "one",
+                "gen": "o2"
+              },
+              {
+                "kind": "return",
+                "func": "one",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          }
+        ],
+        "output": "1\nStopIteration",
+        "error": {
+          "type": "StopIteration",
+          "message": "StopIteration",
+          "line": 6
+        },
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A generator expression feeds sum",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "nums = [3, 1, 4]",
+          "explain": "Three numbers.",
+          "task": "Store 3, 1 and 4 in a list called nums."
+        },
+        {
+          "code": "total = sum(n * n for n in nums)",
+          "explain": "Round brackets, so no list is built. sum asks for one square at a time: 9, then 1, then 16. Step on and watch the rows appear one by one.",
+          "task": "Store the sum of n times n for every n in nums in total.",
+          "circle": "n * n for n in nums",
+          "note": "one at a time"
+        },
+        {
+          "code": "print(total)",
+          "explain": "Prints 26.",
+          "task": "Print total."
+        },
+        {
+          "code": "big = sum(1 for n in nums if n > 2)",
+          "explain": "A handy counting trick: a 1 for every n that passes the gate. 3 and 4 pass.",
+          "task": "Store the sum of 1 for every n in nums if n is greater than 2 in big."
+        },
+        {
+          "code": "print(big, \"numbers above 2\")",
+          "explain": "Prints 2 numbers above 2.",
+          "task": "Print big and numbers above 2."
+        }
+      ],
+      "gen": {
+        "hash": "f889bfea040d0cc734222221326189e230bf2d044e09a73c7f463a7b0629bcbe",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "gen",
+                "source": "nums",
+                "var": "n",
+                "tests": [],
+                "out": "n * n",
+                "line": 2,
+                "by": "sum",
+                "value": "[3, 1, 4]"
+              },
+              {
+                "kind": "call",
+                "func": "<genexpr>",
+                "args": {},
+                "gen": "o2"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "3",
+                "out": "9"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "9",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o2"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "1",
+                "out": "1"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o2"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "4",
+                "out": "16"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "16",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 2,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o2"
+              },
+              {
+                "kind": "return",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "26"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "26\n",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p1.1",
+                "form": "gen",
+                "source": "nums",
+                "var": "n",
+                "tests": [
+                  "n > 2"
+                ],
+                "out": "1",
+                "line": 4,
+                "by": "sum",
+                "value": "[3, 1, 4]"
+              },
+              {
+                "kind": "call",
+                "func": "<genexpr>",
+                "args": {},
+                "gen": "o3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 0,
+                "item": "3",
+                "ok": true,
+                "out": "1"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                },
+                "gen": "o3"
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o3"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 1,
+                "item": "1",
+                "ok": false
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 2,
+                "item": "4",
+                "ok": true,
+                "out": "1"
+              },
+              {
+                "kind": "yield",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                },
+                "gen": "o3"
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "<genexpr>",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "<genexpr>",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "<genexpr>",
+                "gen": "o3"
+              },
+              {
+                "kind": "return",
+                "func": "<genexpr>",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              },
+              "big": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "piperesult",
+                "id": "p1.1",
+                "value": "2"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "2 numbers above 2\n",
+            "vars": {
+              "nums": {
+                "repr": "[3, 1, 4]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "26",
+                "type": "int"
+              },
+              "big": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "yield, next() and the pause",
+      "visuals": [
+        "pipeline",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def countdown(n):",
+          "explain": "A generator function: it has a yield in it.",
+          "task": "Start a function called countdown with a parameter n."
+        },
+        {
+          "code": "    while n > 0:",
+          "explain": "Each time it is resumed, it checks n > 0.",
+          "task": "Loop while n is greater than 0."
+        },
+        {
+          "code": "        yield n",
+          "explain": "yield hands n back to whoever asked, and the function pauses right here. Its frame keeps n.",
+          "task": "Yield n.",
+          "note": "hand back, pause"
+        },
+        {
+          "code": "        n -= 1",
+          "explain": "The next time it is asked, it carries on from here.",
+          "task": "Take 1 away from n."
+        },
+        {
+          "code": "timer = countdown(3)",
+          "explain": "None of the body runs. timer is a generator that has not started yet.",
+          "task": "Store countdown of 3 in timer.",
+          "note": "nothing runs"
+        },
+        {
+          "code": "print(next(timer))",
+          "explain": "next starts the body. It runs to the yield, hands back 3 and pauses at line 3. Then print shows 3.",
+          "task": "Print next of timer."
+        },
+        {
+          "code": "print(next(timer))",
+          "explain": "It carries on from line 4: n becomes 2, the loop goes round, and yield hands back 2.",
+          "task": "Print next of timer again."
+        },
+        {
+          "code": "print(\"break time\")",
+          "explain": "The generator just waits, paused, while the program does other things.",
+          "task": "Print break time."
+        },
+        {
+          "code": "print(next(timer))",
+          "explain": "Back to work: 1. One more next would find the loop finished and raise StopIteration.",
+          "task": "Print next of timer once more."
+        }
+      ],
+      "gen": {
+        "hash": "b99ede91145f353afe8d8487bfce92283c93151872d3f311cd7f72f3b7059adb",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "new",
+                "line": null
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "countdown",
+                "args": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "gen": "o2"
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "while",
+                "result": true
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "while",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "countdown",
+                "value": {
+                  "repr": "3",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "3\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 2
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "countdown",
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "while",
+                "result": true
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "while",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "countdown",
+                "value": {
+                  "repr": "2",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "2\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "break time\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 2
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "countdown",
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "while",
+                "result": true
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "while",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "countdown",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "1\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "timer": {
+                "repr": "<generator object countdown>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "countdown",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "A for loop, then used up",
+      "visuals": [
+        "pipeline",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def evens(limit):",
+          "explain": "A generator of even numbers below limit.",
+          "task": "Start a function called evens with a parameter limit."
+        },
+        {
+          "code": "    for n in range(0, limit, 2):",
+          "explain": "0, 2, 4, 6 for a limit of 7.",
+          "task": "Loop n over the range from 0 to limit in steps of 2."
+        },
+        {
+          "code": "        yield n",
+          "explain": "Hand back n and pause.",
+          "task": "Yield n."
+        },
+        {
+          "code": "gen = evens(7)",
+          "explain": "A fresh generator, not started.",
+          "task": "Store evens of 7 in gen."
+        },
+        {
+          "code": "for x in gen:",
+          "explain": "The for loop calls next for you each round, and stops quietly when the generator ends.",
+          "task": "Loop over gen with x."
+        },
+        {
+          "code": "    print(x)",
+          "explain": "Prints each value as it is made.",
+          "task": "Print x."
+        },
+        {
+          "code": "print(list(gen))",
+          "explain": "gen is used up after that one pass, so there is nothing left: []. To go again, call evens(7) for a new one.",
+          "task": "Print gen as a list.",
+          "note": "used up"
+        }
+      ],
+      "gen": {
+        "hash": "3496a220e1efb091a7f5aabc50c18fedd8d6981e737d87879ab6e356e61b06ea",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "new",
+                "line": null
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 2,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "evens",
+                "args": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                },
+                "gen": "o2"
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 3,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "evens",
+                "value": {
+                  "repr": "0",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "0\n",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 2,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "evens",
+                "gen": "o2"
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 3,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "evens",
+                "value": {
+                  "repr": "2",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "2\n",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 2,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "evens",
+                "gen": "o2"
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 3,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "evens",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "4\n",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 2,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "evens",
+                "gen": "o2"
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 4
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 3,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "yield",
+                "func": "evens",
+                "value": {
+                  "repr": "6",
+                  "type": "int"
+                },
+                "gen": "o2"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 4
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "6\n",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "paused",
+                "line": 3
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "evens",
+                "line": 2,
+                "locals": {
+                  "limit": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "evens",
+            "locals": {
+              "limit": {
+                "repr": "7",
+                "type": "int"
+              },
+              "n": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "running",
+                "line": 2
+              }
+            },
+            "events": [
+              {
+                "kind": "resume",
+                "func": "evens",
+                "gen": "o2"
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 4,
+                "done": true
+              },
+              {
+                "kind": "return",
+                "func": "evens",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "done",
+                "line": null
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 4,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "[]\n",
+            "vars": {
+              "evens": {
+                "repr": "<function evens>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "gen": {
+                "repr": "<generator object evens>",
+                "type": "generator",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "evens",
+                "params": [
+                  "limit"
+                ]
+              },
+              "o2": {
+                "kind": "generator",
+                "type": "generator",
+                "name": "evens",
+                "state": "done",
+                "line": null
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is stored in total after line 2?",
+      "options": [
+        "26",
+        "8",
+        "[9, 1, 16]",
+        "<generator object>"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "total"
+      },
+      "why": "9 + 1 + 16 is 26."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 4,
+      "q": "What is stored in big after line 4?",
+      "options": [
+        "2",
+        "7",
+        "3",
+        "[3, 4]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "big"
+      },
+      "why": "3 and 4 pass the gate, so two 1s are added."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 6,
+      "q": "After line 6, where is countdown paused?",
+      "options": [
+        "At line 3, the yield",
+        "At line 1",
+        "At line 4",
+        "It has finished"
+      ],
+      "answer": 0,
+      "why": "It ran up to the yield, handed back 3 and stopped there."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints:\n6",
+      "code": [
+        "print(sum(n ___ n in [1, 2, 3]))"
+      ],
+      "answers": [
+        "for"
+      ],
+      "gen": {
+        "hash": "d09416388fe93753556479dc153af475ba15b42f00833adb163bb2907082630d",
+        "expected": {
+          "stdout": "6",
+          "vars": {}
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints:\nred\nblue",
+      "code": [
+        "def colors():",
+        "    ___ \"red\"",
+        "    yield \"blue\"",
+        "",
+        "for c in colors():",
+        "    print(c)"
+      ],
+      "answers": [
+        "yield"
+      ],
+      "gen": {
+        "hash": "9be0f589a41f4f107a53b4d72d34bd2237937f358e2fdf65f595d7779e5d1227",
+        "expected": {
+          "stdout": "red\nblue",
+          "vars": {
+            "colors": {
+              "repr": "<function colors>",
+              "type": "function"
+            },
+            "c": {
+              "repr": "'blue'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n2\n10",
+      "lines": [
+        "def doubles(items):",
+        "    for x in items:",
+        "        yield x * 2",
+        "for d in doubles([1, 5]):",
+        "    print(d)"
+      ],
+      "gen": {
+        "hash": "3ee05beab86604c652711985b0b1a1b7e3e048d9c644181574fc7839e243a4ba",
+        "expected": {
+          "stdout": "2\n10",
+          "vars": {
+            "doubles": {
+              "repr": "<function doubles>",
+              "type": "function"
+            },
+            "d": {
+              "repr": "10",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the total and the count of the even numbers:\n6\n3\nThe count comes out as 0, because the generator is used up by sum. Fix it so evens can be used twice.",
+      "code": [
+        "evens = (n for n in range(6) if n % 2 == 0)",
+        "print(sum(evens))",
+        "print(len(list(evens)))"
+      ],
+      "solution": [
+        "evens = [n for n in range(6) if n % 2 == 0]",
+        "print(sum(evens))",
+        "print(len(list(evens)))"
+      ],
+      "tests": [
+        {
+          "name": "prints 6 and 3",
+          "stdout": "6\n3"
+        }
+      ],
+      "hint": "A list keeps its items. Square brackets make a list instead of a generator.",
+      "gen": {
+        "hash": "37e7fd8cc113a5b56442417e572a563e588f1504c5c36189103ade238da26bb5",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "This function stops after the first word, because return ends it. Change it so it hands out the first letter of every word. The program should print:\n['a', 'b', 'c']",
+      "code": [
+        "def first_letters(words):",
+        "    for w in words:",
+        "        return w[0]",
+        "",
+        "print(list(first_letters([\"ant\", \"bee\", \"cat\"])))"
+      ],
+      "solution": [
+        "def first_letters(words):",
+        "    for w in words:",
+        "        yield w[0]",
+        "",
+        "print(list(first_letters([\"ant\", \"bee\", \"cat\"])))"
+      ],
+      "tests": [
+        {
+          "name": "every first letter",
+          "stdout": "['a', 'b', 'c']"
+        }
+      ],
+      "hint": "yield hands back a value and carries on next time. return ends the function.",
+      "gen": {
+        "hash": "02f90f322940c37baec08bae718551b360b24971016d8250ccf529304610421a"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the generator so it hands out the square of each number. The program should print:\n[1, 4, 9, 16]",
+      "code": [
+        "def squares(n):",
+        "    for i in range(1, n + 1):",
+        "        yield i",
+        "",
+        "print(list(squares(4)))"
+      ],
+      "solution": [
+        "def squares(n):",
+        "    for i in range(1, n + 1):",
+        "        yield i * i",
+        "",
+        "print(list(squares(4)))"
+      ],
+      "tests": [
+        {
+          "name": "prints the squares",
+          "stdout": "[1, 4, 9, 16]"
+        },
+        {
+          "name": "squares(2)",
+          "post": "assert list(squares(2)) == [1, 4], 'list(squares(2)) should be [1, 4]'"
+        }
+      ],
+      "hint": "Change what is yielded: i * i.",
+      "gen": {
+        "hash": "53a63d3e453c643c7a7a4d95d66eea9c8264edc2904de286248196c082408bdb"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a generator function word_lengths with a parameter text. It yields the length of each word, one at a time. Then print the sum of word_lengths(\"the quick brown fox\") and, on the next line, the list of them:\n16\n[3, 5, 5, 3]",
+      "solution": [
+        "def word_lengths(text):",
+        "    for w in text.split():",
+        "        yield len(w)",
+        "",
+        "print(sum(word_lengths(\"the quick brown fox\")))",
+        "print(list(word_lengths(\"the quick brown fox\")))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "16\n[3, 5, 5, 3]"
+        },
+        {
+          "name": "it is a generator",
+          "post": "g = word_lengths('a bc')\nassert next(g) == 1, 'the first next() should give 1'\nassert next(g) == 2, 'the second next() should give 2'"
+        },
+        {
+          "name": "no words",
+          "post": "assert list(word_lengths('')) == [], 'no words should give nothing'"
+        }
+      ],
+      "hints": [
+        "Loop over text.split().",
+        "yield len(w) inside the loop.",
+        "Call word_lengths again for the second print: the first one is used up by sum."
+      ],
+      "gen": {
+        "hash": "7205f833d2a64e8cea7d24d04a579c2a125fccd7319d84e07f360f8c5b103d56"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `(x * 2 for x in nums)` make?",
+      "options": [
+        "A generator that makes each value when asked",
+        "A tuple",
+        "A list",
+        "A set"
+      ],
+      "answer": 0,
+      "why": "Round brackets around a comprehension make a generator."
+    },
+    {
+      "q": "What happens when you call a function that contains `yield`?",
+      "options": [
+        "None of its body runs yet; you get a generator",
+        "It runs to the end",
+        "It runs until the first print",
+        "It gives back None"
+      ],
+      "answer": 0,
+      "why": "The body only runs when next is called."
+    },
+    {
+      "q": "What does `next(g)` do?",
+      "options": [
+        "Runs the generator to its next yield and hands back that value",
+        "Restarts it",
+        "Gives back every value",
+        "Skips one value"
+      ],
+      "answer": 0,
+      "why": "It resumes from where it paused."
+    },
+    {
+      "q": "What is kept while a generator is paused?",
+      "options": [
+        "Its place in the code and its local names",
+        "Nothing",
+        "Only the last value",
+        "The whole list of values"
+      ],
+      "answer": 0,
+      "why": "That is how it carries on exactly where it stopped."
+    },
+    {
+      "q": "A generator was looped over once. What does a second loop over it do?",
+      "options": [
+        "Nothing, it is used up",
+        "Runs again from the start",
+        "Raises an error",
+        "Gives the values backwards"
+      ],
+      "answer": 0,
+      "why": "Call the generator function again for a fresh one."
+    },
+    {
+      "q": "Why use `sum(n * n for n in nums)` instead of a list?",
+      "options": [
+        "No list has to be built and stored",
+        "It gives a different answer",
+        "Lists cannot be summed",
+        "It sorts the numbers"
+      ],
+      "answer": 0,
+      "why": "Values are made and used one at a time."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Using [ ] on a generator",
+      "code": [
+        "g = (x * 10 for x in [1, 2])",
+        "print(g[0])"
+      ],
+      "explain": "A generator has no positions: it only makes the next value. Use a list if you need [0].",
+      "fix": [
+        "g = [x * 10 for x in [1, 2]]",
+        "print(g[0])"
+      ],
+      "gen": {
+        "hash": "7800eaf94b47dfaa32b3a60ca53a2ce48bf8fa992fd12e9b8d9429ed9b761d93",
+        "error": "TypeError: 'generator' object is not subscriptable",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Asking for more than it has",
+      "code": [
+        "def pair():",
+        "    yield 1",
+        "    yield 2",
+        "g = pair()",
+        "next(g)",
+        "next(g)",
+        "next(g)"
+      ],
+      "explain": "After the last yield, next has nothing to give and raises StopIteration. A for loop stops by itself instead.",
+      "fix": [
+        "def pair():",
+        "    yield 1",
+        "    yield 2",
+        "for v in pair():",
+        "    print(v)"
+      ],
+      "gen": {
+        "hash": "e2f314bc429da444267b8690052b3fac4c52babf670638c09a8a0122424364e2",
+        "error": "StopIteration",
+        "line": 7
+      }
+    },
+    {
+      "id": "c3",
+      "title": "len() of a generator",
+      "code": [
+        "g = (c for c in \"abc\")",
+        "print(len(g))"
+      ],
+      "explain": "A generator does not know how many values it will make until it has made them. Turn it into a list first.",
+      "fix": [
+        "g = (c for c in \"abc\")",
+        "print(len(list(g)))"
+      ],
+      "gen": {
+        "hash": "2d427ff46d7146bb5c137db3e36f37c52ceef3c8d425e6a92e25417a7515549f",
+        "error": "TypeError: object of type 'generator' has no len()",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: generators",
+      "url": "https://docs.python.org/3/tutorial/classes.html#generators"
+    },
+    {
+      "title": "Python tutorial: generator expressions",
+      "url": "https://docs.python.org/3/tutorial/classes.html#generator-expressions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 20. Comprehensions and Generations"
+    }
+  ]
+}

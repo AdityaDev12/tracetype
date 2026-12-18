@@ -195,8 +195,8 @@ class Heap:
     def names(self, mapping, todo):
         out = {}
         for name, v in list(mapping.items()):
-            if name.startswith("__"):
-                continue
+            if name.startswith(("__", ".")):
+                continue  # helpers, and Python's hidden .0 in a generator expression
             out[name] = self.value(v, todo)
         return out
 

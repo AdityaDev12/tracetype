@@ -7,6 +7,7 @@ interface Rule {
 }
 
 const RULES: Rule[] = [
+  { test: /^StopIteration/, explain: () => 'next() asked for one more value, but the generator (or map, zip...) has none left. It is used up. A for loop stops by itself instead.' },
   { test: /^Timeout/, explain: () => 'The code ran for too long and was stopped. Look for a loop that never ends.' },
   {
     test: /^NameError: name '(.+?)' is not defined\. Did you forget to import/,
@@ -62,12 +63,14 @@ const RULES: Rule[] = [
     test: /^TypeError: can't multiply sequence by non-int of type '(.+?)'/,
     explain: (m) => `Text can only be repeated with * by a whole number, not by a ${m[1]}. Convert it with int() first.`,
   },
+  { test: /^TypeError: object of type '(generator|map|filter|zip|enumerate)' has no len\(\)/, explain: (m) => `A ${m[1]} makes its items one at a time, so it does not know how many there are. Use len(list(...)) to count them.` },
   { test: /^TypeError: object of type 'NoneType' has no len\(\)/, explain: () => 'This name holds None, not a list. Did you store the result of append() or sort()? They change the list and give back None.' },
   { test: /^TypeError: object of type '(.+?)' has no len\(\)/, explain: (m) => `len() counts the items in text or a list. A ${m[1]} has no length.` },
   {
     test: /^TypeError: '(.+?)' not supported between instances of '(.+?)' and '(.+?)'/,
     explain: (m) => `${m[1]} cannot compare a ${m[2]} with a ${m[3]}. Convert one of them first, for example with int().`,
   },
+  { test: /^TypeError: 'function' object is not iterable/, explain: () => 'Python wanted something with items (a list, text, range) but got a function. In map() and filter() the function comes first, then the items.' },
   { test: /^TypeError: '(.+?)' object is not iterable/, explain: (m) => `A for loop needs something with items to step through, like text or range(). A ${m[1]} has no items. Did you mean range(...)?` },
   { test: /^TypeError: 'float' object cannot be interpreted as an integer/, explain: () => 'range() only takes whole numbers. Use int() or // to get a whole number.' },
   {
@@ -83,6 +86,7 @@ const RULES: Rule[] = [
     explain: (m) => `A ${m[3]} can change, so it cannot be ${m[2] === 'set element' ? 'an item of a set' : 'a dictionary key'}. Use something that never changes, like text, a number or a tuple.`,
   },
   { test: /^TypeError: cannot unpack non-iterable (\w+) object/, explain: (m) => `Unpacking needs something with items (a tuple, a list, text). ${m[1] === 'int' ? 'A whole number' : m[1] === 'float' ? 'A decimal number' : `A ${m[1]}`} is just one value.` },
+  { test: /^TypeError: '(generator|map|filter|zip|enumerate)' object is not subscriptable/, explain: (m) => `A ${m[1]} makes its items one at a time and has no positions, so [ ] does not work on it. Turn it into a list first: list(...).` },
   { test: /^TypeError: '(set|dict_keys|dict_values|dict_items)' object is not subscriptable/, explain: (m) => (m[1] === 'set' ? 'A set has no positions, so [ ] does not work on it. Use in to check for an item, or sorted() to get a list.' : `${m[1].replace('dict_', '')}() gives a view with no positions. Wrap it in list() first.`) },
   { test: /^TypeError: 'tuple' object does not support item assignment/, explain: () => 'A tuple can never be changed. Make a new tuple, or use a list if the items must change.' },
   { test: /^TypeError: '(.+?)' object does not support item assignment/, explain: (m) => `A ${m[1]} can never be changed. Make a new one instead, for example with a method or with slices and +.` },

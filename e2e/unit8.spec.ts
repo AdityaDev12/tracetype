@@ -84,3 +84,27 @@ test('a map makes nothing until list() asks, then each item goes through', async
   await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(3)
   await expect(page.locator('.viz-pipeline .pipe-out')).toHaveText(['7', '14', '10'])
 })
+
+test('a generator expression hands sum one value per step', async ({ page }) => {
+  await page.goto('#/lesson/py-49-generators/examples')
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(1)
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-pipeline .pipe-row')).toHaveCount(2)
+  await expect(page.locator('.viz-pipeline .pipe-station.result')).toHaveText('sum()')
+})
+
+test('a generator starts on next(), pauses at its yield, and is used up after one pass', async ({ page }) => {
+  await openExample(page, 'py-49-generators', 2)
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-pipeline .gen-card')).toContainText('not started')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-pipeline .gen-state')).toHaveText('paused at line 3')
+  await expect(page.locator('.viz-pipeline .gen-value.fresh')).toHaveText('3')
+  await expect(page.locator('.viz-stack .stack-frame.top')).toContainText('countdown()')
+  await openExample(page, 'py-49-generators', 3)
+  await stepForward(page, 30)
+  await expect(page.locator('.viz-pipeline .gen-state')).toHaveText('used up: it has nothing more to give')
+  await expect(page.locator('.viz-pipeline .gen-value')).toHaveText(['0', '2', '4', '6'])
+})
