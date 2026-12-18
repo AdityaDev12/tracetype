@@ -57,3 +57,20 @@ test('the list default trap: three arrows to one list', async ({ page }) => {
   await expect(shared).toContainText('add_tag() default tags')
   await expect(shared).toContainText('changed in place')
 })
+
+test('the scope rings show where each name on the line was found', async ({ page }) => {
+  await openExample(page, 'py-41-local-global', 2)
+  await stepForward(page, 3)
+  await expect(page.locator('.viz-scope .ring-local')).toContainText('inside with_tax()')
+  await expect(page.locator('.viz-scope .lookup.local')).toContainText('price')
+  await expect(page.locator('.viz-scope .lookup.global')).toContainText('tax')
+  await expect(page.locator('.viz-scope .lookup.global .lookup-try.no')).toContainText('local')
+  await expect(page.locator('.viz-scope .ring-global > .scope-chips .scope-chip.hit')).toContainText('tax')
+})
+
+test('after a call ends its local ring is gone', async ({ page }) => {
+  await page.goto('#/lesson/py-41-local-global/examples')
+  await stepForward(page, 4)
+  await expect(page.locator('.viz-scope .ring-local.gone')).toContainText('its local names are gone: w, h, a')
+  await expect(page.locator('.viz-scope .lookup.global')).toContainText('area')
+})

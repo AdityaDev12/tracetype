@@ -79,7 +79,7 @@ export function StackPanel({ trace, index, code }: { trace: TraceStep[]; index: 
       {!step ? (
         <p className="mem-empty">{'> step through the code to see calls start and end'}</p>
       ) : (
-        <>
+        <div className="calls-body">
           {view.popped.map((p, i) => (
             <p key={`${index}-${i}`} className="stack-popped">
               <code>{p.func}()</code> finished: its frame is gone. It gave back <code className="frame-bubble">{p.value}</code>
@@ -113,7 +113,7 @@ export function StackPanel({ trace, index, code }: { trace: TraceStep[]; index: 
               )}
             </li>
           </ol>
-        </>
+        </div>
       )}
     </Terminal>
   )
@@ -149,7 +149,7 @@ export function ScopePanel({ trace, index, code, error }: { trace: TraceStep[]; 
       {v.line === null && !v.unbound ? (
         <p className="mem-empty">{'> step through the code to see where each name lives'}</p>
       ) : (
-        <>
+        <div className="calls-body">
           <div className="ring ring-builtin">
             <span className="ring-label">built-in</span>
             <ul className="scope-chips">
@@ -226,7 +226,7 @@ export function ScopePanel({ trace, index, code, error }: { trace: TraceStep[]; 
               {` is stored somewhere inside ${v.unbound.func ?? 'this function'}(), so Python treats it as local in the whole function. Line ${v.unbound.line} reads it before it has a local value, so Python stops with an UnboundLocalError.`}
             </p>
           )}
-        </>
+        </div>
       )}
     </Terminal>
   )

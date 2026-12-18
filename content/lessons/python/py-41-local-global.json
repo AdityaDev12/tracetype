@@ -1,0 +1,2479 @@
+{
+  "id": "py-41-local-global",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 41,
+  "title": "Local and global names",
+  "summary": "Names made inside a function are local and vanish after the call. Read globals freely, but change them with care.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "scope",
+    "stack"
+  ],
+  "intro": {
+    "text": "Every call gets its own fresh set of names, called the **local scope**. Parameters and every name stored inside the body live there, and they **vanish** when the call ends. The next call starts empty again.\n\nNames stored in the main program are **global**. Any function can **read** a global.\n\nWhen a line uses a name, Python looks for it in rings, from the inside out, and stops at the first one that has it:\n\n1. **local**: the names of the running call\n2. **global**: the names of the main program\n3. **built-in**: names Python always has, like `print` and `len`\n\nTwo surprises:\n\n- **Storing a name inside a function makes it local.** `x = 99` in a body makes a new local x. The global x is not touched.\n- That choice is made for the **whole body**, before it runs. So a body that reads `count` and also stores `count` (for example `count += 1`) stops with an **UnboundLocalError**: count is local, but it has no value yet when it is read.\n\n`global count` at the top of the body makes stores go to the global instead. It works, but a function that quietly changes globals is hard to follow. The better habit: **pass values in as parameters and return the new value.**\n\nThe **scopes** panel draws the rings. For each name on the current line it shows where Python looked and where it found it.",
+    "analogy": "A hotel room and the lobby. What you unpack in your room (locals) is cleared out when you check out. Everyone can see the lobby notice board (globals), but you cannot rewrite it from your room unless you go down and say so (global)."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def make():",
+        "    secret = 42",
+        "    print(\"made\")",
+        "",
+        "make()",
+        "print(secret)"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "made\nNameError",
+        "made\n42",
+        "42",
+        "made\nNone"
+      ],
+      "visuals": [
+        "scope",
+        "halt"
+      ],
+      "why": "secret was local to the call. When make ended it was gone, so the main program cannot find it: NameError.",
+      "gen": {
+        "hash": "f766699a9875d11bd049f97fc9625494dd3aef69f14558e06a027d4d95b330c9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "make": {
+                "repr": "<function make>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "make": {
+                "repr": "<function make>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "make",
+                "line": 2,
+                "locals": {
+                  "secret": {
+                    "repr": "42",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "make",
+            "locals": {
+              "secret": {
+                "repr": "42",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "make",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "made\n",
+            "vars": {
+              "make": {
+                "repr": "<function make>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "make",
+                "line": 3,
+                "locals": {
+                  "secret": {
+                    "repr": "42",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "make",
+            "locals": {
+              "secret": {
+                "repr": "42",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "make",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "make": {
+                "repr": "<function make>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "made\nNameError",
+        "error": {
+          "type": "NameError",
+          "message": "NameError: name 'secret' is not defined",
+          "line": 6
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "NameError",
+            "message": "NameError: name 'secret' is not defined",
+            "line": 6,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "rate = 3",
+        "",
+        "def cost(n):",
+        "    return n * rate",
+        "",
+        "print(cost(5))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "scope"
+      ],
+      "why": "rate is not local to cost, so Python finds it in the global ring: 5 * 3 is 15.",
+      "gen": {
+        "hash": "6b413abef068f56aaa85cf9aaab99e0349f7c9c7dd9e517762f553bbda0f7f8c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "rate": {
+                "repr": "3",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "rate": {
+                "repr": "3",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "<function cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cost",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "rate": {
+                "repr": "3",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "<function cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "cost",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "cost",
+            "locals": {
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cost",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "cost",
+                "args": {
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "cost",
+                "value": {
+                  "repr": "15",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "15\n",
+            "vars": {
+              "rate": {
+                "repr": "3",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "<function cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cost",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "15"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "x = 10",
+        "",
+        "def change():",
+        "    x = 99",
+        "    print(\"in\", x)",
+        "",
+        "change()",
+        "print(\"out\", x)"
+      ],
+      "kind": "choice",
+      "options": [
+        "in 99\nout 10",
+        "in 99\nout 99",
+        "in 10\nout 10",
+        "in 10\nout 99"
+      ],
+      "visuals": [
+        "scope",
+        "stack"
+      ],
+      "why": "x = 99 inside the body makes a new local x. The global x stays 10.",
+      "gen": {
+        "hash": "338746c574c19c5dfb31026529cbf71d55911edfbf5ac93f8dd17e721d303b26",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "10",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "10",
+                "type": "int"
+              },
+              "change": {
+                "repr": "<function change>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "change",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "10",
+                "type": "int"
+              },
+              "change": {
+                "repr": "<function change>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "change",
+                "line": 4,
+                "locals": {
+                  "x": {
+                    "repr": "99",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "change",
+            "locals": {
+              "x": {
+                "repr": "99",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "change",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "change",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "in 99\n",
+            "vars": {
+              "x": {
+                "repr": "10",
+                "type": "int"
+              },
+              "change": {
+                "repr": "<function change>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "change",
+                "line": 5,
+                "locals": {
+                  "x": {
+                    "repr": "99",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "change",
+            "locals": {
+              "x": {
+                "repr": "99",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "change",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "change",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "10",
+                "type": "int"
+              },
+              "change": {
+                "repr": "<function change>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "change",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "out 10\n",
+            "vars": {
+              "x": {
+                "repr": "10",
+                "type": "int"
+              },
+              "change": {
+                "repr": "<function change>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "change",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "in 99\nout 10",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "count = 0",
+        "",
+        "def bump():",
+        "    print(\"go\")",
+        "    count = count + 1",
+        "",
+        "bump()"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "go\nUnboundLocalError",
+        "go",
+        "go\n1",
+        "go\nNameError"
+      ],
+      "visuals": [
+        "scope",
+        "halt"
+      ],
+      "why": "count is stored in the body, so it is local in the whole body. Reading it on the right of = happens before it has a local value.",
+      "gen": {
+        "hash": "1e93beb96810c0810decd7afa67f3fee8fe08ee8e8522702a80fb8bbe1f03f12",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "count": {
+                "repr": "0",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "count": {
+                "repr": "0",
+                "type": "int"
+              },
+              "bump": {
+                "repr": "<function bump>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "bump",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "go\n",
+            "vars": {
+              "count": {
+                "repr": "0",
+                "type": "int"
+              },
+              "bump": {
+                "repr": "<function bump>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "bump",
+                "line": 4,
+                "locals": {}
+              }
+            ],
+            "main": 7,
+            "func": "bump",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "bump",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "bump",
+                "args": {}
+              }
+            ]
+          }
+        ],
+        "output": "go\nUnboundLocalError",
+        "error": {
+          "type": "UnboundLocalError",
+          "message": "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value",
+          "line": 5
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "UnboundLocalError",
+            "message": "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value",
+            "line": 5,
+            "func": "bump"
+          },
+          {
+            "kind": "unwind",
+            "func": "<module>",
+            "line": 7
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "level = 1",
+        "",
+        "def up():",
+        "    global level",
+        "    level = level + 1",
+        "",
+        "up()",
+        "up()",
+        "print(level)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "scope"
+      ],
+      "why": "global level makes the store change the global, so two calls take it from 1 to 3.",
+      "gen": {
+        "hash": "907df174ebe21c0067bc5c89be9dc94f18c690c23796127a4fd0c766c3760c63",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "level": {
+                "repr": "1",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "level": {
+                "repr": "1",
+                "type": "int"
+              },
+              "up": {
+                "repr": "<function up>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "up",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "level": {
+                "repr": "2",
+                "type": "int"
+              },
+              "up": {
+                "repr": "<function up>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "up",
+                "line": 5,
+                "locals": {}
+              }
+            ],
+            "main": 7,
+            "func": "up",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "up",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "up",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "up",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "level": {
+                "repr": "2",
+                "type": "int"
+              },
+              "up": {
+                "repr": "<function up>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "up",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "level": {
+                "repr": "3",
+                "type": "int"
+              },
+              "up": {
+                "repr": "<function up>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "up",
+                "line": 5,
+                "locals": {}
+              }
+            ],
+            "main": 8,
+            "func": "up",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "up",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "up",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "up",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "level": {
+                "repr": "3",
+                "type": "int"
+              },
+              "up": {
+                "repr": "<function up>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "up",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "3\n",
+            "vars": {
+              "level": {
+                "repr": "3",
+                "type": "int"
+              },
+              "up": {
+                "repr": "<function up>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "up",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "3"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Local names come and go",
+      "visuals": [
+        "scope",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def area(w, h):",
+          "explain": "w and h will be local names of each call.",
+          "task": "Start a function called area with parameters w and h."
+        },
+        {
+          "code": "    a = w * h",
+          "explain": "a is stored inside the body, so it is local too. The scopes panel shows w, h and a in the local ring, inside the global ring.",
+          "task": "Store w times h in a.",
+          "note": "local ring"
+        },
+        {
+          "code": "    return a",
+          "explain": "The value of a goes back. The name a does not.",
+          "task": "Give back a."
+        },
+        {
+          "code": "room = area(4, 5)",
+          "explain": "The call has ended: its local ring is gone, with w, h and a. Only the value 20 survives, now in room.",
+          "task": "Store area of 4 and 5 in room.",
+          "note": "locals gone"
+        },
+        {
+          "code": "hall = area(2, 3)",
+          "explain": "A new call starts with a fresh, empty local ring. Nothing is left over from the first call.",
+          "task": "Store area of 2 and 3 in hall."
+        },
+        {
+          "code": "print(room, hall)",
+          "explain": "Prints 20 6. print is found in the built-in ring; room and hall in the global ring.",
+          "task": "Print room and hall."
+        }
+      ],
+      "gen": {
+        "hash": "618b7edddb1e938a0750c043521aa1cfae751f21874e5662de284383371c9261",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "area",
+                "line": 2,
+                "locals": {
+                  "w": {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "a": {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "area",
+            "locals": {
+              "w": {
+                "repr": "4",
+                "type": "int"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              },
+              "a": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "area",
+                "args": {
+                  "w": {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "area",
+                "line": 3,
+                "locals": {
+                  "w": {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "a": {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "area",
+            "locals": {
+              "w": {
+                "repr": "4",
+                "type": "int"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              },
+              "a": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "area",
+                "value": {
+                  "repr": "20",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "room": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "room": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "area",
+                "line": 2,
+                "locals": {
+                  "w": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "a": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "area",
+            "locals": {
+              "w": {
+                "repr": "2",
+                "type": "int"
+              },
+              "h": {
+                "repr": "3",
+                "type": "int"
+              },
+              "a": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "area",
+                "args": {
+                  "w": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "room": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "area",
+                "line": 3,
+                "locals": {
+                  "w": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "a": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "area",
+            "locals": {
+              "w": {
+                "repr": "2",
+                "type": "int"
+              },
+              "h": {
+                "repr": "3",
+                "type": "int"
+              },
+              "a": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "area",
+                "value": {
+                  "repr": "6",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "room": {
+                "repr": "20",
+                "type": "int"
+              },
+              "hall": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "20 6\n",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "room": {
+                "repr": "20",
+                "type": "int"
+              },
+              "hall": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Reading a global",
+      "visuals": [
+        "scope"
+      ],
+      "knobs": [
+        {
+          "line": 1,
+          "find": "0.25",
+          "label": "tax",
+          "kind": "number",
+          "min": 0,
+          "max": 1,
+          "step": 0.05
+        }
+      ],
+      "lines": [
+        {
+          "code": "tax = 0.25",
+          "explain": "A global: stored in the main program.",
+          "task": "Store 0.25 in tax."
+        },
+        {
+          "code": "def with_tax(price):",
+          "explain": "price will be local. tax is not stored inside, so it will not be.",
+          "task": "Start a function called with_tax with a parameter price."
+        },
+        {
+          "code": "    return price + price * tax",
+          "explain": "price is found in the local ring. tax is not local, so Python looks further out and finds it in the global ring.",
+          "task": "Give back price plus price times tax.",
+          "note": "local, then global"
+        },
+        {
+          "code": "print(with_tax(100))",
+          "explain": "125.0.",
+          "task": "Print with_tax of 100."
+        },
+        {
+          "code": "tax = 0.5",
+          "explain": "The global changes.",
+          "task": "Store 0.5 in tax."
+        },
+        {
+          "code": "print(with_tax(100))",
+          "explain": "Same call, different answer: 150.0. The function quietly depends on a global, which is why passing values in is usually clearer.",
+          "task": "Print with_tax of 100 again."
+        }
+      ],
+      "gen": {
+        "hash": "e12eb28e7739465cbc8648ee0dd3b080789db108635f4b1943fd59e0ef2e08c9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "0.25",
+                "type": "float"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "0.25",
+                "type": "float"
+              },
+              "with_tax": {
+                "repr": "<function with_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "with_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "0.25",
+                "type": "float"
+              },
+              "with_tax": {
+                "repr": "<function with_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "with_tax",
+                "line": 3,
+                "locals": {
+                  "price": {
+                    "repr": "100",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "with_tax",
+            "locals": {
+              "price": {
+                "repr": "100",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "with_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "with_tax",
+                "args": {
+                  "price": {
+                    "repr": "100",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "with_tax",
+                "value": {
+                  "repr": "125.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "125.0\n",
+            "vars": {
+              "tax": {
+                "repr": "0.25",
+                "type": "float"
+              },
+              "with_tax": {
+                "repr": "<function with_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "with_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "0.5",
+                "type": "float"
+              },
+              "with_tax": {
+                "repr": "<function with_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "with_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "0.5",
+                "type": "float"
+              },
+              "with_tax": {
+                "repr": "<function with_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "with_tax",
+                "line": 3,
+                "locals": {
+                  "price": {
+                    "repr": "100",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "with_tax",
+            "locals": {
+              "price": {
+                "repr": "100",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "with_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "with_tax",
+                "args": {
+                  "price": {
+                    "repr": "100",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "with_tax",
+                "value": {
+                  "repr": "150.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "150.0\n",
+            "vars": {
+              "tax": {
+                "repr": "0.5",
+                "type": "float"
+              },
+              "with_tax": {
+                "repr": "<function with_tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "with_tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Changing a global: global or return",
+      "visuals": [
+        "scope",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "score = 0",
+          "explain": "A global score.",
+          "task": "Store 0 in score."
+        },
+        {
+          "code": "def add_point():",
+          "explain": "The first way: change the global from inside.",
+          "task": "Start a function called add_point."
+        },
+        {
+          "code": "    global score",
+          "explain": "Says: in this function, score means the global score.",
+          "task": "Declare score as global."
+        },
+        {
+          "code": "    score = score + 1",
+          "explain": "global score on line 3 says that in this function, score means the global score. So this store changes the global. The scopes panel says found in global (global statement).",
+          "task": "Add 1 to score.",
+          "note": "changes the global"
+        },
+        {
+          "code": "def plus_one(n):",
+          "explain": "The better way: take the value in...",
+          "task": "Start a function called plus_one with a parameter n."
+        },
+        {
+          "code": "    return n + 1",
+          "explain": "...and give the new value back. No globals at all.",
+          "task": "Give back n plus 1."
+        },
+        {
+          "code": "add_point()",
+          "explain": "score is now 1.",
+          "task": "Call add_point."
+        },
+        {
+          "code": "score = plus_one(score)",
+          "explain": "The main program decides what to store: score becomes 2. Easy to see where score changes.",
+          "task": "Store plus_one of score in score."
+        },
+        {
+          "code": "print(score)",
+          "explain": "Prints 2.",
+          "task": "Print score."
+        }
+      ],
+      "gen": {
+        "hash": "a8d310b7099541bcfd6e341b874f569dfde246be66913a7c7e58e34fecc7a62c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "0",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "0",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "0",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "1",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_point",
+                "line": 4,
+                "locals": {}
+              }
+            ],
+            "main": 7,
+            "func": "add_point",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_point",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "add_point",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "1",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "1",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "plus_one",
+                "line": 6,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "plus_one",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "plus_one",
+                "args": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "plus_one",
+                "value": {
+                  "repr": "2",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "2",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "2\n",
+            "vars": {
+              "score": {
+                "repr": "2",
+                "type": "int"
+              },
+              "add_point": {
+                "repr": "<function add_point>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_point",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 4,
+      "q": "After line 4, can the main program use the name a?",
+      "options": [
+        "No, a was local to the call and is gone",
+        "Yes, it holds 20",
+        "Yes, but it holds None",
+        "Only inside print"
+      ],
+      "answer": 0,
+      "why": "a lived in the call's local ring, which vanished when the call ended."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 6,
+      "q": "What does line 6 print?",
+      "options": [
+        "150.0",
+        "125.0",
+        "100",
+        "TypeError"
+      ],
+      "answer": 0,
+      "why": "tax is read when the call runs, and by then it is 0.5: 100 + 50.0."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 7,
+      "q": "What is stored in score after line 7?",
+      "options": [
+        "1",
+        "0",
+        "2",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 7,
+        "name": "score"
+      },
+      "why": "add_point changed the global score from 0 to 1."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the function reads the global rate and the program prints:\n14",
+      "code": [
+        "rate = 2",
+        "",
+        "def scale(n):",
+        "    return n * ___",
+        "",
+        "print(scale(7))"
+      ],
+      "answers": [
+        "rate"
+      ],
+      "gen": {
+        "hash": "32ceb907b59c491017737d7a88c10cbd7a1957ba568f0ab4958818f6188057ee",
+        "expected": {
+          "stdout": "14",
+          "vars": {
+            "rate": {
+              "repr": "2",
+              "type": "int"
+            },
+            "scale": {
+              "repr": "<function scale>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so hit changes the global hits and the program prints:\n2",
+      "code": [
+        "hits = 0",
+        "",
+        "def hit():",
+        "    ___ hits",
+        "    hits += 1",
+        "",
+        "hit()",
+        "hit()",
+        "print(hits)"
+      ],
+      "answers": [
+        "global"
+      ],
+      "gen": {
+        "hash": "5baff7f50b6afce19a4815066923d72683b27968ae18488ca6abb1cd4f1a6416",
+        "expected": {
+          "stdout": "2",
+          "vars": {
+            "hits": {
+              "repr": "2",
+              "type": "int"
+            },
+            "hit": {
+              "repr": "<function hit>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n15",
+      "lines": [
+        "bonus = 10",
+        "def final(points):",
+        "    return points + bonus",
+        "print(final(5))"
+      ],
+      "gen": {
+        "hash": "fd90f19a8863b387099a4e9add2f54b1060cde5b75afa55510cf23f60b07d41d",
+        "expected": {
+          "stdout": "15",
+          "vars": {
+            "bonus": {
+              "repr": "10",
+              "type": "int"
+            },
+            "final": {
+              "repr": "<function final>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\n2\nIt stops with an UnboundLocalError instead. Fix it by passing lives in and returning the new value.",
+      "code": [
+        "lives = 3",
+        "",
+        "def lose_life():",
+        "    lives = lives - 1",
+        "",
+        "lose_life()",
+        "print(lives)"
+      ],
+      "solution": [
+        "lives = 3",
+        "",
+        "def lose_life(n):",
+        "    return n - 1",
+        "",
+        "lives = lose_life(lives)",
+        "print(lives)"
+      ],
+      "tests": [
+        {
+          "name": "prints 2",
+          "stdout": "2"
+        }
+      ],
+      "hint": "Give lose_life a parameter, return one less, and store the result in lives in the main program.",
+      "gen": {
+        "hash": "eb94edf08120abbafe0e92c75941ffd13aab03d2800f7c63e04c8707dc645cea",
+        "error": "UnboundLocalError: cannot access local variable 'lives' where it is not associated with a value"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "square reads the global size. Change it so it takes the number as a parameter called n instead, then print square(4) and square(6). The program should print:\n16\n36",
+      "code": [
+        "size = 4",
+        "",
+        "def square():",
+        "    return size * size",
+        "",
+        "print(square())"
+      ],
+      "solution": [
+        "def square(n):",
+        "    return n * n",
+        "",
+        "print(square(4))",
+        "print(square(6))"
+      ],
+      "tests": [
+        {
+          "name": "16 and 36",
+          "stdout": "16\n36"
+        },
+        {
+          "name": "uses its parameter",
+          "post": "assert square(3) == 9, 'square(3) should give back 9'"
+        }
+      ],
+      "hint": "def square(n): and use n in the body.",
+      "gen": {
+        "hash": "20605fb78576d84a149bde6ecf6fc155db4e153a0fb707bf4796725c5bbed127"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "rename stores Bob in a local name, so the global name stays Ann. Change rename so it returns Bob, and store the result in name. The program should print:\nBob",
+      "code": [
+        "name = \"Ann\"",
+        "",
+        "def rename():",
+        "    name = \"Bob\"",
+        "",
+        "rename()",
+        "print(name)"
+      ],
+      "solution": [
+        "name = \"Ann\"",
+        "",
+        "def rename():",
+        "    return \"Bob\"",
+        "",
+        "name = rename()",
+        "print(name)"
+      ],
+      "tests": [
+        {
+          "name": "prints Bob",
+          "stdout": "Bob"
+        }
+      ],
+      "hint": "return \"Bob\" in the body, and name = rename() in the main program.",
+      "gen": {
+        "hash": "219953e7c97f95c2db11e484f778668e3cbd1127aa5dc222863db8cced837c48"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 0
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function count_long with parameters words and min_len. It gives back how many words have at least min_len letters. Use only its parameters and local names, no globals inside. Then print count_long([\"sun\", \"planet\", \"moon\", \"galaxy\"], 5). The program prints:\n2",
+      "solution": [
+        "def count_long(words, min_len):",
+        "    count = 0",
+        "    for w in words:",
+        "        if len(w) >= min_len:",
+        "            count += 1",
+        "    return count",
+        "",
+        "print(count_long([\"sun\", \"planet\", \"moon\", \"galaxy\"], 5))"
+      ],
+      "tests": [
+        {
+          "name": "prints 2",
+          "stdout": "2"
+        },
+        {
+          "name": "another list",
+          "post": "assert count_long([\"ab\", \"abc\"], 3) == 1, 'count_long([\"ab\", \"abc\"], 3) should give back 1'"
+        },
+        {
+          "name": "starts from 0 each call",
+          "post": "count_long([\"aaaa\"], 1)\nassert count_long([\"aaaa\"], 1) == 1, 'a second call should not add to the first one'"
+        }
+      ],
+      "hints": [
+        "Start a local count at 0 inside the function",
+        "Loop over words and add 1 when len(w) >= min_len",
+        "return count at the end, after the loop"
+      ],
+      "gen": {
+        "hash": "48574b535b05d2e0e2b9eea556de32588a30da629cc6c55bf3b364ee378319a6"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What happens to a function's local names when the call ends?",
+      "options": [
+        "They are gone",
+        "They become globals",
+        "They keep their values for the next call",
+        "They are set to None"
+      ],
+      "answer": 0,
+      "why": "Each call has its own local names, and they vanish at the end."
+    },
+    {
+      "q": "A function reads a name it never stores. Where does Python look?",
+      "options": [
+        "Local, then global, then built-in",
+        "Only in the function",
+        "Only in the main program",
+        "Built-in first"
+      ],
+      "answer": 0,
+      "why": "Python searches the rings from the inside out and stops at the first match."
+    },
+    {
+      "q": "`x = 5` runs inside a function and a global x is 1. What is the global x after the call?",
+      "options": [
+        "1",
+        "5",
+        "None",
+        "6"
+      ],
+      "answer": 0,
+      "why": "Storing inside makes a separate local x."
+    },
+    {
+      "q": "Why does `total += 1` inside a function fail when total is only a global?",
+      "options": [
+        "total is local in the body, and has no value when it is read",
+        "+= does not work in functions",
+        "Globals cannot be numbers",
+        "total must be a list"
+      ],
+      "answer": 0,
+      "why": "+= stores total, so total is local in the whole body: UnboundLocalError."
+    },
+    {
+      "q": "What does `global points` at the top of a body do?",
+      "options": [
+        "Makes stores to points change the global",
+        "Makes a new local points",
+        "Deletes the global points",
+        "Prints points"
+      ],
+      "answer": 0,
+      "why": "global maps the name to the main program's ring."
+    },
+    {
+      "q": "What is usually a better way than global to change a value?",
+      "options": [
+        "Pass it in as a parameter and return the new value",
+        "Use a longer name",
+        "Store it twice",
+        "Call the function twice"
+      ],
+      "answer": 0,
+      "why": "Parameters in, return out: you can see every change in the main program."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Using a local name after the call",
+      "code": [
+        "def setup():",
+        "    speed = 5",
+        "setup()",
+        "print(speed)"
+      ],
+      "explain": "speed was local to setup and vanished when the call ended. Return it and store the result.",
+      "fix": [
+        "def setup():",
+        "    speed = 5",
+        "    return speed",
+        "speed = setup()",
+        "print(speed)"
+      ],
+      "gen": {
+        "hash": "d54809ce2367cd01b48af533b34ae133183355b938d5b698905cfc9795572c60",
+        "error": "NameError: name 'speed' is not defined",
+        "line": 4
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Adding to a global inside a function",
+      "code": [
+        "coins = 10",
+        "def earn():",
+        "    coins += 5",
+        "earn()"
+      ],
+      "explain": "coins += 5 stores coins, so coins is local in the body and has no value yet. Pass it in and return the new value.",
+      "fix": [
+        "coins = 10",
+        "def earn(c):",
+        "    return c + 5",
+        "coins = earn(coins)"
+      ],
+      "gen": {
+        "hash": "dd6f8760d20ee66a69c4f5ac8807cd845dedac24457a1441bc6500984aa52102",
+        "error": "UnboundLocalError: cannot access local variable 'coins' where it is not associated with a value",
+        "line": 3
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Hiding a built-in name",
+      "code": [
+        "sum = 0",
+        "nums = [1, 2, 3]",
+        "print(sum(nums))"
+      ],
+      "explain": "The global sum is found before the built-in sum, so sum is now a number. Pick another name.",
+      "fix": [
+        "total = 0",
+        "nums = [1, 2, 3]",
+        "print(sum(nums))"
+      ],
+      "gen": {
+        "hash": "2389d60665ef4ce334da234c059dc90d5af049f3cb07958a8f2bf9fd72bb0773",
+        "error": "TypeError: 'int' object is not callable",
+        "line": 3
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: scopes and namespaces",
+      "url": "https://docs.python.org/3/tutorial/classes.html#python-scopes-and-namespaces"
+    },
+    {
+      "title": "Naming and binding",
+      "url": "https://docs.python.org/3/reference/executionmodel.html#naming-and-binding"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 17. Scopes"
+    }
+  ]
+}

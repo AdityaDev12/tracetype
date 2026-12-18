@@ -1595,6 +1595,10 @@
   white-space: nowrap;
 }
 
+.calls-body {
+  padding: 6px 16px 12px;
+}
+
 .stack-frames {
   list-style: none;
   margin: 0;
@@ -1851,7 +1855,8 @@
 
 .scope-val {
   margin-left: 6px;
-  color: var(--ghost);
+  color: var(--chalk);
+  opacity: 0.75;
 }
 
 .scope-fn,

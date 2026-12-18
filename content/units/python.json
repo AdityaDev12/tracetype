@@ -93,7 +93,8 @@
         "py-37-defining-functions",
         "py-38-parameters",
         "py-39-return-values",
-        "py-40-default-keyword-args"
+        "py-40-default-keyword-args",
+        "py-41-local-global"
       ]
     }
   ]
