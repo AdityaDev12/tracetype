@@ -82,3 +82,22 @@ describe('reference diagram', () => {
     expect(refsAt(trace, 2, ['b']).objects.map((o) => o.key)).toEqual(['o1'])
   })
 })
+
+describe('refs for lists inside a list', () => {
+  it('a list stored twice in another list shows as one object with two arrows', () => {
+    const trace: TraceStep[] = [
+      {
+        line: 1,
+        stdout: '',
+        vars: { grid: { repr: '[[0], [0]]', type: 'list', ref: 'o1' } },
+        heap: {
+          o1: { kind: 'list', type: 'list', items: [{ repr: '[0]', type: 'list', ref: 'o2' }, { repr: '[0]', type: 'list', ref: 'o2' }] },
+          o2: { kind: 'list', type: 'list', items: [{ repr: '0', type: 'int' }] },
+        },
+      },
+    ]
+    const { objects } = refsAt(trace, 0)
+    expect(objects.map((o) => o.names)).toEqual([['grid'], ['grid[0]', 'grid[1]']])
+    expect(refsAt(trace, 0, ['grid']).objects).toHaveLength(2)
+  })
+})

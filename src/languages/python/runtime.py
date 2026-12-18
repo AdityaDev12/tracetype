@@ -108,6 +108,7 @@ def _container_repr(value, depth):
         return "{" + body + (", ..." if len(items) > MAX_ITEMS else "") + "}"
     items = list(value)
     if isinstance(value, (set, frozenset)):
+        items = set_order(items)
         if not items:
             return "set()" if isinstance(value, set) else "frozenset()"
         body = ", ".join(safe_repr(v, depth + 1) for v in items[:MAX_ITEMS])
@@ -119,6 +120,15 @@ def _container_repr(value, depth):
     if isinstance(value, tuple):
         return "(" + body + ("," if len(items) == 1 else "") + ")"
     return "[" + body + "]"
+
+
+def set_order(items):
+    """Set items in a fixed order (sorted, or by their repr when they cannot be
+    compared), because the real order of a set of strings changes every run."""
+    try:
+        return sorted(items)
+    except TypeError:
+        return sorted(items, key=safe_repr)
 
 
 def _heap_kind(value):
@@ -189,7 +199,7 @@ class Heap:
         if kind in ("list", "tuple", "set"):
             items = list(v)
             if kind == "set":
-                items.sort(key=safe_repr)  # set order is not stable between runs
+                items = set_order(items)  # set order is not stable between runs
             o["items"] = [self.value(x, todo) for x in items[:MAX_ITEMS]]
             if len(items) > MAX_ITEMS:
                 o["more"] = len(items) - MAX_ITEMS

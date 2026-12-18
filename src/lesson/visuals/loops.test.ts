@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TraceEvent, TraceStep } from '../../engine/types.ts'
-import { gridAt, loopRunAt, loopVar, outerLoop } from './loops.ts'
+import { gridAt, loopRunAt, loopVar, loopVars, outerLoop } from './loops.ts'
 
 const v = (repr: string) => ({ repr, type: 'int' })
 const s = (line: number, vars: Record<string, string>, events: TraceEvent[] = []): TraceStep => ({
@@ -28,6 +28,18 @@ describe('loop runs', () => {
   it('reads the loop variable from the header', () => {
     expect(loopVar(code, 2)).toBe('n')
     expect(loopVar(['while x > 0:'], 1)).toBeNull()
+  })
+
+  it('reads every name a for header unpacks into', () => {
+    expect(loopVars(['for k, v in d.items():'], 1)).toEqual(['k', 'v'])
+    expect(loopVars(['for (a, b) in pairs:'], 1)).toEqual(['a', 'b'])
+    expect(loopVars(code, 2)).toEqual(['n'])
+    expect(loopVars(['while x > 0:'], 1)).toEqual([])
+  })
+
+  it('a loop over pairs shows both values each round', () => {
+    const t: TraceStep[] = [{ line: 1, stdout: '', vars: { k: { repr: "'a'", type: 'str' }, v: { repr: '1', type: 'int' } }, events: [loop(1, 1)] }]
+    expect(loopRunAt(t, 0, ['for k, v in d.items():', '    print(k)'])!.rounds[0].value?.repr).toBe("'a', 1")
   })
 
   it('collects every round so far with its value', () => {

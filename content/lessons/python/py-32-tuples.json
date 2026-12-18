@@ -1,0 +1,2176 @@
+{
+  "id": "py-32-tuples",
+  "track": "python",
+  "unit": "py-u6",
+  "order": 32,
+  "title": "Tuples and unpacking",
+  "summary": "A tuple is a fixed group of values that can never change. Unpack it into names, swap two names in one line, and catch the rest with a star.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "cells",
+    "memory"
+  ],
+  "intro": {
+    "text": "A **tuple** is like a list that is **locked**. It is written with round brackets:\n\n```\nsize = (1920, 1080)\n```\n\nReading works just like a list: `size[0]`, `size[-1]`, `len(size)`, `in`, slices and `for` loops. But it can **never change**: no `append`, no `size[0] = 800`. Trying stops the program with a **TypeError**. To get a different tuple, build a new one, like `size + (60,)`.\n\nUse a tuple for a small **fixed group** that belongs together: a screen size, a point on a map, a name with its score.\n\nThe **comma** makes a tuple, not the brackets. `(7)` is just the number 7. A tuple with one item needs a comma: `(7,)`.\n\n**Unpacking** puts each item into its own name, by position:\n\n```\nw, h = size\n```\n\nNow w is 1920 and h is 1080. There must be one name per item. Two more tricks:\n\n- **swap** two names in one line: `a, b = b, a`\n- a **star** collects the rest into a list: `first, *rest = items`\n\nUnpacking works in a for loop too: `for name, score in pairs:` unpacks each pair in turn.\n\nThe **cells** panel marks a tuple as locked, and the **memory** panel shows which value went into which name.",
+    "analogy": "A tuple is a sealed lunch box with fixed compartments: you can look at what is in each one, but you cannot add or swap compartments. Unpacking is tipping each compartment onto its own labelled plate."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "size = (1920, 1080)",
+        "print(size[0], len(size))"
+      ],
+      "kind": "choice",
+      "options": [
+        "1920 2",
+        "1080 2",
+        "(1920, 1080) 2",
+        "1920 1080"
+      ],
+      "visuals": [
+        "cells",
+        "memory"
+      ],
+      "why": "Position 0 is the first item, 1920. len counts the items: 2.",
+      "gen": {
+        "hash": "83c0a1104bfffadad9bd8166b00f3da6c61b1d7c9783a784cd7c2ccf3fec28b2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "size": {
+                "repr": "(1920, 1080)",
+                "type": "tuple",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "1920",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1080",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "1920 2\n",
+            "vars": {
+              "size": {
+                "repr": "(1920, 1080)",
+                "type": "tuple",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "1920",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1080",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "1920 2",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "w, h = (8, 3)",
+        "print(w * h)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "memory"
+      ],
+      "why": "Unpacking puts 8 into w and 3 into h, and 8 * 3 is 24.",
+      "gen": {
+        "hash": "759c43598787a35d05bdbe5815bf52e2f58ba3735ab7121858a09ad0d5de523a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "w": {
+                "repr": "8",
+                "type": "int"
+              },
+              "h": {
+                "repr": "3",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "24\n",
+            "vars": {
+              "w": {
+                "repr": "8",
+                "type": "int"
+              },
+              "h": {
+                "repr": "3",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "output": "24"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "spot = (4, 9)",
+        "spot[0] = 5",
+        "print(spot)"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "(5, 9)",
+        "(4, 9)",
+        "TypeError",
+        "(5,)"
+      ],
+      "visuals": [
+        "cells",
+        "halt"
+      ],
+      "why": "A tuple can never change, so line 2 stops the program with a TypeError and print never runs.",
+      "gen": {
+        "hash": "77fc3455e699c4ed316d718eb898c6aa6530623f93ad58e3e326e3f9a786b66f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "spot": {
+                "repr": "(4, 9)",
+                "type": "tuple",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "TypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: 'tuple' object does not support item assignment",
+          "line": 2
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: 'tuple' object does not support item assignment",
+            "line": 2,
+            "func": "<module>"
+          }
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "a = 1",
+        "b = 2",
+        "a, b = b, a",
+        "print(a, b)"
+      ],
+      "kind": "choice",
+      "options": [
+        "2 1",
+        "1 2",
+        "2 2",
+        "1 1"
+      ],
+      "visuals": [
+        "memory"
+      ],
+      "why": "The right side b, a is worked out first: (2, 1). Then a gets 2 and b gets 1.",
+      "gen": {
+        "hash": "18b77011808b5c27159b713603d11b56365bf7c3cdb2fda8af50d5927cd3c05e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "1",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "1",
+                "type": "int"
+              },
+              "b": {
+                "repr": "2",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "2",
+                "type": "int"
+              },
+              "b": {
+                "repr": "1",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "2 1\n",
+            "vars": {
+              "a": {
+                "repr": "2",
+                "type": "int"
+              },
+              "b": {
+                "repr": "1",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "output": "2 1",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "head, *tail = [4, 5, 6]",
+        "print(tail)"
+      ],
+      "kind": "choice",
+      "options": [
+        "[5, 6]",
+        "(5, 6)",
+        "5 6",
+        "[4, 5, 6]"
+      ],
+      "visuals": [
+        "memory"
+      ],
+      "why": "head takes the first item. The starred name takes everything left, and it is always a list.",
+      "gen": {
+        "hash": "f8dbee4e50498cf81485a5a4801a7bee9a8e7d0623048fa5b0896a432dc10ccf",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "head": {
+                "repr": "4",
+                "type": "int"
+              },
+              "tail": {
+                "repr": "[5, 6]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "[5, 6]\n",
+            "vars": {
+              "head": {
+                "repr": "4",
+                "type": "int"
+              },
+              "tail": {
+                "repr": "[5, 6]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[5, 6]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p6",
+      "code": [
+        "for city, temp in [(\"Oslo\", 4), (\"Rome\", 18)]:",
+        "    print(city, temp)"
+      ],
+      "kind": "choice",
+      "options": [
+        "Oslo 4\nRome 18",
+        "('Oslo', 4)\n('Rome', 18)",
+        "Oslo Rome\n4 18",
+        "Oslo 4"
+      ],
+      "visuals": [
+        "loop",
+        "memory"
+      ],
+      "why": "Each round takes one pair and unpacks it: city gets the name, temp gets the number.",
+      "gen": {
+        "hash": "e0296d152b0d0f112b2d4ac1d73c36ca03c51690d5c030c738c88acc4c8eb843",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "city": {
+                "repr": "'Oslo'",
+                "type": "str",
+                "text": "Oslo"
+              },
+              "temp": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "Oslo 4\n",
+            "vars": {
+              "city": {
+                "repr": "'Oslo'",
+                "type": "str",
+                "text": "Oslo"
+              },
+              "temp": {
+                "repr": "4",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "city": {
+                "repr": "'Rome'",
+                "type": "str",
+                "text": "Rome"
+              },
+              "temp": {
+                "repr": "18",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "Rome 18\n",
+            "vars": {
+              "city": {
+                "repr": "'Rome'",
+                "type": "str",
+                "text": "Rome"
+              },
+              "temp": {
+                "repr": "18",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "city": {
+                "repr": "'Rome'",
+                "type": "str",
+                "text": "Rome"
+              },
+              "temp": {
+                "repr": "18",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ],
+        "output": "Oslo 4\nRome 18",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A tuple holds a fixed group",
+      "visuals": [
+        "cells",
+        "memory"
+      ],
+      "focus": [
+        "rgb",
+        "bigger"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "0",
+          "label": "position",
+          "kind": "number",
+          "min": 0,
+          "max": 3
+        }
+      ],
+      "lines": [
+        {
+          "code": "rgb = (255, 140, 0)",
+          "explain": "Three numbers in round brackets: one tuple. The cells panel marks it as locked, because it can never change.",
+          "task": "Store 255, 140 and 0 in a tuple called rgb.",
+          "note": "round brackets",
+          "circle": "(255, 140, 0)"
+        },
+        {
+          "code": "red = rgb[0]",
+          "explain": "Reading by position works just like a list: position 0 holds 255. Try the position knob, and push it to 3.",
+          "task": "Store the first item of rgb in red.",
+          "expr": true
+        },
+        {
+          "code": "print(red, rgb[-1])",
+          "explain": "Prints 255 0. -1 is the last item, as always.",
+          "task": "Print red and the last item of rgb."
+        },
+        {
+          "code": "print(len(rgb), 140 in rgb)",
+          "explain": "len counts the items (3) and in checks the items (True).",
+          "task": "Print the length of rgb, and whether 140 is in rgb."
+        },
+        {
+          "code": "bigger = rgb + (50,)",
+          "explain": "rgb cannot change, but + builds a brand new tuple with one more item. (50,) is a one-item tuple: the comma makes it a tuple.",
+          "task": "Store rgb with 50 added on the end in bigger, by joining a one-item tuple.",
+          "note": "a new tuple",
+          "circle": "(50,)"
+        },
+        {
+          "code": "print(bigger)",
+          "explain": "Prints (255, 140, 0, 50). rgb itself still has 3 items.",
+          "task": "Print bigger."
+        }
+      ],
+      "gen": {
+        "hash": "ec5b862ccc6b42cc269affbd7e5912c6dd219707da6e83a1811c53fd1e8cef42",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "rgb": {
+                "repr": "(255, 140, 0)",
+                "type": "tuple",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "rgb": {
+                "repr": "(255, 140, 0)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "255",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "index",
+                "line": 2,
+                "target": "rgb",
+                "key": "0",
+                "len": 3,
+                "at": 0,
+                "picked": [
+                  0
+                ],
+                "value": "255"
+              },
+              {
+                "kind": "expr",
+                "line": 2,
+                "steps": [
+                  {
+                    "text": "red = rgb[0]"
+                  },
+                  {
+                    "text": "red = (255, 140, 0)[0]"
+                  },
+                  {
+                    "text": "red = 255",
+                    "part": "(255, 140, 0)[0]",
+                    "value": "255"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "255 0\n",
+            "vars": {
+              "rgb": {
+                "repr": "(255, 140, 0)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "255",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "3 True\n",
+            "vars": {
+              "rgb": {
+                "repr": "(255, 140, 0)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "255",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "rgb": {
+                "repr": "(255, 140, 0)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "255",
+                "type": "int"
+              },
+              "bigger": {
+                "repr": "(255, 140, 0, 50)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "(255, 140, 0, 50)\n",
+            "vars": {
+              "rgb": {
+                "repr": "(255, 140, 0)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "255",
+                "type": "int"
+              },
+              "bigger": {
+                "repr": "(255, 140, 0, 50)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "255",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "140",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Unpacking and swapping",
+      "visuals": [
+        "memory",
+        "cells"
+      ],
+      "focus": [
+        "pair"
+      ],
+      "lines": [
+        {
+          "code": "pair = (\"Mia\", 31)",
+          "explain": "A tuple that keeps a name and an age together.",
+          "task": "Store Mia and 31 in a tuple called pair."
+        },
+        {
+          "code": "name, age = pair",
+          "explain": "Unpacking: two names on the left, two items on the right. name gets item 0, age gets item 1. The memory panel shows which value went where.",
+          "task": "Unpack pair into name and age.",
+          "note": "one name per item",
+          "circle": "name, age"
+        },
+        {
+          "code": "print(name, \"is\", age)",
+          "explain": "Prints Mia is 31.",
+          "task": "Print name, the word is, and age."
+        },
+        {
+          "code": "left = \"cup\"",
+          "explain": "Two plain names for the swap.",
+          "task": "Store cup in left."
+        },
+        {
+          "code": "right = \"pen\"",
+          "explain": "right holds pen.",
+          "task": "Store pen in right."
+        },
+        {
+          "code": "left, right = right, left",
+          "explain": "The right side is worked out first, as the tuple ('pen', 'cup'). Then it is unpacked into left and right, so the values cross over. No extra name needed.",
+          "task": "Swap left and right in one line.",
+          "note": "swap in one line",
+          "circle": "right, left"
+        },
+        {
+          "code": "print(left, right)",
+          "explain": "Prints pen cup.",
+          "task": "Print left and right."
+        }
+      ],
+      "gen": {
+        "hash": "a01eed64b52ebd5142c6ef6f1ee98790ab343ce8dbe8bc14d7430f7bc3f40ab3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'Mia'",
+                "type": "str",
+                "text": "Mia"
+              },
+              "age": {
+                "repr": "31",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "Mia is 31\n",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'Mia'",
+                "type": "str",
+                "text": "Mia"
+              },
+              "age": {
+                "repr": "31",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'Mia'",
+                "type": "str",
+                "text": "Mia"
+              },
+              "age": {
+                "repr": "31",
+                "type": "int"
+              },
+              "left": {
+                "repr": "'cup'",
+                "type": "str",
+                "text": "cup"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'Mia'",
+                "type": "str",
+                "text": "Mia"
+              },
+              "age": {
+                "repr": "31",
+                "type": "int"
+              },
+              "left": {
+                "repr": "'cup'",
+                "type": "str",
+                "text": "cup"
+              },
+              "right": {
+                "repr": "'pen'",
+                "type": "str",
+                "text": "pen"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'Mia'",
+                "type": "str",
+                "text": "Mia"
+              },
+              "age": {
+                "repr": "31",
+                "type": "int"
+              },
+              "left": {
+                "repr": "'pen'",
+                "type": "str",
+                "text": "pen"
+              },
+              "right": {
+                "repr": "'cup'",
+                "type": "str",
+                "text": "cup"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "pen cup\n",
+            "vars": {
+              "pair": {
+                "repr": "('Mia', 31)",
+                "type": "tuple",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'Mia'",
+                "type": "str",
+                "text": "Mia"
+              },
+              "age": {
+                "repr": "31",
+                "type": "int"
+              },
+              "left": {
+                "repr": "'pen'",
+                "type": "str",
+                "text": "pen"
+              },
+              "right": {
+                "repr": "'cup'",
+                "type": "str",
+                "text": "cup"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "'Mia'",
+                    "type": "str",
+                    "text": "Mia"
+                  },
+                  {
+                    "repr": "31",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "The first and the rest",
+      "visuals": [
+        "memory",
+        "cells"
+      ],
+      "focus": [
+        "queue",
+        "rest",
+        "early"
+      ],
+      "lines": [
+        {
+          "code": "queue = [\"Zoe\", \"Ali\", \"Ken\", \"Bo\"]",
+          "explain": "Unpacking works on lists too. Four people in a queue.",
+          "task": "Store Zoe, Ali, Ken and Bo in a list called queue."
+        },
+        {
+          "code": "first, *rest = queue",
+          "explain": "first takes item 0. The star on rest means: take everything that is left. rest is a list of 3.",
+          "task": "Unpack queue into first and a starred rest.",
+          "note": "* takes the rest",
+          "circle": "*rest"
+        },
+        {
+          "code": "print(first, rest)",
+          "explain": "Prints Zoe ['Ali', 'Ken', 'Bo'].",
+          "task": "Print first and rest."
+        },
+        {
+          "code": "*early, last = queue",
+          "explain": "The star can go first too. last takes the final item, early collects the others.",
+          "task": "Unpack queue into a starred early and last."
+        },
+        {
+          "code": "print(early, last)",
+          "explain": "Prints ['Zoe', 'Ali', 'Ken'] Bo.",
+          "task": "Print early and last."
+        },
+        {
+          "code": "print(len(rest), len(early))",
+          "explain": "Both starred names got 3 items. A starred name is always a list, even with one item or none.",
+          "task": "Print the lengths of rest and early."
+        }
+      ],
+      "gen": {
+        "hash": "3d9849fe0bb123f5372162fc1ad23abedcded9896d82d729473c7a66d01d8da3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "queue": {
+                "repr": "['Zoe', 'Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "queue": {
+                "repr": "['Zoe', 'Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              },
+              "rest": {
+                "repr": "['Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "Zoe ['Ali', 'Ken', 'Bo']\n",
+            "vars": {
+              "queue": {
+                "repr": "['Zoe', 'Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              },
+              "rest": {
+                "repr": "['Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "queue": {
+                "repr": "['Zoe', 'Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              },
+              "rest": {
+                "repr": "['Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "early": {
+                "repr": "['Zoe', 'Ali', 'Ken']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "last": {
+                "repr": "'Bo'",
+                "type": "str",
+                "text": "Bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "['Zoe', 'Ali', 'Ken'] Bo\n",
+            "vars": {
+              "queue": {
+                "repr": "['Zoe', 'Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              },
+              "rest": {
+                "repr": "['Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "early": {
+                "repr": "['Zoe', 'Ali', 'Ken']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "last": {
+                "repr": "'Bo'",
+                "type": "str",
+                "text": "Bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "3 3\n",
+            "vars": {
+              "queue": {
+                "repr": "['Zoe', 'Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              },
+              "rest": {
+                "repr": "['Ali', 'Ken', 'Bo']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "early": {
+                "repr": "['Zoe', 'Ali', 'Ken']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "last": {
+                "repr": "'Bo'",
+                "type": "str",
+                "text": "Bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  },
+                  {
+                    "repr": "'Ali'",
+                    "type": "str",
+                    "text": "Ali"
+                  },
+                  {
+                    "repr": "'Ken'",
+                    "type": "str",
+                    "text": "Ken"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is stored in red after line 2?",
+      "options": [
+        "255",
+        "140",
+        "0",
+        "(255,)"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "red"
+      },
+      "why": "Position 0 of rgb holds 255, and indexing gives the item itself, not a tuple."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 6,
+      "q": "What is stored in left after line 6?",
+      "options": [
+        "'pen'",
+        "'cup'",
+        "('pen', 'cup')",
+        "'cuppen'"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 6,
+        "name": "left"
+      },
+      "why": "The swap gives left the old value of right, which was pen."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 2,
+      "q": "What is stored in rest after line 2?",
+      "options": [
+        "['Ali', 'Ken', 'Bo']",
+        "('Ali', 'Ken', 'Bo')",
+        "'Ali'",
+        "['Zoe', 'Ali', 'Ken']"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "rest"
+      },
+      "why": "first took Zoe, and the starred rest collected the other three as a list."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks so the tuple is unpacked and the program prints 3 4",
+      "code": [
+        "spot = (3, 4)",
+        "___, ___ = spot",
+        "print(x, y)"
+      ],
+      "answers": [
+        "x",
+        "y"
+      ],
+      "gen": {
+        "hash": "3da95a19ef48a00ab73929d228ed8838a35b5fdffe2c4277a9d0824460933505",
+        "expected": {
+          "stdout": "3 4",
+          "vars": {
+            "spot": {
+              "repr": "(3, 4)",
+              "type": "tuple"
+            },
+            "x": {
+              "repr": "3",
+              "type": "int"
+            },
+            "y": {
+              "repr": "4",
+              "type": "int"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so only holds a tuple with one item, and the program prints (7,)",
+      "code": [
+        "only = (7___)",
+        "print(only)"
+      ],
+      "answers": [
+        ","
+      ],
+      "gen": {
+        "hash": "7f474a5e99c478519479eafaefe50e19cd53af1e99f03c8994f2fd51419fdc04",
+        "expected": {
+          "stdout": "(7,)",
+          "vars": {
+            "only": {
+              "repr": "(7,)",
+              "type": "tuple"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so the two values are swapped and the program prints:\nbefore: 9 5\nafter: 5 9",
+      "lines": [
+        "low = 9",
+        "high = 5",
+        "print(\"before:\", low, high)",
+        "low, high = high, low",
+        "print(\"after:\", low, high)"
+      ],
+      "gen": {
+        "hash": "4c72b78873319e1c317822217de54ffb98cab1c160f711d7e9614b7d428b08d5",
+        "expected": {
+          "stdout": "before: 9 5\nafter: 5 9",
+          "vars": {
+            "low": {
+              "repr": "5",
+              "type": "int"
+            },
+            "high": {
+              "repr": "9",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the days with Wed added:\n('Mon', 'Tue', 'Wed')\nIt stops with an error instead. Fix it, and keep days a tuple.",
+      "code": [
+        "days = (\"Mon\", \"Tue\")",
+        "days.append(\"Wed\")",
+        "print(days)"
+      ],
+      "solution": [
+        "days = (\"Mon\", \"Tue\")",
+        "days = days + (\"Wed\",)",
+        "print(days)"
+      ],
+      "tests": [
+        {
+          "name": "prints three days",
+          "stdout": "('Mon', 'Tue', 'Wed')"
+        }
+      ],
+      "hint": "A tuple has no append. Build a new tuple with + and a one-item tuple, then store it back in days.",
+      "gen": {
+        "hash": "f9567f1714f4896b225ff19cf6459210b2ff9c5b388ad023d0e3e62266e363d4",
+        "error": "AttributeError: 'tuple' object has no attribute 'append'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the program so one unpacking line puts all three items of row into name, age and color, and it prints:\nLeo 12 blue",
+      "code": [
+        "row = (\"Leo\", 12, \"blue\")",
+        "name, age = row[0], row[1]",
+        "print(name, age)"
+      ],
+      "solution": [
+        "row = (\"Leo\", 12, \"blue\")",
+        "name, age, color = row",
+        "print(name, age, color)"
+      ],
+      "tests": [
+        {
+          "name": "prints all three",
+          "stdout": "Leo 12 blue"
+        }
+      ],
+      "hint": "Three names on the left of =, row on the right. Then print all three.",
+      "gen": {
+        "hash": "609dd6c4e3b3f4c6bc3e1f8ac9e039d937045702cc9b4ca20f398d9d9af64b21"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the program to print the first mark, then a list of all the other marks, using one unpacking line with a star. It should print:\n9\n[7, 8, 6]",
+      "code": [
+        "marks = [9, 7, 8, 6]",
+        "top = marks[0]",
+        "print(top)"
+      ],
+      "solution": [
+        "marks = [9, 7, 8, 6]",
+        "top, *others = marks",
+        "print(top)",
+        "print(others)"
+      ],
+      "tests": [
+        {
+          "name": "first, then the rest",
+          "stdout": "9\n[7, 8, 6]"
+        }
+      ],
+      "hint": "top, *others = marks puts the first item in top and the rest in a list.",
+      "gen": {
+        "hash": "5d6ef49b40aa66f13b1190f5d89c4d3f323d591f9d592ae0d52fba0fdbaede34"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Ask How many items? and then, for each item, ask Item? and Price? (a whole number). Keep each (item, price) pair as a tuple in a list called basket. Then loop over basket, unpack each pair and print item: price. Last, print the total. With 2 items, tea 3 and cake 5:\nHow many items? 2\nItem? tea\nPrice? 3\nItem? cake\nPrice? 5\ntea: 3\ncake: 5\ntotal: 8",
+      "solution": [
+        "count = int(input(\"How many items? \"))",
+        "basket = []",
+        "for i in range(count):",
+        "    item = input(\"Item? \")",
+        "    price = int(input(\"Price? \"))",
+        "    basket.append((item, price))",
+        "total = 0",
+        "for item, price in basket:",
+        "    print(f\"{item}: {price}\")",
+        "    total += price",
+        "print(\"total:\", total)"
+      ],
+      "tests": [
+        {
+          "name": "two items",
+          "stdin": [
+            "2",
+            "tea",
+            "3",
+            "cake",
+            "5"
+          ],
+          "stdout": "How many items? 2\nItem? tea\nPrice? 3\nItem? cake\nPrice? 5\ntea: 3\ncake: 5\ntotal: 8"
+        },
+        {
+          "name": "one item",
+          "stdin": [
+            "1",
+            "soap",
+            "4"
+          ],
+          "stdout": "How many items? 1\nItem? soap\nPrice? 4\nsoap: 4\ntotal: 4"
+        },
+        {
+          "name": "no items",
+          "stdin": [
+            "0"
+          ],
+          "stdout": "How many items? 0\ntotal: 0"
+        }
+      ],
+      "hints": [
+        "basket.append((item, price)) adds one tuple. Note the two sets of brackets.",
+        "for item, price in basket: unpacks each pair",
+        "Keep a running total that starts at 0"
+      ],
+      "gen": {
+        "hash": "d4ce16179b6720e2d080a8ea719fa275c78e469458f7def093bb86d5f38fdf6f"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which of these is a tuple with one item?",
+      "options": [
+        "(5,)",
+        "(5)",
+        "[5]",
+        "5"
+      ],
+      "answer": 0,
+      "why": "The comma makes the tuple. (5) is just the number 5 in brackets."
+    },
+    {
+      "q": "With `t = (1, 2)`, what does `t[0] = 9` do?",
+      "options": [
+        "Stops with a TypeError",
+        "Changes t to (9, 2)",
+        "Makes a new tuple (9, 2)",
+        "Does nothing"
+      ],
+      "answer": 0,
+      "why": "A tuple can never change, so assigning to a position fails."
+    },
+    {
+      "q": "With `a = 3` and `b = 8`, what is a after `a, b = b, a`?",
+      "options": [
+        "8",
+        "3",
+        "(8, 3)",
+        "11"
+      ],
+      "answer": 0,
+      "why": "The right side (8, 3) is made first, then unpacked: a gets 8."
+    },
+    {
+      "q": "After `x, *y = \"abc\"`, what is y?",
+      "options": [
+        "['b', 'c']",
+        "'bc'",
+        "('b', 'c')",
+        "'c'"
+      ],
+      "answer": 0,
+      "why": "Text can be unpacked too, one character per item. A starred name always gets a list."
+    },
+    {
+      "q": "When is a tuple a better choice than a list?",
+      "options": [
+        "For a small fixed group of values that should never change",
+        "For a shopping list that grows",
+        "When you need to sort the items in place",
+        "When you need append"
+      ],
+      "answer": 0,
+      "why": "Tuples are for fixed groups like a point or a size. Lists are for collections that change."
+    },
+    {
+      "q": "What does `p, q = (1, 2, 3)` do?",
+      "options": [
+        "Stops with a ValueError: too many values to unpack",
+        "p is 1 and q is (2, 3)",
+        "p is 1 and q is 2",
+        "p is (1, 2) and q is 3"
+      ],
+      "answer": 0,
+      "why": "Without a star there must be exactly one name per item. Three items do not fit two names."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "The wrong number of names",
+      "code": [
+        "w, h = (4, 5, 6)"
+      ],
+      "explain": "Unpacking needs one name per item. Add a name for every item, or collect the extra ones with a starred name.",
+      "fix": [
+        "w, h, d = (4, 5, 6)"
+      ],
+      "gen": {
+        "hash": "ab128322a8f2667e9b5256a7d512e0aacfb87b2ca41d4fd63cc667c51fa50a77",
+        "error": "ValueError: too many values to unpack (expected 2, got 3)",
+        "line": 1
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Changing an item of a tuple",
+      "code": [
+        "pos = (1, 2)",
+        "pos[1] = 5"
+      ],
+      "explain": "A tuple is locked. Build a new tuple with the value you want and store it in the same name.",
+      "fix": [
+        "pos = (1, 2)",
+        "pos = (pos[0], 5)"
+      ],
+      "gen": {
+        "hash": "fd35a5e7e73134088b34799478d7c436388445d1ff72e6c44cc05cae4f76e8bd",
+        "error": "TypeError: 'tuple' object does not support item assignment",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "A one-item tuple without the comma",
+      "code": [
+        "nums = (4)",
+        "print(len(nums))"
+      ],
+      "explain": "(4) is just the number 4, so len has nothing to count. Add a comma to make a tuple: (4,).",
+      "fix": [
+        "nums = (4,)",
+        "print(len(nums))"
+      ],
+      "gen": {
+        "hash": "7876a0f349c4762acbb043f6263b032b6937139b7ec786b2b9fc054c95d4fc04",
+        "error": "TypeError: object of type 'int' has no len()",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: tuples and sequences",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#tuples-and-sequences"
+    },
+    {
+      "title": "Common sequence operations (they work on tuples too)",
+      "url": "https://docs.python.org/3/builtins/stdtypes.html#common-sequence-operations"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 9. Tuples, Files, and Everything Else"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 11. Assignments, Expressions, and Prints"
+    }
+  ]
+}

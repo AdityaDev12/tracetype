@@ -71,6 +71,14 @@
         "py-31-split-join"
       ],
       "project": "py-u5-project"
+    },
+    {
+      "id": "py-u6",
+      "title": "Tuples, dictionaries and sets",
+      "summary": "The right container for the job: tuples and unpacking, dictionaries for lookups and counting, sets for unique items, and data nested inside data.",
+      "lessons": [
+        "py-32-tuples"
+      ]
     }
   ]
 }

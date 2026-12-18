@@ -5,7 +5,7 @@ import type { ExprStep, TraceEvent, TraceStep, VarValue } from '../../engine/typ
 import { useLanguagePack } from '../../languages/LanguageContext.tsx'
 import { ladderAt } from './branch.ts'
 import { useHoverProps } from './hover.ts'
-import { gridAt, loopRunAt, loopVar } from './loops.ts'
+import { gridAt, loopRunAt, loopVars } from './loops.ts'
 import { listChange, listItemsAt, splitCuts, type ListChange } from './lists.ts'
 import { indexUsesAt, usesNegatives, type IndexEvent } from './strings.ts'
 
@@ -232,7 +232,7 @@ function CellsUse({ name, use, line }: { name: string; use: IndexEvent; line?: n
   )
 }
 
-function Cells({ name, items, pointer, uses = [], line, negatives, change, cuts }: { name: string; items: string[]; pointer?: number; uses?: IndexEvent[]; line?: number; negatives?: boolean; change?: ListChange; cuts?: number[] | null }) {
+function Cells({ name, items, pointer, uses = [], line, negatives, change, cuts, locked }: { name: string; items: string[]; pointer?: number; uses?: IndexEvent[]; line?: number; negatives?: boolean; change?: ListChange; cuts?: number[] | null; locked?: boolean }) {
   const hover = useHoverProps(name)
   const ok = uses.filter((u) => !u.error)
   const use = ok[ok.length - 1]
@@ -244,6 +244,11 @@ function Cells({ name, items, pointer, uses = [], line, negatives, change, cuts 
     <div className="cells-row" {...hover}>
       <span className="cells-name">
         {name} <span className="cells-len">len {items.length}</span>
+        {locked && (
+          <span className="cells-lock" title="a tuple can never be changed">
+            tuple: locked
+          </span>
+        )}
       </span>
       {items.length === 0 ? (
         <span className="cells-empty">empty</span>
@@ -300,7 +305,7 @@ const mark = (change: ListChange | undefined, i: number) => (change && change.ma
  * numbered cell. */
 export function CellsPanel({ view, focus, pointer, trace = [], code = [] }: { view: StepView; focus?: string[]; pointer?: number; trace?: TraceStep[]; code?: string[] }) {
   const negatives = usesNegatives(trace)
-  const rows: { name: string; items: string[]; change?: ListChange; text?: boolean }[] = []
+  const rows: { name: string; items: string[]; change?: ListChange; text?: boolean; locked?: boolean }[] = []
   for (const v of view.vars) {
     if (focus?.length && !focus.includes(v.name)) continue
     if (v.value.text !== undefined) {
@@ -311,7 +316,7 @@ export function CellsPanel({ view, focus, pointer, trace = [], code = [] }: { vi
         const items = o.items.map((x) => x.repr)
         // A list can change in place: show what this step added, replaced or removed.
         const change = o.kind === 'list' && view.index > 0 ? listChange(listItemsAt(trace, view.index - 1, v.name), items) : undefined
-        rows.push({ name: v.name, items, change })
+        rows.push({ name: v.name, items, change, locked: o.kind === 'tuple' })
       }
     }
   }
@@ -332,6 +337,7 @@ export function CellsPanel({ view, focus, pointer, trace = [], code = [] }: { vi
             line={view.line ?? undefined}
             negatives={negatives}
             change={r.change}
+            locked={r.locked}
             cuts={r.text ? splitCuts(view.line ? code[view.line - 1] : undefined, r.name, r.items.join('')) : null}
           />
         ))
@@ -425,7 +431,7 @@ export function TraceTablePanel({ trace, index, code, focus }: { trace: TraceSte
       </Terminal>
     )
   }
-  const lv = run.stmt === 'for' ? loopVar(code, run.line) : null
+  const lvs = run.stmt === 'for' ? loopVars(code, run.line) : []
   const rows = run.rounds.map((r) => {
     const s = trace[r.end]
     return { n: r.n, vals: { ...s.vars, ...(s.locals ?? {}) } as Record<string, VarValue> }
@@ -434,8 +440,8 @@ export function TraceTablePanel({ trace, index, code, focus }: { trace: TraceSte
   if (!cols.length) {
     const names = new Set<string>()
     for (const row of rows) for (const [k, v] of Object.entries(row.vals)) if (!['function', 'module', 'type'].includes(v.type)) names.add(k)
-    cols = [...names].filter((k) => k === lv || new Set(rows.map((row) => row.vals[k]?.repr)).size > 1)
-    if (lv) cols = [lv, ...cols.filter((c) => c !== lv)]
+    cols = [...names].filter((k) => lvs.includes(k) || new Set(rows.map((row) => row.vals[k]?.repr)).size > 1)
+    cols = [...lvs.filter((c) => cols.includes(c)), ...cols.filter((c) => !lvs.includes(c))]
   }
   return (
     <Terminal title="trace table" label="values at the end of each round" className="viz-tracetable">
@@ -468,12 +474,14 @@ export function TraceTablePanel({ trace, index, code, focus }: { trace: TraceSte
 }
 
 /** Nested loops as a grid: each inner round lights a cell in its outer round's row. */
-export function GridPanel({ trace, index, code }: { trace: TraceStep[]; index: number; code: string[] }) {
+export function GridPanel({ trace, index, code, matrix }: { trace: TraceStep[]; index: number; code: string[]; matrix?: React.ReactNode }) {
   const grid = gridAt(trace, index, code)
+  // No nested loop yet: show a list of lists as a table instead, when there is one.
+  const table = !grid && matrix
   return (
-    <Terminal title="grid" label="outer loop rows, inner loop columns" className="viz-grid">
+    <Terminal title="grid" label={grid || !table ? 'outer loop rows, inner loop columns' : 'a list of lists: rows and columns'} className="viz-grid">
       {!grid ? (
-        <p className="mem-empty">{'> step into the inner loop to light up the grid'}</p>
+        <>{table || <p className="mem-empty">{'> step into the inner loop to light up the grid'}</p>}</>
       ) : (
         <table className="lgrid">
           <thead>

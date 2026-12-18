@@ -97,6 +97,14 @@ class Heap(unittest.TestCase):
         items = st["heap"][st["vars"]["s"]["ref"]]["items"]
         self.assertEqual([i["text"] for i in items], ["apple", "fig", "pear"])
 
+    def test_set_values_show_in_a_fixed_order(self):
+        r = trace('s = {"plum", "fig", "kiwi"}\nn = {10, 2, 33}\nm = {1, "a"}\n')
+        st = r["steps"][-1]
+        self.assertEqual(st["vars"]["s"]["repr"], "{'fig', 'kiwi', 'plum'}")
+        self.assertEqual(st["vars"]["n"]["repr"], "{2, 10, 33}")
+        self.assertEqual([i["repr"] for i in st["heap"][st["vars"]["n"]["ref"]]["items"]], ["2", "10", "33"])
+        self.assertEqual(st["vars"]["m"]["repr"], "{'a', 1}")  # cannot be compared: by repr
+
     def test_range_is_described_not_expanded(self):
         r = trace("r = range(2, 10, 3)\n")
         st = r["steps"][0]

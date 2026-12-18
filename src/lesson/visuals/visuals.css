@@ -1145,3 +1145,433 @@
 .cell.cut .cell-val {
   color: var(--pen-red);
 }
+
+/* ---------- Tuples (Unit 6) ---------- */
+
+.cells-lock {
+  margin-left: 8px;
+  padding: 0 5px;
+  font-size: 11px;
+  color: var(--pen-blue);
+  border: 1px dashed var(--pen-blue);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Unpacking strip ---------- */
+
+.unpack {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border: 1px dashed var(--pen-blue);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.unpack-head {
+  margin: 0 0 4px;
+  color: var(--chalk-dim);
+}
+
+.unpack-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.unpack-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 0;
+  animation: line-in var(--mid) var(--ease) both;
+}
+
+.unpack-val {
+  color: var(--chalk);
+}
+
+.unpack-arrow {
+  color: var(--pen-blue);
+}
+
+.unpack-name {
+  color: var(--phosphor);
+}
+
+/* ---------- Dict table ---------- */
+
+.dict-block {
+  padding: 6px 16px 12px;
+}
+
+.dict-block[data-hl='on'] {
+  outline: 1px solid var(--pen-yellow);
+  outline-offset: -2px;
+}
+
+.dict-name {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--chalk-dim);
+}
+
+.dict-table {
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 14px;
+  max-width: 100%;
+}
+
+.dict-table th {
+  padding: 2px 10px 2px 8px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: normal;
+  color: var(--ghost);
+}
+
+.dict-table td {
+  padding: 4px 8px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--chalk);
+  position: relative;
+  word-break: break-word;
+}
+
+.dict-arrow {
+  color: var(--ghost);
+}
+
+.dict-row {
+  animation: mem-pop 360ms var(--ease) both;
+}
+
+.dict-row.new td {
+  color: var(--ok);
+  animation: cell-slide-in 420ms var(--ease) both;
+}
+
+.dict-row.changed td:last-child code {
+  color: var(--pen-yellow);
+}
+
+.dict-row.hit td {
+  background: rgba(120, 170, 255, 0.14);
+  border-color: var(--pen-blue);
+}
+
+.dict-row.hit td:first-child {
+  box-shadow: inset 3px 0 0 var(--pen-blue);
+}
+
+.dict-row.at td {
+  background: var(--phosphor-soft);
+}
+
+.dict-was {
+  position: static;
+  transform: none;
+  margin-left: 8px;
+}
+
+.dict-tag {
+  margin-left: 8px;
+  font-family: var(--hand);
+  font-size: 15px;
+  color: var(--pen-blue);
+}
+
+.dict-row.new .dict-tag {
+  color: var(--ok);
+}
+
+.dict-missing code {
+  color: var(--pen-red);
+}
+
+/* ---------- Sets and venn ---------- */
+
+.set-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.set-row {
+  padding: 6px 16px 10px;
+}
+
+.set-row[data-hl='on'] {
+  outline: 1px solid var(--pen-yellow);
+  outline-offset: -2px;
+}
+
+.set-row .cells-use {
+  display: block;
+}
+
+.set-bubble {
+  display: inline-flex;
+  padding: 6px 12px;
+  border: 1px solid var(--pen-blue);
+  border-radius: 999px;
+  max-width: 100%;
+}
+
+.venn-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.venn-chip {
+  padding: 1px 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--chalk);
+  background: var(--panel-bar);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  animation: mem-pop 360ms var(--ease) both;
+}
+
+.venn-chip.new {
+  color: var(--ok);
+  border-color: var(--ok);
+  animation: cell-slide-in 420ms var(--ease) both;
+}
+
+.venn-chip.hit {
+  border-color: var(--pen-blue);
+  background: rgba(120, 170, 255, 0.18);
+}
+
+.venn {
+  position: relative;
+  margin: 6px 16px 10px;
+  max-width: 340px;
+}
+
+.venn-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.venn-fill {
+  fill: transparent;
+  transition: fill var(--mid) var(--ease);
+}
+
+.venn-ring {
+  fill: none;
+  stroke: var(--pen-blue);
+  stroke-width: 1.5;
+}
+
+.venn.op-or .venn-fill.a,
+.venn.op-or .venn-fill.b,
+.venn.op-minus .venn-fill.a,
+.venn.op-xor .venn-fill.a,
+.venn.op-xor .venn-fill.b {
+  fill: rgba(255, 181, 71, 0.22);
+}
+
+.venn.op-and .venn-fill.mid {
+  fill: rgba(255, 181, 71, 0.32);
+}
+
+/* Difference and symmetric difference: the middle is not in the result. */
+.venn.op-minus .venn-fill.mid,
+.venn.op-xor .venn-fill.mid {
+  fill: var(--panel);
+}
+
+.venn.op-or .venn-fill.mid {
+  fill: rgba(255, 181, 71, 0.12);
+}
+
+.venn-regions {
+  position: absolute;
+  inset: 0 0 auto 0;
+  aspect-ratio: 300 / 160;
+  display: grid;
+  grid-template-columns: 30% 20% 30%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4%;
+}
+
+.venn-region {
+  max-height: 100%;
+  overflow: hidden;
+}
+
+.venn-names {
+  display: flex;
+  justify-content: space-between;
+  margin: 2px 14% 6px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--chalk-dim);
+}
+
+.venn-op {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--chalk);
+}
+
+.venn-result {
+  color: var(--phosphor);
+}
+
+/* ---------- Nested data tree ---------- */
+
+.tree-block {
+  padding: 6px 16px 12px;
+}
+
+.tree-block[data-hl='on'] {
+  outline: 1px solid var(--pen-yellow);
+  outline-offset: -2px;
+}
+
+.tree,
+.tree-kids {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.tree-kids {
+  margin-left: 10px;
+  padding-left: 12px;
+  border-left: 1px dashed var(--line);
+}
+
+.tree-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.tree-key {
+  color: var(--chalk-dim);
+}
+
+.tree-val {
+  color: var(--chalk);
+  word-break: break-word;
+}
+
+.tree-type {
+  color: var(--ghost);
+  font-size: 11px;
+}
+
+.tree-node.lit > .tree-line {
+  background: rgba(120, 170, 255, 0.16);
+  box-shadow: inset 2px 0 0 var(--pen-blue);
+}
+
+.tree-node.lit > .tree-line .tree-key {
+  color: var(--pen-blue);
+}
+
+.tree-same {
+  font-family: var(--hand);
+  font-size: 15px;
+  color: var(--pen-red);
+}
+
+.tree-tag {
+  font-family: var(--hand);
+  font-size: 15px;
+  color: var(--phosphor);
+}
+
+.tree-path {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border: 1px dashed var(--pen-blue);
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.tree-step {
+  animation: line-in var(--mid) var(--ease) both;
+}
+
+.tree-step.bad code {
+  color: var(--pen-red);
+}
+
+/* ---------- A list of lists as a grid ---------- */
+
+.mgrid-block {
+  padding: 6px 16px 0;
+}
+
+.mgrid {
+  margin: 4px 0 14px;
+}
+
+.mgrid td {
+  width: auto;
+  min-width: 30px;
+  padding: 2px 6px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+
+.mgrid td.now code {
+  color: var(--on-phosphor);
+}
+
+.mgrid tr.shared td:not(.mgrid-note) {
+  border-color: var(--pen-red);
+}
+
+.mgrid td.mgrid-note {
+  border: 0;
+  text-align: left;
+  white-space: nowrap;
+  font-family: var(--hand);
+  font-size: 15px;
+  color: var(--pen-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unpack-item,
+  .dict-row,
+  .dict-row.new td,
+  .venn-chip,
+  .tree-step {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .dict-table {
+    font-size: 13px;
+  }
+  .venn-chip {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+}

@@ -41,20 +41,39 @@ export interface RefObject {
 
 const keyOf = (v: VarValue) => v.ref ?? v.id
 
+/** A step's names, plus the items of a list or tuple that hold other
+ * containers (grid[0], grid[1]...), so a list stored twice shows two arrows. */
+export function namedValues(step: TraceStep | undefined): [string, VarValue][] {
+  if (!step) return []
+  const out: [string, VarValue][] = []
+  for (const [name, v] of Object.entries(step.vars)) {
+    out.push([name, v])
+    const o = v.ref ? step.heap?.[v.ref] : undefined
+    if (o && (o.kind === 'list' || o.kind === 'tuple') && o.items.length <= 10) {
+      o.items.forEach((x, i) => {
+        const inner = x.ref ? step.heap?.[x.ref] : undefined
+        if (inner && ['list', 'dict', 'set', 'tuple'].includes(inner.kind)) out.push([`${name}[${i}]`, x])
+      })
+    }
+  }
+  return out
+}
+
 /** Names and the objects they point at, plus objects left behind earlier in the run. */
 export function refsAt(trace: TraceStep[], index: number, focus?: string[]): { objects: RefObject[]; moved: string[] } {
   const at = Math.min(index, trace.length - 1)
-  const keep = (name: string) => !focus?.length || focus.includes(name)
+  const keep = (name: string) => !focus?.length || focus.includes(name.replace(/\[\d+\]$/, ''))
   const seen = new Map<string, RefObject>()
   for (let i = 0; i <= at; i++) {
-    for (const [name, v] of Object.entries(trace[i].vars)) {
+    for (const [name, v] of namedValues(trace[i])) {
       const key = keyOf(v)
       if (!key || !keep(name)) continue
       seen.set(key, { key, repr: v.repr, type: v.type, names: [], gone: true })
     }
   }
-  const now = at >= 0 ? trace[at].vars : {}
-  for (const [name, v] of Object.entries(now)) {
+  const nowList = at >= 0 ? namedValues(trace[at]) : []
+  const now = Object.fromEntries(nowList)
+  for (const [name, v] of nowList) {
     const key = keyOf(v)
     if (!key || !keep(name)) continue
     const o = seen.get(key) ?? { key, repr: v.repr, type: v.type, names: [], gone: false }
@@ -63,7 +82,7 @@ export function refsAt(trace: TraceStep[], index: number, focus?: string[]): { o
     o.names.push(name)
     seen.set(key, o)
   }
-  const prev = at > 0 ? trace[at - 1].vars : {}
+  const prev: Record<string, VarValue> = at > 0 ? Object.fromEntries(namedValues(trace[at - 1])) : {}
   const before = new Map(Object.values(prev).map((v) => [keyOf(v), v.repr]))
   for (const o of seen.values()) {
     const was = before.get(o.key)

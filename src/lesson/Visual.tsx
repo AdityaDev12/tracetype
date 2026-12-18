@@ -4,7 +4,9 @@ import { Terminal } from '../design/Terminal.tsx'
 import type { RunError } from '../engine/grade.ts'
 import type { StepView } from '../engine/trace.ts'
 import type { TraceStep, VisualKind } from '../engine/types.ts'
+import { matrixOf } from './visuals/collections.ts'
 import { loopRunAt } from './visuals/loops.ts'
+import { DictPanel, MatrixGrid, TreePanel, UnpackStrip, VennPanel } from './visuals/CollectionPanels.tsx'
 import { FormatPanel, RefsPanel } from './visuals/StringPanels.tsx'
 import { BranchPanel, CellsPanel, ExprPanel, GridPanel, HaltPanel, HistoryPanel, LoopPanel, StdinPanel, TraceTablePanel, TypesPanel } from './visuals/panels.tsx'
 
@@ -38,7 +40,7 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
   const panels = list.map((k) => {
     switch (k) {
       case 'memory':
-        return <MemoryPanel key={k} view={view} />
+        return <MemoryPanel key={k} view={view} code={code} />
       case 'history':
         return <HistoryPanel key={k} trace={t} index={view.index} focus={focus} />
       case 'expr':
@@ -58,11 +60,17 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
       case 'tracetable':
         return <TraceTablePanel key={k} trace={t} index={view.index} code={code} focus={focus} />
       case 'grid':
-        return <GridPanel key={k} trace={t} index={view.index} code={code} />
+        return <GridPanel key={k} trace={t} index={view.index} code={code} matrix={view.vars.some((v) => (!focus?.length || focus.includes(v.name)) && matrixOf(view.heap, v.value)) ? <MatrixGrid view={view} trace={t} index={view.index} code={code} focus={focus} /> : undefined} />
       case 'format':
         return <FormatPanel key={k} trace={t} index={view.index} />
       case 'refs':
         return <RefsPanel key={k} trace={t} index={view.index} focus={focus} />
+      case 'dict':
+        return <DictPanel key={k} trace={t} index={view.index} code={code} focus={focus} error={error} />
+      case 'venn':
+        return <VennPanel key={k} trace={t} index={view.index} code={code} focus={focus} />
+      case 'tree':
+        return <TreePanel key={k} view={view} trace={t} index={view.index} code={code} focus={focus} error={error} />
     }
   })
   return (
@@ -84,7 +92,7 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
   )
 }
 
-function MemoryPanel({ view }: { view: StepView }) {
+function MemoryPanel({ view, code }: { view: StepView; code: string[] }) {
   return (
     <>
       {view.func && (
@@ -93,6 +101,7 @@ function MemoryPanel({ view }: { view: StepView }) {
         </Terminal>
       )}
       <Terminal title="memory" label={view.line ? `after line ${view.line}` : 'empty'}>
+        <UnpackStrip view={view} code={code} />
         <MemoryBoxes vars={view.vars} />
       </Terminal>
     </>

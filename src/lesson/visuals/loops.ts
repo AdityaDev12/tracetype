@@ -19,6 +19,21 @@ export function loopVar(code: string[], line: number): string | null {
   return m ? m[1] : null
 }
 
+/** Every name a for header unpacks into, like ["name", "score"] in
+ * "for name, score in pairs:" (one name for a plain loop). */
+export function loopVars(code: string[], line: number): string[] {
+  const m = /^\s*for\s+\(?\s*([A-Za-z_]\w*(?:\s*,\s*[A-Za-z_]\w*)*)\s*,?\s*\)?\s+in\b/.exec(code[line - 1] ?? '')
+  return m ? m[1].split(',').map((x) => x.trim()) : []
+}
+
+/** The value a loop's names hold after step i: one name's value, or the names' values joined by commas. */
+function loopValueAt(trace: TraceStep[], i: number, names: string[]): VarValue | undefined {
+  if (names.length === 1) return valueAt(trace, i, names[0])
+  const vals = names.map((n) => valueAt(trace, i, n))
+  if (!names.length || vals.some((v) => !v)) return undefined
+  return { repr: vals.map((v) => v!.repr).join(', '), type: 'tuple' }
+}
+
 export interface Round {
   n: number
   /** Step index where this round started (the header line's step). */
@@ -64,7 +79,7 @@ export function loopRunAt(trace: TraceStep[], index: number, code: string[], lin
     if (ev.round <= 1) break
   }
   const last = Math.min(index, trace.length - 1)
-  const name = found.ev.stmt === 'for' ? loopVar(code, L) : null
+  const names = found.ev.stmt === 'for' ? loopVars(code, L) : []
   const rounds: Round[] = []
   let done = false
   let broke = false
@@ -76,7 +91,7 @@ export function loopRunAt(trace: TraceStep[], index: number, code: string[], lin
     const next = starts[k + 1]
     const end = next ? next.at - 1 : last
     const r: Round = { n: s.ev.round, start: s.at, end: Math.min(end, last) }
-    if (name) r.value = valueAt(trace, s.at, name)
+    if (names.length) r.value = loopValueAt(trace, s.at, names)
     for (let i = s.at; i <= r.end; i++) {
       for (const e of trace[i].events ?? []) {
         if ((e.kind === 'break' || e.kind === 'continue') && e.loop === L) r.jump = e.kind
