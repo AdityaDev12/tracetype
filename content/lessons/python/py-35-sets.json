@@ -1,0 +1,3156 @@
+{
+  "id": "py-35-sets",
+  "track": "python",
+  "unit": "py-u6",
+  "order": 35,
+  "title": "Sets",
+  "summary": "A set keeps each item once. Drop duplicates, check items fast with in, and combine two sets with |, & and -.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "venn",
+    "memory"
+  ],
+  "intro": {
+    "text": "A **set** is a bag of **unique** items: each item is in it at most once.\n\n```\nsizes = {\"S\", \"M\", \"L\"}\n```\n\nCurly brackets like a dictionary, but just items, no `key: value` pairs. Adding an item that is already in changes nothing.\n\n- `set(items)` makes a set from a list, and **drops the duplicates**\n- `s.add(x)` adds one item\n- `x in s` checks for an item (very fast, even for a big set)\n- `s.remove(x)` takes one out (KeyError if it is not there), `s.discard(x)` takes it out if it is there\n- `len(s)` counts the items\n\nAn **empty set** is `set()`. Careful: `{}` is an empty **dictionary**.\n\nA set has **no positions**, so `s[0]` does not work, and its order is not fixed. When order matters, use `sorted(s)`: it gives a sorted list. (The panels show set items sorted, so they are easy to read.)\n\nTwo sets can be combined:\n\n- `a | b` **union**: everything in a or b\n- `a & b` **intersection**: only what is in both\n- `a - b` **difference**: what is in a but not in b\n\nThe **sets** panel draws each set as a bubble, and for `|`, `&` and `-` draws two circles with the result shaded.",
+    "analogy": "A guest list at a door. Each name is on it once, however many times someone asks to be added. Two guest lists can be compared: who is on both, who is on either, who is only on the first."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "print(len(set([3, 3, 1, 3])))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "venn",
+        "memory"
+      ],
+      "why": "set keeps each item once, so only 3 and 1 are left: 2 items.",
+      "gen": {
+        "hash": "0289f60d3308743717d2962d69fe55f2a0eaf9af2548d8a16b92b5335976578f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "2\n",
+            "vars": {}
+          }
+        ],
+        "output": "2"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "a = {1, 2, 3}",
+        "b = {2, 3, 4}",
+        "print(sorted(a & b))"
+      ],
+      "kind": "choice",
+      "options": [
+        "[2, 3]",
+        "[1, 2, 3, 4]",
+        "[1]",
+        "[4]"
+      ],
+      "visuals": [
+        "venn",
+        "memory"
+      ],
+      "why": "& keeps only the items in both sets: 2 and 3. sorted turns them into a list in order.",
+      "gen": {
+        "hash": "9aac845d784280fe36d6978d73444f535d19953194b2860c6460b778d0a13b49",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "{1, 2, 3}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "{1, 2, 3}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "{2, 3, 4}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[2, 3]\n",
+            "vars": {
+              "a": {
+                "repr": "{1, 2, 3}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "{2, 3, 4}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[2, 3]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "a = {1, 2, 3}",
+        "b = {2, 3, 4}",
+        "print(sorted(a - b), sorted(b - a))"
+      ],
+      "kind": "choice",
+      "options": [
+        "[1] [4]",
+        "[4] [1]",
+        "[1, 4] [1, 4]",
+        "[] []"
+      ],
+      "visuals": [
+        "venn",
+        "memory"
+      ],
+      "why": "a - b is what a has and b does not: 1. b - a is the other way round: 4.",
+      "gen": {
+        "hash": "5140f6504b4a1daae46708357ee02b650c55390c1b3aa3d57a1fee362a55e70f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "{1, 2, 3}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "{1, 2, 3}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "{2, 3, 4}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[1] [4]\n",
+            "vars": {
+              "a": {
+                "repr": "{1, 2, 3}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "{2, 3, 4}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[1] [4]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "s = {\"x\"}",
+        "s.add(\"x\")",
+        "s.add(\"y\")",
+        "print(len(s))"
+      ],
+      "kind": "choice",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "visuals": [
+        "venn",
+        "memory"
+      ],
+      "why": "x was already in, so the first add changed nothing. Only y was new: 2 items.",
+      "gen": {
+        "hash": "b48d93ae49ce0502026fabc9c6ea995bf065fd99400ae2d1aca916d2d05bf827",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "s": {
+                "repr": "{'x'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "s": {
+                "repr": "{'x'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "s": {
+                "repr": "{'x', 'y'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y'",
+                    "type": "str",
+                    "text": "y"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "2\n",
+            "vars": {
+              "s": {
+                "repr": "{'x', 'y'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y'",
+                    "type": "str",
+                    "text": "y"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "2",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "s = {5, 6}",
+        "print(s[0])"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "5",
+        "TypeError",
+        "6",
+        "{5}"
+      ],
+      "visuals": [
+        "venn",
+        "halt"
+      ],
+      "why": "A set has no positions, so s[0] stops the program with a TypeError.",
+      "gen": {
+        "hash": "ed62b77c3281a945098ae673b72ad33c94070b4df45b02283c3cef5d59833cc0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "s": {
+                "repr": "{5, 6}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "TypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: 'set' object is not subscriptable",
+          "line": 2
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: 'set' object is not subscriptable",
+            "line": 2,
+            "func": "<module>"
+          }
+        ],
+        "answer": 1
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Duplicates disappear",
+      "visuals": [
+        "venn",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 5,
+          "find": "\"Rome\"",
+          "label": "add",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "visits = [\"Rome\", \"Oslo\", \"Rome\", \"Lima\", \"Oslo\"]",
+          "explain": "A list can hold the same item many times.",
+          "task": "Store Rome, Oslo, Rome, Lima and Oslo in a list called visits."
+        },
+        {
+          "code": "places = set(visits)",
+          "explain": "set keeps each item once. The sets panel says how many items went in and how many unique ones were kept.",
+          "task": "Make a set from visits and store it in places.",
+          "note": "repeats dropped",
+          "circle": "set(visits)"
+        },
+        {
+          "code": "print(len(visits), len(places))",
+          "explain": "Prints 5 3: five visits, three different places.",
+          "task": "Print the lengths of visits and places."
+        },
+        {
+          "code": "places.add(\"Kyiv\")",
+          "explain": "A new item, so the set grows to 4.",
+          "task": "Add Kyiv to places."
+        },
+        {
+          "code": "places.add(\"Rome\")",
+          "explain": "Rome is already in, so nothing changes. Try the add knob with a new place.",
+          "task": "Add Rome to places.",
+          "note": "already in: no change"
+        },
+        {
+          "code": "print(sorted(places))",
+          "explain": "A set has no fixed order. sorted gives a list in order: ['Kyiv', 'Lima', 'Oslo', 'Rome'].",
+          "task": "Print places sorted."
+        },
+        {
+          "code": "print(\"Lima\" in places)",
+          "explain": "in checks for an item: True.",
+          "task": "Print whether Lima is in places."
+        }
+      ],
+      "gen": {
+        "hash": "ad6ae629cd88da218617f0629263ba45135ecdabf4ee8031e96bea06c2675085",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "places": {
+                "repr": "{'Lima', 'Oslo', 'Rome'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "5 3\n",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "places": {
+                "repr": "{'Lima', 'Oslo', 'Rome'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "places": {
+                "repr": "{'Kyiv', 'Lima', 'Oslo', 'Rome'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Kyiv'",
+                    "type": "str",
+                    "text": "Kyiv"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "places": {
+                "repr": "{'Kyiv', 'Lima', 'Oslo', 'Rome'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Kyiv'",
+                    "type": "str",
+                    "text": "Kyiv"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "['Kyiv', 'Lima', 'Oslo', 'Rome']\n",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "places": {
+                "repr": "{'Kyiv', 'Lima', 'Oslo', 'Rome'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Kyiv'",
+                    "type": "str",
+                    "text": "Kyiv"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "True\n",
+            "vars": {
+              "visits": {
+                "repr": "['Rome', 'Oslo', 'Rome', 'Lima', 'Oslo']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "places": {
+                "repr": "{'Kyiv', 'Lima', 'Oslo', 'Rome'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Kyiv'",
+                    "type": "str",
+                    "text": "Kyiv"
+                  },
+                  {
+                    "repr": "'Lima'",
+                    "type": "str",
+                    "text": "Lima"
+                  },
+                  {
+                    "repr": "'Oslo'",
+                    "type": "str",
+                    "text": "Oslo"
+                  },
+                  {
+                    "repr": "'Rome'",
+                    "type": "str",
+                    "text": "Rome"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Both, either, only one",
+      "visuals": [
+        "venn"
+      ],
+      "knobs": [
+        {
+          "line": 3,
+          "find": "&",
+          "label": "operator",
+          "kind": "choice",
+          "options": [
+            "&",
+            "|",
+            "-"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "code": "mon = {\"Ann\", \"Bo\", \"Cy\"}",
+          "explain": "Who came on Monday.",
+          "task": "Store Ann, Bo and Cy in a set called mon."
+        },
+        {
+          "code": "tue = {\"Bo\", \"Cy\", \"Dee\"}",
+          "explain": "Who came on Tuesday. Bo and Cy came both days.",
+          "task": "Store Bo, Cy and Dee in a set called tue."
+        },
+        {
+          "code": "both = mon & tue",
+          "explain": "& is the intersection: only the people in both sets. The two circles overlap, and the middle is shaded. Try the operator knob.",
+          "task": "Store the people in both mon and tue in both.",
+          "note": "& in both",
+          "circle": "mon & tue"
+        },
+        {
+          "code": "either = mon | tue",
+          "explain": "| is the union: everyone in either set, each once.",
+          "task": "Store everyone in mon or tue in either.",
+          "note": "| in either"
+        },
+        {
+          "code": "only_mon = mon - tue",
+          "explain": "- is the difference: in mon but not in tue. Only the left part is shaded.",
+          "task": "Store the people in mon but not in tue in only_mon.",
+          "note": "- only the first"
+        },
+        {
+          "code": "print(sorted(both))",
+          "explain": "Prints ['Bo', 'Cy'].",
+          "task": "Print both, sorted."
+        },
+        {
+          "code": "print(sorted(either))",
+          "explain": "Prints ['Ann', 'Bo', 'Cy', 'Dee'].",
+          "task": "Print either, sorted."
+        },
+        {
+          "code": "print(sorted(only_mon))",
+          "explain": "Prints ['Ann'].",
+          "task": "Print only_mon, sorted."
+        }
+      ],
+      "gen": {
+        "hash": "25d8d7d38f094ebd9e292b9aa901dae625e516da2b29183e22d95e17aa2cd7c3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              },
+              "both": {
+                "repr": "{'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              },
+              "both": {
+                "repr": "{'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o3"
+              },
+              "either": {
+                "repr": "{'Ann', 'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              },
+              "both": {
+                "repr": "{'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o3"
+              },
+              "either": {
+                "repr": "{'Ann', 'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o4"
+              },
+              "only_mon": {
+                "repr": "{'Ann'}",
+                "type": "set",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "['Bo', 'Cy']\n",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              },
+              "both": {
+                "repr": "{'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o3"
+              },
+              "either": {
+                "repr": "{'Ann', 'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o4"
+              },
+              "only_mon": {
+                "repr": "{'Ann'}",
+                "type": "set",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "['Ann', 'Bo', 'Cy', 'Dee']\n",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              },
+              "both": {
+                "repr": "{'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o3"
+              },
+              "either": {
+                "repr": "{'Ann', 'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o4"
+              },
+              "only_mon": {
+                "repr": "{'Ann'}",
+                "type": "set",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "['Ann']\n",
+            "vars": {
+              "mon": {
+                "repr": "{'Ann', 'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "tue": {
+                "repr": "{'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o2"
+              },
+              "both": {
+                "repr": "{'Bo', 'Cy'}",
+                "type": "set",
+                "ref": "o3"
+              },
+              "either": {
+                "repr": "{'Ann', 'Bo', 'Cy', 'Dee'}",
+                "type": "set",
+                "ref": "o4"
+              },
+              "only_mon": {
+                "repr": "{'Ann'}",
+                "type": "set",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  {
+                    "repr": "'Dee'",
+                    "type": "str",
+                    "text": "Dee"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "'Ann'",
+                    "type": "str",
+                    "text": "Ann"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Spot the repeats",
+      "visuals": [
+        "venn",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "seen = set()",
+          "explain": "An empty set. {} would make an empty dictionary instead.",
+          "task": "Start seen as an empty set.",
+          "note": "not {}",
+          "circle": "set()"
+        },
+        {
+          "code": "for n in [4, 7, 4, 9, 7]:",
+          "explain": "One round per number.",
+          "task": "Loop over the numbers 4, 7, 4, 9 and 7."
+        },
+        {
+          "code": "    if n in seen:",
+          "explain": "Has this number come up before? in on a set is a fast check.",
+          "task": "Check whether n is in seen."
+        },
+        {
+          "code": "        print(n, \"again\")",
+          "explain": "Runs for the second 4 and the second 7.",
+          "task": "Print n and the word again."
+        },
+        {
+          "code": "    seen.add(n)",
+          "explain": "Remember the number. Adding one that is already in changes nothing.",
+          "task": "Add n to seen."
+        },
+        {
+          "code": "print(len(seen))",
+          "explain": "Three different numbers: 3.",
+          "task": "Print how many items seen has."
+        }
+      ],
+      "gen": {
+        "hash": "0eff9c5037abdf8e914132622726b28abc2cc870ee76438cd3b02063c0c33787",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "set()",
+                "type": "set",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "set()",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "set()",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "4 again\n",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 4
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 5
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "7 again\n",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 5,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "3\n",
+            "vars": {
+              "seen": {
+                "repr": "{4, 7, 9}",
+                "type": "set",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "set",
+                "type": "set",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 4,
+      "q": "What is stored in places after line 4?",
+      "options": [
+        "{'Kyiv', 'Lima', 'Oslo', 'Rome'}",
+        "{'Kyiv'}",
+        "{'Lima', 'Oslo', 'Rome'}",
+        "{'Kyiv', 'Lima', 'Oslo', 'Rome', 'Rome', 'Oslo'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "places"
+      },
+      "why": "The set had 3 places, and Kyiv was new, so now it has 4. Each place is there once."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 3,
+      "q": "What is stored in both after line 3?",
+      "options": [
+        "{'Bo', 'Cy'}",
+        "{'Ann', 'Bo', 'Cy', 'Dee'}",
+        "{'Ann'}",
+        "{'Dee'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "both"
+      },
+      "why": "& keeps the people in both sets: Bo and Cy."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 5,
+      "q": "What is stored in only_mon after line 5?",
+      "options": [
+        "{'Ann'}",
+        "{'Dee'}",
+        "{'Ann', 'Dee'}",
+        "{'Bo', 'Cy'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 5,
+        "name": "only_mon"
+      },
+      "why": "mon - tue keeps what is in mon and not in tue. Only Ann came on Monday alone."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the duplicates are dropped and the program prints [1, 2, 5]",
+      "code": [
+        "nums = [5, 1, 5, 2, 1]",
+        "print(sorted(___(nums)))"
+      ],
+      "answers": [
+        "set"
+      ],
+      "gen": {
+        "hash": "5efd0122a5d2aae237c50837013d56d482cc79e75fb4f094a6d2017983f720d5",
+        "expected": {
+          "stdout": "[1, 2, 5]",
+          "vars": {
+            "nums": {
+              "repr": "[5, 1, 5, 2, 1]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints what x has and y does not:\n['b']",
+      "code": [
+        "x = {\"a\", \"b\"}",
+        "y = {\"a\", \"c\"}",
+        "print(sorted(x ___ y))"
+      ],
+      "answers": [
+        "-"
+      ],
+      "gen": {
+        "hash": "9052f41b755a41d14fecd4f18cfe6ef03cec407d8db803326ae2d374cd65e779",
+        "expected": {
+          "stdout": "['b']",
+          "vars": {
+            "x": {
+              "repr": "{'a', 'b'}",
+              "type": "set"
+            },
+            "y": {
+              "repr": "{'a', 'c'}",
+              "type": "set"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so the program prints:\n4\n['go', 'js', 'py', 'rs']",
+      "lines": [
+        "langs = [\"py\", \"go\", \"py\", \"js\", \"go\"]",
+        "unique = set(langs)",
+        "unique.add(\"rs\")",
+        "print(len(unique))",
+        "print(sorted(unique))"
+      ],
+      "gen": {
+        "hash": "0d3fb9bca75afc94855c798676cf346d9b5b7c43a1b59329628be59abae12b2d",
+        "expected": {
+          "stdout": "4\n['go', 'js', 'py', 'rs']",
+          "vars": {
+            "langs": {
+              "repr": "['py', 'go', 'py', 'js', 'go']",
+              "type": "list"
+            },
+            "unique": {
+              "repr": "{'go', 'js', 'py', 'rs'}",
+              "type": "set"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should make an empty set, add one color and print:\n1\nIt stops with an error instead. Fix it.",
+      "code": [
+        "colors = {}",
+        "colors.add(\"red\")",
+        "print(len(colors))"
+      ],
+      "solution": [
+        "colors = set()",
+        "colors.add(\"red\")",
+        "print(len(colors))"
+      ],
+      "tests": [
+        {
+          "name": "prints 1",
+          "stdout": "1",
+          "post": "assert isinstance(colors, set), 'colors should be a set'"
+        }
+      ],
+      "hint": "{} is an empty dictionary, and a dictionary has no add. An empty set is set().",
+      "gen": {
+        "hash": "e108a6d7d2bd7776683512a40d92638828d19017dd889dd7d543899a6fa28720",
+        "error": "AttributeError: 'dict' object has no attribute 'add'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the program so it prints only the guests who came on both days:\n['Bea', 'Cal']",
+      "code": [
+        "fri = {\"Al\", \"Bea\", \"Cal\"}",
+        "sat = {\"Bea\", \"Cal\", \"Dot\"}",
+        "print(sorted(fri | sat))"
+      ],
+      "solution": [
+        "fri = {\"Al\", \"Bea\", \"Cal\"}",
+        "sat = {\"Bea\", \"Cal\", \"Dot\"}",
+        "print(sorted(fri & sat))"
+      ],
+      "tests": [
+        {
+          "name": "only both days",
+          "stdout": "['Bea', 'Cal']"
+        }
+      ],
+      "hint": "| is everyone in either set. Which one keeps only the items in both?",
+      "gen": {
+        "hash": "7a32851781faf264eea9a95756812c894bcb779aacf6617a81624cbeaea57f35"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change line 2 so it prints how many different emails there are:\n2",
+      "code": [
+        "emails = [\"a@x.io\", \"b@x.io\", \"a@x.io\"]",
+        "print(len(emails))"
+      ],
+      "solution": [
+        "emails = [\"a@x.io\", \"b@x.io\", \"a@x.io\"]",
+        "print(len(set(emails)))"
+      ],
+      "tests": [
+        {
+          "name": "counts each email once",
+          "stdout": "2"
+        }
+      ],
+      "hint": "set(emails) drops the repeat. Then count with len.",
+      "gen": {
+        "hash": "172f40d3d2e662332b2339875231a73056c16e28a56cb0ffdb832e512125a8e4"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Ask List A? and List B?, each a line of words with spaces between. Print the words in both lists, the words only in A, and the words only in B, each sorted and joined with spaces. For example:\nList A? red green blue\nList B? blue yellow red\nIn both: blue red\nOnly in A: green\nOnly in B: yellow",
+      "solution": [
+        "a = set(input(\"List A? \").split())",
+        "b = set(input(\"List B? \").split())",
+        "print(\"In both:\", \" \".join(sorted(a & b)))",
+        "print(\"Only in A:\", \" \".join(sorted(a - b)))",
+        "print(\"Only in B:\", \" \".join(sorted(b - a)))"
+      ],
+      "tests": [
+        {
+          "name": "colors",
+          "stdin": [
+            "red green blue",
+            "blue yellow red"
+          ],
+          "stdout": "List A? red green blue\nList B? blue yellow red\nIn both: blue red\nOnly in A: green\nOnly in B: yellow"
+        },
+        {
+          "name": "repeats count once",
+          "stdin": [
+            "cat cat dog",
+            "dog emu"
+          ],
+          "stdout": "List A? cat cat dog\nList B? dog emu\nIn both: dog\nOnly in A: cat\nOnly in B: emu"
+        },
+        {
+          "name": "nothing shared",
+          "stdin": [
+            "x",
+            "y"
+          ],
+          "stdout": "List A? x\nList B? y\nIn both:\nOnly in A: x\nOnly in B: y"
+        }
+      ],
+      "hints": [
+        "set(input(...).split()) gives a set of the words",
+        "& for both, - for only one side",
+        "\" \".join(sorted(...)) turns a set into neat text"
+      ],
+      "gen": {
+        "hash": "be3614359dacdfd82ab350dc38d46450d2f645eab7069c87fee3cc0649e6bb25"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How do you make an empty set?",
+      "options": [
+        "set()",
+        "{}",
+        "[]",
+        "()"
+      ],
+      "answer": 0,
+      "why": "{} is an empty dictionary. An empty set has to be made with set()."
+    },
+    {
+      "q": "What does `a | b` give?",
+      "options": [
+        "Every item that is in a or b, each once",
+        "Only the items in both",
+        "The items in a but not b",
+        "True or False"
+      ],
+      "answer": 0,
+      "why": "| is the union: everything from both sets, with no repeats."
+    },
+    {
+      "q": "What is `len({1, 1, 2})`?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "It is an error"
+      ],
+      "answer": 0,
+      "why": "The second 1 is the same item, so the set holds just 1 and 2."
+    },
+    {
+      "q": "Why print `sorted(s)` instead of `s`?",
+      "options": [
+        "A set has no fixed order, and sorted gives a list in order",
+        "print cannot show a set",
+        "sorted removes the duplicates",
+        "It makes the set smaller"
+      ],
+      "answer": 0,
+      "why": "A set's order is not fixed, so sorted makes the output the same every time."
+    },
+    {
+      "q": "Which takes an item out of a set without an error when it is not there?",
+      "options": [
+        "discard",
+        "remove",
+        "pop",
+        "del"
+      ],
+      "answer": 0,
+      "why": "remove stops with a KeyError for a missing item. discard just does nothing."
+    },
+    {
+      "q": "Which of these can be an item of a set?",
+      "options": [
+        "(1, 2)",
+        "[1, 2]",
+        "{1, 2}",
+        "{\"a\": 1}"
+      ],
+      "answer": 0,
+      "why": "Set items must never change, like dictionary keys. A tuple is fine, a list, set or dictionary is not."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Using a position on a set",
+      "code": [
+        "sizes = {\"S\", \"M\"}",
+        "print(sizes[0])"
+      ],
+      "explain": "A set has no positions. Check items with in, or make a sorted list first.",
+      "fix": [
+        "sizes = {\"S\", \"M\"}",
+        "print(sorted(sizes)[0])"
+      ],
+      "gen": {
+        "hash": "d86ff346e9cf22060dd2584252c7f5a2339f060bc5bdc4062eb0cf40188f0c3c",
+        "error": "TypeError: 'set' object is not subscriptable",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "{} for an empty set",
+      "code": [
+        "tags = {}",
+        "tags.add(\"new\")"
+      ],
+      "explain": "{} is an empty dictionary, which has no add. Make an empty set with set().",
+      "fix": [
+        "tags = set()",
+        "tags.add(\"new\")"
+      ],
+      "gen": {
+        "hash": "103074b2f18e6967e4d5f34d79e73c65c989809dc9e37670ef2c0c4610c7c2c7",
+        "error": "AttributeError: 'dict' object has no attribute 'add'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Removing an item that is not there",
+      "code": [
+        "ids = {1, 2}",
+        "ids.remove(5)"
+      ],
+      "explain": "remove needs the item to be in the set. Use discard when it may not be there.",
+      "fix": [
+        "ids = {1, 2}",
+        "ids.discard(5)"
+      ],
+      "gen": {
+        "hash": "8f98af89b9086169a3417ed8ed4b83362fd01ae9f96e515f5c1be97801ffa035",
+        "error": "KeyError: 5",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: sets",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#sets"
+    },
+    {
+      "title": "Set types: set and frozenset",
+      "url": "https://docs.python.org/3/builtins/stdtypes.html#set-types-set-frozenset"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 5. Numeric Types"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 4. Introducing Python Object Types"
+    }
+  ]
+}

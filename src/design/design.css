@@ -163,6 +163,14 @@
   white-space: pre;
 }
 
+/* On a narrow screen a long code line scrolls inside the code box instead of
+   pushing the whole page sideways. */
+@media (max-width: 640px) {
+  .tcode {
+    overflow-x: auto;
+  }
+}
+
 .tghost {
   color: var(--ghost);
 }
