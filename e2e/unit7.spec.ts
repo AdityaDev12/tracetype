@@ -74,3 +74,15 @@ test('after a call ends its local ring is gone', async ({ page }) => {
   await expect(page.locator('.viz-scope .ring-local.gone')).toContainText('its local names are gone: w, h, a')
   await expect(page.locator('.viz-scope .lookup.global')).toContainText('area')
 })
+
+test('the stack grows three frames deep, newest on top, and every caller line waits', async ({ page }) => {
+  await openExample(page, 'py-42-functions-calling-functions', 2)
+  await stepForward(page, 5)
+  await expect(page.locator('.viz-stack .stack-frame')).toHaveCount(4)
+  await expect(page.locator('.viz-stack .frame-head code')).toHaveText(['shout()', 'greet()', 'welcome()'])
+  await expect(page.locator('.tline.calling')).toHaveCount(3)
+  await expect(page.locator('.viz-stack .stack-frame.top .frame-bubble')).toHaveText("'HI ANA!'")
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-stack .stack-popped')).toContainText('shout() finished')
+  await expect(page.locator('.viz-stack .stack-frame')).toHaveCount(3)
+})

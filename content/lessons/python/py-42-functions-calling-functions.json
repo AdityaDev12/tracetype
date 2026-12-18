@@ -1,0 +1,4155 @@
+{
+  "id": "py-42-functions-calling-functions",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 42,
+  "title": "Functions that call functions",
+  "summary": "Build a program from small functions that call each other, watch the stack grow several frames deep, and read code top-down from main().",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "stack"
+  ],
+  "intro": {
+    "text": "A function body can call other functions. That is how real programs are built: from **small functions that each do one job**.\n\n```\ndef square(n):\n    return n * n\n\ndef sum_squares(a, b):\n    return square(a) + square(b)\n```\n\nWhen `sum_squares` calls `square`, a new frame goes on top of the **call stack**. `sum_squares` waits on its line. When `square` returns, its frame goes and `sum_squares` carries on with the value.\n\n- Several frames can be waiting at once, each with its **own** local names, even when the names are the same. They never mix.\n- Only the top frame is running. All the others wait for the one above them.\n\n**Splitting a task.** A good function does one thing you can say in a short sentence. It takes what it needs as **parameters** and gives its result back with **return**. Then a `main()` function lists the big steps, and one call at the bottom, `main()`, starts everything.\n\nTo read such a program, start at `main()` and read **top-down**: the steps first, then each helper when you need the detail.\n\nThe defs can be in any order, as long as they have all run before the first call.",
+    "analogy": "A head chef asks the sauce cook for a sauce, and waits. The sauce cook asks someone for chopped onions, and waits. The onions come back, then the sauce, then the head chef carries on. Each person has their own bench (local names)."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def inner():",
+        "    print(\"in\")",
+        "",
+        "def outer():",
+        "    print(\"start\")",
+        "    inner()",
+        "    print(\"end\")",
+        "",
+        "outer()"
+      ],
+      "kind": "choice",
+      "options": [
+        "start\nin\nend",
+        "in\nstart\nend",
+        "start\nend\nin",
+        "start\nend"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "outer prints start, then waits while inner prints in, then carries on and prints end.",
+      "gen": {
+        "hash": "ca80c09428db689785603da49c4681060dcb952ae12668b8027dbfd7011983ba",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "outer": {
+                "repr": "<function outer>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "outer",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "start\n",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "outer": {
+                "repr": "<function outer>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "outer",
+                "line": 5,
+                "locals": {}
+              }
+            ],
+            "main": 9,
+            "func": "outer",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "outer",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "outer",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "in\n",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "outer": {
+                "repr": "<function outer>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "outer",
+                "line": 6,
+                "locals": {}
+              },
+              {
+                "func": "inner",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 9,
+            "func": "inner",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "outer",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "inner",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "inner",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "outer": {
+                "repr": "<function outer>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "outer",
+                "line": 6,
+                "locals": {}
+              }
+            ],
+            "main": 9,
+            "func": "outer",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "outer",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "end\n",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "outer": {
+                "repr": "<function outer>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "outer",
+                "line": 7,
+                "locals": {}
+              }
+            ],
+            "main": 9,
+            "func": "outer",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "outer",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "outer",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "inner": {
+                "repr": "<function inner>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "outer": {
+                "repr": "<function outer>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "inner",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "outer",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "start\nin\nend",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def double(n):",
+        "    return n * 2",
+        "",
+        "def quad(n):",
+        "    return double(double(n))",
+        "",
+        "print(quad(3))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "The inner double(3) gives 6, then double(6) gives 12.",
+      "gen": {
+        "hash": "2740ea0c2cf4633a15452e70bfe6ea12d1876d27f0c11c27fc9bb3e4dc4b3970",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "quad": {
+                "repr": "<function quad>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "quad",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "quad": {
+                "repr": "<function quad>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "quad",
+                "line": 5,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "quad",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "quad",
+                "args": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "6",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "quad": {
+                "repr": "<function quad>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "quad",
+                "line": 5,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "quad",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "12",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "quad": {
+                "repr": "<function quad>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "quad",
+                "line": 5,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "quad",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "quad",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "quad",
+                "value": {
+                  "repr": "12",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "12\n",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "quad": {
+                "repr": "<function quad>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "quad",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "12"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def a():",
+        "    return b() + 1",
+        "",
+        "def b():",
+        "    return 10",
+        "",
+        "print(a())"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "a uses b, which is defined below it. That is fine: both defs have run before the call a(). b() gives 10, plus 1 is 11.",
+      "gen": {
+        "hash": "5eae0d7c6747f072a671685b72284315a1f1cac0652ff0b05905d10210c0657d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "<function a>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "a",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "<function a>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "<function b>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "a",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "b",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "<function a>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "<function b>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "a",
+                "line": 2,
+                "locals": {}
+              },
+              {
+                "func": "b",
+                "line": 5,
+                "locals": {}
+              }
+            ],
+            "main": 7,
+            "func": "b",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "a",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "b",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "a",
+                "args": {}
+              },
+              {
+                "kind": "call",
+                "func": "b",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "b",
+                "value": {
+                  "repr": "10",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "<function a>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "<function b>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "a",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 7,
+            "func": "a",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "a",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "b",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "a",
+                "value": {
+                  "repr": "11",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "11\n",
+            "vars": {
+              "a": {
+                "repr": "<function a>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "<function b>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "a",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "b",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "11"
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def plus_one(x):",
+        "    return x + 1",
+        "",
+        "def times_ten(x):",
+        "    return plus_one(x * 10)",
+        "",
+        "print(times_ten(2))"
+      ],
+      "kind": "choice",
+      "options": [
+        "21",
+        "30",
+        "12",
+        "201"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "Both functions have a local x, but each frame has its own. times_ten's x is 2, plus_one's x is 20, and 20 + 1 is 21.",
+      "gen": {
+        "hash": "7caae24e993665cd5c4cc6a3906e6af094f3fcc346561a1e63ec16b641cbf2bb",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "times_ten": {
+                "repr": "<function times_ten>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "x"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "times_ten",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "times_ten": {
+                "repr": "<function times_ten>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "times_ten",
+                "line": 5,
+                "locals": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "plus_one",
+                "line": 2,
+                "locals": {
+                  "x": {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "plus_one",
+            "locals": {
+              "x": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "x"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "times_ten",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "times_ten",
+                "args": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "plus_one",
+                "args": {
+                  "x": {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "plus_one",
+                "value": {
+                  "repr": "21",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "times_ten": {
+                "repr": "<function times_ten>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "times_ten",
+                "line": 5,
+                "locals": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "times_ten",
+            "locals": {
+              "x": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "x"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "times_ten",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "times_ten",
+                "value": {
+                  "repr": "21",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "21\n",
+            "vars": {
+              "plus_one": {
+                "repr": "<function plus_one>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "times_ten": {
+                "repr": "<function times_ten>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "plus_one",
+                "params": [
+                  "x"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "times_ten",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "21",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def tax(price):",
+        "    print(price * 0.5)",
+        "",
+        "def total(price):",
+        "    return price + tax(price)",
+        "",
+        "print(total(10))"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "5.0\nTypeError",
+        "15.0",
+        "5.0\n15.0",
+        "TypeError"
+      ],
+      "visuals": [
+        "stack",
+        "halt"
+      ],
+      "why": "tax prints 5.0 but gives back None, so price + None stops with a TypeError.",
+      "gen": {
+        "hash": "b039001be334f4f445a52160636ad5e9bdab4a13631cdfdddf481b7c25a376ef",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "<function tax>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tax",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "tax": {
+                "repr": "<function tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "<function total>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "total",
+                "params": [
+                  "price"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "5.0\n",
+            "vars": {
+              "tax": {
+                "repr": "<function tax>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "total": {
+                "repr": "<function total>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "total",
+                "line": 5,
+                "locals": {
+                  "price": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "tax",
+                "line": 2,
+                "locals": {
+                  "price": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "tax",
+            "locals": {
+              "price": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tax",
+                "params": [
+                  "price"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "total",
+                "params": [
+                  "price"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "total",
+                "args": {
+                  "price": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "tax",
+                "args": {
+                  "price": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "tax",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          }
+        ],
+        "output": "5.0\nTypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'",
+          "line": 5
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: unsupported operand type(s) for +: 'int' and 'NoneType'",
+            "line": 5,
+            "func": "total"
+          },
+          {
+            "kind": "unwind",
+            "func": "<module>",
+            "line": 7
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "One function calls another",
+      "visuals": [
+        "stack"
+      ],
+      "knobs": [
+        {
+          "line": 5,
+          "find": "3",
+          "label": "a",
+          "kind": "number",
+          "min": 0,
+          "max": 12
+        }
+      ],
+      "lines": [
+        {
+          "code": "def square(n):",
+          "explain": "A small helper with one job.",
+          "task": "Start a function called square with a parameter n."
+        },
+        {
+          "code": "    return n * n",
+          "explain": "Gives back n times n.",
+          "task": "Give back n times n."
+        },
+        {
+          "code": "def sum_squares(a, b):",
+          "explain": "This one uses the helper.",
+          "task": "Start a function called sum_squares with parameters a and b."
+        },
+        {
+          "code": "    return square(a) + square(b)",
+          "explain": "Two calls to square. While each runs, the stack is two frames deep: square() on top, sum_squares() waiting on line 4.",
+          "task": "Give back square of a plus square of b.",
+          "note": "2 frames"
+        },
+        {
+          "code": "print(sum_squares(3, 4))",
+          "explain": "9 + 16: prints 25. Try the a knob.",
+          "task": "Print sum_squares of 3 and 4."
+        }
+      ],
+      "gen": {
+        "hash": "21545fc9cc1ebd636a0b5071d2e52814840776d8a0de6adb066b5c86d7e25c74",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "square": {
+                "repr": "<function square>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "square": {
+                "repr": "<function square>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "sum_squares": {
+                "repr": "<function sum_squares>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "sum_squares",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "square": {
+                "repr": "<function square>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "sum_squares": {
+                "repr": "<function sum_squares>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "sum_squares",
+                "line": 4,
+                "locals": {
+                  "a": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "square",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "square",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "sum_squares",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "sum_squares",
+                "args": {
+                  "a": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "square",
+                "args": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "square",
+                "value": {
+                  "repr": "9",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "square": {
+                "repr": "<function square>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "sum_squares": {
+                "repr": "<function sum_squares>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "sum_squares",
+                "line": 4,
+                "locals": {
+                  "a": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "square",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "square",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "sum_squares",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "square",
+                "args": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "square",
+                "value": {
+                  "repr": "16",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "square": {
+                "repr": "<function square>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "sum_squares": {
+                "repr": "<function sum_squares>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "sum_squares",
+                "line": 4,
+                "locals": {
+                  "a": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "sum_squares",
+            "locals": {
+              "a": {
+                "repr": "3",
+                "type": "int"
+              },
+              "b": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "sum_squares",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "sum_squares",
+                "value": {
+                  "repr": "25",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "25\n",
+            "vars": {
+              "square": {
+                "repr": "<function square>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "sum_squares": {
+                "repr": "<function sum_squares>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "n"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "sum_squares",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Three frames deep",
+      "visuals": [
+        "stack",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "def shout(text):",
+          "explain": "The bottom helper.",
+          "task": "Start a function called shout with a parameter text."
+        },
+        {
+          "code": "    return text.upper() + \"!\"",
+          "explain": "When this runs, three frames are on the stack: welcome(), greet() and shout() on top.",
+          "task": "Give back text in capitals plus an exclamation mark.",
+          "note": "3 frames"
+        },
+        {
+          "code": "def greet(name):",
+          "explain": "The middle helper.",
+          "task": "Start a function called greet with a parameter name."
+        },
+        {
+          "code": "    return shout(\"hi \" + name)",
+          "explain": "Builds the text and hands it to shout.",
+          "task": "Give back shout of hi plus name."
+        },
+        {
+          "code": "def welcome(names):",
+          "explain": "The top function: one greeting per name.",
+          "task": "Start a function called welcome with a parameter names."
+        },
+        {
+          "code": "    for n in names:",
+          "explain": "A loop inside a function.",
+          "task": "Loop over names with the name n."
+        },
+        {
+          "code": "        print(greet(n))",
+          "explain": "Each round calls greet, which calls shout. Then the two frames pop and the result is printed.",
+          "task": "Print greet of n."
+        },
+        {
+          "code": "welcome([\"ana\", \"bo\"])",
+          "explain": "The one call that starts it all: HI ANA! and HI BO!",
+          "task": "Call welcome with a list of ana and bo."
+        }
+      ],
+      "gen": {
+        "hash": "2fad9904a2b9854722bbb4cf08abd2fca34d12174cd4e53ebce3ef141037b8d6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 6,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "welcome",
+            "locals": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o4"
+              },
+              "n": {
+                "repr": "'ana'",
+                "type": "str",
+                "text": "ana"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "welcome",
+                "args": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 7,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              },
+              {
+                "func": "greet",
+                "line": 4,
+                "locals": {
+                  "name": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              },
+              {
+                "func": "shout",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'hi ana'",
+                    "type": "str",
+                    "text": "hi ana"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "shout",
+            "locals": {
+              "text": {
+                "repr": "'hi ana'",
+                "type": "str",
+                "text": "hi ana"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "greet",
+                "args": {
+                  "name": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "shout",
+                "args": {
+                  "text": {
+                    "repr": "'hi ana'",
+                    "type": "str",
+                    "text": "hi ana"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "shout",
+                "value": {
+                  "repr": "'HI ANA!'",
+                  "type": "str",
+                  "text": "HI ANA!"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 7,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              },
+              {
+                "func": "greet",
+                "line": 4,
+                "locals": {
+                  "name": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "greet",
+            "locals": {
+              "name": {
+                "repr": "'ana'",
+                "type": "str",
+                "text": "ana"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "greet",
+                "value": {
+                  "repr": "'HI ANA!'",
+                  "type": "str",
+                  "text": "HI ANA!"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "HI ANA!\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 7,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "welcome",
+            "locals": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o4"
+              },
+              "n": {
+                "repr": "'ana'",
+                "type": "str",
+                "text": "ana"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 6,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "welcome",
+            "locals": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o4"
+              },
+              "n": {
+                "repr": "'bo'",
+                "type": "str",
+                "text": "bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 7,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              },
+              {
+                "func": "greet",
+                "line": 4,
+                "locals": {
+                  "name": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              },
+              {
+                "func": "shout",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'hi bo'",
+                    "type": "str",
+                    "text": "hi bo"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "shout",
+            "locals": {
+              "text": {
+                "repr": "'hi bo'",
+                "type": "str",
+                "text": "hi bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "greet",
+                "args": {
+                  "name": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "shout",
+                "args": {
+                  "text": {
+                    "repr": "'hi bo'",
+                    "type": "str",
+                    "text": "hi bo"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "shout",
+                "value": {
+                  "repr": "'HI BO!'",
+                  "type": "str",
+                  "text": "HI BO!"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 7,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              },
+              {
+                "func": "greet",
+                "line": 4,
+                "locals": {
+                  "name": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "greet",
+            "locals": {
+              "name": {
+                "repr": "'bo'",
+                "type": "str",
+                "text": "bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "greet",
+                "value": {
+                  "repr": "'HI BO!'",
+                  "type": "str",
+                  "text": "HI BO!"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "HI BO!\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 7,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "welcome",
+            "locals": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o4"
+              },
+              "n": {
+                "repr": "'bo'",
+                "type": "str",
+                "text": "bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "welcome",
+                "line": 6,
+                "locals": {
+                  "names": {
+                    "repr": "['ana', 'bo']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "n": {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "welcome",
+            "locals": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o4"
+              },
+              "n": {
+                "repr": "'bo'",
+                "type": "str",
+                "text": "bo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              },
+              {
+                "kind": "return",
+                "func": "welcome",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "welcome": {
+                "repr": "<function welcome>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "text"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "welcome",
+                "params": [
+                  "names"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Split a task, start with main()",
+      "visuals": [
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def read_scores():",
+          "explain": "Step 1 of the task gets its own function.",
+          "task": "Start a function called read_scores."
+        },
+        {
+          "code": "    return [7, 9, 4]",
+          "explain": "Here it just gives back a list. Later it could read a file, and nothing else would need to change.",
+          "task": "Give back the list 7, 9, 4."
+        },
+        {
+          "code": "def average(nums):",
+          "explain": "Step 2: one job, one function.",
+          "task": "Start a function called average with a parameter nums."
+        },
+        {
+          "code": "    return sum(nums) / len(nums)",
+          "explain": "Parameters in, return out.",
+          "task": "Give back the sum of nums divided by the length of nums."
+        },
+        {
+          "code": "def main():",
+          "explain": "main lists the big steps. Read this first to understand the program.",
+          "task": "Start a function called main."
+        },
+        {
+          "code": "    scores = read_scores()",
+          "explain": "scores is a local name of main.",
+          "task": "Store read_scores() in scores."
+        },
+        {
+          "code": "    avg = average(scores)",
+          "explain": "The helper gets the list as its parameter nums.",
+          "task": "Store average of scores in avg."
+        },
+        {
+          "code": "    print(\"average:\", round(avg, 1))",
+          "explain": "Prints average: 6.7.",
+          "task": "Print average: and avg rounded to 1 decimal place."
+        },
+        {
+          "code": "main()",
+          "explain": "One call at the bottom starts everything. Every def above has already run.",
+          "task": "Call main.",
+          "note": "start here"
+        }
+      ],
+      "gen": {
+        "hash": "88e568039f7201cadedc3c65337c73295fbc9736fd5fa032688f05e50fef8fd9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "main",
+                "line": 6,
+                "locals": {}
+              },
+              {
+                "func": "read_scores",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 9,
+            "func": "read_scores",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "main",
+                "args": {}
+              },
+              {
+                "kind": "call",
+                "func": "read_scores",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "read_scores",
+                "value": {
+                  "repr": "[7, 9, 4]",
+                  "type": "list",
+                  "ref": "o4"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "main",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[7, 9, 4]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "main",
+            "locals": {
+              "scores": {
+                "repr": "[7, 9, 4]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "main",
+                "line": 7,
+                "locals": {
+                  "scores": {
+                    "repr": "[7, 9, 4]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "func": "average",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[7, 9, 4]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "average",
+            "locals": {
+              "nums": {
+                "repr": "[7, 9, 4]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "average",
+                "args": {
+                  "nums": {
+                    "repr": "[7, 9, 4]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "average",
+                "value": {
+                  "repr": "6.666666666666667",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "main",
+                "line": 7,
+                "locals": {
+                  "scores": {
+                    "repr": "[7, 9, 4]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "avg": {
+                    "repr": "6.666666666666667",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "main",
+            "locals": {
+              "scores": {
+                "repr": "[7, 9, 4]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "avg": {
+                "repr": "6.666666666666667",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "average: 6.7\n",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "main",
+                "line": 8,
+                "locals": {
+                  "scores": {
+                    "repr": "[7, 9, 4]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "avg": {
+                    "repr": "6.666666666666667",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "main",
+            "locals": {
+              "scores": {
+                "repr": "[7, 9, 4]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "avg": {
+                "repr": "6.666666666666667",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "main",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "read_scores": {
+                "repr": "<function read_scores>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "main": {
+                "repr": "<function main>",
+                "type": "function",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "read_scores",
+                "params": []
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "main",
+                "params": []
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "While square runs on line 2, how many function frames are on the stack (not counting the main program)?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "why": "sum_squares is waiting on line 4, and square is running on top of it."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 2,
+      "q": "While line 2 runs, which frame is on top of the stack?",
+      "options": [
+        "shout()",
+        "greet()",
+        "welcome()",
+        "The main program"
+      ],
+      "answer": 0,
+      "why": "The newest call is always on top: welcome called greet, which called shout."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 8,
+      "q": "Which names are local to main?",
+      "options": [
+        "scores and avg",
+        "nums",
+        "scores, avg and nums",
+        "None, they are global"
+      ],
+      "answer": 0,
+      "why": "main stores scores and avg in its body. nums belongs to average's frame."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so quarter uses half twice and the program prints:\n5.0",
+      "code": [
+        "def half(n):",
+        "    return n / 2",
+        "",
+        "def quarter(n):",
+        "    return half(___(n))",
+        "",
+        "print(quarter(20))"
+      ],
+      "answers": [
+        "half"
+      ],
+      "gen": {
+        "hash": "d2328ce3a9f0ecddc60ba4aaee3eaf8a37ce9b31e96e80147230ea5e59e1b553",
+        "expected": {
+          "stdout": "5.0",
+          "vars": {
+            "half": {
+              "repr": "<function half>",
+              "type": "function"
+            },
+            "quarter": {
+              "repr": "<function quarter>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so label uses the helper and the program prints:\nplus",
+      "code": [
+        "def is_plus(n):",
+        "    return n > 0",
+        "",
+        "def label(n):",
+        "    if ___(n):",
+        "        return \"plus\"",
+        "    return \"not plus\"",
+        "",
+        "print(label(5))"
+      ],
+      "answers": [
+        "is_plus"
+      ],
+      "gen": {
+        "hash": "e63ea21c60aa4a36886cc52ca5f6b2807c00bc38477b1fe0cf875668bc70cc7a",
+        "expected": {
+          "stdout": "plus",
+          "vars": {
+            "is_plus": {
+              "repr": "<function is_plus>",
+              "type": "function"
+            },
+            "label": {
+              "repr": "<function label>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n7",
+      "lines": [
+        "def add_one(n):",
+        "    return n + 1",
+        "def add_two(n):",
+        "    return add_one(add_one(n))",
+        "print(add_two(5))"
+      ],
+      "gen": {
+        "hash": "403681b5be705f7a62d406b4b18db74c7c3ca16c56bbe74307845eae16a473f1",
+        "expected": {
+          "stdout": "7",
+          "vars": {
+            "add_one": {
+              "repr": "<function add_one>",
+              "type": "function"
+            },
+            "add_two": {
+              "repr": "<function add_two>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the total area of a 2 by 2 and a 3 by 3 square:\n13\nIt prints 4 and 9 and then stops with an error. Fix the helper.",
+      "code": [
+        "def area(w, h):",
+        "    print(w * h)",
+        "",
+        "def total_area(a, b):",
+        "    return area(a, a) + area(b, b)",
+        "",
+        "print(total_area(2, 3))"
+      ],
+      "solution": [
+        "def area(w, h):",
+        "    return w * h",
+        "",
+        "def total_area(a, b):",
+        "    return area(a, a) + area(b, b)",
+        "",
+        "print(total_area(2, 3))"
+      ],
+      "tests": [
+        {
+          "name": "prints 13",
+          "stdout": "13"
+        }
+      ],
+      "hint": "total_area adds up what area gives back. Does area give anything back?",
+      "gen": {
+        "hash": "63e83ce5b971a62ca2761c8535c27a0605a8cea413bec6258769998271abaf0b",
+        "error": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'NoneType'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "same says the words are different because of the spaces and capitals. Change same so it compares the cleaned words, using clean. The program should print:\nTrue",
+      "code": [
+        "def clean(word):",
+        "    return word.strip().lower()",
+        "",
+        "def same(a, b):",
+        "    return a == b",
+        "",
+        "print(same(\"  Cat\", \"cat \"))"
+      ],
+      "solution": [
+        "def clean(word):",
+        "    return word.strip().lower()",
+        "",
+        "def same(a, b):",
+        "    return clean(a) == clean(b)",
+        "",
+        "print(same(\"  Cat\", \"cat \"))"
+      ],
+      "tests": [
+        {
+          "name": "prints True",
+          "stdout": "True"
+        },
+        {
+          "name": "different words stay different",
+          "post": "assert same(\"Dog\", \"cat\") == False, 'same(\"Dog\", \"cat\") should give back False'"
+        }
+      ],
+      "hint": "Call clean on both words inside same before comparing them.",
+      "gen": {
+        "hash": "ebd4e554efa8a5ec97b1be9c70ce727352cad1b53c93089ab88b7e6de9af783b"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Move the two print lines into a function called main, and call main() at the bottom. The output stays:\nHello, Rui\nHello, Tao",
+      "code": [
+        "def greet(name):",
+        "    return \"Hello, \" + name",
+        "",
+        "print(greet(\"Rui\"))",
+        "print(greet(\"Tao\"))"
+      ],
+      "solution": [
+        "def greet(name):",
+        "    return \"Hello, \" + name",
+        "",
+        "def main():",
+        "    print(greet(\"Rui\"))",
+        "    print(greet(\"Tao\"))",
+        "",
+        "main()"
+      ],
+      "tests": [
+        {
+          "name": "same output",
+          "stdout": "Hello, Rui\nHello, Tao"
+        },
+        {
+          "name": "there is a main function",
+          "post": "assert callable(main), 'make a function called main with def'"
+        }
+      ],
+      "hint": "def main(): then the two prints indented under it, then main() at the end, not indented.",
+      "gen": {
+        "hash": "488247082aff359179bcfb4e3b15819eaadaa51929ee51503651b89c265dff16"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 0
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write two functions. is_vowel(ch) gives back True if ch is one of a, e, i, o, u, and False if not. count_vowels(word) loops over the word and uses is_vowel to count the vowels, and gives back the count. Then print count_vowels(\"banana\"). The program prints:\n3",
+      "solution": [
+        "def is_vowel(ch):",
+        "    return ch in \"aeiou\"",
+        "",
+        "def count_vowels(word):",
+        "    count = 0",
+        "    for ch in word:",
+        "        if is_vowel(ch):",
+        "            count += 1",
+        "    return count",
+        "",
+        "print(count_vowels(\"banana\"))"
+      ],
+      "tests": [
+        {
+          "name": "prints 3",
+          "stdout": "3"
+        },
+        {
+          "name": "is_vowel works",
+          "post": "assert is_vowel(\"e\") == True and is_vowel(\"k\") == False, 'is_vowel(\"e\") should be True and is_vowel(\"k\") False'"
+        },
+        {
+          "name": "count_vowels works",
+          "post": "assert count_vowels(\"sky\") == 0 and count_vowels(\"idea\") == 3, 'count_vowels(\"idea\") should give back 3'"
+        }
+      ],
+      "hints": [
+        "ch in \"aeiou\" is already True or False, so return it",
+        "In count_vowels start a count at 0 and loop over the word",
+        "if is_vowel(ch): count += 1, and return count after the loop"
+      ],
+      "gen": {
+        "hash": "3bc81ae90c8111e1fb957c3821bfab03630c27e3d853646eb06759c2413f32cf"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "f calls g. While g runs, what is f doing?",
+      "options": [
+        "Waiting on the line that called g",
+        "Running at the same time",
+        "It has ended",
+        "Starting over"
+      ],
+      "answer": 0,
+      "why": "Only the top frame runs. f carries on when g returns."
+    },
+    {
+      "q": "f and g both have a parameter called x. Do they share it?",
+      "options": [
+        "No, each frame has its own x",
+        "Yes, it is the same x",
+        "Only if x is a global",
+        "Python does not allow it"
+      ],
+      "answer": 0,
+      "why": "Local names belong to one call's frame."
+    },
+    {
+      "q": "Can a def use a function whose def comes further down the file?",
+      "options": [
+        "Yes, as long as both defs have run before the first call",
+        "No, never",
+        "Only if it is called main",
+        "Only inside a loop"
+      ],
+      "answer": 0,
+      "why": "The name is looked up when the call runs, not when the def runs."
+    },
+    {
+      "q": "What makes a good small function?",
+      "options": [
+        "One job, inputs as parameters, result given back with return",
+        "As many jobs as possible",
+        "Reading and changing many globals",
+        "Printing instead of returning"
+      ],
+      "answer": 0,
+      "why": "Such functions are easy to test, reuse and read."
+    },
+    {
+      "q": "Where do you start reading a program built with main()?",
+      "options": [
+        "At main(), to see the big steps",
+        "At the first helper",
+        "At the last line only",
+        "Anywhere, it does not matter"
+      ],
+      "answer": 0,
+      "why": "main lists the steps. Then read each helper when you need its detail."
+    },
+    {
+      "q": "A helper prints its answer instead of returning it. What does the caller get?",
+      "options": [
+        "None",
+        "The printed text",
+        "The answer",
+        "An error at the print"
+      ],
+      "answer": 0,
+      "why": "Without a return, the call gives back None."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "A helper that prints instead of returning",
+      "code": [
+        "def price(n):",
+        "    print(n * 3)",
+        "def cost(n):",
+        "    return price(n) + 2",
+        "cost(4)"
+      ],
+      "explain": "price shows 12 but gives back None, and None + 2 fails. Return the value.",
+      "fix": [
+        "def price(n):",
+        "    return n * 3",
+        "def cost(n):",
+        "    return price(n) + 2",
+        "cost(4)"
+      ],
+      "gen": {
+        "hash": "708166566c24c819972f1a91c046311c71d77f6c7ef555fc75c5672fd36c2d98",
+        "error": "TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'",
+        "line": 4
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Calling main before a helper exists",
+      "code": [
+        "def main():",
+        "    print(helper())",
+        "main()",
+        "def helper():",
+        "    return \"ok\""
+      ],
+      "explain": "main() runs before the def helper line, so helper is not there yet. Call main() at the very bottom.",
+      "fix": [
+        "def main():",
+        "    print(helper())",
+        "def helper():",
+        "    return \"ok\"",
+        "main()"
+      ],
+      "gen": {
+        "hash": "29b1a9c69c4759fd16c6f7e4f002b45b084b9f8870b2701d152b9645f623fa85",
+        "error": "NameError: name 'helper' is not defined. Did you mean: 'help'?",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Expecting a helper to see the caller's locals",
+      "code": [
+        "def show():",
+        "    print(size)",
+        "def make():",
+        "    size = 3",
+        "    show()",
+        "make()"
+      ],
+      "explain": "size is local to make. show has its own frame and cannot see it. Pass it in as an argument.",
+      "fix": [
+        "def show(size):",
+        "    print(size)",
+        "def make():",
+        "    size = 3",
+        "    show(size)",
+        "make()"
+      ],
+      "gen": {
+        "hash": "a1a97429ecf807c67d673ff4560a65236503f98b88b93da75d8e760e318ff073",
+        "error": "NameError: name 'size' is not defined. Did you mean: 'slice'?",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: defining functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 16. Function Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 19. Advanced Function Topics"
+    }
+  ]
+}

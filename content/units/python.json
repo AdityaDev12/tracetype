@@ -94,7 +94,8 @@
         "py-38-parameters",
         "py-39-return-values",
         "py-40-default-keyword-args",
-        "py-41-local-global"
+        "py-41-local-global",
+        "py-42-functions-calling-functions"
       ]
     }
   ]
