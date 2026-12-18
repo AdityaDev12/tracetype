@@ -39,3 +39,21 @@ test('return sends a value back in a bubble, and the calling line carries on wit
   await expect(page.locator('.viz-expr .expr-step')).toHaveCount(3)
   await expect(page.locator('.viz-expr .expr-step').nth(1)).toContainText('total = 5 * 10')
 })
+
+test('the stack marks which parameters came by position, by name or from a default', async ({ page }) => {
+  await openExample(page, 'py-40-default-keyword-args', 2)
+  await stepForward(page, 4)
+  await expect(page.locator('.viz-stack .frame-arg.position')).toContainText('guest')
+  await expect(page.locator('.viz-stack .frame-arg.default')).toContainText('nights')
+  await expect(page.locator('.viz-stack .frame-arg.keyword')).toContainText('view')
+})
+
+test('the list default trap: three arrows to one list', async ({ page }) => {
+  await openExample(page, 'py-40-default-keyword-args', 3)
+  await stepForward(page, 5)
+  await expect(page.locator('.viz-stack .frame-arg.default')).toContainText("['red']")
+  const shared = page.locator('.viz-refs .ref-row').filter({ hasText: 'first' })
+  await expect(shared.locator('.ref-name')).toHaveCount(3)
+  await expect(shared).toContainText('add_tag() default tags')
+  await expect(shared).toContainText('changed in place')
+})

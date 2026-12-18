@@ -1,0 +1,3114 @@
+{
+  "id": "py-40-default-keyword-args",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 40,
+  "title": "Default and keyword arguments",
+  "summary": "Make parameters optional with default values, pass arguments by name, and avoid the shared list default trap.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "stack"
+  ],
+  "intro": {
+    "text": "**Default values** make a parameter optional:\n\n```\ndef tip(bill, rate=0.1):\n    return bill * rate\n\ntip(50)        # rate uses its default: 5.0\ntip(50, 0.2)   # your value wins: 10.0\n```\n\nParameters with a default must come **after** the ones without.\n\n**Keyword arguments** name the parameter in the call:\n\n```\ntip(rate=0.2, bill=50)\n```\n\n- With names, the order does not matter, and the call says what each value is.\n- Plain values come first, `name=value` ones after.\n- You can skip some defaults and set a later one by name: `book(\"Ana\", view=\"sea\")`.\n- You already know two: print's `sep=` and `end=` are keyword arguments with defaults.\n\nThe **call stack** panel marks how each parameter got its value: by position, by name, or from its default.\n\n**The trap.** A default value is made **once**, when the def runs, not at every call. So a list default like `tags=[]` is **one shared list**: every call that uses the default appends to the same list, and it keeps growing. The fix is to default to `None` and make a new list inside:\n\n```\ndef add_tag(tag, tags=None):\n    if tags is None:\n        tags = []\n```\n\n`tags is None` is True when tags holds None, which here means the caller did not pass a list.",
+    "analogy": "A coffee order form with \"milk: regular\" already printed on it. Say nothing and you get regular. Write \"milk: oat\" and that wins. Writing the box names means you can fill them in any order."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def tip(bill, rate=0.1):",
+        "    return bill * rate",
+        "",
+        "print(tip(50), tip(50, 0.2))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "The first call leaves rate out, so it is 0.1: 5.0. The second passes 0.2: 10.0.",
+      "gen": {
+        "hash": "d488a848b1afe1819b6ffcbe6a183f4358ae8c93a3b28677ee2774c122898b0a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "tip": {
+                "repr": "<function tip>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tip",
+                "params": [
+                  "bill",
+                  "rate"
+                ],
+                "defaults": {
+                  "rate": {
+                    "repr": "0.1",
+                    "type": "float"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tip": {
+                "repr": "<function tip>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "tip",
+                "line": 2,
+                "locals": {
+                  "bill": {
+                    "repr": "50",
+                    "type": "int"
+                  },
+                  "rate": {
+                    "repr": "0.1",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "tip",
+            "locals": {
+              "bill": {
+                "repr": "50",
+                "type": "int"
+              },
+              "rate": {
+                "repr": "0.1",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tip",
+                "params": [
+                  "bill",
+                  "rate"
+                ],
+                "defaults": {
+                  "rate": {
+                    "repr": "0.1",
+                    "type": "float"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "tip",
+                "args": {
+                  "bill": {
+                    "repr": "50",
+                    "type": "int"
+                  },
+                  "rate": {
+                    "repr": "0.1",
+                    "type": "float"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "tip",
+                "value": {
+                  "repr": "5.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "tip": {
+                "repr": "<function tip>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "tip",
+                "line": 2,
+                "locals": {
+                  "bill": {
+                    "repr": "50",
+                    "type": "int"
+                  },
+                  "rate": {
+                    "repr": "0.2",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "tip",
+            "locals": {
+              "bill": {
+                "repr": "50",
+                "type": "int"
+              },
+              "rate": {
+                "repr": "0.2",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tip",
+                "params": [
+                  "bill",
+                  "rate"
+                ],
+                "defaults": {
+                  "rate": {
+                    "repr": "0.1",
+                    "type": "float"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "tip",
+                "args": {
+                  "bill": {
+                    "repr": "50",
+                    "type": "int"
+                  },
+                  "rate": {
+                    "repr": "0.2",
+                    "type": "float"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "tip",
+                "value": {
+                  "repr": "10.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "5.0 10.0\n",
+            "vars": {
+              "tip": {
+                "repr": "<function tip>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "tip",
+                "params": [
+                  "bill",
+                  "rate"
+                ],
+                "defaults": {
+                  "rate": {
+                    "repr": "0.1",
+                    "type": "float"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "5.0 10.0"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def order(item, size):",
+        "    print(size, item)",
+        "",
+        "order(size=\"big\", item=\"tea\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "big tea",
+        "tea big",
+        "size item",
+        "TypeError"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "With names, each value goes to the parameter it names, whatever the order. size is big, item is tea.",
+      "gen": {
+        "hash": "c5716ded11b80f781dcc6801cb424f5067d44afae004544832f4419ca5d552cc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "order": {
+                "repr": "<function order>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "order",
+                "params": [
+                  "item",
+                  "size"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "big tea\n",
+            "vars": {
+              "order": {
+                "repr": "<function order>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "order",
+                "line": 2,
+                "locals": {
+                  "item": {
+                    "repr": "'tea'",
+                    "type": "str",
+                    "text": "tea"
+                  },
+                  "size": {
+                    "repr": "'big'",
+                    "type": "str",
+                    "text": "big"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "order",
+            "locals": {
+              "item": {
+                "repr": "'tea'",
+                "type": "str",
+                "text": "tea"
+              },
+              "size": {
+                "repr": "'big'",
+                "type": "str",
+                "text": "big"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "order",
+                "params": [
+                  "item",
+                  "size"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "order",
+                "args": {
+                  "item": {
+                    "repr": "'tea'",
+                    "type": "str",
+                    "text": "tea"
+                  },
+                  "size": {
+                    "repr": "'big'",
+                    "type": "str",
+                    "text": "big"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "order",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "order": {
+                "repr": "<function order>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "order",
+                "params": [
+                  "item",
+                  "size"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "big tea",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def greet(name, mark=\"!\"):",
+        "    return \"Hi \" + name + mark",
+        "",
+        "print(greet(\"Bo\", mark=\"?\"))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "mark is given by name, so the default ! is not used.",
+      "gen": {
+        "hash": "c3139acab3eae266693df40b02c6f0355adea22629156d129b6be35f232890b0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name",
+                  "mark"
+                ],
+                "defaults": {
+                  "mark": {
+                    "repr": "'!'",
+                    "type": "str",
+                    "text": "!"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "greet",
+                "line": 2,
+                "locals": {
+                  "name": {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  "mark": {
+                    "repr": "'?'",
+                    "type": "str",
+                    "text": "?"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "greet",
+            "locals": {
+              "name": {
+                "repr": "'Bo'",
+                "type": "str",
+                "text": "Bo"
+              },
+              "mark": {
+                "repr": "'?'",
+                "type": "str",
+                "text": "?"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name",
+                  "mark"
+                ],
+                "defaults": {
+                  "mark": {
+                    "repr": "'!'",
+                    "type": "str",
+                    "text": "!"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "greet",
+                "args": {
+                  "name": {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  },
+                  "mark": {
+                    "repr": "'?'",
+                    "type": "str",
+                    "text": "?"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "greet",
+                "value": {
+                  "repr": "'Hi Bo?'",
+                  "type": "str",
+                  "text": "Hi Bo?"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Hi Bo?\n",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": [
+                  "name",
+                  "mark"
+                ],
+                "defaults": {
+                  "mark": {
+                    "repr": "'!'",
+                    "type": "str",
+                    "text": "!"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "Hi Bo?"
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def add_note(text, notes=[]):",
+        "    notes.append(text)",
+        "    return notes",
+        "",
+        "add_note(\"a\")",
+        "print(add_note(\"b\"))"
+      ],
+      "kind": "choice",
+      "options": [
+        "['a', 'b']",
+        "['b']",
+        "['a']",
+        "[]"
+      ],
+      "visuals": [
+        "stack",
+        "refs"
+      ],
+      "why": "The default list is made once and shared by both calls, so the second call appends to the list that already holds a.",
+      "gen": {
+        "hash": "98569cea4b22af23e3d53f60d1524955d023722b6bf764acb18db2dbfe06220f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_note",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  },
+                  "notes": {
+                    "repr": "['a']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "add_note",
+            "locals": {
+              "text": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a",
+                "id": "o3"
+              },
+              "notes": {
+                "repr": "['a']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "['a']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_note",
+                "args": {
+                  "text": {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  },
+                  "notes": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_note",
+                "line": 3,
+                "locals": {
+                  "text": {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  },
+                  "notes": {
+                    "repr": "['a']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "add_note",
+            "locals": {
+              "text": {
+                "repr": "'a'",
+                "type": "str",
+                "text": "a",
+                "id": "o3"
+              },
+              "notes": {
+                "repr": "['a']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "['a']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_note",
+                "value": {
+                  "repr": "['a']",
+                  "type": "list",
+                  "ref": "o2"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "['a']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_note",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b",
+                    "id": "o4"
+                  },
+                  "notes": {
+                    "repr": "['a', 'b']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "add_note",
+            "locals": {
+              "text": {
+                "repr": "'b'",
+                "type": "str",
+                "text": "b",
+                "id": "o4"
+              },
+              "notes": {
+                "repr": "['a', 'b']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "['a', 'b']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b",
+                    "id": "o4"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_note",
+                "args": {
+                  "text": {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b",
+                    "id": "o4"
+                  },
+                  "notes": {
+                    "repr": "['a']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_note",
+                "line": 3,
+                "locals": {
+                  "text": {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b",
+                    "id": "o4"
+                  },
+                  "notes": {
+                    "repr": "['a', 'b']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "add_note",
+            "locals": {
+              "text": {
+                "repr": "'b'",
+                "type": "str",
+                "text": "b",
+                "id": "o4"
+              },
+              "notes": {
+                "repr": "['a', 'b']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "['a', 'b']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b",
+                    "id": "o4"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_note",
+                "value": {
+                  "repr": "['a', 'b']",
+                  "type": "list",
+                  "ref": "o2"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "['a', 'b']\n",
+            "vars": {
+              "add_note": {
+                "repr": "<function add_note>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_note",
+                "params": [
+                  "text",
+                  "notes"
+                ],
+                "defaults": {
+                  "notes": {
+                    "repr": "['a', 'b']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'a'",
+                    "type": "str",
+                    "text": "a",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'b'",
+                    "type": "str",
+                    "text": "b",
+                    "id": "o4"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "['a', 'b']",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def box(w, h=2):",
+        "    return w * h",
+        "",
+        "print(box(h=5, w=3))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "Both are given by name: w is 3, h is 5 (the default 2 is not used). 3 * 5 is 15.",
+      "gen": {
+        "hash": "c18a8e312e80e4fe20193507960f9986077a1581d6a9d905fa1807f037172b2a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "box": {
+                "repr": "<function box>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "box",
+                "params": [
+                  "w",
+                  "h"
+                ],
+                "defaults": {
+                  "h": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "box": {
+                "repr": "<function box>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "box",
+                "line": 2,
+                "locals": {
+                  "w": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "box",
+            "locals": {
+              "w": {
+                "repr": "3",
+                "type": "int"
+              },
+              "h": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "box",
+                "params": [
+                  "w",
+                  "h"
+                ],
+                "defaults": {
+                  "h": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "box",
+                "args": {
+                  "w": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "h": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "box",
+                "value": {
+                  "repr": "15",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "15\n",
+            "vars": {
+              "box": {
+                "repr": "<function box>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "box",
+                "params": [
+                  "w",
+                  "h"
+                ],
+                "defaults": {
+                  "h": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "15"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A default fills the gap",
+      "visuals": [
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def make_tea(cups, sugar=0):",
+          "explain": "sugar=0 gives sugar a default. A call may leave it out.",
+          "task": "Start a function called make_tea with a parameter cups and a parameter sugar with a default of 0.",
+          "circle": "sugar=0",
+          "note": "a default"
+        },
+        {
+          "code": "    print(cups, \"cups,\", sugar, \"sugar\")",
+          "explain": "The body uses both parameters.",
+          "task": "Print cups, cups, sugar and sugar."
+        },
+        {
+          "code": "make_tea(2)",
+          "explain": "Only one value: 2 goes into cups, and sugar uses its default 0. The call stack marks it: its default.",
+          "task": "Call make_tea with 2."
+        },
+        {
+          "code": "make_tea(3, 1)",
+          "explain": "Two values: the 1 goes into sugar and wins over the default.",
+          "task": "Call make_tea with 3 and 1."
+        }
+      ],
+      "gen": {
+        "hash": "1396f6a40b10531c29e1fa9b2cf7e25da7df90d69e2e11362297f47050a670ed",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "make_tea": {
+                "repr": "<function make_tea>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make_tea",
+                "params": [
+                  "cups",
+                  "sugar"
+                ],
+                "defaults": {
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "2 cups, 0 sugar\n",
+            "vars": {
+              "make_tea": {
+                "repr": "<function make_tea>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "make_tea",
+                "line": 2,
+                "locals": {
+                  "cups": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 3,
+            "func": "make_tea",
+            "locals": {
+              "cups": {
+                "repr": "2",
+                "type": "int"
+              },
+              "sugar": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make_tea",
+                "params": [
+                  "cups",
+                  "sugar"
+                ],
+                "defaults": {
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "make_tea",
+                "args": {
+                  "cups": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "make_tea",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "make_tea": {
+                "repr": "<function make_tea>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make_tea",
+                "params": [
+                  "cups",
+                  "sugar"
+                ],
+                "defaults": {
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "3 cups, 1 sugar\n",
+            "vars": {
+              "make_tea": {
+                "repr": "<function make_tea>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "make_tea",
+                "line": 2,
+                "locals": {
+                  "cups": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "sugar": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "make_tea",
+            "locals": {
+              "cups": {
+                "repr": "3",
+                "type": "int"
+              },
+              "sugar": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make_tea",
+                "params": [
+                  "cups",
+                  "sugar"
+                ],
+                "defaults": {
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "make_tea",
+                "args": {
+                  "cups": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "sugar": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "make_tea",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "make_tea": {
+                "repr": "<function make_tea>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "make_tea",
+                "params": [
+                  "cups",
+                  "sugar"
+                ],
+                "defaults": {
+                  "sugar": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Name the argument",
+      "visuals": [
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def book_room(guest, nights=1, view=\"street\"):",
+          "explain": "One parameter without a default first, then two with defaults.",
+          "task": "Start a function called book_room with guest, nights with a default of 1, and view with a default of street."
+        },
+        {
+          "code": "    print(guest, nights, view)",
+          "explain": "Show the booking.",
+          "task": "Print guest, nights and view."
+        },
+        {
+          "code": "book_room(\"Ana\")",
+          "explain": "Only the guest: both defaults are used. Ana 1 street.",
+          "task": "Call book_room with Ana."
+        },
+        {
+          "code": "book_room(\"Ben\", view=\"sea\")",
+          "explain": "Skip nights and set view by name. nights keeps its default 1.",
+          "task": "Call book_room with Ben and view set to sea.",
+          "circle": "view=\"sea\"",
+          "note": "by name"
+        },
+        {
+          "code": "book_room(nights=3, guest=\"Cy\")",
+          "explain": "Everything by name, in any order: Cy 3 street.",
+          "task": "Call book_room with nights set to 3 and guest set to Cy."
+        },
+        {
+          "code": "print(\"all\", \"booked\", sep=\"-\")",
+          "explain": "print's sep is a keyword argument too. Its default is a space; here it is a dash.",
+          "task": "Print all and booked with a dash between them."
+        }
+      ],
+      "gen": {
+        "hash": "6db873340e1807e8ba1b7bff517edd13fb871e750ba65be475530f8410f06afd",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Ana 1 street\n",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "book_room",
+                "line": 2,
+                "locals": {
+                  "guest": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            ],
+            "main": 3,
+            "func": "book_room",
+            "locals": {
+              "guest": {
+                "repr": "'Ana'",
+                "type": "str",
+                "text": "Ana"
+              },
+              "nights": {
+                "repr": "1",
+                "type": "int"
+              },
+              "view": {
+                "repr": "'street'",
+                "type": "str",
+                "text": "street"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "book_room",
+                "args": {
+                  "guest": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "book_room",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Ben 1 sea\n",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "book_room",
+                "line": 2,
+                "locals": {
+                  "guest": {
+                    "repr": "'Ben'",
+                    "type": "str",
+                    "text": "Ben"
+                  },
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'sea'",
+                    "type": "str",
+                    "text": "sea"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "book_room",
+            "locals": {
+              "guest": {
+                "repr": "'Ben'",
+                "type": "str",
+                "text": "Ben"
+              },
+              "nights": {
+                "repr": "1",
+                "type": "int"
+              },
+              "view": {
+                "repr": "'sea'",
+                "type": "str",
+                "text": "sea"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "book_room",
+                "args": {
+                  "guest": {
+                    "repr": "'Ben'",
+                    "type": "str",
+                    "text": "Ben"
+                  },
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'sea'",
+                    "type": "str",
+                    "text": "sea"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "book_room",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Cy 3 street\n",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "book_room",
+                "line": 2,
+                "locals": {
+                  "guest": {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  "nights": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "book_room",
+            "locals": {
+              "guest": {
+                "repr": "'Cy'",
+                "type": "str",
+                "text": "Cy"
+              },
+              "nights": {
+                "repr": "3",
+                "type": "int"
+              },
+              "view": {
+                "repr": "'street'",
+                "type": "str",
+                "text": "street"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "book_room",
+                "args": {
+                  "guest": {
+                    "repr": "'Cy'",
+                    "type": "str",
+                    "text": "Cy"
+                  },
+                  "nights": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "book_room",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "all-booked\n",
+            "vars": {
+              "book_room": {
+                "repr": "<function book_room>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "book_room",
+                "params": [
+                  "guest",
+                  "nights",
+                  "view"
+                ],
+                "defaults": {
+                  "nights": {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  "view": {
+                    "repr": "'street'",
+                    "type": "str",
+                    "text": "street"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "The shared list trap",
+      "visuals": [
+        "stack",
+        "refs"
+      ],
+      "focus": [
+        "first",
+        "second",
+        "tags"
+      ],
+      "lines": [
+        {
+          "code": "def add_tag(tag, tags=[]):",
+          "explain": "The default list is made right now, once, and kept with the function. The refs panel shows it as add_tag() default tags.",
+          "task": "Start a function called add_tag with a parameter tag and a parameter tags with an empty list as default.",
+          "circle": "tags=[]",
+          "note": "made once"
+        },
+        {
+          "code": "    tags.append(tag)",
+          "explain": "Changes the list that tags points at.",
+          "task": "Append tag to tags."
+        },
+        {
+          "code": "    return tags",
+          "explain": "Gives that same list back.",
+          "task": "Give back tags."
+        },
+        {
+          "code": "first = add_tag(\"red\")",
+          "explain": "tags uses the default list, which now holds red.",
+          "task": "Store add_tag of red in first."
+        },
+        {
+          "code": "second = add_tag(\"blue\")",
+          "explain": "tags uses the same default list again, so blue goes in next to red. first, second and the default are one list: three arrows to one object.",
+          "task": "Store add_tag of blue in second."
+        },
+        {
+          "code": "print(first, second)",
+          "explain": "Prints ['red', 'blue'] ['red', 'blue']. Fix: default to None and make a new list inside the body.",
+          "task": "Print first and second."
+        }
+      ],
+      "gen": {
+        "hash": "5ffaab82b7e4df3c3ac29b41428b353be71707854856022075fca412b9ea209e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_tag",
+                "line": 2,
+                "locals": {
+                  "tag": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  "tags": {
+                    "repr": "['red']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "add_tag",
+            "locals": {
+              "tag": {
+                "repr": "'red'",
+                "type": "str",
+                "text": "red",
+                "id": "o3"
+              },
+              "tags": {
+                "repr": "['red']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_tag",
+                "args": {
+                  "tag": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  "tags": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_tag",
+                "line": 3,
+                "locals": {
+                  "tag": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  "tags": {
+                    "repr": "['red']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "add_tag",
+            "locals": {
+              "tag": {
+                "repr": "'red'",
+                "type": "str",
+                "text": "red",
+                "id": "o3"
+              },
+              "tags": {
+                "repr": "['red']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_tag",
+                "value": {
+                  "repr": "['red']",
+                  "type": "list",
+                  "ref": "o2"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "['red']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_tag",
+                "line": 2,
+                "locals": {
+                  "tag": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  },
+                  "tags": {
+                    "repr": "['red', 'blue']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "add_tag",
+            "locals": {
+              "tag": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue",
+                "id": "o4"
+              },
+              "tags": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red', 'blue']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_tag",
+                "args": {
+                  "tag": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  },
+                  "tags": {
+                    "repr": "['red']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_tag",
+                "line": 3,
+                "locals": {
+                  "tag": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  },
+                  "tags": {
+                    "repr": "['red', 'blue']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "add_tag",
+            "locals": {
+              "tag": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue",
+                "id": "o4"
+              },
+              "tags": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red', 'blue']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_tag",
+                "value": {
+                  "repr": "['red', 'blue']",
+                  "type": "list",
+                  "ref": "o2"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "second": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red', 'blue']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "['red', 'blue'] ['red', 'blue']\n",
+            "vars": {
+              "add_tag": {
+                "repr": "<function add_tag>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "second": {
+                "repr": "['red', 'blue']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_tag",
+                "params": [
+                  "tag",
+                  "tags"
+                ],
+                "defaults": {
+                  "tags": {
+                    "repr": "['red', 'blue']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue",
+                    "id": "o4"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "In the call on line 3, where does sugar get its value?",
+      "options": [
+        "From its default, 0",
+        "From the call",
+        "It gets no value",
+        "From cups"
+      ],
+      "answer": 0,
+      "why": "The call passes only one value, so sugar uses its default."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 5,
+      "q": "What does line 5 print?",
+      "options": [
+        "Cy 3 street",
+        "3 Cy street",
+        "Cy 1 street",
+        "TypeError"
+      ],
+      "answer": 0,
+      "why": "guest is Cy and nights is 3, by name. view was not given, so it is street."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 5,
+      "q": "What is stored in first after line 5?",
+      "options": [
+        "['red', 'blue']",
+        "['red']",
+        "['blue']",
+        "[]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 5,
+        "name": "first"
+      },
+      "why": "first and the default are the same list, and the second call appended blue to it."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so exp has a default and the program prints:\n25",
+      "code": [
+        "def power(n, exp=___):",
+        "    return n ** exp",
+        "",
+        "print(power(5))"
+      ],
+      "answers": [
+        "2"
+      ],
+      "gen": {
+        "hash": "214f46167cfb66791155b2432a906e7179a4a09f42fef7e941edd666bca027dc",
+        "expected": {
+          "stdout": "25",
+          "vars": {
+            "power": {
+              "repr": "<function power>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints:\nLu in seat 12",
+      "code": [
+        "def ticket(name, seat):",
+        "    print(name, \"in seat\", seat)",
+        "",
+        "ticket(seat=12, ___=\"Lu\")"
+      ],
+      "answers": [
+        "name"
+      ],
+      "gen": {
+        "hash": "9d388247957f516849efc80555f29925bea4896acef2e5d2e5241af969926db9",
+        "expected": {
+          "stdout": "Lu in seat 12",
+          "vars": {
+            "ticket": {
+              "repr": "<function ticket>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\nhaha\nhohoho",
+      "lines": [
+        "def repeat(word, times=2):",
+        "    return word * times",
+        "print(repeat(\"ha\"))",
+        "print(repeat(\"ho\", times=3))"
+      ],
+      "gen": {
+        "hash": "8c1f78625051c35c1a467d5b2cd512e15c16eb503a102dc24f5f5a7a1d597525",
+        "expected": {
+          "stdout": "haha\nhohoho",
+          "vars": {
+            "repeat": {
+              "repr": "<function repeat>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nZia L1\nPython will not even run it. Fix the def line.",
+      "code": [
+        "def badge(level=1, name):",
+        "    return name + \" L\" + str(level)",
+        "",
+        "print(badge(\"Zia\"))"
+      ],
+      "solution": [
+        "def badge(name, level=1):",
+        "    return name + \" L\" + str(level)",
+        "",
+        "print(badge(\"Zia\"))"
+      ],
+      "tests": [
+        {
+          "name": "prints Zia L1",
+          "stdout": "Zia L1"
+        },
+        {
+          "name": "level can still be passed",
+          "post": "assert badge(\"Al\", 3) == \"Al L3\", 'badge(\"Al\", 3) should give back Al L3'"
+        }
+      ],
+      "hint": "Parameters with a default must come after the ones without.",
+      "gen": {
+        "hash": "ece36ce653f978cdf63491fc2e381fb99689e28fcdbb336c90ba06b321a30e4b",
+        "error": "SyntaxError: parameter without a default follows parameter with a default"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The second call stops with an error. Give rate a default of 5 so it works. The program should print:\n12\n10",
+      "code": [
+        "def shipping(weight, rate):",
+        "    return weight * rate",
+        "",
+        "print(shipping(4, 3))",
+        "print(shipping(2))"
+      ],
+      "solution": [
+        "def shipping(weight, rate=5):",
+        "    return weight * rate",
+        "",
+        "print(shipping(4, 3))",
+        "print(shipping(2))"
+      ],
+      "tests": [
+        {
+          "name": "both calls work",
+          "stdout": "12\n10"
+        }
+      ],
+      "hint": "Write the default in the def line: rate=5.",
+      "gen": {
+        "hash": "49532041025fe4fbd1e1f148e3fe285c413f6a2385e37aab1c45f4363d0d96e6"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Each call should start with its own new list, but the default list is shared. Change the default to None and make a new list inside when it is None. The program should print:\n[7]\n[9]",
+      "code": [
+        "def add_score(score, scores=[]):",
+        "    scores.append(score)",
+        "    return scores",
+        "",
+        "print(add_score(7))",
+        "print(add_score(9))"
+      ],
+      "solution": [
+        "def add_score(score, scores=None):",
+        "    if scores is None:",
+        "        scores = []",
+        "    scores.append(score)",
+        "    return scores",
+        "",
+        "print(add_score(7))",
+        "print(add_score(9))"
+      ],
+      "tests": [
+        {
+          "name": "a fresh list each time",
+          "stdout": "[7]\n[9]"
+        },
+        {
+          "name": "a list can still be passed in",
+          "post": "assert add_score(3, [1]) == [1, 3], 'add_score(3, [1]) should give back [1, 3]'"
+        }
+      ],
+      "hint": "def add_score(score, scores=None): then if scores is None: scores = []",
+      "gen": {
+        "hash": "be45eb37394e351247351d553f997b6124b694bf0656df564446bbcbf4bd441c"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function called describe with parameters name, age and city, where city has the default Paris. It gives back text like Ola, 30, from Paris. Print describe(\"Ola\", 30), then a call that passes everything by name: city Rome, age 25, name Tim. The program prints:\nOla, 30, from Paris\nTim, 25, from Rome",
+      "solution": [
+        "def describe(name, age, city=\"Paris\"):",
+        "    return name + \", \" + str(age) + \", from \" + city",
+        "",
+        "print(describe(\"Ola\", 30))",
+        "print(describe(city=\"Rome\", age=25, name=\"Tim\"))"
+      ],
+      "tests": [
+        {
+          "name": "the two calls",
+          "stdout": "Ola, 30, from Paris\nTim, 25, from Rome"
+        },
+        {
+          "name": "city has a default",
+          "post": "assert describe(\"Ann\", 9) == \"Ann, 9, from Paris\", 'describe(\"Ann\", 9) should use Paris'"
+        },
+        {
+          "name": "city can be passed",
+          "post": "assert describe(\"Ann\", 9, \"Oslo\") == \"Ann, 9, from Oslo\", 'describe(\"Ann\", 9, \"Oslo\") should use Oslo'"
+        }
+      ],
+      "hints": [
+        "def describe(name, age, city=\"Paris\"):",
+        "str(age) turns the number into text so + can join it",
+        "In the second call write city=\"Rome\", age=25, name=\"Tim\""
+      ],
+      "gen": {
+        "hash": "b15cfd12554de93c0355a2aa7ca491e1e3d5a3f8e0211f621ba31d788c7a2f04"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "`def ring(times=3):` is called as `ring()`. What is times?",
+      "options": [
+        "3",
+        "0",
+        "None",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "The call leaves it out, so the default is used."
+    },
+    {
+      "q": "Which def line is allowed?",
+      "options": [
+        "def f(a, b=1):",
+        "def f(a=1, b):",
+        "def f(a=1, b, c=2):",
+        "def f(=1 a):"
+      ],
+      "answer": 0,
+      "why": "Parameters with defaults must come after those without."
+    },
+    {
+      "q": "Which call is NOT allowed for `def f(a, b):`?",
+      "options": [
+        "f(a=1, 2)",
+        "f(1, 2)",
+        "f(1, b=2)",
+        "f(b=2, a=1)"
+      ],
+      "answer": 0,
+      "why": "Plain values must come before name=value ones in a call."
+    },
+    {
+      "q": "What is a keyword argument?",
+      "options": [
+        "A value passed with the parameter's name, like rate=0.2",
+        "A Python keyword like if",
+        "The first argument",
+        "A default value"
+      ],
+      "answer": 0,
+      "why": "Naming the parameter lets you pass values in any order."
+    },
+    {
+      "q": "Why can `def f(items=[]):` surprise you?",
+      "options": [
+        "The one default list is shared by every call that uses it",
+        "Lists cannot be defaults",
+        "It makes items a tuple",
+        "It copies the list at each call"
+      ],
+      "answer": 0,
+      "why": "The default is made once, when the def runs."
+    },
+    {
+      "q": "What is the usual fix for a list default?",
+      "options": [
+        "Default to None and make a new list in the body",
+        "Use two empty lists",
+        "Call the function only once",
+        "Put the default last"
+      ],
+      "answer": 0,
+      "why": "Code in the body runs at every call, so each call gets a new list."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "A default before a parameter without one",
+      "code": [
+        "def pour(size=\"big\", drink):",
+        "    print(size, drink)"
+      ],
+      "explain": "Python must know which values fill which names, so parameters with defaults go last.",
+      "fix": [
+        "def pour(drink, size=\"big\"):",
+        "    print(size, drink)"
+      ],
+      "gen": {
+        "hash": "1afd16c4bdd48c894ef7dcce327e24da8dc1ffa358462e0dd3966ec6eedeacf2",
+        "error": "SyntaxError: parameter without a default follows parameter with a default",
+        "line": 1
+      }
+    },
+    {
+      "id": "c2",
+      "title": "A plain value after a named one",
+      "code": [
+        "def fee(amount, extra=0):",
+        "    return amount + extra",
+        "print(fee(extra=2, 10))"
+      ],
+      "explain": "In a call, plain values come first and name=value ones after.",
+      "fix": [
+        "def fee(amount, extra=0):",
+        "    return amount + extra",
+        "print(fee(10, extra=2))"
+      ],
+      "gen": {
+        "hash": "0b3ed3b406a22cc73a4e6c7c8b2319843f7b40dd4d725388c8ba15198741389d",
+        "error": "SyntaxError: positional argument follows keyword argument",
+        "line": 3
+      }
+    },
+    {
+      "id": "c3",
+      "title": "A misspelled keyword",
+      "code": [
+        "def lamp(color, watts=40):",
+        "    print(color, watts)",
+        "lamp(\"blue\", wats=60)"
+      ],
+      "explain": "A name in the call must match a parameter exactly.",
+      "fix": [
+        "def lamp(color, watts=40):",
+        "    print(color, watts)",
+        "lamp(\"blue\", watts=60)"
+      ],
+      "gen": {
+        "hash": "9026042e027616401737ac78434492a327f47e49da98b1ea92bbbcf2292ede29",
+        "error": "TypeError: lamp() got an unexpected keyword argument 'wats'. Did you mean 'watts'?",
+        "line": 3
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: default argument values",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values"
+    },
+    {
+      "title": "Python tutorial: keyword arguments",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#keyword-arguments"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 18. Arguments"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 21. The Benchmarking Interlude"
+    }
+  ]
+}
