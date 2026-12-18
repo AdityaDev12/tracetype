@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { stepForward } from './steps.ts'
+import { openExample, stepForward } from './steps.ts'
 
 // Unit 7: the call stack (frames push and pop, the calling line waits,
 // arguments flow into parameters, defaults, return values) and the scope
@@ -16,4 +16,15 @@ test('a call pushes a frame, the calling line waits, and the frame pops at the e
   await expect(page.locator('.viz-stack .stack-frame')).toHaveCount(1)
   await expect(page.locator('.viz-stack .stack-popped')).toContainText('greet() finished')
   await expect(page.locator('.tline.calling')).toHaveCount(0)
+})
+
+test('arguments flow into parameters in order, and the knob reruns the call', async ({ page }) => {
+  test.setTimeout(150_000)
+  await openExample(page, 'py-38-parameters', 2)
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-stack .frame-arg')).toHaveText([/5\s*→\s*price\s*by position/, /2\s*→\s*qty\s*by position/])
+  await expect(page.locator('.viz-stack .stack-frame.top')).toContainText('called from line 4')
+  await page.locator('.knob-num').fill('7')
+  await expect(page.locator('.tcode')).toContainText('total_cost(7, 2)', { timeout: 120_000 })
+  await expect(page.locator('.viz-stack .frame-arg').first()).toContainText('7', { timeout: 120_000 })
 })

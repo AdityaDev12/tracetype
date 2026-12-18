@@ -1,0 +1,2219 @@
+{
+  "id": "py-38-parameters",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 38,
+  "title": "Parameters and arguments",
+  "summary": "Hand values to a function: parameters in the def, arguments in the call, matched left to right.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "stack"
+  ],
+  "intro": {
+    "text": "A function gets more useful when you can hand it values. Put names in the def brackets:\n\n```\ndef area(w, h):\n    print(w * h)\n\narea(3, 4)\n```\n\n- `w` and `h` are **parameters**: names that wait for values\n- `3` and `4` are **arguments**: the values you put in the call\n\nAt the call, Python stores each argument in its parameter, **left to right**: first value into the first name, second into the second. It is as if `w = 3` and `h = 4` ran at the top of the body. Then the body runs with those values.\n\n- Each call can pass different values, so one function does many jobs.\n- An argument can be any expression: `area(side, side + 1)`. Only the **value** travels into the function, not the caller's variable name.\n- The parameters exist only while the call runs.\n- The count must match. Too few or too many arguments stops the program with a **TypeError** that names the function.\n\nThe **call stack** panel shows each argument flowing into its parameter: `3 → w`, `4 → h`.",
+    "analogy": "A form with labelled boxes. The def prints the empty form (Name: ___, Age: ___). Each call fills in the boxes in order, and the body reads what was written."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def double(n):",
+        "    print(n * 2)",
+        "",
+        "double(4)",
+        "double(10)"
+      ],
+      "kind": "choice",
+      "options": [
+        "8\n20",
+        "4\n10",
+        "8",
+        "n * 2\nn * 2"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "The first call stores 4 in n and prints 8. The second stores 10 in n and prints 20.",
+      "gen": {
+        "hash": "889d7f38b677c6e92c896c710a11f5abfe52ca4d371c9750bcb6125a6ea5f551",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "8\n",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "20\n",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "8\n20",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def intro(name, age):",
+        "    print(name, \"is\", age)",
+        "",
+        "intro(\"Kai\", 9)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "Kai goes into name and 9 into age, matched in order.",
+      "gen": {
+        "hash": "9af65b21fb9671cce409c12cd959671d77b4091afd4466a440783d63f474c060",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "intro": {
+                "repr": "<function intro>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "intro",
+                "params": [
+                  "name",
+                  "age"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Kai is 9\n",
+            "vars": {
+              "intro": {
+                "repr": "<function intro>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "intro",
+                "line": 2,
+                "locals": {
+                  "name": {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  "age": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "intro",
+            "locals": {
+              "name": {
+                "repr": "'Kai'",
+                "type": "str",
+                "text": "Kai"
+              },
+              "age": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "intro",
+                "params": [
+                  "name",
+                  "age"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "intro",
+                "args": {
+                  "name": {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  "age": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "intro",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "intro": {
+                "repr": "<function intro>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "intro",
+                "params": [
+                  "name",
+                  "age"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "Kai is 9"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def minus(a, b):",
+        "    print(a - b)",
+        "",
+        "minus(2, 7)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "a is 2 and b is 7, because the first value goes into the first parameter. 2 - 7 is -5.",
+      "gen": {
+        "hash": "79846ac19cbed9670d42b8e42957314571daee4b66c0d301ebcd465e8a5badb3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "minus": {
+                "repr": "<function minus>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "minus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "-5\n",
+            "vars": {
+              "minus": {
+                "repr": "<function minus>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "minus",
+                "line": 2,
+                "locals": {
+                  "a": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "minus",
+            "locals": {
+              "a": {
+                "repr": "2",
+                "type": "int"
+              },
+              "b": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "minus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "minus",
+                "args": {
+                  "a": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "minus",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "minus": {
+                "repr": "<function minus>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "minus",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "-5"
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def box(w, h):",
+        "    print(w * h)",
+        "",
+        "print(\"go\")",
+        "box(3)"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "go\nTypeError",
+        "go\n3",
+        "go\n0",
+        "go\nNameError"
+      ],
+      "visuals": [
+        "stack",
+        "halt"
+      ],
+      "why": "box needs two values, but the call gives only one. Python stops with a TypeError: missing 1 required positional argument.",
+      "gen": {
+        "hash": "5b9f4c3f1626042a6c9aea0c0bd8da3eb332a754eb679cc489c136c54b509770",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "box": {
+                "repr": "<function box>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "box",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "go\n",
+            "vars": {
+              "box": {
+                "repr": "<function box>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "box",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "go\nTypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: box() missing 1 required positional argument: 'h'",
+          "line": 5
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: box() missing 1 required positional argument: 'h'",
+            "line": 5,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def twice(x):",
+        "    print(x * 2)",
+        "",
+        "twice(3)",
+        "twice(\"ab\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "6\nabab",
+        "6\nab2",
+        "6\nTypeError",
+        "33\nabab"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "The body does x * 2 on whatever came in: 3 * 2 is 6, and text * 2 repeats it.",
+      "gen": {
+        "hash": "40086d3f031523305436ed2b73a91ba68b897679b69fbe25db9455c1e097959c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "twice": {
+                "repr": "<function twice>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "twice",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "6\n",
+            "vars": {
+              "twice": {
+                "repr": "<function twice>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "twice",
+                "line": 2,
+                "locals": {
+                  "x": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "twice",
+            "locals": {
+              "x": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "twice",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "twice",
+                "args": {
+                  "x": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "twice",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "twice": {
+                "repr": "<function twice>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "twice",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "abab\n",
+            "vars": {
+              "twice": {
+                "repr": "<function twice>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "twice",
+                "line": 2,
+                "locals": {
+                  "x": {
+                    "repr": "'ab'",
+                    "type": "str",
+                    "text": "ab"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "twice",
+            "locals": {
+              "x": {
+                "repr": "'ab'",
+                "type": "str",
+                "text": "ab"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "twice",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "twice",
+                "args": {
+                  "x": {
+                    "repr": "'ab'",
+                    "type": "str",
+                    "text": "ab"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "twice",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "twice": {
+                "repr": "<function twice>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "twice",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "6\nabab",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A value goes into a parameter",
+      "visuals": [
+        "stack"
+      ],
+      "knobs": [
+        {
+          "line": 3,
+          "find": "\"Ada\"",
+          "label": "first name",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "def say_hi(name):",
+          "explain": "name is a parameter: a box that gets filled at each call.",
+          "task": "Start a function called say_hi with one parameter, name."
+        },
+        {
+          "code": "    print(\"Hi,\", name)",
+          "explain": "The body uses name like any variable.",
+          "task": "In the body, print Hi, and name."
+        },
+        {
+          "code": "say_hi(\"Ada\")",
+          "explain": "The call stores \"Ada\" in name, then runs the body. In the call stack, watch 'Ada' → name. Try the first name knob.",
+          "task": "Call say_hi with Ada.",
+          "circle": "\"Ada\"",
+          "note": "the argument"
+        },
+        {
+          "code": "say_hi(\"Lin\")",
+          "explain": "A new call with a new value: a fresh frame where name is 'Lin'.",
+          "task": "Call say_hi with Lin."
+        }
+      ],
+      "gen": {
+        "hash": "3df03f81ab93ba61b12751be0c704ae1ee3c15e43a88322cc4a780a4204ec98b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "say_hi": {
+                "repr": "<function say_hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "say_hi",
+                "params": [
+                  "name"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Hi, Ada\n",
+            "vars": {
+              "say_hi": {
+                "repr": "<function say_hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "say_hi",
+                "line": 2,
+                "locals": {
+                  "name": {
+                    "repr": "'Ada'",
+                    "type": "str",
+                    "text": "Ada"
+                  }
+                }
+              }
+            ],
+            "main": 3,
+            "func": "say_hi",
+            "locals": {
+              "name": {
+                "repr": "'Ada'",
+                "type": "str",
+                "text": "Ada"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "say_hi",
+                "params": [
+                  "name"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "say_hi",
+                "args": {
+                  "name": {
+                    "repr": "'Ada'",
+                    "type": "str",
+                    "text": "Ada"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "say_hi",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "say_hi": {
+                "repr": "<function say_hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "say_hi",
+                "params": [
+                  "name"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Hi, Lin\n",
+            "vars": {
+              "say_hi": {
+                "repr": "<function say_hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "say_hi",
+                "line": 2,
+                "locals": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "say_hi",
+            "locals": {
+              "name": {
+                "repr": "'Lin'",
+                "type": "str",
+                "text": "Lin"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "say_hi",
+                "params": [
+                  "name"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "say_hi",
+                "args": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "say_hi",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "say_hi": {
+                "repr": "<function say_hi>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "say_hi",
+                "params": [
+                  "name"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Two parameters, matched in order",
+      "visuals": [
+        "stack"
+      ],
+      "knobs": [
+        {
+          "line": 4,
+          "find": "5",
+          "label": "price",
+          "kind": "number",
+          "min": 0,
+          "max": 20
+        }
+      ],
+      "lines": [
+        {
+          "code": "def total_cost(price, qty):",
+          "explain": "Two parameters. The first value of each call goes into price, the second into qty.",
+          "task": "Start a function called total_cost with parameters price and qty."
+        },
+        {
+          "code": "    cost = price * qty",
+          "explain": "cost is made inside the call, from the two parameters.",
+          "task": "Store price times qty in cost."
+        },
+        {
+          "code": "    print(qty, \"items cost\", cost)",
+          "explain": "Prints the count and the cost.",
+          "task": "Print qty, items cost, and cost."
+        },
+        {
+          "code": "total_cost(5, 2)",
+          "explain": "5 → price, 2 → qty: 2 items cost 10.",
+          "task": "Call total_cost with 5 and 2.",
+          "note": "left to right"
+        },
+        {
+          "code": "total_cost(2, 5)",
+          "explain": "The same numbers swapped: now price is 2 and qty is 5, so it prints 5 items cost 10. The cost is the same, but the message is different: order matters.",
+          "task": "Call total_cost with 2 and 5."
+        }
+      ],
+      "gen": {
+        "hash": "985af93c1e9f4c49bd9782fb8469892a691be12cb78fe41c09930b1a78283414",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "total_cost",
+                "line": 2,
+                "locals": {
+                  "price": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "qty": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "cost": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "total_cost",
+            "locals": {
+              "price": {
+                "repr": "5",
+                "type": "int"
+              },
+              "qty": {
+                "repr": "2",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "total_cost",
+                "args": {
+                  "price": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "qty": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "2 items cost 10\n",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "total_cost",
+                "line": 3,
+                "locals": {
+                  "price": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "qty": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "cost": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "total_cost",
+            "locals": {
+              "price": {
+                "repr": "5",
+                "type": "int"
+              },
+              "qty": {
+                "repr": "2",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "total_cost",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "total_cost",
+                "line": 2,
+                "locals": {
+                  "price": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "qty": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "cost": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "total_cost",
+            "locals": {
+              "price": {
+                "repr": "2",
+                "type": "int"
+              },
+              "qty": {
+                "repr": "5",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "total_cost",
+                "args": {
+                  "price": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "qty": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "5 items cost 10\n",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "total_cost",
+                "line": 3,
+                "locals": {
+                  "price": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "qty": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "cost": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "total_cost",
+            "locals": {
+              "price": {
+                "repr": "2",
+                "type": "int"
+              },
+              "qty": {
+                "repr": "5",
+                "type": "int"
+              },
+              "cost": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "total_cost",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "total_cost": {
+                "repr": "<function total_cost>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "total_cost",
+                "params": [
+                  "price",
+                  "qty"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Variables and math as arguments",
+      "visuals": [
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def report(player, points):",
+          "explain": "A function about a player and their points.",
+          "task": "Start a function called report with parameters player and points."
+        },
+        {
+          "code": "    print(player, \"has\", points, \"points\")",
+          "explain": "The body prints a line about the player.",
+          "task": "Print player, has, points and points."
+        },
+        {
+          "code": "bonus = 5",
+          "explain": "A variable in the main program.",
+          "task": "Store 5 in bonus."
+        },
+        {
+          "code": "who = \"Mo\"",
+          "explain": "Another variable. It does not have to be called player to be passed in.",
+          "task": "Store Mo in who."
+        },
+        {
+          "code": "report(who, 10 + bonus)",
+          "explain": "Python works out each argument first: who is 'Mo', 10 + bonus is 15. Only the values travel: player gets 'Mo', points gets 15.",
+          "task": "Call report with who and 10 plus bonus.",
+          "circle": "10 + bonus",
+          "note": "worked out first"
+        },
+        {
+          "code": "report(\"Jo\", bonus * 2)",
+          "explain": "Text written right in the call works too. points gets 10.",
+          "task": "Call report with Jo and bonus times 2."
+        }
+      ],
+      "gen": {
+        "hash": "0e88c3ccdcfee1065160fbe0312d45dea909afad0fea65fff4e3e468486689aa",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "bonus": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "bonus": {
+                "repr": "5",
+                "type": "int"
+              },
+              "who": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Mo has 15 points\n",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "bonus": {
+                "repr": "5",
+                "type": "int"
+              },
+              "who": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 2,
+                "locals": {
+                  "player": {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  "points": {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "report",
+            "locals": {
+              "player": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              },
+              "points": {
+                "repr": "15",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "report",
+                "args": {
+                  "player": {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  "points": {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "report",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "bonus": {
+                "repr": "5",
+                "type": "int"
+              },
+              "who": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Jo has 10 points\n",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "bonus": {
+                "repr": "5",
+                "type": "int"
+              },
+              "who": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 2,
+                "locals": {
+                  "player": {
+                    "repr": "'Jo'",
+                    "type": "str",
+                    "text": "Jo"
+                  },
+                  "points": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "report",
+            "locals": {
+              "player": {
+                "repr": "'Jo'",
+                "type": "str",
+                "text": "Jo"
+              },
+              "points": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "report",
+                "args": {
+                  "player": {
+                    "repr": "'Jo'",
+                    "type": "str",
+                    "text": "Jo"
+                  },
+                  "points": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "report",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "bonus": {
+                "repr": "5",
+                "type": "int"
+              },
+              "who": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "player",
+                  "points"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 1,
+      "line": 4,
+      "q": "In the call on line 4, which value goes into qty?",
+      "options": [
+        "2",
+        "5",
+        "10",
+        "Both"
+      ],
+      "answer": 0,
+      "why": "Values are matched left to right: 5 into price, 2 into qty."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 5,
+      "q": "What does the call on line 5 print?",
+      "options": [
+        "5 items cost 10",
+        "2 items cost 10",
+        "5 items cost 7",
+        "2 items cost 5"
+      ],
+      "answer": 0,
+      "why": "On line 5 price is 2 and qty is 5, so qty is printed first as 5, and 2 * 5 is 10."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 5,
+      "q": "During the call on line 5, what value does points have?",
+      "options": [
+        "15",
+        "10 + bonus",
+        "5",
+        "10"
+      ],
+      "answer": 0,
+      "why": "10 + bonus is worked out before the call: 10 + 5 is 15, and that value goes into points."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints:\n49",
+      "code": [
+        "def square(n):",
+        "    print(n * n)",
+        "",
+        "square(___)"
+      ],
+      "answers": [
+        "7"
+      ],
+      "gen": {
+        "hash": "c0875183c7d20fca8245d8a52b2a71f8df1ce3b21d13f57eab049b176bbd4234",
+        "expected": {
+          "stdout": "49",
+          "vars": {
+            "square": {
+              "repr": "<function square>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the function takes two values and the program prints:\nHello Ana Silva",
+      "code": [
+        "def greet(first, ___):",
+        "    print(\"Hello\", first, last)",
+        "",
+        "greet(\"Ana\", \"Silva\")"
+      ],
+      "answers": [
+        "last"
+      ],
+      "gen": {
+        "hash": "052c0cdca0dab7731ea820aeaaf8da48bee41c66f47e3016c1ca430165b8b76b",
+        "expected": {
+          "stdout": "Hello Ana Silva",
+          "vars": {
+            "greet": {
+              "repr": "<function greet>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\ntea costs 3\ncake costs 5",
+      "lines": [
+        "def label(item, price):",
+        "    print(item, \"costs\", price)",
+        "label(\"tea\", 3)",
+        "label(\"cake\", 5)"
+      ],
+      "gen": {
+        "hash": "e295768fba066d54e774c0a9b481d9bcbbcc32eeb352a3d153f7adf76ed498c3",
+        "expected": {
+          "stdout": "tea costs 3\ncake costs 5",
+          "vars": {
+            "label": {
+              "repr": "<function label>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the area of a 6 by 4 rectangle:\n24\nIt stops with an error instead. Fix the call.",
+      "code": [
+        "def rect_area(w, h):",
+        "    print(w * h)",
+        "",
+        "rect_area(6)"
+      ],
+      "solution": [
+        "def rect_area(w, h):",
+        "    print(w * h)",
+        "",
+        "rect_area(6, 4)"
+      ],
+      "tests": [
+        {
+          "name": "prints 24",
+          "stdout": "24"
+        }
+      ],
+      "hint": "rect_area has two parameters, so the call needs two values.",
+      "gen": {
+        "hash": "6db03c4b85d70c981e8b14823ae547ddcc57bff34de4bfb8935571c8187ed72a",
+        "error": "TypeError: rect_area() missing 1 required positional argument: 'h'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Give welcome a parameter called name, so it prints Hello, then the name and !. Then call it with Zed and with Ivy. The program should print:\nHello, Zed!\nHello, Ivy!",
+      "code": [
+        "def welcome():",
+        "    print(\"Hello, Sam!\")",
+        "",
+        "welcome()"
+      ],
+      "solution": [
+        "def welcome(name):",
+        "    print(\"Hello, \" + name + \"!\")",
+        "",
+        "welcome(\"Zed\")",
+        "welcome(\"Ivy\")"
+      ],
+      "tests": [
+        {
+          "name": "Zed and Ivy",
+          "stdout": "Hello, Zed!\nHello, Ivy!"
+        },
+        {
+          "name": "works for any name",
+          "post": "welcome(\"Pat\")",
+          "stdout": "Hello, Zed!\nHello, Ivy!\nHello, Pat!"
+        }
+      ],
+      "hint": "Put name in the def brackets, use it in the print, and pass a name in each call.",
+      "gen": {
+        "hash": "76c1f2065bc5438564dcf2d31993e1b40384d0228f50a945f2a7be4ed27c7fc3"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change only the call so the program prints 10 divided by 2:\n5.0",
+      "code": [
+        "def divide(top, bottom):",
+        "    print(top / bottom)",
+        "",
+        "divide(2, 10)"
+      ],
+      "solution": [
+        "def divide(top, bottom):",
+        "    print(top / bottom)",
+        "",
+        "divide(10, 2)"
+      ],
+      "tests": [
+        {
+          "name": "10 / 2",
+          "stdout": "5.0"
+        }
+      ],
+      "hint": "The first value goes into top. Which number should be on top?",
+      "gen": {
+        "hash": "bad910bb037e47c673edc8ed46832c58ab360bcdcb64a659e1bc687c88ab38de"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function called line_total with three parameters: name, price and count. It prints the name, an x and the count stuck together, then = and the price times the count, like:\npen x3 = 6\nCall it with pen, 2, 3 and then with cup, 4, 2. The program prints:\npen x3 = 6\ncup x2 = 8",
+      "solution": [
+        "def line_total(name, price, count):",
+        "    print(name, \"x\" + str(count), \"=\", price * count)",
+        "",
+        "line_total(\"pen\", 2, 3)",
+        "line_total(\"cup\", 4, 2)"
+      ],
+      "tests": [
+        {
+          "name": "pen and cup",
+          "stdout": "pen x3 = 6\ncup x2 = 8"
+        },
+        {
+          "name": "another call",
+          "post": "line_total(\"mug\", 5, 1)",
+          "stdout": "pen x3 = 6\ncup x2 = 8\nmug x1 = 5"
+        }
+      ],
+      "hints": [
+        "def line_total(name, price, count):",
+        "\"x\" + str(count) sticks x and the count together",
+        "print puts a space between its values"
+      ],
+      "gen": {
+        "hash": "4099ead30f1fa3496c35b42d414f7c69e434afc9e801ec282f4d898e2f41c8e6"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In `def area(w, h):`, what are w and h?",
+      "options": [
+        "Parameters",
+        "Arguments",
+        "Return values",
+        "Global variables"
+      ],
+      "answer": 0,
+      "why": "Names in the def brackets are parameters. The values in a call are arguments."
+    },
+    {
+      "q": "For `def pair(a, b):`, what does the call `pair(1, 2)` store in b?",
+      "options": [
+        "2",
+        "1",
+        "Nothing",
+        "(1, 2)"
+      ],
+      "answer": 0,
+      "why": "Arguments go into parameters left to right, so b gets the second value."
+    },
+    {
+      "q": "What happens when a call passes too few values?",
+      "options": [
+        "A TypeError saying a required argument is missing",
+        "The missing parameter is 0",
+        "The missing parameter is None",
+        "The body is skipped"
+      ],
+      "answer": 0,
+      "why": "Every parameter needs a value, or Python stops with a TypeError."
+    },
+    {
+      "q": "`def show(x):` is called as `show(n + 1)` with n = 4. What is x?",
+      "options": [
+        "5",
+        "n + 1",
+        "4",
+        "1"
+      ],
+      "answer": 0,
+      "why": "The argument is worked out first, and only its value goes into x."
+    },
+    {
+      "q": "After `def f(score):` and a call `f(8)`, can the main program use the name score?",
+      "options": [
+        "No, score exists only inside the call",
+        "Yes, it is 8",
+        "Yes, but it is None",
+        "Only after a second call"
+      ],
+      "answer": 0,
+      "why": "Parameters live in the call's frame and are gone when it ends."
+    },
+    {
+      "q": "Which call works for `def fill(cup, amount):`?",
+      "options": [
+        "fill(\"tea\", 2)",
+        "fill(\"tea\")",
+        "fill(\"tea\", 2, 3)",
+        "fill()"
+      ],
+      "answer": 0,
+      "why": "fill has two parameters, so the call needs exactly two values."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Too few arguments",
+      "code": [
+        "def mix(a, b):",
+        "    print(a + b)",
+        "mix(3)"
+      ],
+      "explain": "mix has two parameters, so each call needs two values.",
+      "fix": [
+        "def mix(a, b):",
+        "    print(a + b)",
+        "mix(3, 4)"
+      ],
+      "gen": {
+        "hash": "118c8db6273f011ea1aa8b6dda55766cd8b13f57d6c9594525b3777695ea276b",
+        "error": "TypeError: mix() missing 1 required positional argument: 'b'",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Too many arguments",
+      "code": [
+        "def shout(word):",
+        "    print(word.upper())",
+        "shout(\"hey\", \"you\")"
+      ],
+      "explain": "shout takes one value. To pass more, add a parameter for each one.",
+      "fix": [
+        "def shout(word):",
+        "    print(word.upper())",
+        "shout(\"hey you\")"
+      ],
+      "gen": {
+        "hash": "dfe4a72d2ad04204fddae9c4b7818e8ec10df4b1b56777995a934961615e913a",
+        "error": "TypeError: shout() takes 1 positional argument but 2 were given",
+        "line": 3
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Using a parameter outside the function",
+      "code": [
+        "def setup(level):",
+        "    print(\"level\", level)",
+        "setup(2)",
+        "print(level)"
+      ],
+      "explain": "level only exists while setup runs. Outside, keep your own variable for it.",
+      "fix": [
+        "def setup(level):",
+        "    print(\"level\", level)",
+        "level = 2",
+        "setup(level)",
+        "print(level)"
+      ],
+      "gen": {
+        "hash": "a956bb110370a66166945c226cee82021b3e8cc1f32d18a241371482840e4331",
+        "error": "NameError: name 'level' is not defined. Did you mean: 'eval'?",
+        "line": 4
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: defining functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 16. Function Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 18. Arguments"
+    }
+  ]
+}
