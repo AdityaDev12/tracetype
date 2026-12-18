@@ -97,7 +97,8 @@
         "py-41-local-global",
         "py-42-functions-calling-functions",
         "py-43-several-returns-docstrings"
-      ]
+      ],
+      "project": "py-u7-project"
     }
   ]
 }

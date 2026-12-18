@@ -96,3 +96,13 @@ test('several values come back as one tuple bubble and unpack into names', async
   await expect(page.locator('.unpack .unpack-item')).toHaveCount(2)
   await expect(page.locator('.unpack .unpack-item').last()).toContainText('high')
 })
+
+test('the text statistics project opens', async ({ page }) => {
+  await page.goto('#/project/py-u7-project')
+  await expect(page.getByText('Text statistics').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the functions unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u7')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: functions')
+})

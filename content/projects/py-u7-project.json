@@ -1,0 +1,144 @@
+{
+  "id": "py-u7-project",
+  "unit": "py-u7",
+  "title": "Text statistics",
+  "summary": "Build a text report from small functions: count the words, find the longest one, the average length and the most common word, all put together in main().",
+  "language": "python",
+  "prompt": "Write a program that asks Text? and prints statistics about the words, built from small functions that each do one job. Every function gives its result back with return (only main prints), and each one has a docstring.\n\n- get_words(text): the words of the text in lower case.\n- longest_word(words): the first of the longest words.\n- average_length(words): the average number of letters per word, rounded to 1 decimal place.\n- most_common(words): two values, the most common word and how many times it appears. If several are as common, the one that comes first in the text.\n- main(): asks for the text and prints the report. If there are no words, it prints No words. and stops early.\n\nThe last line of the program is main().",
+  "output": "Text? the sun is up and the birds sing to the sun\nWords: 11\nLongest: birds\nAverage length: 3.0\nMost common: the (3 times)",
+  "steps": [
+    {
+      "text": "Write get_words with a docstring. It gives back the text in lower case, split into words. Write main(): store get_words(input(\"Text? \")) in words and print Words: and how many there are. Call main() on the last line.",
+      "hint": "return text.lower().split() and len(words) counts them."
+    },
+    {
+      "text": "In main, if words is empty, print No words. and return early, before the other prints.",
+      "hint": "if len(words) == 0: then print(\"No words.\") and a bare return."
+    },
+    {
+      "text": "Write longest_word: start with the first word and keep a word only when it is longer than the longest so far. Print it in main.",
+      "hint": "longest = words[0], then for w in words: if len(w) > len(longest): longest = w"
+    },
+    {
+      "text": "Write average_length: add up the letters of every word, divide by the number of words and round to 1 decimal place. Print it in main.",
+      "hint": "round(letters / len(words), 1)"
+    },
+    {
+      "text": "Write most_common: count every word in a dictionary, then find the word with the biggest count, going through the words in order so the first one wins a tie. Give back the word and its count.",
+      "hint": "counts[w] = counts.get(w, 0) + 1, then return best, counts[best]"
+    },
+    {
+      "text": "In main, unpack the two values from most_common and print them like Most common: the (3 times).",
+      "hint": "word, times = most_common(words) and an f-string for the line."
+    }
+  ],
+  "starter": [
+    "# Text statistics",
+    ""
+  ],
+  "solution": [
+    "# Text statistics",
+    "",
+    "def get_words(text):",
+    "    \"\"\"Give back the words of the text, in lower case.\"\"\"",
+    "    return text.lower().split()",
+    "",
+    "",
+    "def longest_word(words):",
+    "    \"\"\"Give back the first of the longest words.\"\"\"",
+    "    longest = words[0]",
+    "    for w in words:",
+    "        if len(w) > len(longest):",
+    "            longest = w",
+    "    return longest",
+    "",
+    "",
+    "def average_length(words):",
+    "    \"\"\"Give back the average word length, rounded to 1 decimal place.\"\"\"",
+    "    letters = 0",
+    "    for w in words:",
+    "        letters += len(w)",
+    "    return round(letters / len(words), 1)",
+    "",
+    "",
+    "def most_common(words):",
+    "    \"\"\"Give back the most common word and how many times it appears.\"\"\"",
+    "    counts = {}",
+    "    for w in words:",
+    "        counts[w] = counts.get(w, 0) + 1",
+    "    best = words[0]",
+    "    for w in words:",
+    "        if counts[w] > counts[best]:",
+    "            best = w",
+    "    return best, counts[best]",
+    "",
+    "",
+    "def main():",
+    "    words = get_words(input(\"Text? \"))",
+    "    if len(words) == 0:",
+    "        print(\"No words.\")",
+    "        return",
+    "    print(\"Words:\", len(words))",
+    "    print(\"Longest:\", longest_word(words))",
+    "    print(\"Average length:\", average_length(words))",
+    "    word, times = most_common(words)",
+    "    print(f\"Most common: {word} ({times} times)\")",
+    "",
+    "",
+    "main()"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "stdin": [
+        "the sun is up and the birds sing to the sun"
+      ],
+      "stdout": "Text? the sun is up and the birds sing to the sun\nWords: 11\nLongest: birds\nAverage length: 3.0\nMost common: the (3 times)"
+    },
+    {
+      "name": "capitals count as the same word",
+      "stdin": [
+        "Hello hello WORLD"
+      ],
+      "stdout": "Text? Hello hello WORLD\nWords: 3\nLongest: hello\nAverage length: 5.0\nMost common: hello (2 times)"
+    },
+    {
+      "name": "no words at all",
+      "stdin": [
+        ""
+      ],
+      "stdout": "Text? \nNo words."
+    },
+    {
+      "name": "longest_word gives back the first longest",
+      "stdin": [
+        "a"
+      ],
+      "post": "assert longest_word([\"ab\", \"xyz\", \"cde\"]) == \"xyz\", 'longest_word([\"ab\", \"xyz\", \"cde\"]) should give back xyz'"
+    },
+    {
+      "name": "average_length rounds to 1 decimal place",
+      "stdin": [
+        "a"
+      ],
+      "post": "assert average_length([\"ab\", \"abcd\", \"a\"]) == 2.3, 'average_length([\"ab\", \"abcd\", \"a\"]) should give back 2.3'"
+    },
+    {
+      "name": "most_common gives back two values",
+      "stdin": [
+        "a"
+      ],
+      "post": "assert most_common([\"x\", \"y\", \"y\", \"x\"]) == (\"x\", 2), 'most_common([\"x\", \"y\", \"y\", \"x\"]) should give back (\"x\", 2)'"
+    },
+    {
+      "name": "every function has a docstring",
+      "stdin": [
+        "a"
+      ],
+      "post": "for f in (get_words, longest_word, average_length, most_common):\n    assert f.__doc__, f.__name__ + ' needs a docstring'"
+    }
+  ],
+  "gen": {
+    "hash": "66c766a25a5431694cc40e6de7a955510fb86df1b88ece23ded202df637fa753"
+  }
+}
