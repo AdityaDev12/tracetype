@@ -146,6 +146,7 @@ Goal: the whole Python track, every lesson in the full v2 format.
   - [x] Unit 3: Loops (py-14 to py-20, number guessing project). Visuals: loop panel, trace table, grid, cells pointer
   - [x] Unit 4: Strings in depth (py-21 to py-25, receipt printer project). Visuals: index and slice cells, refs, f-string filler
   - [x] Unit 5: Lists (py-26 to py-31, class scores project). Visuals: list cells with new, changed and removed items, reorder note, split cut marks, refs changed in place, copy-or-share choice knob
+  - [x] Unit 6: Tuples, dictionaries and sets (py-32 to py-36, contact book project). Visuals: dict table (looked-up key, new and changed rows, missing key, loop pointer), set bubbles and venn, nested data tree with the access path, list of lists grid with shared rows, unpacking strip, locked tuple cells, refs for lists inside lists
 - [ ] Run tracer + validate + check-links for every lesson
 - [ ] After **each unit**: commit, push, and tell Adi the unit is live and what to try. Continue to the next unit unless he says stop (he will be learning from finished units while later ones are built)
 - [ ] Final pass: check that every lesson only uses concepts from earlier lessons; fix the order if not

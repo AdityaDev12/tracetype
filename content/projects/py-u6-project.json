@@ -1,0 +1,110 @@
+{
+  "id": "py-u6-project",
+  "unit": "py-u6",
+  "title": "Contact book",
+  "summary": "Keep a dictionary of people, each with a list of phone numbers. Add numbers, look people up and list everyone, by command.",
+  "language": "python",
+  "prompt": "Write a contact book. Keep a dictionary called book: each key is a name, and its value is a list of that person's phone numbers.\n\nAsk Command? again and again. Every command is one of:\n- add NAME NUMBER: add the number to that person's list. A new name starts with an empty list. If the person already has that number, print NAME already has NUMBER and do not add it again.\n- find NAME: print the name, a colon and the numbers joined with a comma and a space. If there is no such name, print No contact called NAME.\n- list: print every contact the same way, in name order.\n- done: stop asking.\n\nAt the end print how many contacts and how many numbers there are, like 2 contacts, 3 numbers.\n\nThe example adds two numbers for Zoe and one for Ali, tries to add one of Zoe's numbers again, then looks up Zoe and Bo.",
+  "output": "Command? add Zoe 555-0101\nCommand? add Ali 555-0199\nCommand? add Zoe 555-0142\nCommand? add Zoe 555-0101\nZoe already has 555-0101\nCommand? find Zoe\nZoe: 555-0101, 555-0142\nCommand? find Bo\nNo contact called Bo.\nCommand? list\nAli: 555-0199\nZoe: 555-0101, 555-0142\nCommand? done\n2 contacts, 3 numbers",
+  "steps": [
+    {
+      "text": "Make an empty dictionary called book. Write a while True loop that asks Command? and unpacks the words: the first into command, the rest into a starred list called words. If command is done, break.",
+      "hint": "command, *words = input(\"Command? \").split() puts the first word in command and the others in a list."
+    },
+    {
+      "text": "For add, unpack words into name and number. If the name is not a key yet, store an empty list for it.",
+      "hint": "name, number = words, then if name not in book: book[name] = []"
+    },
+    {
+      "text": "Still in add: if the number is already in that person's list, print the already has message. Otherwise append it.",
+      "hint": "book[name] is the list, so number in book[name] checks it and book[name].append(number) adds to it."
+    },
+    {
+      "text": "For find, look the name up with get. get gives None for a missing name: print the No contact message. Otherwise print the name and the numbers joined.",
+      "hint": "print(f\"{name}: {', '.join(numbers)}\")"
+    },
+    {
+      "text": "For list, loop over the names in sorted order and print each one the same way as find.",
+      "hint": "for name in sorted(book): goes over the keys in order."
+    },
+    {
+      "text": "After the loop, count all the numbers: loop over book.items(), unpack each pair, and add up the lengths of the lists. Print the totals.",
+      "hint": "for name, numbers in book.items(): total += len(numbers). len(book) counts the contacts."
+    }
+  ],
+  "starter": [
+    "# Contact book",
+    "book = {}"
+  ],
+  "solution": [
+    "# Contact book",
+    "book = {}",
+    "",
+    "while True:",
+    "    command, *words = input(\"Command? \").split()",
+    "    if command == \"done\":",
+    "        break",
+    "    if command == \"add\":",
+    "        name, number = words",
+    "        if name not in book:",
+    "            book[name] = []",
+    "        if number in book[name]:",
+    "            print(name, \"already has\", number)",
+    "        else:",
+    "            book[name].append(number)",
+    "    elif command == \"find\":",
+    "        name = words[0]",
+    "        numbers = book.get(name)",
+    "        if numbers is None:",
+    "            print(f\"No contact called {name}.\")",
+    "        else:",
+    "            print(f\"{name}: {', '.join(numbers)}\")",
+    "    elif command == \"list\":",
+    "        for name in sorted(book):",
+    "            print(f\"{name}: {', '.join(book[name])}\")",
+    "",
+    "total = 0",
+    "for name, numbers in book.items():",
+    "    total += len(numbers)",
+    "print(len(book), \"contacts,\", total, \"numbers\")"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "stdin": [
+        "add Zoe 555-0101",
+        "add Ali 555-0199",
+        "add Zoe 555-0142",
+        "add Zoe 555-0101",
+        "find Zoe",
+        "find Bo",
+        "list",
+        "done"
+      ],
+      "stdout": "Command? add Zoe 555-0101\nCommand? add Ali 555-0199\nCommand? add Zoe 555-0142\nCommand? add Zoe 555-0101\nZoe already has 555-0101\nCommand? find Zoe\nZoe: 555-0101, 555-0142\nCommand? find Bo\nNo contact called Bo.\nCommand? list\nAli: 555-0199\nZoe: 555-0101, 555-0142\nCommand? done\n2 contacts, 3 numbers"
+    },
+    {
+      "name": "no commands at all",
+      "stdin": [
+        "done"
+      ],
+      "stdout": "Command? done\n0 contacts, 0 numbers"
+    },
+    {
+      "name": "one person with three numbers",
+      "stdin": [
+        "add Kim 1",
+        "add Kim 2",
+        "add Kim 3",
+        "add Eve 9",
+        "find Kim",
+        "list",
+        "done"
+      ],
+      "stdout": "Command? add Kim 1\nCommand? add Kim 2\nCommand? add Kim 3\nCommand? add Eve 9\nCommand? find Kim\nKim: 1, 2, 3\nCommand? list\nEve: 9\nKim: 1, 2, 3\nCommand? done\n2 contacts, 4 numbers"
+    }
+  ],
+  "gen": {
+    "hash": "1ecd6e2450437c36316bcd23c2050bdc360a318af21e55baeaaebafdeb164632"
+  }
+}

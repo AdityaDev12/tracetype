@@ -109,3 +109,13 @@ test('a list of lists shows as a grid, and the * 3 trap shows one shared row', a
   await expect(page.locator('.viz-grid')).toContainText('same list as row 0')
   await expect(page.locator('.viz-refs .ref-row').filter({ hasText: 'bad[1]' }).locator('.ref-name')).toHaveCount(3)
 })
+
+test('the contact book project opens', async ({ page }) => {
+  await page.goto('#/project/py-u6-project')
+  await expect(page.getByText('Contact book').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the tuples, dictionaries and sets unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u6')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: tuples, dictionaries and sets')
+})

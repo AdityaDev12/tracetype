@@ -82,7 +82,8 @@
         "py-34-working-with-dicts",
         "py-35-sets",
         "py-36-nested-data"
-      ]
+      ],
+      "project": "py-u6-project"
     }
   ]
 }
