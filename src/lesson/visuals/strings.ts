@@ -55,6 +55,14 @@ export function namedValues(step: TraceStep | undefined): [string, VarValue][] {
         if (inner && ['list', 'dict', 'set', 'tuple'].includes(inner.kind)) out.push([`${name}[${i}]`, x])
       })
     }
+    // A function's default values: one list default is shared by every call.
+    if (o && o.kind === 'function' && o.defaults) {
+      for (const [param, d] of Object.entries(o.defaults)) if (d.ref) out.push([`${o.name}() default ${param}`, d])
+    }
+  }
+  // Names inside running calls.
+  for (const f of step.stack ?? []) {
+    for (const [name, v] of Object.entries(f.locals)) if (v.ref || v.id) out.push([`${name} in ${f.func}()`, v])
   }
   return out
 }
@@ -62,7 +70,7 @@ export function namedValues(step: TraceStep | undefined): [string, VarValue][] {
 /** Names and the objects they point at, plus objects left behind earlier in the run. */
 export function refsAt(trace: TraceStep[], index: number, focus?: string[]): { objects: RefObject[]; moved: string[] } {
   const at = Math.min(index, trace.length - 1)
-  const keep = (name: string) => !focus?.length || focus.includes(name.replace(/\[\d+\]$/, ''))
+  const keep = (name: string) => !focus?.length || focus.includes(name.replace(/\[\d+\]$/, '').replace(/ in \w+\(\)$/, '').replace(/^\w+\(\) default /, ''))
   const seen = new Map<string, RefObject>()
   for (let i = 0; i <= at; i++) {
     for (const [name, v] of namedValues(trace[i])) {

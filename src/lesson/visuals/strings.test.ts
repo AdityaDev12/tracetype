@@ -100,4 +100,22 @@ describe('refs for lists inside a list', () => {
     expect(objects.map((o) => o.names)).toEqual([['grid'], ['grid[0]', 'grid[1]']])
     expect(refsAt(trace, 0, ['grid']).objects).toHaveLength(2)
   })
+
+  it('shows names inside running calls and the list default of a function', () => {
+    const list = { repr: "['a']", type: 'list', ref: 'o2' }
+    const step: TraceStep = {
+      line: 2,
+      stdout: '',
+      vars: { add: { repr: '<function add>', type: 'function', ref: 'o1' } },
+      stack: [{ func: 'add', line: 2, locals: { tags: list } }],
+      heap: {
+        o1: { kind: 'function', type: 'function', name: 'add', params: ['tags'], defaults: { tags: list } },
+        o2: { kind: 'list', type: 'list', items: [{ repr: "'a'", type: 'str', text: 'a' }] },
+      },
+    }
+    const o = refsAt([step], 0).objects.find((x) => x.key === 'o2')
+    expect(o?.names).toEqual(['add() default tags', 'tags in add()'])
+    expect(refsAt([step], 0, ['tags']).objects.find((x) => x.key === 'o2')?.names).toHaveLength(2)
+  })
 })
+

@@ -12,6 +12,7 @@ Trace v2, per step (one step per finished line):
   line, stdout, vars                 as in v1 (vars = module-level names)
   func, locals                       innermost function frame, as in v1
   stack   [{func, line, locals}]     every active function frame, outermost first
+  main    line                       with a stack: the line the main program waits on
   heap    {id: object}               lists, dicts, sets, objects... by stable id
   events  [{kind, ...}]              what happened: call, return, yield, test,
                                      loop, break, continue, raise, unwind,
@@ -215,6 +216,15 @@ class Heap:
             n = code.co_argcount + code.co_kwonlyargcount
             n += bool(code.co_flags & 0x04) + bool(code.co_flags & 0x08)
             o.update(name=v.__name__, params=list(code.co_varnames[:n]))
+            defaults = {}
+            pos = v.__defaults__ or ()
+            if pos:
+                names = code.co_varnames[code.co_argcount - len(pos) : code.co_argcount]
+                defaults.update({k: self.value(x, todo) for k, x in zip(names, pos)})
+            for k, x in (v.__kwdefaults__ or {}).items():
+                defaults[k] = self.value(x, todo)
+            if defaults:
+                o["defaults"] = defaults
         elif kind == "module":
             o["name"] = v.__name__
         elif kind == "generator":
@@ -792,6 +802,11 @@ def run_trace(source, options=None):
                     "locals": heap.names(dict(f.f_locals), todo),
                 })
             step["stack"] = stack
+            top = frames[0].f_back
+            while top is not None and not (top.f_code.co_filename == FILENAME and top.f_code.co_name == "<module>"):
+                top = top.f_back
+            if top is not None:
+                step["main"] = top.f_lineno  # the line the main program is waiting on
             if frames[-1] is frame:
                 step["func"] = stack[-1]["func"]
                 step["locals"] = stack[-1]["locals"]

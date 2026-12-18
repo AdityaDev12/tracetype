@@ -38,7 +38,7 @@ export type HeapObject =
   | { kind: 'list' | 'tuple' | 'set'; type: string; items: VarValue[]; more?: number }
   | { kind: 'dict'; type: string; items: [VarValue, VarValue][]; more?: number }
   | { kind: 'range'; type: string; start: number; stop: number; step: number; len: number }
-  | { kind: 'function'; type: string; name: string; params: string[] }
+  | { kind: 'function'; type: string; name: string; params: string[]; defaults?: Record<string, VarValue> }
   | { kind: 'module'; type: string; name: string }
   | { kind: 'generator'; type: string; name: string; state: 'new' | 'running' | 'paused' | 'done'; line: number | null }
   | { kind: 'file'; type: string; name: string; mode: string; closed: boolean; pos?: number }
@@ -125,6 +125,8 @@ export interface TraceStep {
   locals?: Record<string, VarValue>
   /** Every active function frame, outermost first (trace v2). */
   stack?: StackFrame[]
+  /** With a stack: the line the main program is waiting on (the outermost call). */
+  main?: number
   heap?: Record<string, HeapObject>
   events?: TraceEvent[]
   /** The virtual folder, only on steps where it changed. */
@@ -332,7 +334,7 @@ export interface Mistake extends WithRunOptions {
 }
 
 /** Visual panels (docs: content/syllabus.md "Visuals"). Output is always shown. */
-export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree'] as const
+export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
 export interface Lesson {

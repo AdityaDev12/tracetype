@@ -152,6 +152,21 @@ class Stack(unittest.TestCase):
         self.assertEqual([fr["locals"]["n"]["repr"] for fr in deepest["stack"]], ["2", "1", "0"])
         self.assertEqual(deepest["stack"][0]["line"], 4)  # waiting on the call
 
+    def test_main_line_while_in_a_call(self):
+        r = trace("def f(n):\n    return n\nx = 1\ny = f(x)\n")
+        inside = next(s for s in r["steps"] if s.get("stack"))
+        self.assertEqual(inside["main"], 4)
+        self.assertNotIn("main", r["steps"][0])
+
+    def test_function_defaults_in_heap(self):
+        r = trace("def tag(word, mark='!', *, n=2):\n    return word\n")
+        st = r["steps"][0]
+        fn = st["heap"][st["vars"]["tag"]["ref"]]
+        self.assertEqual({k: v["repr"] for k, v in fn["defaults"].items()}, {"mark": "'!'", "n": "2"})
+        r = trace("def bare(a):\n    return a\n")
+        st = r["steps"][0]
+        self.assertNotIn("defaults", st["heap"][st["vars"]["bare"]["ref"]])
+
     def test_call_and_return_events(self):
         r = trace("def add(a, b=1):\n    return a + b\nx = add(2)\n")
         call = events(r, "call")[0]

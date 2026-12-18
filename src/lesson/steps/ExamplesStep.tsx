@@ -8,6 +8,7 @@ import type { Example } from '../../engine/types.ts'
 import { useLesson } from '../LessonContext.tsx'
 import { ItemPager, StepLayout, StepTitle } from '../common.tsx'
 import { Visual } from '../Visual.tsx'
+import { waitingLines } from '../visuals/calls.ts'
 import { KnobBar } from '../visuals/Knobs.tsx'
 import { useKnobs } from '../visuals/knobs.ts'
 import { Timeline } from '../visuals/Timeline.tsx'
@@ -49,6 +50,8 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
   const stoppedAt = run.error && step >= last ? run.error.line : null
   const ran = linesRun(trace)
   const never = (n: number) => stoppedAt !== null && n > (stoppedAt ?? 0) && !ran.has(n)
+  // Lines waiting for a call to finish get a "waiting" mark (the jump back).
+  const waiting = waitingLines(step >= 0 ? trace[step] : undefined)
 
   // Layout effect: the keys work as soon as the code is on screen.
   useLayoutEffect(() => {
@@ -92,7 +95,7 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
                 {example.lines.map((l, i) => (
                   <div
                     key={i}
-                    className={`tline${view.line === i + 1 ? ' active' : ''}${stoppedAt === i + 1 ? ' stopped' : ''}${never(i + 1) ? ' never' : ''}`}
+                    className={`tline${view.line === i + 1 ? ' active' : ''}${stoppedAt === i + 1 ? ' stopped' : ''}${never(i + 1) ? ' never' : ''}${waiting.has(i + 1) && view.line !== i + 1 ? ' calling' : ''}`}
                   >
                     <button
                       type="button"
@@ -107,6 +110,7 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
                     </button>
                     <span className="ttext">
                       <LineText code={run.lines[i]} circle={run.changed ? undefined : l.circle} active={view.line === i + 1} />
+                      {waiting.has(i + 1) && view.line !== i + 1 && <span className="call-wait">{`↳ waiting for ${waiting.get(i + 1)}()`}</span>}
                     </span>
                   </div>
                 ))}

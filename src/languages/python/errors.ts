@@ -35,6 +35,9 @@ const RULES: Rule[] = [
     explain: (m) => `A plain name like ${m[1]} in a case matches anything, so the cases below it can never run. Compare with a value in quotes or a number, or use case _: last.`,
   },
   { test: /^SyntaxError: '(break|continue)' outside loop/, explain: (m) => `${m[1]} only works inside a for or while loop. Check its indentation.` },
+  { test: /^SyntaxError: parameter without a default follows parameter with a default/, explain: () => 'In a def, the parameters with a default (name=value) must come after the ones without.' },
+  { test: /^SyntaxError: positional argument follows keyword argument/, explain: () => 'In a call, the plain values come first and the name=value ones after them.' },
+  { test: /^SyntaxError: 'return' outside function/, explain: () => 'return only works inside a def. Check that the line is indented under the function.' },
   { test: /^SyntaxError: expected ':'/, explain: () => 'This line needs a colon : at the end.' },
   { test: /^SyntaxError: invalid decimal literal/, explain: () => 'A name cannot start with a digit, and numbers cannot have letters in them.' },
   {
@@ -83,10 +86,24 @@ const RULES: Rule[] = [
   { test: /^TypeError: '(set|dict_keys|dict_values|dict_items)' object is not subscriptable/, explain: (m) => (m[1] === 'set' ? 'A set has no positions, so [ ] does not work on it. Use in to check for an item, or sorted() to get a list.' : `${m[1].replace('dict_', '')}() gives a view with no positions. Wrap it in list() first.`) },
   { test: /^TypeError: 'tuple' object does not support item assignment/, explain: () => 'A tuple can never be changed. Make a new tuple, or use a list if the items must change.' },
   { test: /^TypeError: '(.+?)' object does not support item assignment/, explain: (m) => `A ${m[1]} can never be changed. Make a new one instead, for example with a method or with slices and +.` },
+  {
+    test: /^TypeError: (\w+)\(\) missing (\d+) required positional arguments?: (.+)/,
+    explain: (m) => `The call to ${m[1]}() gave no value for ${m[3].replace(/'/g, '')}. Pass one value for each parameter in the def line.`,
+  },
+  {
+    test: /^TypeError: (\w+)\(\) takes (\d+) positional arguments? but (\d+) (?:was|were) given/,
+    explain: (m) => `${m[1]}() has ${m[2] === '0' ? 'no parameters' : `${m[2]} parameter${m[2] === '1' ? '' : 's'}`}, but the call passed ${m[3]} value${m[3] === '1' ? '' : 's'}. Pass exactly one value for each parameter.`,
+  },
+  { test: /^TypeError: (\w+)\(\) got an unexpected keyword argument '(.+?)'/, explain: (m) => `${m[1]}() has no parameter called ${m[2]}. Check the name before the = against the def line.` },
+  { test: /^TypeError: (\w+)\(\) got multiple values for argument '(.+?)'/, explain: (m) => `${m[2]} got a value twice: once by position and once by name. Give each parameter one value.` },
   { test: /^TypeError: '(.+?)' object is not callable/, explain: (m) => `You put ( ) after something that is a ${m[1]}, not a function.` },
   { test: /^TypeError: can only concatenate list \(not "(.+?)"\) to list/, explain: (m) => `+ joins a list to another list, not to a ${m[1]}. Put the value in brackets, like [x], or use append(x).` },
   { test: /^TypeError: sequence item (\d+): expected str instance, (.+?) found/, explain: (m) => `join() only joins text. Item ${m[1]} is not text (its type is ${m[2]}), so turn each item into text with str() first.` },
   { test: /^TypeError/, explain: () => 'A value of the wrong type was used here.' },
+  {
+    test: /^UnboundLocalError: cannot access local variable '(.+?)'/,
+    explain: (m) => `${m[1]} is stored somewhere in this function, so Python treats it as a local name in the whole function, and this line reads it before it has a value. Pass the value in as a parameter and return the new one.`,
+  },
   { test: /^ZeroDivisionError/, explain: () => 'You divided by zero, which has no answer.' },
   { test: /^ValueError: Unknown format code '(.)' for object of type '(.+?)'/, explain: (m) => `The format :${m[1]} does not work on a ${m[2]}. Check that the value is a number, or convert it with float() first.` },
   {

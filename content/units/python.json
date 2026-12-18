@@ -84,6 +84,14 @@
         "py-36-nested-data"
       ],
       "project": "py-u6-project"
+    },
+    {
+      "id": "py-u7",
+      "title": "Functions",
+      "summary": "Name a piece of work and reuse it: def and calls, parameters, return values, defaults and keywords, local and global names, and small functions working together.",
+      "lessons": [
+        "py-37-defining-functions"
+      ]
     }
   ]
 }

@@ -1,0 +1,2760 @@
+{
+  "id": "py-37-defining-functions",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 37,
+  "title": "Defining and calling functions",
+  "summary": "Give a block of code a name with def, then run it whenever you want by calling it with brackets.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "stack"
+  ],
+  "intro": {
+    "text": "A **function** is a block of code with a name. You make one with `def`:\n\n```\ndef greet():\n    print(\"Hi!\")\n```\n\n- `def`, the name, empty brackets `()` and a colon\n- the **body**: the indented lines under it\n\nThe def line does **not** run the body. Python just remembers the code under the name `greet`.\n\nTo run it, **call** it: write its name with brackets, `greet()`. The body runs from top to bottom, then the program carries on right after the call. Call it again and the whole body runs again.\n\nWhy bother?\n\n- **Write once, use many times.** No copying the same lines around.\n- **Give a step a name.** `draw_border()` says what it does.\n- **Fix it in one place.** Change the body and every call gets the change.\n\nTwo rules: the def must run **before** the first call, and the brackets are what make the call. `greet` without brackets does nothing.\n\nThe **call stack** panel shows each running call as a box (a **frame**) on top of the main program. While the body runs, the line that called it waits, marked in blue in the code. When the body ends, the frame is gone and the program carries on.",
+    "analogy": "A recipe card. Writing the card (def) does not cook anything. Each time you say \"make pancakes\" (the call), someone follows the card from the top, then comes back to what they were doing."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def cheer():",
+        "    print(\"Go!\")",
+        "",
+        "print(\"start\")",
+        "cheer()",
+        "cheer()"
+      ],
+      "kind": "choice",
+      "options": [
+        "start\nGo!\nGo!",
+        "Go!\nstart\nGo!",
+        "Go!\nGo!\nstart",
+        "start\nGo!"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "The def only remembers the body. start prints first, then each call runs the body once: Go! twice.",
+      "gen": {
+        "hash": "ec9fbaa7a762e17640e1c1c3f04c99f9c6288da7cd348e54c43312a6ff14e45e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "cheer": {
+                "repr": "<function cheer>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cheer",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "start\n",
+            "vars": {
+              "cheer": {
+                "repr": "<function cheer>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cheer",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Go!\n",
+            "vars": {
+              "cheer": {
+                "repr": "<function cheer>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "cheer",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "cheer",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cheer",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "cheer",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "cheer",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "cheer": {
+                "repr": "<function cheer>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cheer",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Go!\n",
+            "vars": {
+              "cheer": {
+                "repr": "<function cheer>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "cheer",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 6,
+            "func": "cheer",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cheer",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "cheer",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "cheer",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "cheer": {
+                "repr": "<function cheer>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "cheer",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "start\nGo!\nGo!",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def warn():",
+        "    print(\"careful\")",
+        "",
+        "print(\"done\")"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "warn is never called, so its body never runs. Only done is printed.",
+      "gen": {
+        "hash": "3df94b3b8b597b2b823389072afe09d4f2afc521cc5a39b25bb56cd599161912",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "warn": {
+                "repr": "<function warn>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "warn",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "done\n",
+            "vars": {
+              "warn": {
+                "repr": "<function warn>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "warn",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "done"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "print(\"start\")",
+        "hello()",
+        "",
+        "def hello():",
+        "    print(\"hi\")"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "start\nNameError",
+        "start\nhi",
+        "hi\nstart",
+        "start"
+      ],
+      "visuals": [
+        "stack",
+        "halt"
+      ],
+      "why": "start prints, then line 2 runs before the def, so the name hello does not exist yet: NameError.",
+      "gen": {
+        "hash": "baab5312f7d9c0ad6725f3f9fa7249f8d7395cb7b3f2c36a8af2f34654747fbf",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "start\n",
+            "vars": {}
+          }
+        ],
+        "output": "start\nNameError",
+        "error": {
+          "type": "NameError",
+          "message": "NameError: name 'hello' is not defined. Did you mean: 'help'?",
+          "line": 2
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "NameError",
+            "message": "NameError: name 'hello' is not defined. Did you mean: 'help'?",
+            "line": 2,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def beep():",
+        "    print(\"beep\")",
+        "",
+        "for i in range(3):",
+        "    beep()",
+        "print(\"end\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "beep\nbeep\nbeep\nend",
+        "beep\nend",
+        "end",
+        "beep\nend\nbeep\nend\nbeep\nend"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "The loop calls beep three times, and end is printed once after the loop.",
+      "gen": {
+        "hash": "63d79adf140877f7d0c3312e73e8eed8dfd3874f1796b3fc5e2246e15730f976",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "beep\n",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "beep",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "beep",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "beep",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "beep",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "beep\n",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "beep",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "beep",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "beep",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "beep",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "beep\n",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "beep",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "beep",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "beep",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "beep",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "end\n",
+            "vars": {
+              "beep": {
+                "repr": "<function beep>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "i": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "beep",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "beep\nbeep\nbeep\nend",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def ring():",
+        "    print(\"ring\")",
+        "",
+        "ring",
+        "print(\"quiet\")"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "ring without brackets is only the function's name. Nothing calls it, so only quiet is printed.",
+      "gen": {
+        "hash": "6d178a1d018189f0caedf9e0edf5b948e46f571c9b4e48c013664b57c72f7ded",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ring": {
+                "repr": "<function ring>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "ring",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "ring": {
+                "repr": "<function ring>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "ring",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "quiet\n",
+            "vars": {
+              "ring": {
+                "repr": "<function ring>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "ring",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "quiet"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "The body runs when you call it",
+      "visuals": [
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def greet():",
+          "explain": "def makes a function called greet. Nothing is printed yet: the body is only remembered. The main program now has a name greet.",
+          "task": "Start a function called greet with no parameters.",
+          "note": "remembered, not run"
+        },
+        {
+          "code": "    print(\"Hello!\")",
+          "explain": "The first line of the body, indented by 4 spaces.",
+          "task": "In the body, print Hello!"
+        },
+        {
+          "code": "    print(\"Welcome to the shop.\")",
+          "explain": "The last line of the body. The body ends where the indent ends.",
+          "task": "In the body, print Welcome to the shop."
+        },
+        {
+          "code": "print(\"Doors open\")",
+          "explain": "The main program starts here. This is the first thing printed.",
+          "task": "Print Doors open."
+        },
+        {
+          "code": "greet()",
+          "explain": "The call. Python jumps into the body: a frame for greet() appears on the call stack and line 5 waits. When the body ends, the frame goes and line 5 is done.",
+          "task": "Call greet.",
+          "circle": "greet()",
+          "note": "jump into the body"
+        },
+        {
+          "code": "greet()",
+          "explain": "Call it again: the whole body runs again, and the same two lines are printed a second time.",
+          "task": "Call greet again."
+        }
+      ],
+      "gen": {
+        "hash": "7e67f3795cc57c2504902cb8430a74e8763f9228e4de416bee1838b64597ec42",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "Doors open\n",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Hello!\n",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "greet",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "greet",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "greet",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "Welcome to the shop.\n",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "greet",
+                "line": 3,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "greet",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "greet",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Hello!\n",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "greet",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 6,
+            "func": "greet",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "greet",
+                "args": {}
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "Welcome to the shop.\n",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "greet",
+                "line": 3,
+                "locals": {}
+              }
+            ],
+            "main": 6,
+            "func": "greet",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "greet",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "greet": {
+                "repr": "<function greet>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "greet",
+                "params": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A named step inside a loop",
+      "visuals": [
+        "stack",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "def draw_line():",
+          "explain": "A function that draws a line of dashes.",
+          "task": "Start a function called draw_line."
+        },
+        {
+          "code": "    print(\"-\" * 12)",
+          "explain": "The body: 12 dashes. Change the 12 here and every line changes, because there is only one copy.",
+          "task": "In the body, print 12 dashes."
+        },
+        {
+          "code": "for day in [\"Mon\", \"Tue\"]:",
+          "explain": "A loop with two rounds.",
+          "task": "Loop over Mon and Tue with the name day."
+        },
+        {
+          "code": "    draw_line()",
+          "explain": "Each round calls draw_line, so the body runs once per round.",
+          "task": "In the loop, call draw_line.",
+          "note": "one call per round"
+        },
+        {
+          "code": "    print(day)",
+          "explain": "Then the day is printed under the line.",
+          "task": "In the loop, print day."
+        },
+        {
+          "code": "draw_line()",
+          "explain": "One more call after the loop closes the box: 3 lines of dashes in all.",
+          "task": "After the loop, call draw_line."
+        }
+      ],
+      "gen": {
+        "hash": "69c36636e47206777f2c0400ee209554425ad7a2b8c658573f693223d5ea31e2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "------------\n",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              }
+            },
+            "stack": [
+              {
+                "func": "draw_line",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 4,
+            "func": "draw_line",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "draw_line",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "draw_line",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Mon\n",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "------------\n",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "stack": [
+              {
+                "func": "draw_line",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 4,
+            "func": "draw_line",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "draw_line",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "draw_line",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Tue\n",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "------------\n",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "stack": [
+              {
+                "func": "draw_line",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 6,
+            "func": "draw_line",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "draw_line",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "draw_line",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "draw_line": {
+                "repr": "<function draw_line>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "draw_line",
+                "params": []
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Any code can go in the body",
+      "visuals": [
+        "stack",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "def countdown():",
+          "explain": "A function whose body holds a loop.",
+          "task": "Start a function called countdown."
+        },
+        {
+          "code": "    for n in [3, 2, 1]:",
+          "explain": "The loop is part of the body, so it runs only when countdown is called.",
+          "task": "In the body, loop over 3, 2 and 1 with the name n."
+        },
+        {
+          "code": "        print(n)",
+          "explain": "Prints each number. n lives inside the call: watch it appear in the countdown() frame, not in the main program.",
+          "task": "Print n.",
+          "note": "n is in the frame"
+        },
+        {
+          "code": "    print(\"Lift off!\")",
+          "explain": "After the loop, still in the body.",
+          "task": "After the loop, still in the body, print Lift off!"
+        },
+        {
+          "code": "countdown()",
+          "explain": "The first call: 3, 2, 1, Lift off!",
+          "task": "Call countdown."
+        },
+        {
+          "code": "print(\"again\")",
+          "explain": "Back in the main program.",
+          "task": "Print again."
+        },
+        {
+          "code": "countdown()",
+          "explain": "A second call runs the whole body again, with a fresh frame.",
+          "task": "Call countdown again."
+        }
+      ],
+      "gen": {
+        "hash": "dd7e4f85e1021cb884b38ca8500bb2f6f6002b63e214d3da6a2ad45cf927db33",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "countdown",
+                "args": {}
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "3\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "2\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "1\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Lift off!\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "countdown",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "again\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "countdown",
+                "args": {}
+              },
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "3\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "2\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "1\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 3,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Lift off!\n",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "countdown",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "countdown",
+            "locals": {
+              "n": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "countdown",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "countdown": {
+                "repr": "<function countdown>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "countdown",
+                "params": []
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 5,
+      "q": "Line 5 calls greet(). Which line runs right after it?",
+      "options": [
+        "Line 2",
+        "Line 6",
+        "Line 1",
+        "Line 4"
+      ],
+      "answer": 0,
+      "why": "A call jumps to the first line of the body, line 2. Line 6 only runs after the body ends."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 2,
+      "q": "How many times does line 2 run in the whole program?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "answer": 0,
+      "why": "The body runs once per call, and greet is called twice."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 2,
+      "q": "How many lines of dashes does the program print?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "12"
+      ],
+      "answer": 0,
+      "why": "Two calls in the loop and one after it: draw_line runs 3 times."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program makes a function and prints:\nHey!",
+      "code": [
+        "___ shout():",
+        "    print(\"Hey!\")",
+        "",
+        "shout()"
+      ],
+      "answers": [
+        "def"
+      ],
+      "gen": {
+        "hash": "be3858f1f8db7f46e91a2bbb11e129cf40960134d79b114faf174a9a50126004",
+        "expected": {
+          "stdout": "Hey!",
+          "vars": {
+            "shout": {
+              "repr": "<function shout>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the function runs and the program prints:\nTick\nTick",
+      "code": [
+        "def tick():",
+        "    print(\"Tick\")",
+        "",
+        "tick___",
+        "tick()"
+      ],
+      "answers": [
+        "()"
+      ],
+      "gen": {
+        "hash": "9c3c49f5ab778954d8a05c2a6678eea0a6da9be6d0dc329ae2f807c5c1a96587",
+        "expected": {
+          "stdout": "Tick\nTick",
+          "vars": {
+            "tick": {
+              "repr": "<function tick>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n*****\nMenu\n*****",
+      "lines": [
+        "def stars():",
+        "    print(\"*****\")",
+        "stars()",
+        "print(\"Menu\")",
+        "stars()"
+      ],
+      "gen": {
+        "hash": "278443d95d56d93555a6ec0972ec0cfe5084f8d9180cc4ef6942dcb59a0f1db4",
+        "expected": {
+          "stdout": "*****\nMenu\n*****",
+          "vars": {
+            "stars": {
+              "repr": "<function stars>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nReady\nSet\nGo\nIt stops with an error instead. Fix it.",
+      "code": [
+        "start()",
+        "",
+        "def start():",
+        "    print(\"Ready\")",
+        "    print(\"Set\")",
+        "    print(\"Go\")"
+      ],
+      "solution": [
+        "def start():",
+        "    print(\"Ready\")",
+        "    print(\"Set\")",
+        "    print(\"Go\")",
+        "",
+        "start()"
+      ],
+      "tests": [
+        {
+          "name": "prints the three words",
+          "stdout": "Ready\nSet\nGo"
+        }
+      ],
+      "hint": "A function must be made (its def must run) before the line that calls it.",
+      "gen": {
+        "hash": "0c4c17b6417cc3df38c2e466c3fcb4722d520af3520fdd4cdd6cfa8856c78c5d",
+        "error": "NameError: name 'start' is not defined"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the program so the banner is printed before AND after Report:\n==========\nReport\n==========",
+      "code": [
+        "def banner():",
+        "    print(\"==========\")",
+        "",
+        "banner()",
+        "print(\"Report\")"
+      ],
+      "solution": [
+        "def banner():",
+        "    print(\"==========\")",
+        "",
+        "banner()",
+        "print(\"Report\")",
+        "banner()"
+      ],
+      "tests": [
+        {
+          "name": "banner twice",
+          "stdout": "==========\nReport\n=========="
+        }
+      ],
+      "hint": "Call banner one more time at the end.",
+      "gen": {
+        "hash": "15da11af31a33bb394d5f76269027bd59c6dad97f2aec0aab8d92a21874dfcbc"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the body of bell so every call prints Ding! instead of Dong. Do not change the calls. The program should print:\nDing!\nDing!",
+      "code": [
+        "def bell():",
+        "    print(\"Dong\")",
+        "",
+        "bell()",
+        "bell()"
+      ],
+      "solution": [
+        "def bell():",
+        "    print(\"Ding!\")",
+        "",
+        "bell()",
+        "bell()"
+      ],
+      "tests": [
+        {
+          "name": "both calls ring Ding!",
+          "stdout": "Ding!\nDing!"
+        }
+      ],
+      "hint": "There is only one copy of the code to change: the line in the body.",
+      "gen": {
+        "hash": "5595021199a57b2837d59841ed35848b48719ba71a6a840ec4f955c0e76dfe71"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function called show_help that prints these two lines:\nType a number to play.\nType q to quit.\nThen call it twice, with a line Welcome! printed before the first call and a line Again: before the second. The program prints:\nWelcome!\nType a number to play.\nType q to quit.\nAgain:\nType a number to play.\nType q to quit.",
+      "solution": [
+        "def show_help():",
+        "    print(\"Type a number to play.\")",
+        "    print(\"Type q to quit.\")",
+        "",
+        "print(\"Welcome!\")",
+        "show_help()",
+        "print(\"Again:\")",
+        "show_help()"
+      ],
+      "tests": [
+        {
+          "name": "the whole output",
+          "stdout": "Welcome!\nType a number to play.\nType q to quit.\nAgain:\nType a number to play.\nType q to quit."
+        },
+        {
+          "name": "show_help is a function",
+          "post": "assert callable(show_help), 'show_help should be a function made with def'"
+        }
+      ],
+      "hints": [
+        "def show_help(): then the two print lines indented under it",
+        "Call it with show_help() after printing Welcome! and again after Again:"
+      ],
+      "gen": {
+        "hash": "6e21679b5a55ee064648b2a82a7522dd19b37212e5effae1f0be9c8e5aa8651f"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What happens when Python runs a def line?",
+      "options": [
+        "It remembers the body under the name, without running it",
+        "It runs the body once",
+        "It runs the body and prints it",
+        "Nothing at all"
+      ],
+      "answer": 0,
+      "why": "The body only runs when the function is called."
+    },
+    {
+      "q": "How do you call a function named save?",
+      "options": [
+        "save()",
+        "save",
+        "def save()",
+        "call save"
+      ],
+      "answer": 0,
+      "why": "The brackets after the name are what call it."
+    },
+    {
+      "q": "A function is called 3 times. How many times does its body run?",
+      "options": [
+        "3",
+        "1",
+        "0",
+        "4"
+      ],
+      "answer": 0,
+      "why": "Every call runs the whole body once."
+    },
+    {
+      "q": "Why is it a NameError to call a function above its def?",
+      "options": [
+        "The def has not run yet, so the name does not exist",
+        "Functions must be at the end of a file",
+        "The body has a mistake",
+        "Calls must be inside a loop"
+      ],
+      "answer": 0,
+      "why": "Python runs lines from the top. Until the def runs, the name is unknown."
+    },
+    {
+      "q": "After a call's body ends, where does the program carry on?",
+      "options": [
+        "Right after the call",
+        "At the top of the file",
+        "At the def line",
+        "It stops"
+      ],
+      "answer": 0,
+      "why": "The caller was waiting on its line. It carries on from there."
+    },
+    {
+      "q": "What is one good reason to make a function?",
+      "options": [
+        "Write a piece of work once and use it in many places",
+        "It makes the program run faster every time",
+        "Python needs at least one function",
+        "It hides errors"
+      ],
+      "answer": 0,
+      "why": "Functions avoid copies: one body, many calls, one place to fix."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Calling before the def",
+      "code": [
+        "tidy()",
+        "def tidy():",
+        "    print(\"tidy up\")"
+      ],
+      "explain": "Python runs from the top, so at line 1 there is no tidy yet. Put the def above the call.",
+      "fix": [
+        "def tidy():",
+        "    print(\"tidy up\")",
+        "tidy()"
+      ],
+      "gen": {
+        "hash": "083b9514b52c10e4ab47aacd238ef0eaa97aa5a1463310ce42d7ffcbf15f23a1",
+        "error": "NameError: name 'tidy' is not defined",
+        "line": 1
+      }
+    },
+    {
+      "id": "c2",
+      "title": "No brackets in the def line",
+      "code": [
+        "def wave:",
+        "    print(\"wave\")"
+      ],
+      "explain": "A def line needs brackets after the name, even when they are empty, and a colon.",
+      "fix": [
+        "def wave():",
+        "    print(\"wave\")"
+      ],
+      "gen": {
+        "hash": "776e61dbb0a3fe3a91f092fed7979b6bafd17435d64b976f688f1ce5396457f4",
+        "error": "SyntaxError: expected '('",
+        "line": 1
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Body not indented",
+      "code": [
+        "def clap():",
+        "print(\"clap\")"
+      ],
+      "explain": "The body must be indented under the def line, usually by 4 spaces.",
+      "fix": [
+        "def clap():",
+        "    print(\"clap\")"
+      ],
+      "gen": {
+        "hash": "d9b5692522116b7435be8997e718d3101581649deb26b9e4e5901ef8c9313ac7",
+        "error": "IndentationError: expected an indented block after function definition on line 1",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: defining functions",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 16. Function Basics"
+    }
+  ]
+}

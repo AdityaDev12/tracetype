@@ -6,6 +6,7 @@ import type { StepView } from '../engine/trace.ts'
 import type { TraceStep, VisualKind } from '../engine/types.ts'
 import { matrixOf } from './visuals/collections.ts'
 import { loopRunAt } from './visuals/loops.ts'
+import { ScopePanel, StackPanel } from './visuals/CallPanels.tsx'
 import { DictPanel, MatrixGrid, TreePanel, UnpackStrip, VennPanel } from './visuals/CollectionPanels.tsx'
 import { FormatPanel, RefsPanel } from './visuals/StringPanels.tsx'
 import { BranchPanel, CellsPanel, ExprPanel, GridPanel, HaltPanel, HistoryPanel, LoopPanel, StdinPanel, TraceTablePanel, TypesPanel } from './visuals/panels.tsx'
@@ -71,6 +72,10 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
         return <VennPanel key={k} trace={t} index={view.index} code={code} focus={focus} />
       case 'tree':
         return <TreePanel key={k} view={view} trace={t} index={view.index} code={code} focus={focus} error={error} />
+      case 'stack':
+        return <StackPanel key={k} trace={t} index={view.index} code={code} />
+      case 'scope':
+        return <ScopePanel key={k} trace={t} index={view.index} code={code} error={error} />
     }
   })
   return (

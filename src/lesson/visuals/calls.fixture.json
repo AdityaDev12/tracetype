@@ -1,0 +1,932 @@
+{
+ "defaults": {
+  "code": [
+   "def add(a, b=10):",
+   "    s = a + b",
+   "    return s",
+   "",
+   "t = add(2) * 3",
+   "u = add(1, b=5)",
+   "print(t, u)"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 2,
+      "locals": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "10",
+        "type": "int"
+       },
+       "s": {
+        "repr": "12",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 5,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "10",
+      "type": "int"
+     },
+     "s": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 3,
+      "locals": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "10",
+        "type": "int"
+       },
+       "s": {
+        "repr": "12",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 5,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "10",
+      "type": "int"
+     },
+     "s": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "12",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "t": {
+      "repr": "36",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "t": {
+      "repr": "36",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 2,
+      "locals": {
+       "a": {
+        "repr": "1",
+        "type": "int"
+       },
+       "b": {
+        "repr": "5",
+        "type": "int"
+       },
+       "s": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 6,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "1",
+      "type": "int"
+     },
+     "b": {
+      "repr": "5",
+      "type": "int"
+     },
+     "s": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "a": {
+        "repr": "1",
+        "type": "int"
+       },
+       "b": {
+        "repr": "5",
+        "type": "int"
+       }
+      }
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "t": {
+      "repr": "36",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 3,
+      "locals": {
+       "a": {
+        "repr": "1",
+        "type": "int"
+       },
+       "b": {
+        "repr": "5",
+        "type": "int"
+       },
+       "s": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 6,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "1",
+      "type": "int"
+     },
+     "b": {
+      "repr": "5",
+      "type": "int"
+     },
+     "s": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "6",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "t": {
+      "repr": "36",
+      "type": "int"
+     },
+     "u": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 7,
+    "stdout": "36 6\n",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "t": {
+      "repr": "36",
+      "type": "int"
+     },
+     "u": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ],
+      "defaults": {
+       "b": {
+        "repr": "10",
+        "type": "int"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "nested": {
+  "code": [
+   "def double(n):",
+   "    return n * 2",
+   "",
+   "def quad(n):",
+   "    d = double(n)",
+   "    return double(d)",
+   "",
+   "print(quad(3))"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "quad": {
+      "repr": "<function quad>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "quad",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "quad": {
+      "repr": "<function quad>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "quad",
+      "line": 5,
+      "locals": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "func": "double",
+      "line": 2,
+      "locals": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "double",
+    "locals": {
+     "n": {
+      "repr": "3",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "quad",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "quad",
+      "args": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "call",
+      "func": "double",
+      "args": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "double",
+      "value": {
+       "repr": "6",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "quad": {
+      "repr": "<function quad>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "quad",
+      "line": 5,
+      "locals": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       },
+       "d": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "quad",
+    "locals": {
+     "n": {
+      "repr": "3",
+      "type": "int"
+     },
+     "d": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "quad",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "quad": {
+      "repr": "<function quad>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "quad",
+      "line": 6,
+      "locals": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       },
+       "d": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "func": "double",
+      "line": 2,
+      "locals": {
+       "n": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "double",
+    "locals": {
+     "n": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "quad",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "double",
+      "args": {
+       "n": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "double",
+      "value": {
+       "repr": "12",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "quad": {
+      "repr": "<function quad>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "quad",
+      "line": 6,
+      "locals": {
+       "n": {
+        "repr": "3",
+        "type": "int"
+       },
+       "d": {
+        "repr": "6",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "quad",
+    "locals": {
+     "n": {
+      "repr": "3",
+      "type": "int"
+     },
+     "d": {
+      "repr": "6",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "quad",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "return",
+      "func": "quad",
+      "value": {
+       "repr": "12",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "stdout": "12\n",
+    "vars": {
+     "double": {
+      "repr": "<function double>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "quad": {
+      "repr": "<function quad>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "double",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "quad",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "unbound": {
+  "code": [
+   "count = 0",
+   "def bump():",
+   "    count += 1",
+   "bump()"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "0",
+      "type": "int"
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "count": {
+      "repr": "0",
+      "type": "int"
+     },
+     "bump": {
+      "repr": "<function bump>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "bump",
+      "params": []
+     }
+    }
+   }
+  ],
+  "error": {
+   "type": "UnboundLocalError",
+   "message": "UnboundLocalError: cannot access local variable 'count' where it is not associated with a value",
+   "line": 3
+  }
+ }
+}

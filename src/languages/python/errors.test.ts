@@ -75,4 +75,17 @@ describe('explainPythonError', () => {
     expect(explainPythonError('SyntaxError: multiple starred expressions in assignment')).toMatch(/Only one name/)
     expect(explainPythonError("AttributeError: 'dict' object has no attribute 'add'")).toMatch(/set\(\)/)
   })
+
+  it('explains function call mistakes from Unit 7', () => {
+    expect(explainPythonError("TypeError: area() missing 1 required positional argument: 'h'")).toBe(
+      'The call to area() gave no value for h. Pass one value for each parameter in the def line.',
+    )
+    expect(explainPythonError('TypeError: area() takes 2 positional arguments but 3 were given')).toMatch(/has 2 parameters, but the call passed 3 values/)
+    expect(explainPythonError('TypeError: hello() takes 0 positional arguments but 1 was given')).toMatch(/has no parameters, but the call passed 1 value\./)
+    expect(explainPythonError("TypeError: area() got an unexpected keyword argument 'hight'")).toMatch(/no parameter called hight/)
+    expect(explainPythonError("TypeError: f() got multiple values for argument 'a'")).toMatch(/a got a value twice/)
+    expect(explainPythonError("UnboundLocalError: cannot access local variable 'count' where it is not associated with a value")).toMatch(/^count is stored somewhere in this function/)
+    expect(explainPythonError('SyntaxError: parameter without a default follows parameter with a default')).toMatch(/must come after/)
+    expect(explainPythonError("SyntaxError: 'return' outside function")).toMatch(/inside a def/)
+  })
 })
