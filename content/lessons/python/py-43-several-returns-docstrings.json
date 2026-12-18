@@ -1,0 +1,2508 @@
+{
+  "id": "py-43-several-returns-docstrings",
+  "track": "python",
+  "unit": "py-u7",
+  "order": 43,
+  "title": "Returning several values, docstrings and help()",
+  "summary": "Give back two or more values as a tuple and unpack them, and explain a function with a docstring that help() can show.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "stack",
+    "memory"
+  ],
+  "intro": {
+    "text": "A function can give back **several values** at once. Separate them with commas:\n\n```\ndef low_high(temps):\n    return min(temps), max(temps)\n```\n\nThat is really **one tuple**: `(9, 18)`. The caller can keep the tuple, or **unpack** it straight into names, just like tuple unpacking:\n\n```\nlow, high = low_high([12, 18, 9])\n```\n\nThe number of names must match the number of values, or Python stops with a ValueError.\n\n**Docstrings.** The first line of a body can be a string, usually in triple quotes `\"\"\"...\"\"\"`. It is not run like code: Python keeps it with the function as its **docstring**. Say what the function does, what it takes and what it gives back.\n\n```\ndef to_celsius(f):\n    \"\"\"Turn a Fahrenheit temperature into Celsius.\"\"\"\n```\n\n- `to_celsius.__doc__` is the docstring text (the double underscores are part of the name).\n- `help(to_celsius)` prints the def line and the docstring. It works on built-ins too: try `help(len)`.\n\nComments with `#` are notes for someone reading the code. A docstring is for someone **using** the function.",
+    "analogy": "A shop till that hands you the change and the receipt together in one envelope (the tuple). You can keep the envelope or take both out at once. The label on the till (the docstring) tells you what it does without opening it up."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def min_max(nums):",
+        "    return min(nums), max(nums)",
+        "",
+        "print(min_max([4, 1, 9]))"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "Two values with a comma make one tuple: (1, 9).",
+      "gen": {
+        "hash": "f584d90481bf9d725756eaa2413c97a81db20eb8630983b35d763c482d63566b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "min_max": {
+                "repr": "<function min_max>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "min_max",
+                "params": [
+                  "nums"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "min_max": {
+                "repr": "<function min_max>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "min_max",
+                "line": 2,
+                "locals": {
+                  "nums": {
+                    "repr": "[4, 1, 9]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "min_max",
+            "locals": {
+              "nums": {
+                "repr": "[4, 1, 9]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "min_max",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "min_max",
+                "args": {
+                  "nums": {
+                    "repr": "[4, 1, 9]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "min_max",
+                "value": {
+                  "repr": "(1, 9)",
+                  "type": "tuple",
+                  "ref": "o3"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "(1, 9)\n",
+            "vars": {
+              "min_max": {
+                "repr": "<function min_max>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "min_max",
+                "params": [
+                  "nums"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "(1, 9)"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def split_name(full):",
+        "    parts = full.split()",
+        "    return parts[0], parts[-1]",
+        "",
+        "first, last = split_name(\"Ada King\")",
+        "print(last)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack",
+        "memory"
+      ],
+      "why": "The tuple ('Ada', 'King') is unpacked: first gets Ada, last gets King.",
+      "gen": {
+        "hash": "91a379f75ba44aa6f27f101cb1278ae7bce0ec1eed56065f13a573229fb241a7",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "split_name": {
+                "repr": "<function split_name>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "split_name",
+                "params": [
+                  "full"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "split_name": {
+                "repr": "<function split_name>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "split_name",
+                "line": 2,
+                "locals": {
+                  "full": {
+                    "repr": "'Ada King'",
+                    "type": "str",
+                    "text": "Ada King"
+                  },
+                  "parts": {
+                    "repr": "['Ada', 'King']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "split_name",
+            "locals": {
+              "full": {
+                "repr": "'Ada King'",
+                "type": "str",
+                "text": "Ada King"
+              },
+              "parts": {
+                "repr": "['Ada', 'King']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "split_name",
+                "params": [
+                  "full"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ada'",
+                    "type": "str",
+                    "text": "Ada"
+                  },
+                  {
+                    "repr": "'King'",
+                    "type": "str",
+                    "text": "King"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "split_name",
+                "args": {
+                  "full": {
+                    "repr": "'Ada King'",
+                    "type": "str",
+                    "text": "Ada King"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "split_name": {
+                "repr": "<function split_name>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "split_name",
+                "line": 3,
+                "locals": {
+                  "full": {
+                    "repr": "'Ada King'",
+                    "type": "str",
+                    "text": "Ada King"
+                  },
+                  "parts": {
+                    "repr": "['Ada', 'King']",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "split_name",
+            "locals": {
+              "full": {
+                "repr": "'Ada King'",
+                "type": "str",
+                "text": "Ada King"
+              },
+              "parts": {
+                "repr": "['Ada', 'King']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "split_name",
+                "params": [
+                  "full"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ada'",
+                    "type": "str",
+                    "text": "Ada"
+                  },
+                  {
+                    "repr": "'King'",
+                    "type": "str",
+                    "text": "King"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "split_name",
+                "value": {
+                  "repr": "('Ada', 'King')",
+                  "type": "tuple",
+                  "ref": "o3"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "split_name": {
+                "repr": "<function split_name>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Ada'",
+                "type": "str",
+                "text": "Ada"
+              },
+              "last": {
+                "repr": "'King'",
+                "type": "str",
+                "text": "King"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "split_name",
+                "params": [
+                  "full"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "King\n",
+            "vars": {
+              "split_name": {
+                "repr": "<function split_name>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'Ada'",
+                "type": "str",
+                "text": "Ada"
+              },
+              "last": {
+                "repr": "'King'",
+                "type": "str",
+                "text": "King"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "split_name",
+                "params": [
+                  "full"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "King"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def three():",
+        "    return 1, 2, 3",
+        "",
+        "print(\"go\")",
+        "a, b = three()"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "go\nValueError",
+        "go\nTypeError",
+        "go",
+        "go\n1 2"
+      ],
+      "visuals": [
+        "stack",
+        "halt"
+      ],
+      "why": "Three values cannot go into two names: ValueError, too many values to unpack.",
+      "gen": {
+        "hash": "ce49542b7d209a95db670dbe5d1e2c29404397a5ceb1f3a9cbca387a54bac6d0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "three": {
+                "repr": "<function three>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "three",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "go\n",
+            "vars": {
+              "three": {
+                "repr": "<function three>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "three",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "three": {
+                "repr": "<function three>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "three",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "three",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "three",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "three",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "three",
+                "value": {
+                  "repr": "(1, 2, 3)",
+                  "type": "tuple",
+                  "ref": "o2"
+                }
+              }
+            ]
+          }
+        ],
+        "output": "go\nValueError",
+        "error": {
+          "type": "ValueError",
+          "message": "ValueError: too many values to unpack (expected 2, got 3)",
+          "line": 5
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "ValueError",
+            "message": "ValueError: too many values to unpack (expected 2, got 3)",
+            "line": 5,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def area(w, h):",
+        "    \"\"\"Give back w times h.\"\"\"",
+        "    return w * h",
+        "",
+        "print(area.__doc__)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "stack"
+      ],
+      "why": "__doc__ holds the docstring, the string on the first line of the body.",
+      "gen": {
+        "hash": "d6a6d7d4f26f9e3f39d4b6670a24c1cec7d7260a9bcd59fec6d0808a8db6c91b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Give back w times h.\n",
+            "vars": {
+              "area": {
+                "repr": "<function area>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "area",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "Give back w times h."
+      }
+    },
+    {
+      "id": "p5",
+      "code": [
+        "def pick():",
+        "    return \"x\"",
+        "    return \"y\"",
+        "",
+        "print(pick(), pick())"
+      ],
+      "kind": "choice",
+      "options": [
+        "x x",
+        "x y",
+        "y y",
+        "('x', 'y')"
+      ],
+      "visuals": [
+        "stack"
+      ],
+      "why": "The first return ends the call each time, so the second return never runs. Use commas in one return to give back two values.",
+      "gen": {
+        "hash": "b1270959b4e71ce4685f3816d29f90e9fbbba8668953a47b47e161c2518e743f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pick": {
+                "repr": "<function pick>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "pick",
+                "params": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "pick": {
+                "repr": "<function pick>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "pick",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "pick",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "pick",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "pick",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "pick",
+                "value": {
+                  "repr": "'x'",
+                  "type": "str",
+                  "text": "x"
+                }
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "pick": {
+                "repr": "<function pick>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "pick",
+                "line": 2,
+                "locals": {}
+              }
+            ],
+            "main": 5,
+            "func": "pick",
+            "locals": {},
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "pick",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "pick",
+                "args": {}
+              },
+              {
+                "kind": "return",
+                "func": "pick",
+                "value": {
+                  "repr": "'x'",
+                  "type": "str",
+                  "text": "x"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "x x\n",
+            "vars": {
+              "pick": {
+                "repr": "<function pick>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "pick",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "x x",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Two values in one return",
+      "visuals": [
+        "stack",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 3,
+          "find": "9",
+          "label": "a temperature",
+          "kind": "number",
+          "min": -10,
+          "max": 40
+        }
+      ],
+      "lines": [
+        {
+          "code": "def low_high(temps):",
+          "explain": "A function that finds two things at once.",
+          "task": "Start a function called low_high with a parameter temps."
+        },
+        {
+          "code": "    return min(temps), max(temps)",
+          "explain": "Two values with a comma: they go back as one tuple. Watch the bubble in the call stack: (9, 18).",
+          "task": "Give back the min and the max of temps.",
+          "note": "one tuple"
+        },
+        {
+          "code": "week = [12, 18, 9, 15]",
+          "explain": "Some temperatures.",
+          "task": "Store 12, 18, 9 and 15 in a list called week."
+        },
+        {
+          "code": "low, high = low_high(week)",
+          "explain": "The tuple is unpacked: the first value into low, the second into high. The memory panel shows which value went where.",
+          "task": "Unpack low_high of week into low and high.",
+          "circle": "low, high",
+          "note": "unpacked"
+        },
+        {
+          "code": "print(\"low\", low, \"high\", high)",
+          "explain": "Prints low 9 high 18. Try the temperature knob.",
+          "task": "Print low, low, high and high."
+        }
+      ],
+      "gen": {
+        "hash": "6db68d679d96d7fb646dcced186f125001d6aa45e3fee43aad9fa868f1112ff1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "low_high": {
+                "repr": "<function low_high>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "low_high",
+                "params": [
+                  "temps"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "low_high": {
+                "repr": "<function low_high>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "week": {
+                "repr": "[12, 18, 9, 15]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "low_high",
+                "params": [
+                  "temps"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "low_high": {
+                "repr": "<function low_high>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "week": {
+                "repr": "[12, 18, 9, 15]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "low_high",
+                "line": 2,
+                "locals": {
+                  "temps": {
+                    "repr": "[12, 18, 9, 15]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "low_high",
+            "locals": {
+              "temps": {
+                "repr": "[12, 18, 9, 15]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "low_high",
+                "params": [
+                  "temps"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "low_high",
+                "args": {
+                  "temps": {
+                    "repr": "[12, 18, 9, 15]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "low_high",
+                "value": {
+                  "repr": "(9, 18)",
+                  "type": "tuple",
+                  "ref": "o3"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "low_high": {
+                "repr": "<function low_high>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "week": {
+                "repr": "[12, 18, 9, 15]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "low": {
+                "repr": "9",
+                "type": "int"
+              },
+              "high": {
+                "repr": "18",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "low_high",
+                "params": [
+                  "temps"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "low 9 high 18\n",
+            "vars": {
+              "low_high": {
+                "repr": "<function low_high>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "week": {
+                "repr": "[12, 18, 9, 15]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "low": {
+                "repr": "9",
+                "type": "int"
+              },
+              "high": {
+                "repr": "18",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "low_high",
+                "params": [
+                  "temps"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Keep the tuple, or unpack it",
+      "visuals": [
+        "stack",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "def divide(total, people):",
+          "explain": "Share things out fairly.",
+          "task": "Start a function called divide with parameters total and people."
+        },
+        {
+          "code": "    each = total // people",
+          "explain": "Whole number division: 17 // 5 is 3.",
+          "task": "Store total floor-divided by people in each."
+        },
+        {
+          "code": "    left = total % people",
+          "explain": "The remainder: 17 % 5 is 2.",
+          "task": "Store total modulo people in left."
+        },
+        {
+          "code": "    return each, left",
+          "explain": "Both go back as one tuple.",
+          "task": "Give back each and left."
+        },
+        {
+          "code": "result = divide(17, 5)",
+          "explain": "One name gets the whole tuple (3, 2).",
+          "task": "Store divide of 17 and 5 in result."
+        },
+        {
+          "code": "print(result)",
+          "explain": "Prints (3, 2).",
+          "task": "Print result."
+        },
+        {
+          "code": "share, extra = divide(17, 5)",
+          "explain": "Two names: the tuple is unpacked straight away.",
+          "task": "Unpack divide of 17 and 5 into share and extra."
+        },
+        {
+          "code": "print(share, \"each,\", extra, \"left over\")",
+          "explain": "Prints 3 each, 2 left over.",
+          "task": "Print share, each, extra and left over."
+        }
+      ],
+      "gen": {
+        "hash": "4d154aa2552f1297acc551ec1b4e157e09715a54c389c5e7af694c4e51f9a79b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "divide",
+                "line": 2,
+                "locals": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "each": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "divide",
+            "locals": {
+              "total": {
+                "repr": "17",
+                "type": "int"
+              },
+              "people": {
+                "repr": "5",
+                "type": "int"
+              },
+              "each": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "divide",
+                "args": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "divide",
+                "line": 3,
+                "locals": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "each": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "left": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "divide",
+            "locals": {
+              "total": {
+                "repr": "17",
+                "type": "int"
+              },
+              "people": {
+                "repr": "5",
+                "type": "int"
+              },
+              "each": {
+                "repr": "3",
+                "type": "int"
+              },
+              "left": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "divide",
+                "line": 4,
+                "locals": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "each": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "left": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "divide",
+            "locals": {
+              "total": {
+                "repr": "17",
+                "type": "int"
+              },
+              "people": {
+                "repr": "5",
+                "type": "int"
+              },
+              "each": {
+                "repr": "3",
+                "type": "int"
+              },
+              "left": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "divide",
+                "value": {
+                  "repr": "(3, 2)",
+                  "type": "tuple",
+                  "ref": "o2"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "(3, 2)\n",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "divide",
+                "line": 2,
+                "locals": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "each": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "divide",
+            "locals": {
+              "total": {
+                "repr": "17",
+                "type": "int"
+              },
+              "people": {
+                "repr": "5",
+                "type": "int"
+              },
+              "each": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "divide",
+                "args": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "divide",
+                "line": 3,
+                "locals": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "each": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "left": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "divide",
+            "locals": {
+              "total": {
+                "repr": "17",
+                "type": "int"
+              },
+              "people": {
+                "repr": "5",
+                "type": "int"
+              },
+              "each": {
+                "repr": "3",
+                "type": "int"
+              },
+              "left": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "divide",
+                "line": 4,
+                "locals": {
+                  "total": {
+                    "repr": "17",
+                    "type": "int"
+                  },
+                  "people": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "each": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "left": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "divide",
+            "locals": {
+              "total": {
+                "repr": "17",
+                "type": "int"
+              },
+              "people": {
+                "repr": "5",
+                "type": "int"
+              },
+              "each": {
+                "repr": "3",
+                "type": "int"
+              },
+              "left": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "divide",
+                "value": {
+                  "repr": "(3, 2)",
+                  "type": "tuple",
+                  "ref": "o3"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              },
+              "share": {
+                "repr": "3",
+                "type": "int"
+              },
+              "extra": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "3 each, 2 left over\n",
+            "vars": {
+              "divide": {
+                "repr": "<function divide>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "result": {
+                "repr": "(3, 2)",
+                "type": "tuple",
+                "ref": "o2"
+              },
+              "share": {
+                "repr": "3",
+                "type": "int"
+              },
+              "extra": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "divide",
+                "params": [
+                  "total",
+                  "people"
+                ]
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Docstrings and help()",
+      "visuals": [
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def to_celsius(f):",
+          "explain": "A function with a docstring.",
+          "task": "Start a function called to_celsius with a parameter f."
+        },
+        {
+          "code": "    \"\"\"Turn a Fahrenheit temperature into Celsius.\"\"\"",
+          "explain": "The docstring: a string on the first line of the body. It is not run like code.",
+          "task": "Write the docstring: Turn a Fahrenheit temperature into Celsius."
+        },
+        {
+          "code": "    return (f - 32) * 5 / 9",
+          "explain": "The body goes straight on after the docstring. Line 2 was not run: Python kept it with the function.",
+          "task": "Give back f minus 32, times 5, divided by 9."
+        },
+        {
+          "code": "print(to_celsius(212))",
+          "explain": "Water boils: 100.0.",
+          "task": "Print to_celsius of 212."
+        },
+        {
+          "code": "print(to_celsius.__doc__)",
+          "explain": "__doc__ is the docstring text.",
+          "task": "Print the docstring of to_celsius."
+        },
+        {
+          "code": "help(to_celsius)",
+          "explain": "help prints the def line, to_celsius(f), and the docstring under it. This is how you learn about any function, yours or Python's.",
+          "task": "Call help on to_celsius.",
+          "note": "read the docs"
+        }
+      ],
+      "gen": {
+        "hash": "fa59900346281c2d41b60483f5f4b2a0e9eed87f2237a0787655ba1951b4cdcc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "to_celsius": {
+                "repr": "<function to_celsius>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_celsius",
+                "params": [
+                  "f"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "to_celsius": {
+                "repr": "<function to_celsius>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "to_celsius",
+                "line": 3,
+                "locals": {
+                  "f": {
+                    "repr": "212",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "to_celsius",
+            "locals": {
+              "f": {
+                "repr": "212",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_celsius",
+                "params": [
+                  "f"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "to_celsius",
+                "args": {
+                  "f": {
+                    "repr": "212",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "to_celsius",
+                "value": {
+                  "repr": "100.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "100.0\n",
+            "vars": {
+              "to_celsius": {
+                "repr": "<function to_celsius>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_celsius",
+                "params": [
+                  "f"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Turn a Fahrenheit temperature into Celsius.\n",
+            "vars": {
+              "to_celsius": {
+                "repr": "<function to_celsius>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_celsius",
+                "params": [
+                  "f"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "Help on function to_celsius in module __main__:\n\nto_celsius(f)\n    Turn a Fahrenheit temperature into Celsius.\n\n",
+            "vars": {
+              "to_celsius": {
+                "repr": "<function to_celsius>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_celsius",
+                "params": [
+                  "f"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 4,
+      "q": "What is stored in high after line 4?",
+      "options": [
+        "18",
+        "9",
+        "(9, 18)",
+        "15"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "high"
+      },
+      "why": "The tuple (9, 18) is unpacked, and the second value goes into high."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 5,
+      "q": "What is stored in result after line 5?",
+      "options": [
+        "(3, 2)",
+        "3",
+        "[3, 2]",
+        "3.4"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 5,
+        "name": "result"
+      },
+      "why": "One name takes the whole tuple."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 2,
+      "q": "Which line is the docstring of to_celsius?",
+      "options": [
+        "Line 2",
+        "Line 1",
+        "Line 3",
+        "Line 5"
+      ],
+      "answer": 0,
+      "why": "The docstring is the string on the first line of the body."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so both values are unpacked and the program prints:\np n",
+      "code": [
+        "def ends(word):",
+        "    return word[0], word[-1]",
+        "",
+        "a, ___ = ends(\"python\")",
+        "print(a, b)"
+      ],
+      "answers": [
+        "b"
+      ],
+      "gen": {
+        "hash": "f3c17ba1defd47cc2bd4fff411f2d11a903690e6926b2b400ab566d8db22f275",
+        "expected": {
+          "stdout": "p n",
+          "vars": {
+            "ends": {
+              "repr": "<function ends>",
+              "type": "function"
+            },
+            "a": {
+              "repr": "'p'",
+              "type": "str"
+            },
+            "b": {
+              "repr": "'n'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the function gives back two values and the program prints:\n(12, 3)",
+      "code": [
+        "def sum_and_count(nums):",
+        "    return sum(nums)___ len(nums)",
+        "",
+        "print(sum_and_count([2, 4, 6]))"
+      ],
+      "answers": [
+        ","
+      ],
+      "gen": {
+        "hash": "1fffef91182e8e6703a9a137e4d857c78cf006a6557f1d6c7c0a41920425ca68",
+        "expected": {
+          "stdout": "(12, 3)",
+          "vars": {
+            "sum_and_count": {
+              "repr": "<function sum_and_count>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the program prints:\n12",
+      "lines": [
+        "def sides(n):",
+        "    \"\"\"Give back n and twice n.\"\"\"",
+        "    return n, n * 2",
+        "a, b = sides(4)",
+        "print(a + b)"
+      ],
+      "gen": {
+        "hash": "af07c7d461815b4ba04c6e50a6dfe145de40a5b531ac0a68068b6d8e273a0f4d",
+        "expected": {
+          "stdout": "12",
+          "vars": {
+            "sides": {
+              "repr": "<function sides>",
+              "type": "function"
+            },
+            "a": {
+              "repr": "4",
+              "type": "int"
+            },
+            "b": {
+              "repr": "8",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nLee 31\nIt stops with a ValueError instead. Fix the unpacking line.",
+      "code": [
+        "def person():",
+        "    return \"Lee\", 31, \"Leeds\"",
+        "",
+        "name, age = person()",
+        "print(name, age)"
+      ],
+      "solution": [
+        "def person():",
+        "    return \"Lee\", 31, \"Leeds\"",
+        "",
+        "name, age, city = person()",
+        "print(name, age)"
+      ],
+      "tests": [
+        {
+          "name": "prints Lee 31",
+          "stdout": "Lee 31"
+        }
+      ],
+      "hint": "person gives back three values, so the line needs three names.",
+      "gen": {
+        "hash": "a694d499b5a9374521ff1f05ad896fe1eaeffc15d35c8560f13136edbb78aeca",
+        "error": "ValueError: too many values to unpack (expected 2, got 3)"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change summary so it gives back the total and the average, and unpack them into t and avg. Then print both. The program should print:\n12 4.0",
+      "code": [
+        "def summary(nums):",
+        "    total = sum(nums)",
+        "    return total",
+        "",
+        "t = summary([2, 4, 6])",
+        "print(t)"
+      ],
+      "solution": [
+        "def summary(nums):",
+        "    total = sum(nums)",
+        "    return total, total / len(nums)",
+        "",
+        "t, avg = summary([2, 4, 6])",
+        "print(t, avg)"
+      ],
+      "tests": [
+        {
+          "name": "prints 12 4.0",
+          "stdout": "12 4.0"
+        },
+        {
+          "name": "gives back a pair",
+          "post": "assert summary([1, 3]) == (4, 2.0), 'summary([1, 3]) should give back (4, 2.0)'"
+        }
+      ],
+      "hint": "return total, total / len(nums) and then t, avg = summary(...).",
+      "gen": {
+        "hash": "86a4cbb95cb685872cbdedb79fa71131734142904f30e380454f4de7d38c4e80"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "double has no docstring, so the program prints None. Add the docstring Give back n times 2. as the first line of the body. The program should print:\nGive back n times 2.",
+      "code": [
+        "def double(n):",
+        "    return n * 2",
+        "",
+        "print(double.__doc__)"
+      ],
+      "solution": [
+        "def double(n):",
+        "    \"\"\"Give back n times 2.\"\"\"",
+        "    return n * 2",
+        "",
+        "print(double.__doc__)"
+      ],
+      "tests": [
+        {
+          "name": "prints the docstring",
+          "stdout": "Give back n times 2."
+        },
+        {
+          "name": "still doubles",
+          "post": "assert double(4) == 8, 'double(4) should still give back 8'"
+        }
+      ],
+      "hint": "Put \"\"\"Give back n times 2.\"\"\" on its own line right under the def line, indented.",
+      "gen": {
+        "hash": "183a3050e059b56c0a8d6f390f9fecd97e0e9e886ced72dd02a441591a2ef612"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function word_stats with a parameter text, with a docstring. It gives back two values: how many words the text has, and its longest word (the first one, if several are as long). Unpack the result for \"an apple and banana\" and print it like this:\n4 words, longest: banana",
+      "solution": [
+        "def word_stats(text):",
+        "    \"\"\"Give back the number of words and the longest word.\"\"\"",
+        "    words = text.split()",
+        "    longest = words[0]",
+        "    for w in words:",
+        "        if len(w) > len(longest):",
+        "            longest = w",
+        "    return len(words), longest",
+        "",
+        "count, longest = word_stats(\"an apple and banana\")",
+        "print(count, \"words, longest:\", longest)"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "4 words, longest: banana"
+        },
+        {
+          "name": "gives back a pair",
+          "post": "assert word_stats(\"hi there you\") == (3, \"there\"), 'word_stats(\"hi there you\") should give back (3, \"there\")'"
+        },
+        {
+          "name": "the first of the longest",
+          "post": "assert word_stats(\"cat dog\") == (2, \"cat\"), 'word_stats(\"cat dog\") should give back (2, \"cat\")'"
+        },
+        {
+          "name": "has a docstring",
+          "post": "assert word_stats.__doc__, 'add a docstring as the first line of the body'"
+        }
+      ],
+      "hints": [
+        "words = text.split() gives the list of words",
+        "Keep the longest so far, starting with words[0], and replace it only when a word is longer",
+        "return len(words), longest and unpack with count, longest = ..."
+      ],
+      "gen": {
+        "hash": "5331f7b2aa342af64a160d6e4e266122543c95f4f45941f3302c883853204a61"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `return a, b` give back?",
+      "options": [
+        "One tuple holding a and b",
+        "Only a",
+        "Only b",
+        "Two separate calls"
+      ],
+      "answer": 0,
+      "why": "The comma makes a tuple."
+    },
+    {
+      "q": "`def f(): return 1, 2` is defined. What is x after `x, y = f()`?",
+      "options": [
+        "1",
+        "2",
+        "(1, 2)",
+        "None"
+      ],
+      "answer": 0,
+      "why": "The tuple is unpacked in order: x gets 1, y gets 2."
+    },
+    {
+      "q": "What happens with `a, b = f()` when f gives back three values?",
+      "options": [
+        "ValueError: too many values to unpack",
+        "The third value is dropped",
+        "b gets the last two",
+        "a gets None"
+      ],
+      "answer": 0,
+      "why": "Each name needs exactly one value."
+    },
+    {
+      "q": "Where does a docstring go?",
+      "options": [
+        "As a string on the first line of the function body",
+        "After the return line",
+        "Above the def line",
+        "In a comment with #"
+      ],
+      "answer": 0,
+      "why": "Only a string in that spot becomes the docstring."
+    },
+    {
+      "q": "What does `help(name)` show for a function?",
+      "options": [
+        "Its def line and its docstring",
+        "Its return value",
+        "Every line of its code",
+        "Nothing for your own functions"
+      ],
+      "answer": 0,
+      "why": "help reads the docstring, so a good one helps everyone who uses it."
+    },
+    {
+      "q": "Who is a docstring mainly for?",
+      "options": [
+        "Someone who uses the function",
+        "Python, to run faster",
+        "Only the computer",
+        "No one, it is ignored"
+      ],
+      "answer": 0,
+      "why": "Comments explain code to readers. Docstrings tell users what the function does."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Too few names for the values",
+      "code": [
+        "def size():",
+        "    return 3, 4, 5",
+        "w, h = size()"
+      ],
+      "explain": "Three values need three names. Or keep the tuple in one name.",
+      "fix": [
+        "def size():",
+        "    return 3, 4, 5",
+        "w, h, d = size()"
+      ],
+      "gen": {
+        "hash": "3a2d77b0c280cea1392a1586ccf31540b3384f8767f19b9ec4b6ceea1dba7dfa",
+        "error": "ValueError: too many values to unpack (expected 2, got 3)",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Changing the returned tuple",
+      "code": [
+        "def pair():",
+        "    return 2, 8",
+        "p = pair()",
+        "p[0] = 5"
+      ],
+      "explain": "The values come back as a tuple, and a tuple never changes. Unpack into names or make a list.",
+      "fix": [
+        "def pair():",
+        "    return 2, 8",
+        "a, b = pair()",
+        "a = 5"
+      ],
+      "gen": {
+        "hash": "69fefa5b7af7e052bc72bbd1fa121df8f342d0b66b483e1ce12781713db8e7c0",
+        "error": "TypeError: 'tuple' object does not support item assignment",
+        "line": 4
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Unpacking a function that gives back nothing",
+      "code": [
+        "def setup():",
+        "    print(\"ready\")",
+        "x, y = setup()"
+      ],
+      "explain": "setup has no return, so it gives back None, which cannot be unpacked. Return the values.",
+      "fix": [
+        "def setup():",
+        "    print(\"ready\")",
+        "    return 0, 0",
+        "x, y = setup()"
+      ],
+      "gen": {
+        "hash": "5f25674ec1a2e3fe8873fb9a3375502ae4789bdf652a2e77a4a017b51dd91015",
+        "error": "TypeError: cannot unpack non-iterable NoneType object",
+        "line": 3
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: documentation strings",
+      "url": "https://docs.python.org/3/tutorial/controlflow.html#documentation-strings"
+    },
+    {
+      "title": "Built-in functions: help()",
+      "url": "https://docs.python.org/3/library/functions.html#help"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 16. Function Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 15. The Documentation Interlude"
+    }
+  ]
+}

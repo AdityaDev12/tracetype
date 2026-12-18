@@ -86,3 +86,14 @@ test('the stack grows three frames deep, newest on top, and every caller line wa
   await expect(page.locator('.viz-stack .stack-popped')).toContainText('shout() finished')
   await expect(page.locator('.viz-stack .stack-frame')).toHaveCount(3)
 })
+
+test('several values come back as one tuple bubble and unpack into names', async ({ page }) => {
+  await page.goto('#/lesson/py-43-several-returns-docstrings/examples')
+  await stepForward(page, 2)
+  await expect(page.locator('.viz-stack .stack-frame.top .frame-bubble')).toHaveText('(9, 18)')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-stack .stack-popped .frame-bubble')).toHaveText('(9, 18)')
+  await expect(page.locator('.unpack .unpack-item')).toHaveCount(2)
+  await expect(page.locator('.unpack .unpack-item').last()).toContainText('high')
+})
