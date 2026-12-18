@@ -1,0 +1,2663 @@
+{
+  "id": "py-45-list-comprehensions",
+  "track": "python",
+  "unit": "py-u8",
+  "order": 45,
+  "title": "List comprehensions",
+  "summary": "Build a new list in one line: change every item, keep only the items that pass a test, or both.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "pipeline",
+    "memory"
+  ],
+  "intro": {
+    "text": "You have often built a list like this: start empty, loop, and append.\n\n```\ndoubled = []\nfor p in prices:\n    doubled.append(p * 2)\n```\n\nA **list comprehension** does the same in one line:\n\n```\ndoubled = [p * 2 for p in prices]\n```\n\nRead it as: **p * 2, for every p in prices**. The part on the left says what each item **becomes**. The `for` part says where the items **come from**.\n\nAdd an `if` at the end to keep only some items:\n\n```\nwarm = [t for t in temps if t > 20]\n```\n\nThe `if` is a **gate**: each item is tested, and only the ones that pass go on into the new list.\n\nThe **pipeline** panel shows this as stations: the source, then the gate, then the change, then the new list. Each item gets a row: its test result and what it became. The source list itself is never changed.\n\nKeep comprehensions short. If you need several steps or prints, a normal loop is clearer.",
+    "analogy": "A fruit sorting belt: fruit comes off the crate one by one, a gate lets only the ripe ones through, a machine peels each one, and they drop into a new box. The crate is left as it was."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "nums = [1, 2, 3]",
+        "print([n * 10 for n in nums])"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "Every n becomes n * 10.",
+      "gen": {
+        "hash": "697f4b23777eac19b89d5cb880fa9bbd04c50d1bf8c172bbc94e8e9166e3d8c2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[1, 2, 3]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "[10, 20, 30]\n",
+            "vars": {
+              "nums": {
+                "repr": "[1, 2, 3]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "nums",
+                "var": "n",
+                "tests": [],
+                "out": "n * 10",
+                "line": 2,
+                "value": "[1, 2, 3]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "1",
+                "out": "10"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "out": "20"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "3",
+                "out": "30"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[10, 20, 30]"
+              }
+            ]
+          }
+        ],
+        "output": "[10, 20, 30]"
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "print([x for x in [5, 2, 8, 1] if x > 4])"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[5, 8]",
+        "[2, 1]",
+        "[True, False, True, False]",
+        "[5, 2, 8, 1]"
+      ],
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "The if is a gate: only 5 and 8 pass x > 4.",
+      "gen": {
+        "hash": "06f8262ff52eb56a75cf484de73e8ff0f4fdbf6f07b9ddac52390f542685e6e6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "[5, 8]\n",
+            "vars": {},
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "[5, 2, 8, 1]",
+                "var": "x",
+                "tests": [
+                  "x > 4"
+                ],
+                "out": "x",
+                "line": 1,
+                "value": "[5, 2, 8, 1]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "5",
+                "ok": true,
+                "out": "5"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "ok": false
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "8",
+                "ok": true,
+                "out": "8"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "1",
+                "ok": false
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[5, 8]"
+              }
+            ]
+          }
+        ],
+        "output": "[5, 8]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "names = [\"ana\", \"bo\"]",
+        "print([n.title() for n in names])"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "pipeline"
+      ],
+      "why": "Each name becomes its title() version.",
+      "gen": {
+        "hash": "e3b969e56ea4eee75d812c9369ed33c3d0393d83fb9160b4087f73b9b798ff3f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "['Ana', 'Bo']\n",
+            "vars": {
+              "names": {
+                "repr": "['ana', 'bo']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'ana'",
+                    "type": "str",
+                    "text": "ana"
+                  },
+                  {
+                    "repr": "'bo'",
+                    "type": "str",
+                    "text": "bo"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "names",
+                "var": "n",
+                "tests": [],
+                "out": "n.title()",
+                "line": 2,
+                "value": "['ana', 'bo']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'ana'",
+                "out": "'Ana'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'bo'",
+                "out": "'Bo'"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "['Ana', 'Bo']"
+              }
+            ]
+          }
+        ],
+        "output": "['Ana', 'Bo']"
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "nums = [1, 2]",
+        "big = [n * 100 for n in nums]",
+        "print(nums)"
+      ],
+      "kind": "choice",
+      "q": "What does this print?",
+      "options": [
+        "[1, 2]",
+        "[100, 200]",
+        "[1, 2, 100, 200]",
+        "None"
+      ],
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "why": "A comprehension makes a new list. nums is not changed.",
+      "gen": {
+        "hash": "2f0958b1e2bb404cd32ca05a7cc996a0a2f8fcae8c9525599ed28b1175e12306",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[1, 2]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[1, 2]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "big": {
+                "repr": "[100, 200]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "100",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "200",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "nums",
+                "var": "n",
+                "tests": [],
+                "out": "n * 100",
+                "line": 2,
+                "value": "[1, 2]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "1",
+                "out": "100"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "2",
+                "out": "200"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[100, 200]"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "[1, 2]\n",
+            "vars": {
+              "nums": {
+                "repr": "[1, 2]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "big": {
+                "repr": "[100, 200]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "100",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "200",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[1, 2]",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Change every item",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "prices = [4, 10, 7]",
+          "explain": "Three prices.",
+          "task": "Store 4, 10 and 7 in a list called prices."
+        },
+        {
+          "code": "doubled = [p * 2 for p in prices]",
+          "explain": "For every p in prices, p * 2 goes into the new list. The pipeline shows each item and what it became: 4 → 8, 10 → 20, 7 → 14.",
+          "task": "Store p times 2 for every p in prices in doubled.",
+          "circle": "p * 2",
+          "note": "what it becomes"
+        },
+        {
+          "code": "print(doubled)",
+          "explain": "Prints [8, 20, 14]. prices is still [4, 10, 7].",
+          "task": "Print doubled."
+        },
+        {
+          "code": "same = []",
+          "explain": "Now the long way, to compare: an empty list.",
+          "task": "Store an empty list in same."
+        },
+        {
+          "code": "for p in prices:",
+          "explain": "A normal loop over the same prices.",
+          "task": "Loop over prices with p."
+        },
+        {
+          "code": "    same.append(p * 2)",
+          "explain": "Append p * 2 each round. This is exactly what the comprehension did on line 2.",
+          "task": "Append p times 2 to same."
+        },
+        {
+          "code": "print(same)",
+          "explain": "Prints [8, 20, 14] again: the same list, built in four lines instead of one.",
+          "task": "Print same."
+        }
+      ],
+      "gen": {
+        "hash": "a75065421f827abd4b136a1443a37f60161605713441aeac09abb843d50a6456",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "prices",
+                "var": "p",
+                "tests": [],
+                "out": "p * 2",
+                "line": 2,
+                "value": "[4, 10, 7]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "4",
+                "out": "8"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "10",
+                "out": "20"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "7",
+                "out": "14"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[8, 20, 14]"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "[8, 20, 14]\n",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8, 20]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8, 20]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "[8, 20, 14]\n",
+            "vars": {
+              "prices": {
+                "repr": "[4, 10, 7]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "doubled": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "same": {
+                "repr": "[8, 20, 14]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "10",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "20",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Keep only some items",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "20",
+          "label": "warmer than",
+          "kind": "number",
+          "min": 0,
+          "max": 35
+        }
+      ],
+      "lines": [
+        {
+          "code": "temps = [12, 25, 18, 30, 9]",
+          "explain": "Five days of temperatures.",
+          "task": "Store 12, 25, 18, 30 and 9 in a list called temps."
+        },
+        {
+          "code": "warm = [t for t in temps if t > 20]",
+          "explain": "Each t meets the gate t > 20. 25 and 30 pass, the others are dropped. The value on the left is just t, so the kept items go in unchanged. Move the knob to change the gate.",
+          "task": "Store t for every t in temps if t is greater than 20 in warm.",
+          "circle": "if t > 20",
+          "note": "the gate"
+        },
+        {
+          "code": "print(warm)",
+          "explain": "Prints [25, 30].",
+          "task": "Print warm."
+        },
+        {
+          "code": "print(len(warm), \"warm days\")",
+          "explain": "2 warm days.",
+          "task": "Print the length of warm and warm days."
+        }
+      ],
+      "gen": {
+        "hash": "f947274c64367e280318d74e311de74bdac10720beaad13ed038583529f4e51e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "temps": {
+                "repr": "[12, 25, 18, 30, 9]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "temps": {
+                "repr": "[12, 25, 18, 30, 9]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "warm": {
+                "repr": "[25, 30]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "temps",
+                "var": "t",
+                "tests": [
+                  "t > 20"
+                ],
+                "out": "t",
+                "line": 2,
+                "value": "[12, 25, 18, 30, 9]"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "12",
+                "ok": false
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "25",
+                "ok": true,
+                "out": "25"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "18",
+                "ok": false
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "30",
+                "ok": true,
+                "out": "30"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 4,
+                "item": "9",
+                "ok": false
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "[25, 30]"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "[25, 30]\n",
+            "vars": {
+              "temps": {
+                "repr": "[12, 25, 18, 30, 9]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "warm": {
+                "repr": "[25, 30]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "2 warm days\n",
+            "vars": {
+              "temps": {
+                "repr": "[12, 25, 18, 30, 9]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "warm": {
+                "repr": "[25, 30]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "18",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "25",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Filter and change words",
+      "visuals": [
+        "pipeline",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "words = [\"Apple\", \"kiwi\", \"Banana\", \"fig\"]",
+          "explain": "Four words.",
+          "task": "Store Apple, kiwi, Banana and fig in a list called words."
+        },
+        {
+          "code": "long_upper = [w.upper() for w in words if len(w) > 3]",
+          "explain": "Two parts work together: the gate len(w) > 3 drops fig, and every word that passes becomes w.upper(). The test looks at the item before it is changed.",
+          "task": "Store w.upper() for every w in words if the length of w is greater than 3 in long_upper.",
+          "note": "gate, then change"
+        },
+        {
+          "code": "print(long_upper)",
+          "explain": "Prints ['APPLE', 'KIWI', 'BANANA'].",
+          "task": "Print long_upper."
+        },
+        {
+          "code": "firsts = [w[0] for w in words]",
+          "explain": "No gate this time: every word gives its first letter.",
+          "task": "Store w[0] for every w in words in firsts."
+        },
+        {
+          "code": "print(firsts)",
+          "explain": "Prints ['A', 'k', 'B', 'f'].",
+          "task": "Print firsts."
+        }
+      ],
+      "gen": {
+        "hash": "a012e8f7188bc7b1a97645a03adb7cab9751932537e777112b279907a1302193",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['Apple', 'kiwi', 'Banana', 'fig']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Apple'",
+                    "type": "str",
+                    "text": "Apple"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'Banana'",
+                    "type": "str",
+                    "text": "Banana"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['Apple', 'kiwi', 'Banana', 'fig']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "long_upper": {
+                "repr": "['APPLE', 'KIWI', 'BANANA']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Apple'",
+                    "type": "str",
+                    "text": "Apple"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'Banana'",
+                    "type": "str",
+                    "text": "Banana"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'APPLE'",
+                    "type": "str",
+                    "text": "APPLE"
+                  },
+                  {
+                    "repr": "'KIWI'",
+                    "type": "str",
+                    "text": "KIWI"
+                  },
+                  {
+                    "repr": "'BANANA'",
+                    "type": "str",
+                    "text": "BANANA"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p0.1",
+                "form": "list",
+                "source": "words",
+                "var": "w",
+                "tests": [
+                  "len(w) > 3"
+                ],
+                "out": "w.upper()",
+                "line": 2,
+                "value": "['Apple', 'kiwi', 'Banana', 'fig']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 0,
+                "item": "'Apple'",
+                "ok": true,
+                "out": "'APPLE'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 1,
+                "item": "'kiwi'",
+                "ok": true,
+                "out": "'KIWI'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 2,
+                "item": "'Banana'",
+                "ok": true,
+                "out": "'BANANA'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p0.1",
+                "n": 3,
+                "item": "'fig'",
+                "ok": false
+              },
+              {
+                "kind": "piperesult",
+                "id": "p0.1",
+                "value": "['APPLE', 'KIWI', 'BANANA']"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "['APPLE', 'KIWI', 'BANANA']\n",
+            "vars": {
+              "words": {
+                "repr": "['Apple', 'kiwi', 'Banana', 'fig']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "long_upper": {
+                "repr": "['APPLE', 'KIWI', 'BANANA']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Apple'",
+                    "type": "str",
+                    "text": "Apple"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'Banana'",
+                    "type": "str",
+                    "text": "Banana"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'APPLE'",
+                    "type": "str",
+                    "text": "APPLE"
+                  },
+                  {
+                    "repr": "'KIWI'",
+                    "type": "str",
+                    "text": "KIWI"
+                  },
+                  {
+                    "repr": "'BANANA'",
+                    "type": "str",
+                    "text": "BANANA"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "words": {
+                "repr": "['Apple', 'kiwi', 'Banana', 'fig']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "long_upper": {
+                "repr": "['APPLE', 'KIWI', 'BANANA']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "firsts": {
+                "repr": "['A', 'k', 'B', 'f']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Apple'",
+                    "type": "str",
+                    "text": "Apple"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'Banana'",
+                    "type": "str",
+                    "text": "Banana"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'APPLE'",
+                    "type": "str",
+                    "text": "APPLE"
+                  },
+                  {
+                    "repr": "'KIWI'",
+                    "type": "str",
+                    "text": "KIWI"
+                  },
+                  {
+                    "repr": "'BANANA'",
+                    "type": "str",
+                    "text": "BANANA"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'A'",
+                    "type": "str",
+                    "text": "A"
+                  },
+                  {
+                    "repr": "'k'",
+                    "type": "str",
+                    "text": "k"
+                  },
+                  {
+                    "repr": "'B'",
+                    "type": "str",
+                    "text": "B"
+                  },
+                  {
+                    "repr": "'f'",
+                    "type": "str",
+                    "text": "f"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "pipe",
+                "id": "p1.1",
+                "form": "list",
+                "source": "words",
+                "var": "w",
+                "tests": [],
+                "out": "w[0]",
+                "line": 4,
+                "value": "['Apple', 'kiwi', 'Banana', 'fig']"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 0,
+                "item": "'Apple'",
+                "out": "'A'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 1,
+                "item": "'kiwi'",
+                "out": "'k'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 2,
+                "item": "'Banana'",
+                "out": "'B'"
+              },
+              {
+                "kind": "pipeitem",
+                "id": "p1.1",
+                "n": 3,
+                "item": "'fig'",
+                "out": "'f'"
+              },
+              {
+                "kind": "piperesult",
+                "id": "p1.1",
+                "value": "['A', 'k', 'B', 'f']"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "['A', 'k', 'B', 'f']\n",
+            "vars": {
+              "words": {
+                "repr": "['Apple', 'kiwi', 'Banana', 'fig']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "long_upper": {
+                "repr": "['APPLE', 'KIWI', 'BANANA']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "firsts": {
+                "repr": "['A', 'k', 'B', 'f']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Apple'",
+                    "type": "str",
+                    "text": "Apple"
+                  },
+                  {
+                    "repr": "'kiwi'",
+                    "type": "str",
+                    "text": "kiwi"
+                  },
+                  {
+                    "repr": "'Banana'",
+                    "type": "str",
+                    "text": "Banana"
+                  },
+                  {
+                    "repr": "'fig'",
+                    "type": "str",
+                    "text": "fig"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'APPLE'",
+                    "type": "str",
+                    "text": "APPLE"
+                  },
+                  {
+                    "repr": "'KIWI'",
+                    "type": "str",
+                    "text": "KIWI"
+                  },
+                  {
+                    "repr": "'BANANA'",
+                    "type": "str",
+                    "text": "BANANA"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'A'",
+                    "type": "str",
+                    "text": "A"
+                  },
+                  {
+                    "repr": "'k'",
+                    "type": "str",
+                    "text": "k"
+                  },
+                  {
+                    "repr": "'B'",
+                    "type": "str",
+                    "text": "B"
+                  },
+                  {
+                    "repr": "'f'",
+                    "type": "str",
+                    "text": "f"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is stored in doubled after line 2?",
+      "options": [
+        "[8, 20, 14]",
+        "[4, 10, 7]",
+        "[4, 10, 7, 4, 10, 7]",
+        "21"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "doubled"
+      },
+      "why": "Each price times 2, in the same order."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 2,
+      "q": "What is stored in warm after line 2?",
+      "options": [
+        "[25, 30]",
+        "[12, 18, 9]",
+        "[True, False]",
+        "[12, 25, 18, 30, 9]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "warm"
+      },
+      "why": "Only items that pass t > 20 go on."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 2,
+      "q": "Which word does the gate on line 2 drop?",
+      "options": [
+        "'fig'",
+        "'kiwi'",
+        "'Apple'",
+        "None of them"
+      ],
+      "answer": 0,
+      "why": "fig has 3 letters, and 3 > 3 is False. kiwi has 4, so it passes."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the program prints:\n[1, 4, 9]",
+      "code": [
+        "squares = [n ___ n for n in [1, 2, 3]]",
+        "print(squares)"
+      ],
+      "answers": [
+        "*"
+      ],
+      "gen": {
+        "hash": "4935e2d0515ba95eac5087fb12f5ea9096e9b455adb91b6efe6993a4da90103a",
+        "expected": {
+          "stdout": "[1, 4, 9]",
+          "vars": {
+            "squares": {
+              "repr": "[1, 4, 9]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the program prints:\n['cat', 'dog']",
+      "code": [
+        "words = [\"cat\", \"horse\", \"dog\"]",
+        "short = [w for w in words ___ len(w) == 3]",
+        "print(short)"
+      ],
+      "answers": [
+        "if"
+      ],
+      "gen": {
+        "hash": "0c9feeb82865b6c8bba6e0f774c02e514f5601ca4ecdc80a27f31dd5e0e33bc6",
+        "expected": {
+          "stdout": "['cat', 'dog']",
+          "vars": {
+            "words": {
+              "repr": "['cat', 'horse', 'dog']",
+              "type": "list"
+            },
+            "short": {
+              "repr": "['cat', 'dog']",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so the program prints:\n3 passed\n[55, 80, 91]",
+      "lines": [
+        "marks = [55, 80, 42, 91]",
+        "passed = [m for m in marks if m >= 50]",
+        "print(len(passed), \"passed\")",
+        "print(passed)"
+      ],
+      "gen": {
+        "hash": "90dab10e10088757f0b148a8943d5bd314d54a656e3e7dd2331e26b14623a715",
+        "expected": {
+          "stdout": "3 passed\n[55, 80, 91]",
+          "vars": {
+            "marks": {
+              "repr": "[55, 80, 42, 91]",
+              "type": "list"
+            },
+            "passed": {
+              "repr": "[55, 80, 91]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should double only the even numbers and print:\n[4, 8]\nIt picks the wrong numbers. Fix the gate.",
+      "code": [
+        "nums = [1, 2, 3, 4]",
+        "result = [n * 2 for n in nums if n % 2 == 1]",
+        "print(result)"
+      ],
+      "solution": [
+        "nums = [1, 2, 3, 4]",
+        "result = [n * 2 for n in nums if n % 2 == 0]",
+        "print(result)"
+      ],
+      "tests": [
+        {
+          "name": "prints [4, 8]",
+          "stdout": "[4, 8]"
+        }
+      ],
+      "hint": "An even number leaves 0 when divided by 2.",
+      "gen": {
+        "hash": "625a33ccb16deb0da926d3d519c583d89982a9d667602994f8c702d7b8a9e366",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Add a gate so only names longer than 3 letters are kept. The program should print:\n['Cyrus', 'Dana']",
+      "code": [
+        "names = [\"Al\", \"Bea\", \"Cyrus\", \"Dana\"]",
+        "picked = [n for n in names]",
+        "print(picked)"
+      ],
+      "solution": [
+        "names = [\"Al\", \"Bea\", \"Cyrus\", \"Dana\"]",
+        "picked = [n for n in names if len(n) > 3]",
+        "print(picked)"
+      ],
+      "tests": [
+        {
+          "name": "prints the long names",
+          "stdout": "['Cyrus', 'Dana']"
+        }
+      ],
+      "hint": "Put if len(n) > 3 at the end, inside the brackets.",
+      "gen": {
+        "hash": "9240cc1c55aa19283e67151b31bf2ec885390f263025019741c118d106077c01"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the comprehension so prices under 50 are kept and each one gets 10 added. The program should print:\n[30, 45]",
+      "code": [
+        "prices = [20, 60, 35]",
+        "new = [p for p in prices]",
+        "print(new)"
+      ],
+      "solution": [
+        "prices = [20, 60, 35]",
+        "new = [p + 10 for p in prices if p < 50]",
+        "print(new)"
+      ],
+      "tests": [
+        {
+          "name": "prints [30, 45]",
+          "stdout": "[30, 45]"
+        }
+      ],
+      "hint": "Change the left part to p + 10 and add if p < 50 at the end.",
+      "gen": {
+        "hash": "1b802d39f5379f9b51e7dba323aa9ef7149b1e670465ab102d46d7ac587ae2a9"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function lengths with a parameter text. It gives back a list with the length of every word that has more than 2 letters, made with a list comprehension. Print lengths(\"a big red fox ran up a hill\"), which should show:\n[3, 3, 3, 3, 4]",
+      "solution": [
+        "def lengths(text):",
+        "    return [len(w) for w in text.split() if len(w) > 2]",
+        "",
+        "print(lengths(\"a big red fox ran up a hill\"))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "[3, 3, 3, 3, 4]"
+        },
+        {
+          "name": "no words",
+          "post": "assert lengths(\"\") == [], 'lengths(\"\") should give back []'"
+        },
+        {
+          "name": "short words are dropped",
+          "post": "assert lengths(\"to be or not\") == [3], 'lengths(\"to be or not\") should give back [3]'"
+        }
+      ],
+      "hints": [
+        "text.split() gives the words.",
+        "The left part is len(w), the gate is if len(w) > 2.",
+        "return [len(w) for w in text.split() if len(w) > 2]"
+      ],
+      "gen": {
+        "hash": "078d060f94a0a566e8c3c4d0514904ce124115d8386dc9ce241b1bebaaf08242"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `[x + 1 for x in [1, 2]]` make?",
+      "options": [
+        "[2, 3]",
+        "[1, 2, 1]",
+        "3",
+        "[1, 2]"
+      ],
+      "answer": 0,
+      "why": "Every x becomes x + 1."
+    },
+    {
+      "q": "In `[t for t in temps if t > 20]`, what does the `if` do?",
+      "options": [
+        "Keeps only items that pass the test",
+        "Changes every item",
+        "Stops the loop at the first False",
+        "Sorts the items"
+      ],
+      "answer": 0,
+      "why": "The if is a gate for each item."
+    },
+    {
+      "q": "What happens to the source list?",
+      "options": [
+        "Nothing, a new list is made",
+        "It is changed in place",
+        "It is emptied",
+        "It is sorted"
+      ],
+      "answer": 0,
+      "why": "A comprehension always builds a new list."
+    },
+    {
+      "q": "Which loop does the same as `[w.lower() for w in words]`?",
+      "options": [
+        "An empty list, then for w in words: append w.lower()",
+        "for w in words: w = w.lower()",
+        "words.lower()",
+        "for w in words: print(w.lower())"
+      ],
+      "answer": 0,
+      "why": "Start empty and append the left part each round."
+    },
+    {
+      "q": "Where does the `if` go in a filtering comprehension?",
+      "options": [
+        "At the end, after the for part",
+        "Before the for",
+        "Before the brackets",
+        "On the next line"
+      ],
+      "answer": 0,
+      "why": "[x for x in xs if test]."
+    },
+    {
+      "q": "When is a normal loop better than a comprehension?",
+      "options": [
+        "When each item needs several steps or prints",
+        "Never",
+        "When the list is short",
+        "When the items are numbers"
+      ],
+      "answer": 0,
+      "why": "Keep comprehensions short and simple."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "The if in the wrong place",
+      "code": [
+        "nums = [3, 8, 1]",
+        "big = [if n > 2 n for n in nums]"
+      ],
+      "explain": "The gate comes last, after the for part.",
+      "fix": [
+        "nums = [3, 8, 1]",
+        "big = [n for n in nums if n > 2]"
+      ],
+      "gen": {
+        "hash": "332d3d997b3f682f09f4b9299a58b64915960c2185e093c7c0fe2d79619848c4",
+        "error": "SyntaxError: invalid syntax",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Using the loop name afterwards",
+      "code": [
+        "nums = [1, 2, 3]",
+        "squares = [k * k for k in nums]",
+        "print(k)"
+      ],
+      "explain": "The name in a comprehension only lives inside its brackets. Use the new list instead.",
+      "fix": [
+        "nums = [1, 2, 3]",
+        "squares = [k * k for k in nums]",
+        "print(squares)"
+      ],
+      "gen": {
+        "hash": "b193d2f57039d335124f35d6db6949477fe2488d16282e53fb52e2997feec116",
+        "error": "NameError: name 'k' is not defined",
+        "line": 3
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Round brackets instead of square",
+      "code": [
+        "evens = (n for n in [1, 2, 3, 4] if n % 2 == 0)",
+        "print(evens[0])"
+      ],
+      "explain": "Round brackets do not make a list (they make a generator, coming in py-49), so [0] does not work. Use square brackets.",
+      "fix": [
+        "evens = [n for n in [1, 2, 3, 4] if n % 2 == 0]",
+        "print(evens[0])"
+      ],
+      "gen": {
+        "hash": "235128574cf72ef89335be519de051906e663bae0ce149905855a878e033cf1b",
+        "error": "TypeError: 'generator' object is not subscriptable",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: list comprehensions",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 14. Iterations and Comprehensions"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 20. Comprehensions and Generations"
+    }
+  ]
+}
