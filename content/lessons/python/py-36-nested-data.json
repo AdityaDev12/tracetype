@@ -1,0 +1,3589 @@
+{
+  "id": "py-36-nested-data",
+  "track": "python",
+  "unit": "py-u6",
+  "order": 36,
+  "title": "Nested data",
+  "summary": "Lists of dictionaries, dictionaries of lists and lists of lists. Follow an access path one step at a time, and avoid the [[0] * 3] * 3 trap.",
+  "language": "python",
+  "minutes": 25,
+  "visual": "memory",
+  "visuals": [
+    "tree",
+    "memory"
+  ],
+  "intro": {
+    "text": "Containers can hold other containers. Real data almost always looks like this:\n\n- a **list of dictionaries**: rows of records, like people with a name and an age\n- a **dictionary of lists**: a name with many items, like a person with several phone numbers\n- a **list of lists**: a table or a grid, with rows and columns\n\nRead an access path **one step at a time, left to right**:\n\n```\npeople[1][\"name\"]\n```\n\nFirst `people[1]` gives item 1 of the list, which is a dictionary. Then `[\"name\"]` looks up a key in that dictionary. Each step needs the right kind of key: a **position** for a list, a **key** for a dictionary.\n\nIn a loop, `for p in people:` makes p point at each record in turn. It is the very same dictionary, not a copy.\n\nAn inner list can grow: `phones[\"Bo\"].append(\"555-77\")` looks up Bo's list, then appends to it.\n\nOne trap: `[[0] * 3] * 3` does **not** make three rows. It puts the **same** inner list in three times, so changing one row changes them all. Build a grid with a loop that appends a **new** list each round.\n\nThe **nested data** panel draws the data as a tree and lights the path a line follows. The **grid** panel shows a list of lists as rows and columns.",
+    "analogy": "A filing cabinet: drawers hold folders, folders hold pages. To find a page you say drawer 2, then the folder called taxes, then page 1, one step at a time."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "pets = [{\"kind\": \"cat\"}, {\"kind\": \"dog\"}]",
+        "print(pets[1][\"kind\"])"
+      ],
+      "kind": "choice",
+      "options": [
+        "dog",
+        "cat",
+        "kind",
+        "{'kind': 'dog'}"
+      ],
+      "visuals": [
+        "tree",
+        "memory"
+      ],
+      "why": "pets[1] is the second dictionary, and [\"kind\"] looks up its value: dog.",
+      "gen": {
+        "hash": "d51dd00447a3b33ad0f75138ee7a967b4921d8fa6662a48f04dfbb18209e2d09",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pets": {
+                "repr": "[{'kind': 'cat'}, {'kind': 'dog'}]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'kind': 'cat'}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'kind': 'dog'}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'kind'",
+                      "type": "str",
+                      "text": "kind"
+                    },
+                    {
+                      "repr": "'cat'",
+                      "type": "str",
+                      "text": "cat"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'kind'",
+                      "type": "str",
+                      "text": "kind"
+                    },
+                    {
+                      "repr": "'dog'",
+                      "type": "str",
+                      "text": "dog"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "dog\n",
+            "vars": {
+              "pets": {
+                "repr": "[{'kind': 'cat'}, {'kind': 'dog'}]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'kind': 'cat'}",
+                    "type": "dict",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "{'kind': 'dog'}",
+                    "type": "dict",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'kind'",
+                      "type": "str",
+                      "text": "kind"
+                    },
+                    {
+                      "repr": "'cat'",
+                      "type": "str",
+                      "text": "cat"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'kind'",
+                      "type": "str",
+                      "text": "kind"
+                    },
+                    {
+                      "repr": "'dog'",
+                      "type": "str",
+                      "text": "dog"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "dog",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "team = {\"reds\": [3, 5], \"blues\": [4]}",
+        "print(team[\"reds\"][1] + team[\"blues\"][0])"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "tree",
+        "memory"
+      ],
+      "why": "team[\"reds\"] is [3, 5], and position 1 holds 5. team[\"blues\"][0] is 4. 5 + 4 is 9.",
+      "gen": {
+        "hash": "3046b3b4fb505f174b22c2e534156454098cca668d105533d7a8840d665c2558",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "team": {
+                "repr": "{'reds': [3, 5], 'blues': [4]}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'reds'",
+                      "type": "str",
+                      "text": "reds"
+                    },
+                    {
+                      "repr": "[3, 5]",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blues'",
+                      "type": "str",
+                      "text": "blues"
+                    },
+                    {
+                      "repr": "[4]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "9\n",
+            "vars": {
+              "team": {
+                "repr": "{'reds': [3, 5], 'blues': [4]}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'reds'",
+                      "type": "str",
+                      "text": "reds"
+                    },
+                    {
+                      "repr": "[3, 5]",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'blues'",
+                      "type": "str",
+                      "text": "blues"
+                    },
+                    {
+                      "repr": "[4]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "9"
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "rows = [[0] * 2] * 2",
+        "rows[0][0] = 7",
+        "print(rows)"
+      ],
+      "kind": "choice",
+      "options": [
+        "[[7, 0], [7, 0]]",
+        "[[7, 0], [0, 0]]",
+        "[[7, 7], [0, 0]]",
+        "[[7, 7], [7, 7]]"
+      ],
+      "visuals": [
+        "grid",
+        "refs"
+      ],
+      "why": "* 2 on the outer list put the same inner list in twice. Changing it through row 0 shows in both rows.",
+      "gen": {
+        "hash": "22694e4b46d9a9d79647d25449dc2b641869466ac311bc5d6adaa8259b754ad0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[[0, 0], [0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "[0, 0]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[[7, 0], [7, 0]]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[7, 0]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "[7, 0]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o4"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[[7, 0], [7, 0]]\n",
+            "vars": {
+              "rows": {
+                "repr": "[[7, 0], [7, 0]]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[7, 0]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "[7, 0]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o4"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o3"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[[7, 0], [7, 0]]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "pets = [{\"kind\": \"cat\"}]",
+        "print(pets[\"kind\"])"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "cat",
+        "TypeError",
+        "KeyError",
+        "None"
+      ],
+      "visuals": [
+        "tree",
+        "halt"
+      ],
+      "why": "pets is a list, and a list needs a position, not a key. A step is missing: pets[0][\"kind\"].",
+      "gen": {
+        "hash": "c0ba482e99be87a0e3167206120f5c0ea465d9db5ca67165e3d06f51b340b0ef",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pets": {
+                "repr": "[{'kind': 'cat'}]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'kind': 'cat'}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'kind'",
+                      "type": "str",
+                      "text": "kind"
+                    },
+                    {
+                      "repr": "'cat'",
+                      "type": "str",
+                      "text": "cat"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "TypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: list indices must be integers or slices, not str",
+          "line": 2
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: list indices must be integers or slices, not str",
+            "line": 2,
+            "func": "<module>"
+          }
+        ],
+        "answer": 1
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A list of records",
+      "visuals": [
+        "tree",
+        "memory"
+      ],
+      "focus": [
+        "people"
+      ],
+      "lines": [
+        {
+          "code": "ann = {\"name\": \"Ann\", \"age\": 31}",
+          "explain": "One record: a dictionary with labelled fields.",
+          "task": "Store a dictionary called ann with name Ann and age 31."
+        },
+        {
+          "code": "raj = {\"name\": \"Raj\", \"age\": 27}",
+          "explain": "A second record with the same keys.",
+          "task": "Store a dictionary called raj with name Raj and age 27."
+        },
+        {
+          "code": "people = [ann, raj]",
+          "explain": "A list holding both records. The tree shows the list, then each dictionary inside it.",
+          "task": "Store ann and raj in a list called people.",
+          "note": "a list of dicts"
+        },
+        {
+          "code": "print(people[1][\"name\"])",
+          "explain": "Two steps: people[1] is Raj's dictionary, then [\"name\"] gives Raj. The path panel walks it one step at a time.",
+          "task": "Print the name of item 1 of people.",
+          "note": "list step, then key step",
+          "circle": "people[1][\"name\"]"
+        },
+        {
+          "code": "for p in people:",
+          "explain": "p points at each record in turn. The tree tags the record p is on.",
+          "task": "Loop over each record p in people."
+        },
+        {
+          "code": "    print(p[\"name\"], p[\"age\"])",
+          "explain": "Inside the loop p is a dictionary, so one key step is enough.",
+          "task": "Print the name and age of p."
+        }
+      ],
+      "gen": {
+        "hash": "a89c9197ce50498ff381ae10a85323c6cf814f200e95311d77427ada21abb5b9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "Raj\n",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "Ann 31\n",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "Raj 27\n",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "ann": {
+                "repr": "{'name': 'Ann', 'age': 31}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "raj": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "people": {
+                "repr": "[{'name': 'Ann', 'age': 31}, {'name': 'Raj', 'age': 27}]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "p": {
+                "repr": "{'name': 'Raj', 'age': 27}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "27",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'Ann', 'age': 31}",
+                    "type": "dict",
+                    "ref": "o1"
+                  },
+                  {
+                    "repr": "{'name': 'Raj', 'age': 27}",
+                    "type": "dict",
+                    "ref": "o2"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 5,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A dictionary of lists",
+      "visuals": [
+        "tree",
+        "memory"
+      ],
+      "focus": [
+        "phones"
+      ],
+      "lines": [
+        {
+          "code": "phones = {\"Ann\": [\"555-01\"], \"Bo\": []}",
+          "explain": "Each person has a list of numbers. Bo has none yet.",
+          "task": "Store a dictionary called phones: Ann has 555-01 in a list, Bo has an empty list."
+        },
+        {
+          "code": "phones[\"Bo\"].append(\"555-77\")",
+          "explain": "First phones[\"Bo\"] finds Bo's list, then append adds to that list in place.",
+          "task": "Add 555-77 to Bo's list in phones.",
+          "note": "find the list, then append",
+          "circle": "phones[\"Bo\"]"
+        },
+        {
+          "code": "phones[\"Ann\"].append(\"555-02\")",
+          "explain": "Ann now has two numbers.",
+          "task": "Add 555-02 to Ann's list in phones."
+        },
+        {
+          "code": "print(phones[\"Ann\"][1])",
+          "explain": "A key step, then a position step: Ann's second number, 555-02.",
+          "task": "Print item 1 of Ann's list in phones."
+        },
+        {
+          "code": "print(len(phones[\"Bo\"]))",
+          "explain": "len of Bo's list: 1.",
+          "task": "Print how many numbers Bo has in phones."
+        }
+      ],
+      "gen": {
+        "hash": "b596e1236a9691735dc1081e804a2eeeb7566fb59c08b2a6cef3b050e98b249f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "phones": {
+                "repr": "{'Ann': ['555-01'], 'Bo': []}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "['555-01']",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "[]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-01'",
+                    "type": "str",
+                    "text": "555-01"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "phones": {
+                "repr": "{'Ann': ['555-01'], 'Bo': ['555-77']}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "['555-01']",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "['555-77']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-01'",
+                    "type": "str",
+                    "text": "555-01"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-77'",
+                    "type": "str",
+                    "text": "555-77"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "phones": {
+                "repr": "{'Ann': ['555-01', '555-02'], 'Bo': ['555-77']}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "['555-01', '555-02']",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "['555-77']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-01'",
+                    "type": "str",
+                    "text": "555-01"
+                  },
+                  {
+                    "repr": "'555-02'",
+                    "type": "str",
+                    "text": "555-02"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-77'",
+                    "type": "str",
+                    "text": "555-77"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "555-02\n",
+            "vars": {
+              "phones": {
+                "repr": "{'Ann': ['555-01', '555-02'], 'Bo': ['555-77']}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "['555-01', '555-02']",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "['555-77']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-01'",
+                    "type": "str",
+                    "text": "555-01"
+                  },
+                  {
+                    "repr": "'555-02'",
+                    "type": "str",
+                    "text": "555-02"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-77'",
+                    "type": "str",
+                    "text": "555-77"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "1\n",
+            "vars": {
+              "phones": {
+                "repr": "{'Ann': ['555-01', '555-02'], 'Bo': ['555-77']}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ann'",
+                      "type": "str",
+                      "text": "Ann"
+                    },
+                    {
+                      "repr": "['555-01', '555-02']",
+                      "type": "list",
+                      "ref": "o2"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Bo'",
+                      "type": "str",
+                      "text": "Bo"
+                    },
+                    {
+                      "repr": "['555-77']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-01'",
+                    "type": "str",
+                    "text": "555-01"
+                  },
+                  {
+                    "repr": "'555-02'",
+                    "type": "str",
+                    "text": "555-02"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'555-77'",
+                    "type": "str",
+                    "text": "555-77"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "A grid, and the trap",
+      "visuals": [
+        "grid",
+        "refs"
+      ],
+      "focus": [
+        "grid",
+        "bad"
+      ],
+      "lines": [
+        {
+          "code": "grid = []",
+          "explain": "An empty list that will hold rows.",
+          "task": "Start grid as an empty list."
+        },
+        {
+          "code": "for r in range(3):",
+          "explain": "Three rounds, one per row.",
+          "task": "Loop r over range(3)."
+        },
+        {
+          "code": "    grid.append([0] * 3)",
+          "explain": "[0] * 3 runs again each round, so each row is a brand new list. The refs panel shows three separate rows.",
+          "task": "Append a new row of three zeros to grid.",
+          "note": "a new row each round"
+        },
+        {
+          "code": "grid[1][2] = 5",
+          "explain": "Row 1, then column 2. Only that one cell changes.",
+          "task": "Set row 1, column 2 of grid to 5.",
+          "circle": "grid[1][2]"
+        },
+        {
+          "code": "bad = [[0] * 3] * 3",
+          "explain": "The trap: the outer * 3 copies the arrow, not the row. bad holds the same inner list three times, and the refs panel shows three arrows into one list.",
+          "task": "Store the same row of three zeros three times in bad, using * 3 twice.",
+          "note": "the trap!",
+          "circle": "* 3] * 3"
+        },
+        {
+          "code": "bad[1][2] = 5",
+          "explain": "This changes the one shared row, so every row of bad shows the 5.",
+          "task": "Set row 1, column 2 of bad to 5."
+        },
+        {
+          "code": "print(grid)",
+          "explain": "Prints [[0, 0, 0], [0, 0, 5], [0, 0, 0]].",
+          "task": "Print grid."
+        },
+        {
+          "code": "print(bad)",
+          "explain": "Prints [[0, 0, 5], [0, 0, 5], [0, 0, 5]].",
+          "task": "Print bad."
+        }
+      ],
+      "gen": {
+        "hash": "0df6209510a8c8444fe64da7953eab44b802c3ebcd2acc19f31e9a43fdc29354",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "0",
+                "type": "int",
+                "id": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "0",
+                "type": "int",
+                "id": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "1",
+                "type": "int",
+                "id": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "1",
+                "type": "int",
+                "id": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              },
+              "bad": {
+                "repr": "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o10"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o10": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              },
+              "bad": {
+                "repr": "[[0, 0, 5], [0, 0, 5], [0, 0, 5]]",
+                "type": "list",
+                "ref": "o9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o10": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]\n",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              },
+              "bad": {
+                "repr": "[[0, 0, 5], [0, 0, 5], [0, 0, 5]]",
+                "type": "list",
+                "ref": "o9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o10": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "[[0, 0, 5], [0, 0, 5], [0, 0, 5]]\n",
+            "vars": {
+              "grid": {
+                "repr": "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "r": {
+                "repr": "2",
+                "type": "int",
+                "id": "o6"
+              },
+              "bad": {
+                "repr": "[[0, 0, 5], [0, 0, 5], [0, 0, 5]]",
+                "type": "list",
+                "ref": "o9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "[0, 0, 0]",
+                    "type": "list",
+                    "ref": "o7"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "[0, 0, 5]",
+                    "type": "list",
+                    "ref": "o10"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              },
+              "o7": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  }
+                ]
+              },
+              "o10": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "0",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o8"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 1,
+      "line": 2,
+      "q": "What is stored in phones after line 2?",
+      "options": [
+        "{'Ann': ['555-01'], 'Bo': ['555-77']}",
+        "{'Ann': ['555-01'], 'Bo': []}",
+        "{'Ann': ['555-01', '555-77'], 'Bo': []}",
+        "{'Ann': ['555-01'], 'Bo': '555-77'}"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "phones"
+      },
+      "why": "append changed Bo's list in place, inside the dictionary."
+    },
+    {
+      "id": "i2",
+      "example": 2,
+      "line": 4,
+      "q": "What is stored in grid after line 4?",
+      "options": [
+        "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+        "[[0, 0, 5], [0, 0, 5], [0, 0, 5]]",
+        "[[0, 5, 0], [0, 0, 0], [0, 0, 0]]",
+        "[[0, 0, 0], [0, 0, 0], [0, 5, 0]]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "grid"
+      },
+      "why": "Each row of grid is its own list, so only row 1, column 2 changed."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 6,
+      "q": "What is stored in bad after line 6?",
+      "options": [
+        "[[0, 0, 5], [0, 0, 5], [0, 0, 5]]",
+        "[[0, 0, 0], [0, 0, 5], [0, 0, 0]]",
+        "[[0, 0, 0], [0, 0, 0], [0, 0, 0]]",
+        "[[5, 5, 5], [0, 0, 0], [0, 0, 0]]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 6,
+        "name": "bad"
+      },
+      "why": "All three rows are one shared list, so the change shows in every row."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks so the program prints Lima",
+      "code": [
+        "trip = {\"stops\": [\"Quito\", \"Lima\"]}",
+        "print(trip[___][___])"
+      ],
+      "answers": [
+        "\"stops\"",
+        "1"
+      ],
+      "gen": {
+        "hash": "dfa7a2f2f55eb5c433d3017134a16e9440242d5e9694338114d1c08880c951ae",
+        "expected": {
+          "stdout": "Lima",
+          "vars": {
+            "trip": {
+              "repr": "{'stops': ['Quito', 'Lima']}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks so the program prints 3",
+      "code": [
+        "board = [[1, 2], [3, 4]]",
+        "print(board[___][___])"
+      ],
+      "answers": [
+        "1",
+        "0"
+      ],
+      "gen": {
+        "hash": "02085ec91517b4a2b1fb238220fdc1f13becb961ef5e670fed2fe83455e25721",
+        "expected": {
+          "stdout": "3",
+          "vars": {
+            "board": {
+              "repr": "[[1, 2], [3, 4]]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "prompt": "Put the lines in order so a mark is added to Ivy's list and the program prints:\n16",
+      "lines": [
+        "marks = {\"Ivy\": [7]}",
+        "marks[\"Ivy\"].append(9)",
+        "total = sum(marks[\"Ivy\"])",
+        "print(total)"
+      ],
+      "gen": {
+        "hash": "92a528bd00ab07a65cc4a1c5df42c3629bbf18dfbcfb6cfdbc3fa790ffc478f6",
+        "expected": {
+          "stdout": "16",
+          "vars": {
+            "marks": {
+              "repr": "{'Ivy': [7, 9]}",
+              "type": "dict"
+            },
+            "total": {
+              "repr": "16",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should mark one seat and print:\n[['-', 'X'], ['-', '-']]\nIt marks a seat in every row instead. Fix it so each row is its own list.",
+      "code": [
+        "seats = [[\"-\"] * 2] * 2",
+        "seats[0][1] = \"X\"",
+        "print(seats)"
+      ],
+      "solution": [
+        "seats = []",
+        "for i in range(2):",
+        "    seats.append([\"-\"] * 2)",
+        "seats[0][1] = \"X\"",
+        "print(seats)"
+      ],
+      "tests": [
+        {
+          "name": "only one seat marked",
+          "stdout": "[['-', 'X'], ['-', '-']]"
+        }
+      ],
+      "hint": "The outer * 2 puts the same row in twice. Build the rows in a loop with append, so each round makes a new row.",
+      "gen": {
+        "hash": "2d75e061e6ca4cac89f017261274db52b5f3462cbed7271fd5a03e007bdd52ae",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Change the loop so it adds up the days of all the trips and prints the total:\n8",
+      "code": [
+        "a = {\"city\": \"Oslo\", \"days\": 3}",
+        "b = {\"city\": \"Rome\", \"days\": 5}",
+        "trips = [a, b]",
+        "for t in trips:",
+        "    print(t[\"city\"])"
+      ],
+      "solution": [
+        "a = {\"city\": \"Oslo\", \"days\": 3}",
+        "b = {\"city\": \"Rome\", \"days\": 5}",
+        "trips = [a, b]",
+        "total = 0",
+        "for t in trips:",
+        "    total += t[\"days\"]",
+        "print(total)"
+      ],
+      "tests": [
+        {
+          "name": "total days",
+          "stdout": "8"
+        }
+      ],
+      "hint": "Start total at 0 before the loop, add t[\"days\"] each round, and print after the loop.",
+      "gen": {
+        "hash": "2cab8841e59df673b8c1be77ba35fa09e189c1ddd0550a71b9ea2bf17fdb9290"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Add lines so lime is also added to the fruit list, and the fruit list is printed too:\n['kale']\n['fig', 'lime']",
+      "code": [
+        "shop = {\"fruit\": [\"fig\"], \"veg\": []}",
+        "shop[\"veg\"].append(\"kale\")",
+        "print(shop[\"veg\"])"
+      ],
+      "solution": [
+        "shop = {\"fruit\": [\"fig\"], \"veg\": []}",
+        "shop[\"veg\"].append(\"kale\")",
+        "shop[\"fruit\"].append(\"lime\")",
+        "print(shop[\"veg\"])",
+        "print(shop[\"fruit\"])"
+      ],
+      "tests": [
+        {
+          "name": "both lists",
+          "stdout": "['kale']\n['fig', 'lime']"
+        }
+      ],
+      "hint": "shop[\"fruit\"] is a list, so it has append.",
+      "gen": {
+        "hash": "bcef990dd82060cd2749f74164fbfd6d2233be9a7377c771447e5fe81d58f358"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Ask for 3 students, each with Name? and Score? (a whole number). Store each one as a dictionary with the keys name and score, in a list called students. Then find the student with the highest score and print Top: <name> <score>. For example:\nName? Ann\nScore? 7\nName? Raj\nScore? 9\nName? Lu\nScore? 4\nTop: Raj 9",
+      "solution": [
+        "students = []",
+        "for i in range(3):",
+        "    name = input(\"Name? \")",
+        "    score = int(input(\"Score? \"))",
+        "    students.append({\"name\": name, \"score\": score})",
+        "best = students[0]",
+        "for s in students:",
+        "    if s[\"score\"] > best[\"score\"]:",
+        "        best = s",
+        "print(\"Top:\", best[\"name\"], best[\"score\"])"
+      ],
+      "tests": [
+        {
+          "name": "top in the middle",
+          "stdin": [
+            "Ann",
+            "7",
+            "Raj",
+            "9",
+            "Lu",
+            "4"
+          ],
+          "stdout": "Name? Ann\nScore? 7\nName? Raj\nScore? 9\nName? Lu\nScore? 4\nTop: Raj 9"
+        },
+        {
+          "name": "top first",
+          "stdin": [
+            "Kim",
+            "10",
+            "Bo",
+            "2",
+            "Al",
+            "3"
+          ],
+          "stdout": "Name? Kim\nScore? 10\nName? Bo\nScore? 2\nName? Al\nScore? 3\nTop: Kim 10"
+        },
+        {
+          "name": "top last",
+          "stdin": [
+            "Ed",
+            "1",
+            "Fay",
+            "2",
+            "Gus",
+            "8"
+          ],
+          "stdout": "Name? Ed\nScore? 1\nName? Fay\nScore? 2\nName? Gus\nScore? 8\nTop: Gus 8"
+        }
+      ],
+      "hints": [
+        "students.append({\"name\": name, \"score\": score}) adds one record",
+        "Start best as students[0], then loop and keep the one with the bigger score",
+        "best[\"name\"] and best[\"score\"] read the winner's fields"
+      ],
+      "gen": {
+        "hash": "72533cda9c7944fe14edb6a89f4fb53672c34a908191492faf81559901c412be"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "How does Python read `data[0][\"name\"]`?",
+      "options": [
+        "Item 0 of data, then the value for \"name\" in it",
+        "The value for \"name\", then its item 0",
+        "Both steps at the same time",
+        "Item \"name\" of position 0 of every item"
+      ],
+      "answer": 0,
+      "why": "An access path runs left to right, one step at a time."
+    },
+    {
+      "q": "With `x = {\"a\": [1, 2]}`, what is `x[\"a\"][-1]`?",
+      "options": [
+        "2",
+        "1",
+        "[1, 2]",
+        "\"a\""
+      ],
+      "answer": 0,
+      "why": "x[\"a\"] is the list [1, 2], and -1 is its last item."
+    },
+    {
+      "q": "Why is `[[0] * 3] * 3` a trap?",
+      "options": [
+        "It holds the same inner list three times",
+        "It makes a list of 9 zeros",
+        "It makes a tuple",
+        "It stops with an error"
+      ],
+      "answer": 0,
+      "why": "The outer * 3 repeats the arrow to one inner list. Change one row and they all change."
+    },
+    {
+      "q": "Which fits a record with labelled fields, like a name and an age?",
+      "options": [
+        "A dictionary",
+        "A set",
+        "A list of lists",
+        "A tuple of sets"
+      ],
+      "answer": 0,
+      "why": "A dictionary gives each field a label, so p[\"age\"] says what it means."
+    },
+    {
+      "q": "After `for p in people:` and `p[\"age\"] += 1` inside it, is people changed?",
+      "options": [
+        "Yes, p points at each record in people itself",
+        "No, p is a copy",
+        "Only the last record changes",
+        "It stops with an error"
+      ],
+      "answer": 0,
+      "why": "The loop name points at the very same dictionaries, so changes show in the list."
+    },
+    {
+      "q": "In a grid built as a list of rows, what does `grid[2][0]` mean?",
+      "options": [
+        "Row 2, column 0",
+        "Column 2, row 0",
+        "The second row",
+        "The number 20"
+      ],
+      "answer": 0,
+      "why": "The first step picks the row, the second picks an item of that row."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Skipping a step",
+      "code": [
+        "pets = [{\"kind\": \"cat\"}]",
+        "print(pets[\"kind\"])"
+      ],
+      "explain": "pets is a list, so the first step needs a position. Then the key step reads the dictionary.",
+      "fix": [
+        "pets = [{\"kind\": \"cat\"}]",
+        "print(pets[0][\"kind\"])"
+      ],
+      "gen": {
+        "hash": "8ec8157d9409a7aa922009d2e96732f30eec47e5b501d1dd3b01610ac1b35135",
+        "error": "TypeError: list indices must be integers or slices, not str",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "A position where a key belongs",
+      "code": [
+        "scores = {\"Ann\": [5, 6]}",
+        "print(scores[0])"
+      ],
+      "explain": "scores is a dictionary, so the first step needs a key. The position step comes after, on the list.",
+      "fix": [
+        "scores = {\"Ann\": [5, 6]}",
+        "print(scores[\"Ann\"][0])"
+      ],
+      "gen": {
+        "hash": "f2ad219b31fe85a1463ea7ca65569f8a6abe1d27234d4c07e038ab8968d39b03",
+        "error": "KeyError: 0",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Appending to an inner list that is not there yet",
+      "code": [
+        "lists = {}",
+        "lists[\"Bo\"].append(3)"
+      ],
+      "explain": "There is no list under Bo yet, so the key step fails. Store an empty list first.",
+      "fix": [
+        "lists = {}",
+        "lists[\"Bo\"] = []",
+        "lists[\"Bo\"].append(3)"
+      ],
+      "gen": {
+        "hash": "6abaf9468e05b6d9f86a7f1946cd2234c123ea1d600568e60fdcc3bb64485026",
+        "error": "KeyError: 'Bo'",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Programming FAQ: how do I create a multidimensional list?",
+      "url": "https://docs.python.org/3/faq/programming.html#how-do-i-create-a-multidimensional-list"
+    },
+    {
+      "title": "Python tutorial: nested lists",
+      "url": "https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 8. Lists and Dictionaries"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 9. Tuples, Files, and Everything Else"
+    }
+  ]
+}

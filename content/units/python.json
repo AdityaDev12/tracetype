@@ -80,7 +80,8 @@
         "py-32-tuples",
         "py-33-dictionaries",
         "py-34-working-with-dicts",
-        "py-35-sets"
+        "py-35-sets",
+        "py-36-nested-data"
       ]
     }
   ]

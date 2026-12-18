@@ -336,7 +336,7 @@ export function MatrixGrid({ view, trace, index, code, focus }: { view: StepView
                         <code>{x}</code>
                       </td>
                     ))}
-                    {shared.has(m!.refs[k]) && <td className="mgrid-note">{`same list as row ${m!.refs.indexOf(m!.refs[k])}`}</td>}
+                    {shared.has(m!.refs[k]) && <td className="mgrid-note">{m!.refs.indexOf(m!.refs[k]) === k ? 'one list, used again below' : `same list as row ${m!.refs.indexOf(m!.refs[k])}`}</td>}
                   </tr>
                 ))}
               </tbody>

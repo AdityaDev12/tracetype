@@ -90,3 +90,22 @@ test('the venn shades the result of &, | and -, and the operator knob swaps it',
   await expect(page.locator('.tcode')).toContainText('both = mon | tue', { timeout: 120_000 })
   await expect(page.locator('.viz-venn .venn.op-or')).toBeVisible({ timeout: 120_000 })
 })
+
+test('the nested data tree lights an access path one step at a time', async ({ page }) => {
+  await page.goto('#/lesson/py-36-nested-data/examples')
+  await stepForward(page, 4)
+  await expect(page.locator('.viz-tree .tree-step')).toHaveCount(3)
+  await expect(page.locator('.viz-tree .tree-step').last()).toContainText(`people[1]["name"]`)
+  await expect(page.locator('.viz-tree .tree-node.lit')).toHaveCount(3)
+  await expect(page.locator('.viz-tree .tree-tag')).toHaveCount(2)
+})
+
+test('a list of lists shows as a grid, and the * 3 trap shows one shared row', async ({ page }) => {
+  await openExample(page, 'py-36-nested-data', 3)
+  await stepForward(page, 9)
+  await expect(page.locator('.viz-grid .mgrid td.now')).toHaveText('5')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-grid .mgrid-note')).toHaveCount(3)
+  await expect(page.locator('.viz-grid')).toContainText('same list as row 0')
+  await expect(page.locator('.viz-refs .ref-row').filter({ hasText: 'bad[1]' }).locator('.ref-name')).toHaveCount(3)
+})
