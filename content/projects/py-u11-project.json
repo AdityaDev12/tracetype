@@ -1,0 +1,93 @@
+{
+  "id": "py-u11-project",
+  "unit": "py-u11",
+  "title": "Dice statistics",
+  "summary": "Roll a die 20 times with a fixed seed, count how often each face came up, draw a text bar chart, and print the mean, the median and the most common face.",
+  "language": "python",
+  "prompt": "Write a program that rolls a six-sided die 20 times and sums up the results. Use the random and statistics modules, and build it from small functions, each with a docstring:\n\n- roll_dice(n, seed): sets the seed with random.seed(seed), then gives back a list of n rolls, each random.randint(1, 6).\n- count_faces(rolls): gives back a dict with every face from 1 to 6 as a key and how many times it came up as the value (0 when it never did).\n- bar(count): gives back a text bar, one # per roll.\n\nThen roll 20 times with seed 7. For each face from 1 to 6 print a line like 2: ### (3). After that print the mean rounded to 2 places, the median, and the most common face (the face with the biggest count; max with key=counts.get finds it).\n\nWith seed 7 the program prints:\n\n```\n1: ######## (8)\n2: ### (3)\n3: ## (2)\n4: ### (3)\n5: ### (3)\n6: # (1)\nmean: 2.65\nmedian: 2.0\nmost common: 1\n```",
+  "output": "1: ######## (8)\n2: ### (3)\n3: ## (2)\n4: ### (3)\n5: ### (3)\n6: # (1)\nmean: 2.65\nmedian: 2.0\nmost common: 1",
+  "steps": [
+    {
+      "text": "Import random and statistics at the top.",
+      "hint": "import random, then import statistics on the next line."
+    },
+    {
+      "text": "Write roll_dice(n, seed): call random.seed(seed), then append random.randint(1, 6) to a list n times and give the list back.",
+      "hint": "for i in range(n): rolls.append(random.randint(1, 6))"
+    },
+    {
+      "text": "Write count_faces(rolls): a dict with a key for each face from 1 to 6. The list method count tells how often a face is in the list.",
+      "hint": "for face in range(1, 7): counts[face] = rolls.count(face)"
+    },
+    {
+      "text": "Write bar(count): text times a number repeats it.",
+      "hint": "return \"#\" * count"
+    },
+    {
+      "text": "At the bottom: roll 20 times with seed 7, count the faces, and print one line per face with an f-string.",
+      "hint": "print(f\"{face}: {bar(counts[face])} ({counts[face]})\")"
+    },
+    {
+      "text": "Print the mean rounded to 2 places, the median, and the most common face.",
+      "hint": "print(\"most common:\", max(counts, key=counts.get))"
+    }
+  ],
+  "starter": [
+    "# Dice statistics",
+    "import random",
+    ""
+  ],
+  "solution": [
+    "# Dice statistics",
+    "import random",
+    "import statistics",
+    "",
+    "",
+    "def roll_dice(n, seed):",
+    "    \"\"\"Roll a die n times after setting the seed. Give back the list of rolls.\"\"\"",
+    "    random.seed(seed)",
+    "    rolls = []",
+    "    for i in range(n):",
+    "        rolls.append(random.randint(1, 6))",
+    "    return rolls",
+    "",
+    "",
+    "def count_faces(rolls):",
+    "    \"\"\"Count how often each face 1 to 6 came up, in a dict.\"\"\"",
+    "    counts = {}",
+    "    for face in range(1, 7):",
+    "        counts[face] = rolls.count(face)",
+    "    return counts",
+    "",
+    "",
+    "def bar(count):",
+    "    \"\"\"A text bar: one # per roll.\"\"\"",
+    "    return \"#\" * count",
+    "",
+    "",
+    "rolls = roll_dice(20, 7)",
+    "counts = count_faces(rolls)",
+    "for face in range(1, 7):",
+    "    print(f\"{face}: {bar(counts[face])} ({counts[face]})\")",
+    "print(\"mean:\", round(statistics.mean(rolls), 2))",
+    "print(\"median:\", statistics.median(rolls))",
+    "print(\"most common:\", max(counts, key=counts.get))"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "stdout": "1: ######## (8)\n2: ### (3)\n3: ## (2)\n4: ### (3)\n5: ### (3)\n6: # (1)\nmean: 2.65\nmedian: 2.0\nmost common: 1"
+    },
+    {
+      "name": "the functions on their own",
+      "post": "assert roll_dice(5, 1) == [2, 5, 1, 3, 1], \"roll_dice(5, 1) should give [2, 5, 1, 3, 1]: set the seed first, then roll with randint(1, 6)\"\nassert count_faces([2, 2, 5]) == {1: 0, 2: 2, 3: 0, 4: 0, 5: 1, 6: 0}, \"count_faces([2, 2, 5]) should have all six faces, with 0 for the missing ones\"\nassert bar(3) == \"###\" and bar(0) == \"\", \"bar(3) should be ### and bar(0) empty text\""
+    },
+    {
+      "name": "the same seed gives the same rolls",
+      "post": "assert roll_dice(10, 4) == roll_dice(10, 4), \"two calls with the same seed should give the same rolls\""
+    }
+  ],
+  "gen": {
+    "hash": "f108621a3141c67e21c05362c69f5a1c4dd829fc28675a97919bee9aad196532"
+  }
+}
