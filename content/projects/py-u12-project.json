@@ -1,0 +1,123 @@
+{
+  "id": "py-u12-project",
+  "unit": "py-u12",
+  "title": "Library system",
+  "summary": "Write a Book class and a Library class that holds Book objects: add books, borrow and give them back, and print a report of what is in and out.",
+  "language": "python",
+  "prompt": "Write a small library system with two classes.\n\n- Book: __init__(title, author) keeps both and sets on_loan to False. Its __str__ gives back text like Dune by Herbert (out), with in when the book is not on loan.\n- Library: starts with an empty list books. add(book) puts a Book object in it. find(title) gives back the Book with that title, or None. borrow(title) lends the book out and gives back True, but gives back False when there is no such book or it is already on loan. give_back(title) sets the book's on_loan back to False. report() prints every book (with print(book), so __str__ is used), then a line like 1 of 3 out.\n\nThen add Dune by Herbert, Emma by Austen and Ubik by Dick, print what borrow gives back for Dune, Dune again and Emma, give Emma back, and print the report. It prints:\n\n```\nTrue\nFalse\nTrue\nDune by Herbert (out)\nEmma by Austen (in)\nUbik by Dick (in)\n1 of 3 out\n```",
+  "output": "True\nFalse\nTrue\nDune by Herbert (out)\nEmma by Austen (in)\nUbik by Dick (in)\n1 of 3 out",
+  "steps": [
+    {
+      "text": "Write Book with __init__ keeping title and author, and on_loan = False.",
+      "hint": "self.on_loan = False is not passed in: every new book starts on the shelf."
+    },
+    {
+      "text": "Give Book a __str__ that gives back the title, by, the author and (in) or (out).",
+      "hint": "Pick status with if self.on_loan, then return f\"{self.title} by {self.author} ({status})\"."
+    },
+    {
+      "text": "Write Library with self.books = [] in __init__, and add(book) that appends.",
+      "hint": "Make the list in __init__, so every library has its own."
+    },
+    {
+      "text": "Write find(title): loop over self.books and give back the book whose title matches. After the loop, give back None.",
+      "hint": "for book in self.books: if book.title == title: return book"
+    },
+    {
+      "text": "Write borrow(title) and give_back(title) using find.",
+      "hint": "borrow: if book is None or book.on_loan: return False. Otherwise set book.on_loan = True and return True."
+    },
+    {
+      "text": "Write report(): print each book and count the ones on loan, then print the count line.",
+      "hint": "print(book) uses __str__. End with print(f\"{out} of {len(self.books)} out\")."
+    },
+    {
+      "text": "At the bottom, make the library, add the three books, borrow, give back and print the report.",
+      "hint": "lib.add(Book(\"Dune\", \"Herbert\")), then print(lib.borrow(\"Dune\"))."
+    }
+  ],
+  "starter": [
+    "# Library system",
+    "class Book:",
+    "    def __init__(self, title, author):",
+    "        self.title = title",
+    ""
+  ],
+  "solution": [
+    "# Library system",
+    "class Book:",
+    "    def __init__(self, title, author):",
+    "        self.title = title",
+    "        self.author = author",
+    "        self.on_loan = False",
+    "",
+    "    def __str__(self):",
+    "        if self.on_loan:",
+    "            status = \"out\"",
+    "        else:",
+    "            status = \"in\"",
+    "        return f\"{self.title} by {self.author} ({status})\"",
+    "",
+    "",
+    "class Library:",
+    "    def __init__(self):",
+    "        self.books = []",
+    "",
+    "    def add(self, book):",
+    "        self.books.append(book)",
+    "",
+    "    def find(self, title):",
+    "        for book in self.books:",
+    "            if book.title == title:",
+    "                return book",
+    "        return None",
+    "",
+    "    def borrow(self, title):",
+    "        book = self.find(title)",
+    "        if book is None or book.on_loan:",
+    "            return False",
+    "        book.on_loan = True",
+    "        return True",
+    "",
+    "    def give_back(self, title):",
+    "        book = self.find(title)",
+    "        if book is not None:",
+    "            book.on_loan = False",
+    "",
+    "    def report(self):",
+    "        out = 0",
+    "        for book in self.books:",
+    "            print(book)",
+    "            if book.on_loan:",
+    "                out = out + 1",
+    "        print(f\"{out} of {len(self.books)} out\")",
+    "",
+    "",
+    "lib = Library()",
+    "lib.add(Book(\"Dune\", \"Herbert\"))",
+    "lib.add(Book(\"Emma\", \"Austen\"))",
+    "lib.add(Book(\"Ubik\", \"Dick\"))",
+    "print(lib.borrow(\"Dune\"))",
+    "print(lib.borrow(\"Dune\"))",
+    "print(lib.borrow(\"Emma\"))",
+    "lib.give_back(\"Emma\")",
+    "lib.report()"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "stdout": "True\nFalse\nTrue\nDune by Herbert (out)\nEmma by Austen (in)\nUbik by Dick (in)\n1 of 3 out"
+    },
+    {
+      "name": "Book on its own",
+      "post": "b = Book(\"Kim\", \"Kipling\")\nassert str(b) == \"Kim by Kipling (in)\", \"str(Book('Kim', 'Kipling')) should be Kim by Kipling (in)\"\nb.on_loan = True\nassert str(b) == \"Kim by Kipling (out)\", \"a book on loan should show (out)\""
+    },
+    {
+      "name": "borrowing and giving back",
+      "post": "x = Library()\nx.add(Book(\"A\", \"B\"))\nassert x.borrow(\"Nope\") == False, \"borrow of a missing title should give back False\"\nassert x.find(\"Nope\") is None, \"find of a missing title should give back None\"\nassert x.borrow(\"A\") == True and x.find(\"A\").on_loan, \"borrow should set on_loan and give back True\"\nx.give_back(\"A\")\nassert x.find(\"A\").on_loan == False, \"give_back should set on_loan back to False\"\nassert isinstance(x.books[0], Book), \"books should hold Book objects\""
+    }
+  ],
+  "gen": {
+    "hash": "4b0edb73f70fe5f88cd2bcb9b062cb0e49b43d61efcf9b34bcce2b9f19dccfe6"
+  }
+}

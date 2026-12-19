@@ -115,3 +115,13 @@ test('objects inside objects: what holds each object, and a change seen through 
   await expect(objs.locator('.obj-inst[data-object="Item object"] .obj-held')).toHaveText('Cart object.items[0]')
   await expect(page.locator('.toutput')).toContainText('3')
 })
+
+test('the library system project opens', async ({ page }) => {
+  await page.goto('#/project/py-u12-project')
+  await expect(page.getByText('Library system').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the classes unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u12')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: classes and objects')
+})
