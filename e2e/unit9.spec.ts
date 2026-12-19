@@ -84,3 +84,17 @@ test('a raised error travels up two calls and the stack shows the frames it stop
   await page.keyboard.press('ArrowRight')
   await expect(flow.locator('.ef-hop.caught')).toContainText('caught by line 11')
 })
+
+test('the tests checklist turns each assert green or red with the values compared', async ({ page }) => {
+  await openExample(page, 'py-54-assert-testing', 2)
+  await stepForward(page, 5)
+  const tests = page.locator('.viz-tests')
+  await expect(tests.locator('.check-row.pass')).toHaveCount(2)
+  await expect(tests.locator('.check-row.waiting')).toHaveCount(2)
+  await expect(tests.locator('.check-row.pass').first()).toContainText('3 == 3')
+  await openExample(page, 'py-54-assert-testing', 3)
+  await stepForward(page, 29)
+  await expect(tests.locator('.term-label')).toHaveText('2 passed, 1 failed')
+  await expect(tests.locator('.check-row.fail')).toContainText('AssertionError: all negative')
+  await expect(tests.locator('.check-row.fail .check-result')).toHaveText('False')
+})

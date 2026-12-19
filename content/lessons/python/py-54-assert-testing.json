@@ -1,0 +1,4122 @@
+{
+  "id": "py-54-assert-testing",
+  "track": "python",
+  "unit": "py-u9",
+  "order": 54,
+  "title": "assert and testing your functions",
+  "summary": "Check your own functions with assert: a normal case and the edge cases, each a row that turns green or red with the values compared.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "tests",
+    "stack"
+  ],
+  "intro": {
+    "text": "How do you know a function works? Call it with values where you already know the answer, and **check**:\n\n```\nassert word_count(\"one two\") == 2\n```\n\n`assert` takes a test:\n\n- If it is **True**, nothing happens and the program carries on.\n- If it is **False**, Python raises an **AssertionError** and stops.\n\nAdd a message after a comma to say what went wrong:\n\n```\nassert total == 7, \"total should be 7\"\n```\n\nA few checks in a row are a small **test** for your function. Test:\n\n- a **normal** case,\n- the **edge cases**: an empty list or text, one item, zero, negative numbers, the first and last position.\n\nBugs hide at the edges. When a check fails, the tests panel shows the values that were compared, so you can see what came out instead. Then fix the function (unless the check itself is wrong).\n\nasserts are for checking **your own code** while you write it. Python can be run with them switched off, so do not use them to check what a user typed: use if and raise for that.",
+    "analogy": "A pilot's checklist before take-off. Fuel: full, tick. Flaps: set, tick. If one line does not tick, the plane does not leave. A good list also covers the rare cases, like a cold morning, not just a sunny day."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "x = 5",
+        "assert x > 0",
+        "print(\"ok\")"
+      ],
+      "kind": "choice",
+      "expr": [
+        2
+      ],
+      "options": [
+        "ok",
+        "True\nok",
+        "AssertionError",
+        "x > 0\nok"
+      ],
+      "visuals": [
+        "tests"
+      ],
+      "why": "5 > 0 is True, so assert does nothing and the program carries on.",
+      "gen": {
+        "hash": "ba90d74d3ed052f02e9be4f78055ab471f5c7cd91c2ed0b3d1356dc3a48f874d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "5",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "x": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 2,
+                "steps": [
+                  {
+                    "text": "assert x > 0"
+                  },
+                  {
+                    "text": "assert 5 > 0"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "5 > 0",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "ok\n",
+            "vars": {
+              "x": {
+                "repr": "5",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "output": "ok",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def double(n):",
+        "    return n + n",
+        "",
+        "assert double(2) == 4",
+        "assert double(3) == 9, \"double(3)\"",
+        "print(\"done\")"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "expr": [
+        4,
+        5
+      ],
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "AssertionError",
+        "done",
+        "True\nFalse\ndone",
+        "double(3)"
+      ],
+      "visuals": [
+        "tests",
+        "stack"
+      ],
+      "why": "double(3) is 6, and 6 == 9 is False, so the second assert stops the program before done.",
+      "gen": {
+        "hash": "7900ee0468dc3e0796fc8619232957ba976ab72f4a62900ccd0ade03c6b0d852",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 4,
+                "steps": [
+                  {
+                    "text": "assert double(2) == 4"
+                  },
+                  {
+                    "text": "assert 4 == 4",
+                    "part": "double(2)",
+                    "value": "4"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "4 == 4",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "double",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "double",
+            "locals": {
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "6",
+                  "type": "int"
+                }
+              }
+            ]
+          }
+        ],
+        "output": "AssertionError",
+        "error": {
+          "type": "AssertionError",
+          "message": "AssertionError: double(3)",
+          "line": 5,
+          "tb": [
+            {
+              "line": 5,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "expr",
+              "line": 5,
+              "steps": [
+                {
+                  "text": "assert double(3) == 9"
+                },
+                {
+                  "text": "assert 6 == 9",
+                  "part": "double(3)",
+                  "value": "6"
+                },
+                {
+                  "text": "assert False",
+                  "part": "6 == 9",
+                  "value": "False"
+                }
+              ]
+            },
+            {
+              "kind": "raise",
+              "type": "AssertionError",
+              "message": "AssertionError: double(3)",
+              "line": 5,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "expr",
+            "line": 5,
+            "steps": [
+              {
+                "text": "assert double(3) == 9"
+              },
+              {
+                "text": "assert 6 == 9",
+                "part": "double(3)",
+                "value": "6"
+              },
+              {
+                "text": "assert False",
+                "part": "6 == 9",
+                "value": "False"
+              }
+            ]
+          },
+          {
+            "kind": "raise",
+            "type": "AssertionError",
+            "message": "AssertionError: double(3)",
+            "line": 5,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def is_even(n):",
+        "    return n % 2 == 0",
+        "",
+        "assert is_even(4)",
+        "assert not is_even(7)",
+        "print(\"checks passed\")"
+      ],
+      "kind": "typed",
+      "expr": [
+        4,
+        5
+      ],
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "tests"
+      ],
+      "why": "is_even(4) is True and not is_even(7) is True, so both checks pass.",
+      "gen": {
+        "hash": "a1961be8de4b74b1980b0f9b86af1c46330bff1755a77d277cf3136bdf14db45",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "is_even": {
+                "repr": "<function is_even>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "is_even",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "is_even": {
+                "repr": "<function is_even>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "is_even",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "is_even",
+            "locals": {
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "is_even",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "is_even",
+                "args": {
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "is_even",
+                "value": {
+                  "repr": "True",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "is_even": {
+                "repr": "<function is_even>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "is_even",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 4,
+                "steps": [
+                  {
+                    "text": "assert is_even(4)"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "is_even(4)",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "is_even": {
+                "repr": "<function is_even>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "is_even",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "is_even",
+            "locals": {
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "is_even",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "is_even",
+                "args": {
+                  "n": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "is_even",
+                "value": {
+                  "repr": "False",
+                  "type": "bool"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "is_even": {
+                "repr": "<function is_even>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "is_even",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 5,
+                "steps": [
+                  {
+                    "text": "assert not is_even(7)"
+                  },
+                  {
+                    "text": "assert not False",
+                    "part": "is_even(7)",
+                    "value": "False"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "not False",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "checks passed\n",
+            "vars": {
+              "is_even": {
+                "repr": "<function is_even>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "is_even",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "checks passed"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Quiet when True, loud when False",
+      "raises": true,
+      "visuals": [
+        "tests",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "total = 3 + 4",
+          "explain": "total is 7.",
+          "task": "Store 3 plus 4 in total."
+        },
+        {
+          "code": "assert total == 7, \"total should be 7\"",
+          "explain": "7 == 7 is True, so nothing happens. The tests panel turns this row green.",
+          "task": "Check that total equals 7, with the message total should be 7.",
+          "expr": true,
+          "circle": "total == 7"
+        },
+        {
+          "code": "print(\"first check passed\")",
+          "explain": "The program carries on. The next check is False, so this is the last step: the tests panel shows it red, with 7 > 10 and the message.",
+          "task": "Print first check passed.",
+          "note": "next one fails"
+        },
+        {
+          "code": "assert total > 10, \"total should be more than 10\"",
+          "explain": "7 > 10 is False: AssertionError, and the program stops.",
+          "task": "Check that total is more than 10, with the message total should be more than 10.",
+          "expr": true
+        },
+        {
+          "code": "print(\"never printed\")",
+          "explain": "Never runs.",
+          "task": "Print never printed."
+        }
+      ],
+      "gen": {
+        "hash": "7b626590f307d14417c24ff74e728e89ab0b0eab54b7cc2abadfcd7ca4a60a33",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "7",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 2,
+                "steps": [
+                  {
+                    "text": "assert total == 7"
+                  },
+                  {
+                    "text": "assert 7 == 7"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "7 == 7",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "first check passed\n",
+            "vars": {
+              "total": {
+                "repr": "7",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "error": {
+          "type": "AssertionError",
+          "message": "AssertionError: total should be more than 10",
+          "line": 4,
+          "tb": [
+            {
+              "line": 4,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "expr",
+              "line": 4,
+              "steps": [
+                {
+                  "text": "assert total > 10"
+                },
+                {
+                  "text": "assert 7 > 10"
+                },
+                {
+                  "text": "assert False",
+                  "part": "7 > 10",
+                  "value": "False"
+                }
+              ]
+            },
+            {
+              "kind": "raise",
+              "type": "AssertionError",
+              "message": "AssertionError: total should be more than 10",
+              "line": 4,
+              "func": "<module>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A small test for a function",
+      "visuals": [
+        "tests",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def word_count(text):",
+          "explain": "The function to test.",
+          "task": "Start a function called word_count with a parameter text."
+        },
+        {
+          "code": "    return len(text.split())",
+          "explain": "split() cuts at any run of spaces.",
+          "task": "Give back the length of text split into words."
+        },
+        {
+          "code": "assert word_count(\"one two three\") == 3",
+          "explain": "A normal case: 3 == 3, green.",
+          "task": "Check that word_count of one two three equals 3.",
+          "expr": true
+        },
+        {
+          "code": "assert word_count(\"hello\") == 1",
+          "explain": "Edge case: one word.",
+          "task": "Check that word_count of hello equals 1.",
+          "expr": true
+        },
+        {
+          "code": "assert word_count(\"\") == 0",
+          "explain": "Edge case: empty text. split() gives [], so 0.",
+          "task": "Check that word_count of empty text equals 0.",
+          "expr": true,
+          "note": "edge case"
+        },
+        {
+          "code": "assert word_count(\"  spaced   out  \") == 2",
+          "explain": "Edge case: extra spaces. Still 2.",
+          "task": "Check that word_count of spaced out with extra spaces equals 2.",
+          "expr": true
+        },
+        {
+          "code": "print(\"all checks passed\")",
+          "explain": "Four green rows. Now you can trust word_count.",
+          "task": "Print all checks passed."
+        }
+      ],
+      "gen": {
+        "hash": "200f4f6b32024dea5071eee3b2852c8318642df8a30951c031ecb7aae91b8fb6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "word_count",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'one two three'",
+                    "type": "str",
+                    "text": "one two three"
+                  }
+                }
+              }
+            ],
+            "main": 3,
+            "func": "word_count",
+            "locals": {
+              "text": {
+                "repr": "'one two three'",
+                "type": "str",
+                "text": "one two three"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "word_count",
+                "args": {
+                  "text": {
+                    "repr": "'one two three'",
+                    "type": "str",
+                    "text": "one two three"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "word_count",
+                "value": {
+                  "repr": "3",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 3,
+                "steps": [
+                  {
+                    "text": "assert word_count('one two three') == 3"
+                  },
+                  {
+                    "text": "assert 3 == 3",
+                    "part": "word_count('one two three')",
+                    "value": "3"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "3 == 3",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "word_count",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "word_count",
+            "locals": {
+              "text": {
+                "repr": "'hello'",
+                "type": "str",
+                "text": "hello"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "word_count",
+                "args": {
+                  "text": {
+                    "repr": "'hello'",
+                    "type": "str",
+                    "text": "hello"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "word_count",
+                "value": {
+                  "repr": "1",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 4,
+                "steps": [
+                  {
+                    "text": "assert word_count('hello') == 1"
+                  },
+                  {
+                    "text": "assert 1 == 1",
+                    "part": "word_count('hello')",
+                    "value": "1"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "1 == 1",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "word_count",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "''",
+                    "type": "str",
+                    "text": ""
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "word_count",
+            "locals": {
+              "text": {
+                "repr": "''",
+                "type": "str",
+                "text": ""
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "word_count",
+                "args": {
+                  "text": {
+                    "repr": "''",
+                    "type": "str",
+                    "text": ""
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "word_count",
+                "value": {
+                  "repr": "0",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 5,
+                "steps": [
+                  {
+                    "text": "assert word_count('') == 0"
+                  },
+                  {
+                    "text": "assert 0 == 0",
+                    "part": "word_count('')",
+                    "value": "0"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "0 == 0",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "word_count",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'  spaced   out  '",
+                    "type": "str",
+                    "text": "  spaced   out  "
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "word_count",
+            "locals": {
+              "text": {
+                "repr": "'  spaced   out  '",
+                "type": "str",
+                "text": "  spaced   out  "
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "word_count",
+                "args": {
+                  "text": {
+                    "repr": "'  spaced   out  '",
+                    "type": "str",
+                    "text": "  spaced   out  "
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "word_count",
+                "value": {
+                  "repr": "2",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 6,
+                "steps": [
+                  {
+                    "text": "assert word_count('  spaced   out  ') == 2"
+                  },
+                  {
+                    "text": "assert 2 == 2",
+                    "part": "word_count('  spaced   out  ')",
+                    "value": "2"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "2 == 2",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "all checks passed\n",
+            "vars": {
+              "word_count": {
+                "repr": "<function word_count>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "word_count",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "An edge case finds a bug",
+      "raises": true,
+      "visuals": [
+        "tests",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def biggest(nums):",
+          "explain": "Finds the largest number, or tries to.",
+          "task": "Start a function called biggest with a parameter nums."
+        },
+        {
+          "code": "    best = 0",
+          "explain": "Starts at 0. That is the bug, but it does not show yet.",
+          "task": "Store 0 in best.",
+          "note": "the bug"
+        },
+        {
+          "code": "    for n in nums:",
+          "explain": "Look at each number.",
+          "task": "Loop over nums with n."
+        },
+        {
+          "code": "        if n > best:",
+          "explain": "Bigger than the best so far?",
+          "task": "Test if n is more than best."
+        },
+        {
+          "code": "            best = n",
+          "explain": "Keep it.",
+          "task": "Store n in best."
+        },
+        {
+          "code": "    return best",
+          "explain": "On the last call, [-4, -2, -7], no number beats 0, so it gives back 0. That is the last step: the tests panel shows 0 == -2 is False.",
+          "task": "Give back best."
+        },
+        {
+          "code": "assert biggest([3, 9, 4]) == 9, \"normal list\"",
+          "explain": "Normal case: green.",
+          "task": "Check that biggest of 3, 9, 4 equals 9, with the message normal list.",
+          "expr": true
+        },
+        {
+          "code": "assert biggest([5]) == 5, \"one item\"",
+          "explain": "One item: green.",
+          "task": "Check that biggest of a list with 5 equals 5, with the message one item.",
+          "expr": true
+        },
+        {
+          "code": "assert biggest([-4, -2, -7]) == -2, \"all negative\"",
+          "explain": "All negative: biggest gives back 0, so the check fails. Fix: start with best = nums[0].",
+          "task": "Check that biggest of -4, -2, -7 equals -2, with the message all negative.",
+          "expr": true
+        },
+        {
+          "code": "print(\"biggest works\")",
+          "explain": "Never runs until the bug is fixed.",
+          "task": "Print biggest works."
+        }
+      ],
+      "gen": {
+        "hash": "d7401095f8a3eb5f2c34add7d9b805d14c00c769cedcdc482608e87f674546e0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 2,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "biggest",
+                "args": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 5,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "3",
+                "type": "int"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "3",
+                "type": "int"
+              },
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "3",
+                "type": "int"
+              },
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 5,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "9",
+                "type": "int"
+              },
+              "n": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "9",
+                "type": "int"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "9",
+                "type": "int"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "9",
+                "type": "int"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 6,
+                "locals": {
+                  "nums": {
+                    "repr": "[3, 9, 4]",
+                    "type": "list",
+                    "ref": "o2"
+                  },
+                  "best": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[3, 9, 4]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "best": {
+                "repr": "9",
+                "type": "int"
+              },
+              "n": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "biggest",
+                "value": {
+                  "repr": "9",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 7,
+                "steps": [
+                  {
+                    "text": "assert biggest([3, 9, 4]) == 9"
+                  },
+                  {
+                    "text": "assert 9 == 9",
+                    "part": "biggest([3, 9, 4])",
+                    "value": "9"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "9 == 9",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 2,
+                "locals": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[5]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "biggest",
+                "args": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[5]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[5]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 5,
+                "locals": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "best": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[5]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "best": {
+                "repr": "5",
+                "type": "int"
+              },
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "best": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[5]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "best": {
+                "repr": "5",
+                "type": "int"
+              },
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 6,
+                "locals": {
+                  "nums": {
+                    "repr": "[5]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "best": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[5]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "best": {
+                "repr": "5",
+                "type": "int"
+              },
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "biggest",
+                "value": {
+                  "repr": "5",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "expr",
+                "line": 8,
+                "steps": [
+                  {
+                    "text": "assert biggest([5]) == 5"
+                  },
+                  {
+                    "text": "assert 5 == 5",
+                    "part": "biggest([5])",
+                    "value": "5"
+                  },
+                  {
+                    "text": "assert True",
+                    "part": "5 == 5",
+                    "value": "True"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 2,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "biggest",
+                "args": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 4,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "biggest": {
+                "repr": "<function biggest>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "biggest",
+                "line": 6,
+                "locals": {
+                  "nums": {
+                    "repr": "[-4, -2, -7]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "best": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "n": {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "biggest",
+            "locals": {
+              "nums": {
+                "repr": "[-4, -2, -7]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "best": {
+                "repr": "0",
+                "type": "int"
+              },
+              "n": {
+                "repr": "-7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "biggest",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "-4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "-7",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "biggest",
+                "value": {
+                  "repr": "0",
+                  "type": "int"
+                }
+              }
+            ]
+          }
+        ],
+        "error": {
+          "type": "AssertionError",
+          "message": "AssertionError: all negative",
+          "line": 9,
+          "tb": [
+            {
+              "line": 9,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "expr",
+              "line": 9,
+              "steps": [
+                {
+                  "text": "assert biggest([-4, -2, -7]) == -2"
+                },
+                {
+                  "text": "assert biggest([(-4), -2, -7]) == -2",
+                  "part": "-4",
+                  "value": "-4"
+                },
+                {
+                  "text": "assert biggest([(-4), (-2), -7]) == -2",
+                  "part": "-2",
+                  "value": "-2"
+                },
+                {
+                  "text": "assert biggest([(-4), (-2), (-7)]) == -2",
+                  "part": "-7",
+                  "value": "-7"
+                },
+                {
+                  "text": "assert biggest([-4, -2, -7]) == -2",
+                  "part": "[(-4), (-2), (-7)]",
+                  "value": "[-4, -2, -7]"
+                },
+                {
+                  "text": "assert 0 == -2",
+                  "part": "biggest([-4, -2, -7])",
+                  "value": "0"
+                },
+                {
+                  "text": "assert 0 == (-2)",
+                  "part": "-2",
+                  "value": "-2"
+                },
+                {
+                  "text": "assert False",
+                  "part": "0 == (-2)",
+                  "value": "False"
+                }
+              ]
+            },
+            {
+              "kind": "raise",
+              "type": "AssertionError",
+              "message": "AssertionError: all negative",
+              "line": 9,
+              "func": "<module>"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 4,
+      "q": "Which line stops the program?",
+      "options": [
+        "Line 4",
+        "Line 2",
+        "Line 3",
+        "Line 5"
+      ],
+      "answer": 0,
+      "why": "total > 10 is False, so that assert raises an AssertionError."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 7,
+      "q": "How many checks pass in example 2?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 0,
+      "why": "All four asserts are True, so all four rows are green."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 9,
+      "q": "What does biggest([-4, -2, -7]) give back?",
+      "options": [
+        "0",
+        "-2",
+        "-4",
+        "-7"
+      ],
+      "answer": 0,
+      "why": "best starts at 0 and no number is bigger than 0, so it never changes."
+    },
+    {
+      "id": "i4",
+      "example": 0,
+      "line": 1,
+      "q": "What is stored in total after line 1?",
+      "options": [
+        "7",
+        "34",
+        "3",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 1,
+        "name": "total"
+      },
+      "why": "3 + 4 is 7."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank to check the function. The program prints:\nok",
+      "code": [
+        "def triple(n):",
+        "    return n * 3",
+        "",
+        "___ triple(2) == 6",
+        "print(\"ok\")"
+      ],
+      "answers": [
+        "assert"
+      ],
+      "gen": {
+        "hash": "8ec407c0d89140a1aee42a25fd661c2b40db7d38f137ec1e798fb9f921afec3e",
+        "expected": {
+          "stdout": "ok",
+          "vars": {
+            "triple": {
+              "repr": "<function triple>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the check compares the result with AL. The program prints:\npassed",
+      "code": [
+        "def initials(name):",
+        "    return name[0] + name[name.index(\" \") + 1]",
+        "",
+        "assert initials(\"Ada Lovelace\") ___ \"AL\"",
+        "print(\"passed\")"
+      ],
+      "answers": [
+        "=="
+      ],
+      "gen": {
+        "hash": "7c02f3e861a7f0010ce57c655040ef26e44771b78846b85a3ef1a91b8a63e760",
+        "expected": {
+          "stdout": "passed",
+          "vars": {
+            "initials": {
+              "repr": "<function initials>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them): the function first, then its checks. The program prints:\nsquare ok",
+      "lines": [
+        "def square(n):",
+        "    return n * n",
+        "assert square(3) == 9",
+        "assert square(0) == 0",
+        "assert square(-2) == 4",
+        "print(\"square ok\")"
+      ],
+      "gen": {
+        "hash": "6d712b040ff9f74b7cf4a91b0c88353f5e188362a9031463698d320878e823a6",
+        "expected": {
+          "stdout": "square ok",
+          "vars": {
+            "square": {
+              "repr": "<function square>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "The second check fails with AssertionError: three numbers. The checks are right, the function is wrong. Fix average so the program prints:\naverage ok",
+      "code": [
+        "def average(nums):",
+        "    return sum(nums) / 2",
+        "",
+        "assert average([2, 4]) == 3",
+        "assert average([1, 2, 3]) == 2, \"three numbers\"",
+        "print(\"average ok\")"
+      ],
+      "solution": [
+        "def average(nums):",
+        "    return sum(nums) / len(nums)",
+        "",
+        "assert average([2, 4]) == 3",
+        "assert average([1, 2, 3]) == 2, \"three numbers\"",
+        "print(\"average ok\")"
+      ],
+      "tests": [
+        {
+          "name": "prints average ok",
+          "stdout": "average ok"
+        }
+      ],
+      "hint": "It always divides by 2. Divide by how many numbers there are.",
+      "gen": {
+        "hash": "0dbc03147c750c02ead038c99a4737af8d0179356f9a2dd3b519ab6507af6ba8",
+        "error": "AssertionError: three numbers"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The edge case check for empty text fails (it is an IndexError, even before the check). Change first_word so it gives back \"\" for text with no words. The program should print:\nfirst_word ok",
+      "code": [
+        "def first_word(text):",
+        "    return text.split()[0]",
+        "",
+        "assert first_word(\"good morning\") == \"good\"",
+        "assert first_word(\"\") == \"\", \"empty text\"",
+        "print(\"first_word ok\")"
+      ],
+      "solution": [
+        "def first_word(text):",
+        "    words = text.split()",
+        "    if len(words) == 0:",
+        "        return \"\"",
+        "    return words[0]",
+        "",
+        "assert first_word(\"good morning\") == \"good\"",
+        "assert first_word(\"\") == \"\", \"empty text\"",
+        "print(\"first_word ok\")"
+      ],
+      "tests": [
+        {
+          "name": "prints first_word ok",
+          "stdout": "first_word ok"
+        },
+        {
+          "name": "only spaces",
+          "post": "assert first_word(\"   \") == \"\", 'first_word(\"   \") should give back \"\"'"
+        }
+      ],
+      "hint": "Store text.split() in words, and return \"\" when len(words) == 0.",
+      "gen": {
+        "hash": "773b9e7e4a201082b8d68b750424197af013995d8cf1d499afb0d3bdbbd372e0"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "biggest fails the all negative check, because best starts at 0. Change it so best starts at the first number. The program should print:\nbiggest works",
+      "code": [
+        "def biggest(nums):",
+        "    best = 0",
+        "    for n in nums:",
+        "        if n > best:",
+        "            best = n",
+        "    return best",
+        "",
+        "assert biggest([3, 9, 4]) == 9, \"normal list\"",
+        "assert biggest([-4, -2, -7]) == -2, \"all negative\"",
+        "print(\"biggest works\")"
+      ],
+      "solution": [
+        "def biggest(nums):",
+        "    best = nums[0]",
+        "    for n in nums:",
+        "        if n > best:",
+        "            best = n",
+        "    return best",
+        "",
+        "assert biggest([3, 9, 4]) == 9, \"normal list\"",
+        "assert biggest([-4, -2, -7]) == -2, \"all negative\"",
+        "print(\"biggest works\")"
+      ],
+      "tests": [
+        {
+          "name": "prints biggest works",
+          "stdout": "biggest works"
+        },
+        {
+          "name": "one negative item",
+          "post": "assert biggest([-9]) == -9, 'biggest([-9]) should give back -9'"
+        }
+      ],
+      "hint": "best = nums[0] instead of best = 0.",
+      "gen": {
+        "hash": "357f8a213f55de8c52c529e9b39d2fe27653cf96d513c1480362e67b8b903363"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function count_vowels(text) that counts the vowels a, e, i, o and u, small or capital. Under it, write at least three assert checks: a normal word, an empty text, and a word with capitals. Then print count_vowels ok. The program should print:\ncount_vowels ok",
+      "solution": [
+        "def count_vowels(text):",
+        "    count = 0",
+        "    for ch in text.lower():",
+        "        if ch in \"aeiou\":",
+        "            count += 1",
+        "    return count",
+        "",
+        "assert count_vowels(\"banana\") == 3",
+        "assert count_vowels(\"\") == 0",
+        "assert count_vowels(\"OUT\") == 2",
+        "print(\"count_vowels ok\")"
+      ],
+      "tests": [
+        {
+          "name": "prints count_vowels ok",
+          "stdout": "count_vowels ok"
+        },
+        {
+          "name": "a normal word",
+          "post": "assert count_vowels(\"python\") == 1, 'count_vowels(\"python\") should give back 1'"
+        },
+        {
+          "name": "capitals count too",
+          "post": "assert count_vowels(\"AEIOU\") == 5, 'count_vowels(\"AEIOU\") should give back 5'"
+        },
+        {
+          "name": "no vowels",
+          "post": "assert count_vowels(\"rhythm\") == 0, 'count_vowels(\"rhythm\") should give back 0'"
+        }
+      ],
+      "hints": [
+        "Loop over text.lower() and test ch in \"aeiou\"",
+        "Each check looks like assert count_vowels(\"banana\") == 3"
+      ],
+      "gen": {
+        "hash": "12c99d9acaf9e718fb8dd33c5dfdb7591cc39de0615aacb399e4c060135faedd"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `assert x == 3` do when x is 3?",
+      "options": [
+        "Nothing, the program carries on",
+        "Prints True",
+        "Raises an AssertionError",
+        "Stores 3 in x"
+      ],
+      "answer": 0,
+      "why": "A True check is silent."
+    },
+    {
+      "q": "What does it do when x is 4?",
+      "options": [
+        "Raises an AssertionError",
+        "Prints False",
+        "Changes x to 3",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "A False check raises AssertionError and stops the program (unless something catches it)."
+    },
+    {
+      "q": "What is the text after the comma in `assert ok, \"not ready\"`?",
+      "options": [
+        "The message shown when the check fails",
+        "A second test",
+        "What is printed when it passes",
+        "A comment"
+      ],
+      "answer": 0,
+      "why": "It becomes the AssertionError's message."
+    },
+    {
+      "q": "Which is an edge case for a function that finds the largest number in a list?",
+      "options": [
+        "A list of only negative numbers",
+        "[3, 9, 4]",
+        "[1, 2, 3]",
+        "[10, 20]"
+      ],
+      "answer": 0,
+      "why": "Edge cases are the unusual inputs: empty, one item, all negative, zero."
+    },
+    {
+      "q": "A check fails, but the check is right. What do you change?",
+      "options": [
+        "The function",
+        "The assert",
+        "Delete the check",
+        "Add a try around it"
+      ],
+      "answer": 0,
+      "why": "A failing correct check found a bug in the function."
+    },
+    {
+      "q": "Should you use assert to check what the user typed?",
+      "options": [
+        "No, use if and raise (or try and except) for that",
+        "Yes, always",
+        "Only for numbers",
+        "Only in loops"
+      ],
+      "answer": 0,
+      "why": "asserts can be switched off, so they are for checking your own code."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "= instead of == in a check",
+      "code": [
+        "total = 5",
+        "assert total = 5"
+      ],
+      "explain": "= stores a value. A check compares, so it needs ==.",
+      "fix": [
+        "total = 5",
+        "assert total == 5"
+      ],
+      "gen": {
+        "hash": "6fd149dcc789e8a85e6f98ebb20b57d73ce1c5c7c5c6c22764eb1a29fa5cb9bb",
+        "error": "SyntaxError: invalid syntax",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Checking decimals with ==",
+      "code": [
+        "price = 0.1 + 0.2",
+        "assert price == 0.3, \"price should be 0.3\""
+      ],
+      "explain": "0.1 + 0.2 is 0.30000000000000004, so == is False. Round before comparing.",
+      "fix": [
+        "price = 0.1 + 0.2",
+        "assert round(price, 2) == 0.3, \"price should be 0.3\""
+      ],
+      "gen": {
+        "hash": "f983c2f0c69737cd2d2d93ff51e12aab920007a751550ebefe5c12cb478b19bd",
+        "error": "AssertionError: price should be 0.3",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "The assert statement",
+      "url": "https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 34. Exception Coding Details"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 36. Designing with Exceptions"
+    }
+  ]
+}

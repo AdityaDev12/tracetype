@@ -122,7 +122,8 @@
         "py-50-reading-errors",
         "py-51-try-except",
         "py-52-else-finally",
-        "py-53-raise"
+        "py-53-raise",
+        "py-54-assert-testing"
       ]
     }
   ]
