@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TraceStep } from '../../engine/types.ts'
-import { dottedUses, modulesAt } from './modules.ts'
+import { dirOf, dottedUses, modulesAt } from './modules.ts'
 import fixture from './modules.fixture.json'
 
 // The fixture traces come from the real runtime:
@@ -78,5 +78,14 @@ describe('dottedUses', () => {
   it('finds attribute reads of module names, not inside strings or longer names', () => {
     expect([...dottedUses('x = math.sqrt(m.pi) + mymath.e', ['math', 'm'])].sort()).toEqual(['pi', 'sqrt'])
     expect([...dottedUses('print("math.tau")', ['math'])]).toEqual([])
+  })
+})
+
+describe('dirOf', () => {
+  it('spots dir() on a module name', () => {
+    expect(dirOf('names = [n for n in dir(math) if n]', ['math'])).toBe(true)
+    expect(dirOf('print(dir( m ))', ['m'])).toBe(true)
+    expect(dirOf('print(dir())', ['math'])).toBe(false)
+    expect(dirOf('print("dir(math)")', ['math'])).toBe(false)
   })
 })

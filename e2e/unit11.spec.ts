@@ -64,3 +64,17 @@ test('your own module: the file runs on the first import only, and the box keeps
   await expect(mods.locator('.mod-attr').first()).toHaveText(/volume\s*=\s*9/)
   await expect(page.locator('.toutput')).toHaveText(/loading settings\s*dark\s*9/)
 })
+
+test('dir() lights the module box it lists, and help shows a function', async ({ page }) => {
+  await openExample(page, 'py-64-dir-help', 2)
+  await stepForward(page, 2)
+  const mods = page.locator('.viz-modules')
+  await expect(mods.locator('.mod-box.listed')).toHaveCount(1)
+  await expect(mods.locator('.mod-listed')).toContainText('dir(random) lists the names in this box: 33')
+  await page.keyboard.press('ArrowRight')
+  await expect(mods.locator('.mod-box.listed')).toHaveCount(0)
+  await openExample(page, 'py-64-dir-help', 4)
+  await stepForward(page, 3)
+  await expect(mods.locator('.mod-attr.used')).toHaveText(/tip/)
+  await expect(page.locator('.toutput')).toContainText('tip(bill, percent=15)')
+})

@@ -46,7 +46,7 @@ function NameRow({ n }: { n: ModuleName }) {
 function Box({ b }: { b: ModuleBox }) {
   const badge = b.source === 'yours' ? `${SOURCE_WORDS.yours} ${b.file ?? ''}` : SOURCE_WORDS[b.source]
   return (
-    <li className={`mod-box ${b.source}${b.fresh ? ' fresh' : ''}${b.reused ? ' reused' : ''}`} data-module={b.name}>
+    <li className={`mod-box ${b.source}${b.fresh ? ' fresh' : ''}${b.reused ? ' reused' : ''}${b.listed ? ' listed' : ''}`} data-module={b.name}>
       <div className="mod-head">
         <span className="mod-name">{b.name}</span>
         <span className={`mod-source ${b.source}`}>{badge}</span>
@@ -70,6 +70,9 @@ function Box({ b }: { b: ModuleBox }) {
             ))}
           </ol>
         </div>
+      )}
+      {b.listed && (
+        <p className="mod-listed">{`dir(${b.boundTo[0]}) lists the names in this box: ${b.names.length + b.more} that do not start with _, plus Python's own __ names`}</p>
       )}
       {b.modname && (
         <p className="mod-dunder">

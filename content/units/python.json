@@ -148,7 +148,8 @@
       "lessons": [
         "py-61-import",
         "py-62-handy-modules",
-        "py-63-own-module"
+        "py-63-own-module",
+        "py-64-dir-help"
       ]
     }
   ]

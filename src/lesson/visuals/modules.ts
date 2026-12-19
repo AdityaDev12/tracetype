@@ -42,6 +42,8 @@ export interface ModuleBox {
   reused: boolean
   /** Names in the program that point at the whole module. */
   boundTo: string[]
+  /** The current line lists its names with dir(). */
+  listed: boolean
 }
 
 export interface CopiedName {
@@ -83,6 +85,12 @@ function moduleAt(trace: TraceStep[], index: number, ref: string): ModuleObject 
     if (o?.kind === 'module') return o
   }
   return null
+}
+
+/** The line calls dir() on one of these names. */
+export function dirOf(line: string, moduleNames: string[]): boolean {
+  const code = line.replace(/(["'])(?:\\.|(?!\1).)*\1/g, '""')
+  return moduleNames.some((m) => new RegExp(`(?<![\\w.])dir\\(\\s*${m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*\\)`).test(code))
 }
 
 /** Names read with a dot from module names on a line of code: "math.sqrt(x)" gives sqrt for math. */
@@ -176,6 +184,7 @@ export function modulesAt(trace: TraceStep[], index: number, code: string[] = []
       fresh: evs.some((e) => e.first),
       reused: evs.length > 0 && !evs.some((e) => e.first),
       boundTo,
+      listed: dirOf(line, boundTo),
     })
   }
   const notes = here.map((ev) => noteFor(ev, moduleAt(trace, index, ev.ref), firstLine.get(ev.ref) ?? ev.line))
