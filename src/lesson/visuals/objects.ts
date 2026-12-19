@@ -449,6 +449,22 @@ export function objectsAt(trace: TraceStep[], index: number, code: string[] = []
     const why = top.func === '__str__' ? 'print() and str() need text for it' : 'repr(), a list being shown, or print() with no __str__ needs text for it'
     notes.push(`${caller ? `Line ${caller}: ` : ''}${why}, so Python runs ${top.func}() with self = the ${label}. The string it gives back is the text you see.`)
   }
+  // isinstance(x, C): true when C is the object's class or one of its parents.
+  for (const m of codeOnly(code[step.line - 1] ?? '').matchAll(/isinstance\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_]\w*)\s*\)/g)) {
+    const v = scopeNames(step)[m[1]]
+    const o = v?.ref ? heap[v.ref] : undefined
+    if (o?.kind !== 'object') continue
+    const chain = mro(heap, o.classRef).map((r) => (heap[r] as ClassObject).name)
+    const at = chain.indexOf(m[2])
+    if (at < 0 && !Object.values(heap).some((c) => c.kind === 'class' && c.name === m[2])) continue // not a class of your own
+    notes.push(
+      at === 0
+        ? `isinstance(${m[1]}, ${m[2]}): True, ${m[2]} is the class of the ${labels.get(v!.ref!) ?? 'object'}.`
+        : at > 0
+          ? `isinstance(${m[1]}, ${m[2]}): True, the ${labels.get(v!.ref!) ?? 'object'} is a ${chain[0]}, and ${m[2]} is a parent of ${chain[0]}.`
+          : `isinstance(${m[1]}, ${m[2]}): ${m[2]} is not ${chain[0]} and not one of its parents (${chain.join(', ')}).`,
+    )
+  }
   for (const l of lookups) notes.push(lookupNote(l, heap))
   if (top && selfRef && heap[selfRef]?.kind === 'object') {
     const label = labels.get(selfRef) ?? 'object'

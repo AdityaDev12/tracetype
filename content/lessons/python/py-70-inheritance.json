@@ -1,0 +1,4417 @@
+{
+  "id": "py-70-inheritance",
+  "track": "python",
+  "unit": "py-u12",
+  "order": 70,
+  "title": "Inheritance",
+  "summary": "Build a new class on top of another: a subclass gets its parent's methods, can override them, adds to the parent's __init__ with super().__init__, and isinstance says yes for the parent too.",
+  "language": "python",
+  "minutes": 24,
+  "visual": "memory",
+  "visuals": [
+    "objects",
+    "stack",
+    "memory"
+  ],
+  "intro": {
+    "text": "A class can be built on top of another one. Put the parent class in brackets:\n\n```\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def sound(self):\n        return \"...\"\n\n\nclass Dog(Animal):\n    def sound(self):\n        return \"woof\"\n```\n\n- `Dog(Animal)` makes Dog a **subclass** (a child) of Animal, the **parent**. A Dog object gets everything Animal has: here its __init__, so Dog(\"Rex\") works.\n- To find `rex.sound`, Python searches in order: the object itself, then its class Dog, then the parent Animal. It stops at the **first** place that has the name. This is the **lookup path**. If nothing has it: AttributeError.\n- **Overriding**: Dog has its own sound, so the search finds Dog's first and Animal's sound is never used for dogs. Plain Animal objects still use Animal's.\n- `super().__init__(name)` inside a child's __init__ runs the parent's __init__ on the **same object**, so the parent's attributes get set. Then the child adds its own.\n- `isinstance(rex, Dog)` and `isinstance(rex, Animal)` are both True: a dog is an animal. `type(rex)` is only Dog.\n- Use inheritance when the sentence \"a Dog **is an** Animal\" is true.\n\nThe objects panel shows each class with its parent, and lights the lookup path of every dot: where Python looked, and where it found the name.",
+    "analogy": "Inheritance is like a family recipe book. A child copies nothing: when they need a recipe, they look in their own notes first, then in the parent's book. If they wrote their own version of a recipe, that is the one they cook."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "class Vehicle:",
+        "    def wheels(self):",
+        "        return 4",
+        "",
+        "",
+        "class Car(Vehicle):",
+        "    pass",
+        "",
+        "",
+        "print(Car().wheels())"
+      ],
+      "kind": "choice",
+      "options": [
+        "4",
+        "None",
+        "AttributeError",
+        "Car"
+      ],
+      "why": "Car has no wheels method, so the lookup goes on to its parent Vehicle.",
+      "gen": {
+        "hash": "d9048fc4737ae82ea4b3cbca29408fef6ac96ddbf09bd58a3f0f7446820393d2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Vehicle": {
+                "repr": "<class 'Vehicle'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Vehicle",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "wheels"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Vehicle": {
+                "repr": "<class 'Vehicle'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Car": {
+                "repr": "<class 'Car'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Vehicle",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "wheels"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Car",
+                "bases": [
+                  "Vehicle"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Vehicle": {
+                "repr": "<class 'Vehicle'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Car": {
+                "repr": "<class 'Car'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "wheels",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Car object>",
+                    "type": "Car",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "wheels",
+            "locals": {
+              "self": {
+                "repr": "<Car object>",
+                "type": "Car",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Vehicle",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "wheels"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Car",
+                "bases": [
+                  "Vehicle"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Car",
+                "cls": "Car",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "wheels",
+                "args": {
+                  "self": {
+                    "repr": "<Car object>",
+                    "type": "Car",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "wheels",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "4\n",
+            "vars": {
+              "Vehicle": {
+                "repr": "<class 'Vehicle'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Car": {
+                "repr": "<class 'Car'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Vehicle",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "wheels"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Car",
+                "bases": [
+                  "Vehicle"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              }
+            }
+          }
+        ],
+        "output": "4",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "class Shape:",
+        "    def name(self):",
+        "        return \"shape\"",
+        "",
+        "",
+        "class Circle(Shape):",
+        "    def name(self):",
+        "        return \"circle\"",
+        "",
+        "",
+        "print(Shape().name(), Circle().name())"
+      ],
+      "kind": "choice",
+      "options": [
+        "shape circle",
+        "shape shape",
+        "circle circle",
+        "circle shape"
+      ],
+      "why": "Circle overrides name. A plain Shape still uses its own.",
+      "gen": {
+        "hash": "bde7c95ab45220afda396fa26d9bc2e2617da8b706861550771009c99bd55060",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Circle": {
+                "repr": "<class 'Circle'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Circle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Circle": {
+                "repr": "<class 'Circle'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "name",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Shape object>",
+                    "type": "Shape",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "name",
+            "locals": {
+              "self": {
+                "repr": "<Shape object>",
+                "type": "Shape",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Circle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Shape",
+                "cls": "Shape",
+                "classRef": "o1",
+                "attrs": {}
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "name",
+                "args": {
+                  "self": {
+                    "repr": "<Shape object>",
+                    "type": "Shape",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "name",
+                "value": {
+                  "repr": "'shape'",
+                  "type": "str",
+                  "text": "shape"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Circle": {
+                "repr": "<class 'Circle'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "name",
+                "line": 8,
+                "locals": {
+                  "self": {
+                    "repr": "<Circle object>",
+                    "type": "Circle",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "name",
+            "locals": {
+              "self": {
+                "repr": "<Circle object>",
+                "type": "Circle",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Circle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Circle",
+                "cls": "Circle",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "name",
+                "args": {
+                  "self": {
+                    "repr": "<Circle object>",
+                    "type": "Circle",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "name",
+                "value": {
+                  "repr": "'circle'",
+                  "type": "str",
+                  "text": "circle"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "shape circle\n",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Circle": {
+                "repr": "<class 'Circle'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Circle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "name"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "shape circle",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "class Fruit:",
+        "    pass",
+        "",
+        "",
+        "class Apple(Fruit):",
+        "    pass",
+        "",
+        "",
+        "a = Apple()",
+        "print(isinstance(a, Fruit), type(a) == Fruit)"
+      ],
+      "kind": "choice",
+      "options": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "why": "An apple is a fruit, so isinstance says True. But its type is exactly Apple.",
+      "gen": {
+        "hash": "1c8704005ec54d72002f3f741316c7951378ef64d6e16898ee5b928709ca6fd2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Apple": {
+                "repr": "<class 'Apple'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Apple",
+                "bases": [
+                  "Fruit"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Apple": {
+                "repr": "<class 'Apple'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "a": {
+                "repr": "<Apple object>",
+                "type": "Apple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Apple",
+                "bases": [
+                  "Fruit"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Apple",
+                "cls": "Apple",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            }
+          },
+          {
+            "line": 10,
+            "stdout": "True False\n",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Apple": {
+                "repr": "<class 'Apple'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "a": {
+                "repr": "<Apple object>",
+                "type": "Apple",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Apple",
+                "bases": [
+                  "Fruit"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Apple",
+                "cls": "Apple",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            }
+          }
+        ],
+        "output": "True False",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "objects",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Student(Person):",
+        "    def __init__(self, name, school):",
+        "        self.school = school",
+        "",
+        "",
+        "s = Student(\"Mo\", \"Elm High\")",
+        "print(s.school)",
+        "print(s.name)"
+      ],
+      "kind": "choice",
+      "options": [
+        "Elm High\nAttributeError",
+        "Elm High\nMo",
+        "Mo\nElm High",
+        "TypeError"
+      ],
+      "why": "Student's own __init__ replaced Person's, and it never calls super().__init__, so name was never set.",
+      "gen": {
+        "hash": "02e4b8208e111ecc2eadf6c6c51234372054ed4e88d4a6f5db988f2b08f8cfe7",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Person": {
+                "repr": "<class 'Person'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Person",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Person": {
+                "repr": "<class 'Person'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Student": {
+                "repr": "<class 'Student'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Person",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Student",
+                "bases": [
+                  "Person"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Person": {
+                "repr": "<class 'Person'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Student": {
+                "repr": "<class 'Student'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 8,
+                "locals": {
+                  "self": {
+                    "repr": "<Student object>",
+                    "type": "Student",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  "school": {
+                    "repr": "'Elm High'",
+                    "type": "str",
+                    "text": "Elm High"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Student object>",
+                "type": "Student",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              },
+              "school": {
+                "repr": "'Elm High'",
+                "type": "str",
+                "text": "Elm High"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Person",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Student",
+                "bases": [
+                  "Person"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Student",
+                "cls": "Student",
+                "classRef": "o2",
+                "attrs": {
+                  "school": {
+                    "repr": "'Elm High'",
+                    "type": "str",
+                    "text": "Elm High"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Student object>",
+                    "type": "Student",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  "school": {
+                    "repr": "'Elm High'",
+                    "type": "str",
+                    "text": "Elm High"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ],
+            "types": {
+              "str": [
+                "capitalize",
+                "casefold",
+                "center",
+                "count",
+                "encode",
+                "endswith",
+                "expandtabs",
+                "find",
+                "format",
+                "format_map",
+                "index",
+                "isalnum",
+                "isalpha",
+                "isascii",
+                "isdecimal",
+                "isdigit",
+                "isidentifier",
+                "islower",
+                "isnumeric",
+                "isprintable",
+                "isspace",
+                "istitle",
+                "isupper",
+                "join",
+                "ljust",
+                "lower",
+                "lstrip",
+                "maketrans",
+                "partition",
+                "removeprefix",
+                "removesuffix",
+                "replace",
+                "rfind",
+                "rindex",
+                "rjust",
+                "rpartition",
+                "rsplit",
+                "rstrip",
+                "split",
+                "splitlines",
+                "startswith",
+                "strip",
+                "swapcase",
+                "title",
+                "translate",
+                "upper",
+                "zfill"
+              ]
+            }
+          },
+          {
+            "line": 11,
+            "stdout": "",
+            "vars": {
+              "Person": {
+                "repr": "<class 'Person'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Student": {
+                "repr": "<class 'Student'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "s": {
+                "repr": "<Student object>",
+                "type": "Student",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Person",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Student",
+                "bases": [
+                  "Person"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Student",
+                "cls": "Student",
+                "classRef": "o2",
+                "attrs": {
+                  "school": {
+                    "repr": "'Elm High'",
+                    "type": "str",
+                    "text": "Elm High"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 12,
+            "stdout": "Elm High\n",
+            "vars": {
+              "Person": {
+                "repr": "<class 'Person'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Student": {
+                "repr": "<class 'Student'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "s": {
+                "repr": "<Student object>",
+                "type": "Student",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Person",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Student",
+                "bases": [
+                  "Person"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Student",
+                "cls": "Student",
+                "classRef": "o2",
+                "attrs": {
+                  "school": {
+                    "repr": "'Elm High'",
+                    "type": "str",
+                    "text": "Elm High"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "Elm High\nAttributeError",
+        "error": {
+          "type": "AttributeError",
+          "message": "AttributeError: 'Student' object has no attribute 'name'",
+          "line": 13,
+          "tb": [
+            {
+              "line": 13,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "AttributeError",
+              "message": "AttributeError: 'Student' object has no attribute 'name'",
+              "line": 13,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "AttributeError",
+            "message": "AttributeError: 'Student' object has no attribute 'name'",
+            "line": 13,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A child gets the parent's methods",
+      "lines": [
+        {
+          "code": "class Animal:",
+          "explain": "The parent class, with __init__ and describe.",
+          "task": "Start a class called Animal."
+        },
+        {
+          "code": "    def __init__(self, name):",
+          "explain": "Every animal has a name.",
+          "task": "Define __init__ with self and name."
+        },
+        {
+          "code": "        self.name = name",
+          "explain": "Bird(\"Tweety\") found no __init__ in Bird, so the lookup went on to Animal and ran this one. self is the new Bird object.",
+          "task": "Store name in the object.",
+          "note": "Animal's __init__, for a Bird"
+        },
+        {
+          "code": "    def describe(self):",
+          "explain": "A method every animal can use.",
+          "task": "Define a method describe with self."
+        },
+        {
+          "code": "        return self.name + \" is an animal\"",
+          "explain": "Runs for tweety, with self = the Bird object.",
+          "task": "Give back the name followed by is an animal."
+        },
+        {
+          "code": "class Bird(Animal):",
+          "explain": "Bird is a child of Animal. Its body is only pass, so it adds nothing yet. The class box shows parent: Animal.",
+          "task": "Start a class Bird that is a kind of Animal.",
+          "note": "the parent in brackets"
+        },
+        {
+          "code": "    pass",
+          "explain": "An empty body.",
+          "task": "Leave the body empty."
+        },
+        {
+          "code": "tweety = Bird(\"Tweety\")",
+          "explain": "A Bird object with the name Tweety.",
+          "task": "Make a Bird called Tweety, stored in tweety."
+        },
+        {
+          "code": "print(tweety.describe())",
+          "explain": "The lookup path: not in the Bird object, not in class Bird, found in class Animal. Tweety is an animal.",
+          "task": "Print what describe gives back for tweety.",
+          "circle": "tweety.describe"
+        }
+      ],
+      "gen": {
+        "hash": "b32651b9ab62df4634e15a40d0250c1d48e7628943844b075af3b0338ab38ff3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "describe"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Bird": {
+                "repr": "<class 'Bird'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "describe"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bird",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Bird": {
+                "repr": "<class 'Bird'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Bird object>",
+                    "type": "Bird",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Tweety'",
+                    "type": "str",
+                    "text": "Tweety"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Bird object>",
+                "type": "Bird",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Tweety'",
+                "type": "str",
+                "text": "Tweety"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "describe"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bird",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Bird",
+                "cls": "Bird",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Tweety'",
+                    "type": "str",
+                    "text": "Tweety"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Bird object>",
+                    "type": "Bird",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Tweety'",
+                    "type": "str",
+                    "text": "Tweety"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Bird": {
+                "repr": "<class 'Bird'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "tweety": {
+                "repr": "<Bird object>",
+                "type": "Bird",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "describe"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bird",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Bird",
+                "cls": "Bird",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Tweety'",
+                    "type": "str",
+                    "text": "Tweety"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Bird": {
+                "repr": "<class 'Bird'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "tweety": {
+                "repr": "<Bird object>",
+                "type": "Bird",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "describe",
+                "line": 5,
+                "locals": {
+                  "self": {
+                    "repr": "<Bird object>",
+                    "type": "Bird",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "describe",
+            "locals": {
+              "self": {
+                "repr": "<Bird object>",
+                "type": "Bird",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "describe"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bird",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Bird",
+                "cls": "Bird",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Tweety'",
+                    "type": "str",
+                    "text": "Tweety"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "describe",
+                "args": {
+                  "self": {
+                    "repr": "<Bird object>",
+                    "type": "Bird",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "describe",
+                "value": {
+                  "repr": "'Tweety is an animal'",
+                  "type": "str",
+                  "text": "Tweety is an animal"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "Tweety is an animal\n",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Bird": {
+                "repr": "<class 'Bird'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "tweety": {
+                "repr": "<Bird object>",
+                "type": "Bird",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "describe"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bird",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Bird",
+                "cls": "Bird",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Tweety'",
+                    "type": "str",
+                    "text": "Tweety"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Overriding a method",
+      "lines": [
+        {
+          "code": "class Animal:",
+          "explain": "The parent, with a general sound.",
+          "task": "Start a class called Animal."
+        },
+        {
+          "code": "    def __init__(self, name):",
+          "explain": "Every animal has a name.",
+          "task": "Define __init__ with self and name."
+        },
+        {
+          "code": "        self.name = name",
+          "explain": "The name goes in the object.",
+          "task": "Store name in the object."
+        },
+        {
+          "code": "    def sound(self):",
+          "explain": "The parent's sound.",
+          "task": "Define a method sound with self."
+        },
+        {
+          "code": "        return \"...\"",
+          "explain": "A general animal makes a vague noise.",
+          "task": "Give back three dots."
+        },
+        {
+          "code": "class Dog(Animal):",
+          "explain": "Dog is a child of Animal, with its own sound.",
+          "task": "Start a class Dog that is a kind of Animal."
+        },
+        {
+          "code": "    def sound(self):",
+          "explain": "Same name as the parent's method: this one overrides it for dogs.",
+          "task": "Define a method sound with self.",
+          "note": "overrides Animal's"
+        },
+        {
+          "code": "        return \"woof\"",
+          "explain": "Runs for rex.",
+          "task": "Give back woof."
+        },
+        {
+          "code": "rex = Dog(\"Rex\")",
+          "explain": "A Dog object. Its __init__ comes from Animal.",
+          "task": "Make a Dog called Rex, stored in rex."
+        },
+        {
+          "code": "blob = Animal(\"Blob\")",
+          "explain": "A plain Animal object.",
+          "task": "Make an Animal called Blob, stored in blob."
+        },
+        {
+          "code": "print(rex.name, rex.sound())",
+          "explain": "rex.sound stops at class Dog, the first place that has sound: Rex woof.",
+          "task": "Print the name and sound of rex."
+        },
+        {
+          "code": "print(blob.name, blob.sound())",
+          "explain": "blob's class is Animal, so its lookup finds Animal's sound: Blob ...",
+          "task": "Print the name and sound of blob."
+        }
+      ],
+      "gen": {
+        "hash": "982a15d5318bee991020ae8dccdba6db7f982198c49fd5f1c1c970be32ccb517",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Dog object>",
+                    "type": "Dog",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Rex'",
+                "type": "str",
+                "text": "Rex"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Dog object>",
+                    "type": "Dog",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Animal object>",
+                    "type": "Animal",
+                    "ref": "o4"
+                  },
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              },
+              "name": {
+                "repr": "'Blob'",
+                "type": "str",
+                "text": "Blob"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Animal",
+                "cls": "Animal",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Animal object>",
+                    "type": "Animal",
+                    "ref": "o4"
+                  },
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              },
+              "blob": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Animal",
+                "cls": "Animal",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              },
+              "blob": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "sound",
+                "line": 8,
+                "locals": {
+                  "self": {
+                    "repr": "<Dog object>",
+                    "type": "Dog",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "sound",
+            "locals": {
+              "self": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Animal",
+                "cls": "Animal",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "sound",
+                "args": {
+                  "self": {
+                    "repr": "<Dog object>",
+                    "type": "Dog",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "sound",
+                "value": {
+                  "repr": "'woof'",
+                  "type": "str",
+                  "text": "woof"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "Rex woof\n",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              },
+              "blob": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Animal",
+                "cls": "Animal",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              },
+              "blob": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "sound",
+                "line": 5,
+                "locals": {
+                  "self": {
+                    "repr": "<Animal object>",
+                    "type": "Animal",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ],
+            "main": 12,
+            "func": "sound",
+            "locals": {
+              "self": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Animal",
+                "cls": "Animal",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "sound",
+                "args": {
+                  "self": {
+                    "repr": "<Animal object>",
+                    "type": "Animal",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "sound",
+                "value": {
+                  "repr": "'...'",
+                  "type": "str",
+                  "text": "..."
+                }
+              }
+            ]
+          },
+          {
+            "line": 12,
+            "stdout": "Blob ...\n",
+            "vars": {
+              "Animal": {
+                "repr": "<class 'Animal'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Dog": {
+                "repr": "<class 'Dog'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "rex": {
+                "repr": "<Dog object>",
+                "type": "Dog",
+                "ref": "o3"
+              },
+              "blob": {
+                "repr": "<Animal object>",
+                "type": "Animal",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Animal",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "sound"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Dog",
+                "bases": [
+                  "Animal"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "sound"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Dog",
+                "cls": "Dog",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Rex'",
+                    "type": "str",
+                    "text": "Rex"
+                  }
+                }
+              },
+              "o4": {
+                "kind": "object",
+                "type": "Animal",
+                "cls": "Animal",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Blob'",
+                    "type": "str",
+                    "text": "Blob"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "super().__init__ adds to the parent",
+      "knobs": [
+        {
+          "line": 9,
+          "find": "4",
+          "label": "team size",
+          "kind": "number",
+          "min": 0,
+          "max": 20
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Employee:",
+          "explain": "The parent: every employee has a name and pay.",
+          "task": "Start a class called Employee."
+        },
+        {
+          "code": "    def __init__(self, name, pay):",
+          "explain": "Two values to keep.",
+          "task": "Define __init__ with self, name and pay."
+        },
+        {
+          "code": "        self.name = name",
+          "explain": "Called through super(): self is the new Manager object, and it gets name.",
+          "task": "Store name in the object."
+        },
+        {
+          "code": "        self.pay = pay",
+          "explain": "And pay. Then this frame ends and Manager's __init__ goes on.",
+          "task": "Store pay in the object."
+        },
+        {
+          "code": "class Manager(Employee):",
+          "explain": "A manager is an employee with a team.",
+          "task": "Start a class Manager that is a kind of Employee."
+        },
+        {
+          "code": "    def __init__(self, name, pay, team):",
+          "explain": "Manager's own __init__ overrides Employee's, so it must ask for the parent's part.",
+          "task": "Define __init__ with self, name, pay and team."
+        },
+        {
+          "code": "        super().__init__(name, pay)",
+          "explain": "super() starts the lookup in the parent class, so this runs Employee's __init__ on the same object. Do not pass self: Python does that.",
+          "task": "Run the parent's __init__ with name and pay.",
+          "circle": "super().__init__",
+          "note": "the parent's part"
+        },
+        {
+          "code": "        self.team = team",
+          "explain": "Then the child adds its own attribute.",
+          "task": "Store team in the object."
+        },
+        {
+          "code": "boss = Manager(\"Lin\", 900, 4)",
+          "explain": "One Manager object with all three attributes.",
+          "task": "Make a Manager Lin with pay 900 and a team of 4, called boss."
+        },
+        {
+          "code": "print(boss.name, boss.pay, boss.team)",
+          "explain": "Lin 900 4",
+          "task": "Print the name, pay and team of boss."
+        }
+      ],
+      "gen": {
+        "hash": "38c6f64d384b271f49ad056c288da9635c150fbbe98952e856126c9629622157",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Manager object>",
+                "type": "Manager",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Lin'",
+                "type": "str",
+                "text": "Lin"
+              },
+              "pay": {
+                "repr": "900",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Manager",
+                "cls": "Manager",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Manager object>",
+                "type": "Manager",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Lin'",
+                "type": "str",
+                "text": "Lin"
+              },
+              "pay": {
+                "repr": "900",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Manager",
+                "cls": "Manager",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Manager object>",
+                "type": "Manager",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Lin'",
+                "type": "str",
+                "text": "Lin"
+              },
+              "pay": {
+                "repr": "900",
+                "type": "int"
+              },
+              "team": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Manager",
+                "cls": "Manager",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 8,
+                "locals": {
+                  "self": {
+                    "repr": "<Manager object>",
+                    "type": "Manager",
+                    "ref": "o3"
+                  },
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Manager object>",
+                "type": "Manager",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Lin'",
+                "type": "str",
+                "text": "Lin"
+              },
+              "pay": {
+                "repr": "900",
+                "type": "int"
+              },
+              "team": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Manager",
+                "cls": "Manager",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "boss": {
+                "repr": "<Manager object>",
+                "type": "Manager",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Manager",
+                "cls": "Manager",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 10,
+            "stdout": "Lin 900 4\n",
+            "vars": {
+              "Employee": {
+                "repr": "<class 'Employee'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Manager": {
+                "repr": "<class 'Manager'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "boss": {
+                "repr": "<Manager object>",
+                "type": "Manager",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Employee",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Manager",
+                "bases": [
+                  "Employee"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Manager",
+                "cls": "Manager",
+                "classRef": "o2",
+                "attrs": {
+                  "name": {
+                    "repr": "'Lin'",
+                    "type": "str",
+                    "text": "Lin"
+                  },
+                  "pay": {
+                    "repr": "900",
+                    "type": "int"
+                  },
+                  "team": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "isinstance and class attributes",
+      "lines": [
+        {
+          "code": "class Shape:",
+          "explain": "A class with a class attribute: sides = 0 lives in the class, shared by every shape.",
+          "task": "Start a class called Shape."
+        },
+        {
+          "code": "    sides = 0",
+          "explain": "A name made in the class body is a class attribute.",
+          "task": "Make a class attribute sides set to 0."
+        },
+        {
+          "code": "class Triangle(Shape):",
+          "explain": "A child with its own sides.",
+          "task": "Start a class Triangle that is a kind of Shape."
+        },
+        {
+          "code": "    sides = 3",
+          "explain": "Overrides the parent's sides.",
+          "task": "Make a class attribute sides set to 3."
+        },
+        {
+          "code": "t = Triangle()",
+          "explain": "No __init__ anywhere, so the object starts empty.",
+          "task": "Make a Triangle called t."
+        },
+        {
+          "code": "print(t.sides)",
+          "explain": "The object has no sides, so Python looks in Triangle and finds 3.",
+          "task": "Print the sides of t."
+        },
+        {
+          "code": "print(isinstance(t, Triangle), isinstance(t, Shape))",
+          "explain": "True True: t is a Triangle, and a Triangle is a Shape.",
+          "task": "Print whether t is a Triangle and whether it is a Shape.",
+          "circle": "isinstance"
+        },
+        {
+          "code": "print(type(t) == Shape)",
+          "explain": "False: type gives the exact class, Triangle. Use isinstance to ask \"is it a kind of\".",
+          "task": "Print whether the type of t is exactly Shape."
+        }
+      ],
+      "gen": {
+        "hash": "30f7941a68719085d87b33616ee83f6aec69a287f5ea2ce1b0ce2aa2b11733d2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {
+                  "sides": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Triangle": {
+                "repr": "<class 'Triangle'>",
+                "type": "type",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {
+                  "sides": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Triangle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {
+                  "sides": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Triangle": {
+                "repr": "<class 'Triangle'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "t": {
+                "repr": "<Triangle object>",
+                "type": "Triangle",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {
+                  "sides": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Triangle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {
+                  "sides": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Triangle",
+                "cls": "Triangle",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "3\n",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Triangle": {
+                "repr": "<class 'Triangle'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "t": {
+                "repr": "<Triangle object>",
+                "type": "Triangle",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {
+                  "sides": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Triangle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {
+                  "sides": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Triangle",
+                "cls": "Triangle",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "True True\n",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Triangle": {
+                "repr": "<class 'Triangle'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "t": {
+                "repr": "<Triangle object>",
+                "type": "Triangle",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {
+                  "sides": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Triangle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {
+                  "sides": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Triangle",
+                "cls": "Triangle",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "False\n",
+            "vars": {
+              "Shape": {
+                "repr": "<class 'Shape'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "Triangle": {
+                "repr": "<class 'Triangle'>",
+                "type": "type",
+                "ref": "o2"
+              },
+              "t": {
+                "repr": "<Triangle object>",
+                "type": "Triangle",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Shape",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {
+                  "sides": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o2": {
+                "kind": "class",
+                "type": "type",
+                "name": "Triangle",
+                "bases": [
+                  "Shape"
+                ],
+                "baseRefs": [
+                  "o1"
+                ],
+                "attrs": {
+                  "sides": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "methods": []
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Triangle",
+                "cls": "Triangle",
+                "classRef": "o2",
+                "attrs": {}
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 9,
+      "q": "Where does Python find describe for tweety.describe()?",
+      "options": [
+        "In Animal, after looking in the object and in Bird",
+        "In the Bird object",
+        "In Bird",
+        "Nowhere: it is an AttributeError"
+      ],
+      "answer": 0,
+      "why": "The lookup goes object, class, parent, and stops at the first that has it."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 11,
+      "q": "What does line 11 print?",
+      "options": [
+        "Rex woof",
+        "Rex ...",
+        "Blob woof",
+        "Rex woof ..."
+      ],
+      "answer": 0,
+      "why": "Dog's sound overrides Animal's."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 7,
+      "q": "What does line 7 run?",
+      "options": [
+        "Employee's __init__, on the same Manager object",
+        "Manager's __init__ again",
+        "A new Employee object",
+        "Nothing: super() only reads"
+      ],
+      "answer": 0,
+      "why": "super() looks in the parent class, and self is the same object."
+    },
+    {
+      "id": "i4",
+      "example": 3,
+      "line": 7,
+      "q": "What does line 7 print?",
+      "options": [
+        "True True",
+        "True False",
+        "False True",
+        "False False"
+      ],
+      "answer": 0,
+      "why": "A Triangle is a Shape."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks so Hammer is a kind of Tool with its own use. The program prints:\nbang",
+      "code": [
+        "class Tool:",
+        "    def use(self):",
+        "        return \"using a tool\"",
+        "",
+        "",
+        "class Hammer(___):",
+        "    def use(self):",
+        "        return \"bang\"",
+        "",
+        "",
+        "h = Hammer()",
+        "print(h.___())"
+      ],
+      "answers": [
+        "Tool",
+        "use"
+      ],
+      "gen": {
+        "hash": "fda0591c051ab4390e3a9c5544f8bf8b81a3678f8e37ae343378bdccb89ab8d2",
+        "expected": {
+          "stdout": "bang",
+          "vars": {
+            "Tool": {
+              "repr": "<class 'Tool'>",
+              "type": "type"
+            },
+            "Hammer": {
+              "repr": "<class 'Hammer'>",
+              "type": "type"
+            },
+            "h": {
+              "repr": "<Hammer object>",
+              "type": "Hammer"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks so a Fish gets its name from Pet and keeps its water too. The program prints:\nNemo salt",
+      "code": [
+        "class Pet:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Fish(Pet):",
+        "    def __init__(self, name, water):",
+        "        ___().__init__(name)",
+        "        self.water = water",
+        "",
+        "",
+        "nemo = Fish(\"Nemo\", \"salt\")",
+        "print(nemo.name, nemo.___)"
+      ],
+      "answers": [
+        "super",
+        "water"
+      ],
+      "gen": {
+        "hash": "f1afec12c7cf8e3f97604c7db7f03fef0cf976e48ba0598cf11eaaa30eaac48f",
+        "expected": {
+          "stdout": "Nemo salt",
+          "vars": {
+            "Pet": {
+              "repr": "<class 'Pet'>",
+              "type": "type"
+            },
+            "Fish": {
+              "repr": "<class 'Fish'>",
+              "type": "type"
+            },
+            "nemo": {
+              "repr": "<Fish object>",
+              "type": "Fish"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order and indent them. The program prints:\non",
+      "lines": [
+        "class Light:",
+        "    def glow(self):",
+        "        return \"on\"",
+        "class Lamp(Light):",
+        "    pass",
+        "desk = Lamp()",
+        "print(desk.glow())"
+      ],
+      "gen": {
+        "hash": "8a74642f5d6bd0c489981919780cb881297cba1886299dc72dc7e77b270164fb",
+        "expected": {
+          "stdout": "on",
+          "vars": {
+            "Light": {
+              "repr": "<class 'Light'>",
+              "type": "type"
+            },
+            "Lamp": {
+              "repr": "<class 'Lamp'>",
+              "type": "type"
+            },
+            "desk": {
+              "repr": "<Lamp object>",
+              "type": "Lamp"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nAmy Cub\nIt stops with a TypeError. Fix the line that calls the parent's __init__.",
+      "code": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Pilot(Person):",
+        "    def __init__(self, name, plane):",
+        "        super.__init__(name)",
+        "        self.plane = plane",
+        "",
+        "",
+        "p = Pilot(\"Amy\", \"Cub\")",
+        "print(p.name, p.plane)"
+      ],
+      "solution": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Pilot(Person):",
+        "    def __init__(self, name, plane):",
+        "        super().__init__(name)",
+        "        self.plane = plane",
+        "",
+        "",
+        "p = Pilot(\"Amy\", \"Cub\")",
+        "print(p.name, p.plane)"
+      ],
+      "tests": [
+        {
+          "name": "name and plane",
+          "stdout": "Amy Cub"
+        }
+      ],
+      "hint": "super needs brackets: super().__init__(name).",
+      "gen": {
+        "hash": "e28f989f5026a387a8ceb4817318eac4f064f04bbc4ec2f7fac569111d0cb9ab",
+        "error": "TypeError: descriptor '__init__' requires a 'super' object but received a 'str'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Add a class Cat that is a kind of Animal and whose sound gives back meow. Print Cat().sound() after the dog. It prints:\nwoof\nmeow",
+      "code": [
+        "class Animal:",
+        "    def sound(self):",
+        "        return \"...\"",
+        "",
+        "",
+        "class Dog(Animal):",
+        "    def sound(self):",
+        "        return \"woof\"",
+        "",
+        "",
+        "print(Dog().sound())"
+      ],
+      "solution": [
+        "class Animal:",
+        "    def sound(self):",
+        "        return \"...\"",
+        "",
+        "",
+        "class Dog(Animal):",
+        "    def sound(self):",
+        "        return \"woof\"",
+        "",
+        "",
+        "class Cat(Animal):",
+        "    def sound(self):",
+        "        return \"meow\"",
+        "",
+        "",
+        "print(Dog().sound())",
+        "print(Cat().sound())"
+      ],
+      "tests": [
+        {
+          "name": "woof, then meow",
+          "stdout": "woof\nmeow"
+        },
+        {
+          "name": "a cat is an animal",
+          "post": "assert isinstance(Cat(), Animal), \"Cat should be a kind of Animal: class Cat(Animal):\""
+        }
+      ],
+      "hint": "class Cat(Animal): with def sound(self): return \"meow\"",
+      "gen": {
+        "hash": "788a573c9e8fef0b803b8b56fb39b3c01088699d00b9421677c98d2b987a55a9"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Give Book its own __init__ that also takes author. It should run the parent's __init__ with super() for name and price, then keep author. Make b = Book(\"Dune\", 9, \"Herbert\") and print its name, price and author. It prints:\nDune 9 Herbert",
+      "code": [
+        "class Item:",
+        "    def __init__(self, name, price):",
+        "        self.name = name",
+        "        self.price = price",
+        "",
+        "",
+        "class Book(Item):",
+        "    pass",
+        "",
+        "",
+        "b = Book(\"Dune\", 9)",
+        "print(b.name, b.price)"
+      ],
+      "solution": [
+        "class Item:",
+        "    def __init__(self, name, price):",
+        "        self.name = name",
+        "        self.price = price",
+        "",
+        "",
+        "class Book(Item):",
+        "    def __init__(self, name, price, author):",
+        "        super().__init__(name, price)",
+        "        self.author = author",
+        "",
+        "",
+        "b = Book(\"Dune\", 9, \"Herbert\")",
+        "print(b.name, b.price, b.author)"
+      ],
+      "tests": [
+        {
+          "name": "name, price and author",
+          "stdout": "Dune 9 Herbert"
+        },
+        {
+          "name": "the parent's part still works",
+          "post": "x = Book(\"A\", 1, \"B\")\nassert x.price == 1 and x.author == \"B\", \"Book('A', 1, 'B') should have price 1 and author B\""
+        }
+      ],
+      "hint": "def __init__(self, name, price, author): then super().__init__(name, price) and self.author = author.",
+      "gen": {
+        "hash": "bd0ebe895da981179402308307016098131655238ea5ebee8d2634a9afafc7ae"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a class Shape with a method area() that gives back 0 and a method describe() that gives back the text area followed by self.area(), like area 0. Then a class Square that is a kind of Shape: its __init__ keeps side, and its area() gives back side times side. Print Square(3).describe() and Shape().describe(). It prints:\narea 9\narea 0",
+      "solution": [
+        "class Shape:",
+        "    def area(self):",
+        "        return 0",
+        "",
+        "    def describe(self):",
+        "        return f\"area {self.area()}\"",
+        "",
+        "",
+        "class Square(Shape):",
+        "    def __init__(self, side):",
+        "        self.side = side",
+        "",
+        "    def area(self):",
+        "        return self.side * self.side",
+        "",
+        "",
+        "print(Square(3).describe())",
+        "print(Shape().describe())"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "area 9\narea 0"
+        },
+        {
+          "name": "a square is a shape",
+          "post": "assert isinstance(Square(2), Shape), \"Square should be a kind of Shape\"\nassert Square(4).area() == 16, \"Square(4).area() should be 16\""
+        }
+      ],
+      "hints": [
+        "class Square(Shape): with its own __init__ and area.",
+        "describe lives only in Shape. self.area() finds the Square's area when self is a Square."
+      ],
+      "gen": {
+        "hash": "149c74f5c06eeee4d9408b80baeb2466030acaa5e67745d0109071982d84bea4"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In class Cat(Animal):, what is Animal?",
+      "options": [
+        "The parent class Cat is built on",
+        "An object of Cat",
+        "A method of Cat",
+        "A required argument"
+      ],
+      "answer": 0,
+      "why": "The class in brackets is the parent."
+    },
+    {
+      "q": "Only Animal defines speak. What happens on tom.speak() for a Cat object tom?",
+      "options": [
+        "Python looks in tom, then Cat, then Animal, and runs Animal's speak",
+        "AttributeError: Cat has no speak",
+        "Python copies speak into Cat first",
+        "It runs nothing"
+      ],
+      "answer": 0,
+      "why": "The lookup climbs to the parent."
+    },
+    {
+      "q": "Animal and Cat both define speak. Which one runs for a Cat object?",
+      "options": [
+        "Cat's",
+        "Animal's",
+        "Both, in order",
+        "Neither: it is an error"
+      ],
+      "answer": 0,
+      "why": "The lookup stops at the first class that has the name: Cat overrides it."
+    },
+    {
+      "q": "What does super().__init__(name) do inside Cat's __init__?",
+      "options": [
+        "Runs Animal's __init__ on the same object",
+        "Makes a new Animal object",
+        "Runs Cat's __init__ again",
+        "Copies the attributes of every Animal"
+      ],
+      "answer": 0,
+      "why": "super() starts the lookup in the parent, with the same self."
+    },
+    {
+      "q": "tom is a Cat, and Cat is a child of Animal. What is isinstance(tom, Animal)?",
+      "options": [
+        "True",
+        "False",
+        "An error",
+        "Cat"
+      ],
+      "answer": 0,
+      "why": "isinstance counts the parent classes too."
+    },
+    {
+      "q": "Which is a good use of inheritance?",
+      "options": [
+        "class Truck(Vehicle): a truck is a vehicle",
+        "class Wheel(Car): a wheel is part of a car",
+        "class Car(Wheel): a car has wheels",
+        "class Name(str) for every attribute"
+      ],
+      "answer": 0,
+      "why": "Inheritance means \"is a\". \"Has a\" is the next lesson."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Forgetting super().__init__",
+      "code": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Student(Person):",
+        "    def __init__(self, name, school):",
+        "        self.school = school",
+        "",
+        "",
+        "s = Student(\"Mo\", \"Elm High\")",
+        "print(s.name)"
+      ],
+      "explain": "Student's __init__ replaces Person's, so name is never set. Call super().__init__(name) first.",
+      "fix": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Student(Person):",
+        "    def __init__(self, name, school):",
+        "        super().__init__(name)",
+        "        self.school = school",
+        "",
+        "",
+        "s = Student(\"Mo\", \"Elm High\")",
+        "print(s.name)"
+      ],
+      "gen": {
+        "hash": "7d72b3831d0ec2894473ce0b43fe8c8a3e8a34a78a685175167d0b3dd7eda669",
+        "error": "AttributeError: 'Student' object has no attribute 'name'",
+        "line": 12
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Passing self to super().__init__",
+      "code": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Student(Person):",
+        "    def __init__(self, name, school):",
+        "        super().__init__(self, name)",
+        "        self.school = school",
+        "",
+        "",
+        "s = Student(\"Mo\", \"Elm High\")"
+      ],
+      "explain": "super() already passes self. With self written again, Person's __init__ gets one value too many.",
+      "fix": [
+        "class Person:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "class Student(Person):",
+        "    def __init__(self, name, school):",
+        "        super().__init__(name)",
+        "        self.school = school",
+        "",
+        "",
+        "s = Student(\"Mo\", \"Elm High\")"
+      ],
+      "gen": {
+        "hash": "8be63eb75af3744d312023823c91c29490d290e8dc0a51e31bf7b38d5010d420",
+        "error": "TypeError: Person.__init__() takes 2 positional arguments but 3 were given",
+        "line": 8
+      }
+    },
+    {
+      "id": "c3",
+      "title": "A misspelled parent",
+      "code": [
+        "class Animal:",
+        "    pass",
+        "",
+        "",
+        "class Dog(Animl):",
+        "    pass"
+      ],
+      "explain": "The parent in brackets is a name Python must find, like any other. It must be spelled exactly like the class.",
+      "fix": [
+        "class Animal:",
+        "    pass",
+        "",
+        "",
+        "class Dog(Animal):",
+        "    pass"
+      ],
+      "gen": {
+        "hash": "bd709ce554f8e1d0a64be9a6cd98dc46b01e5854ed72c3b359e5de3df538a7b2",
+        "error": "NameError: name 'Animl' is not defined. Did you mean: 'Animal'?",
+        "line": 5
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: inheritance",
+      "url": "https://docs.python.org/3/tutorial/classes.html#inheritance"
+    },
+    {
+      "title": "Built-in functions: super()",
+      "url": "https://docs.python.org/3/library/functions.html#super"
+    },
+    {
+      "title": "Built-in functions: isinstance()",
+      "url": "https://docs.python.org/3/library/functions.html#isinstance"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 27. Class Coding Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 28. A More Realistic Example"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 29. Class Coding Details"
+    }
+  ]
+}

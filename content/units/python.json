@@ -162,7 +162,8 @@
         "py-66-objects-everywhere",
         "py-67-first-class",
         "py-68-methods",
-        "py-69-str-repr"
+        "py-69-str-repr",
+        "py-70-inheritance"
       ]
     }
   ]

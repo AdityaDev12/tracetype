@@ -74,3 +74,26 @@ test('print runs __str__ on the object, and a list uses __repr__', async ({ page
   await stepForward(page, 11)
   await expect(page.locator('.toutput')).toContainText("[Card(7, 'hearts'), Card(2, 'clubs')]")
 })
+
+test('inheritance: the lookup path climbs to the parent, super() runs the parent part, isinstance', async ({ page }) => {
+  await page.goto('#/lesson/py-70-inheritance/examples')
+  await stepForward(page, 6)
+  const objs = page.locator('.viz-objects')
+  await expect(objs.locator('.obj-class[data-class="Bird"] .obj-parent')).toHaveText('parent: Animal')
+  await expect(objs.locator('.obj-stop')).toHaveText([/Bird object\s*no/, /class Bird\s*no/, /class Animal\s*has describe/])
+  await expect(objs.locator('.obj-class[data-class="Animal"] .obj-method.used')).toHaveText('describe()')
+  await openExample(page, 'py-70-inheritance', 3)
+  await stepForward(page, 3)
+  await expect(objs.locator('.obj-class[data-class="Employee"] .obj-method.running')).toHaveText(/__init__\(\)\s*running/)
+  await expect(objs.locator('.obj-class[data-class="Manager"] .obj-method.running')).toHaveText(/__init__\(\)\s*waiting/)
+  await expect(objs.locator('.obj-self')).toHaveText('self in __init__()')
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(objs.locator('.obj-note').first()).toContainText('super() starts the search in the parent class, and found __init__ in class Employee')
+  await openExample(page, 'py-70-inheritance', 4)
+  await stepForward(page, 5)
+  await expect(objs.locator('.obj-note')).toHaveText([
+    'isinstance(t, Triangle): True, Triangle is the class of the Triangle object.',
+    'isinstance(t, Shape): True, the Triangle object is a Triangle, and Shape is a parent of Triangle.',
+  ])
+})
