@@ -11,7 +11,24 @@ const RULES: Rule[] = [
   { test: /^Timeout/, explain: () => 'The code ran for too long and was stopped. Look for a loop that never ends.' },
   {
     test: /^NameError: name '(.+?)' is not defined\. Did you forget to import/,
-    explain: (m) => `There is no ${m[1]} you can use on its own here. It lives in a module, which has to be imported first (modules come in a later unit).`,
+    explain: (m) => `There is no ${m[1]} you can use on its own here. It lives in a module: add import ${m[1]} at the top, before you use it.`,
+  },
+  {
+    test: /^ModuleNotFoundError: No module named '(.+?)'; '(.+?)' is not a package/,
+    explain: (m) => `import takes a module name only, not ${m[1]}. Write import ${m[2]}, then use the dot when you need a name from it.`,
+  },
+  {
+    test: /^ModuleNotFoundError: No module named '(.+?)'/,
+    explain: (m) =>
+      `Python found no module called ${m[1]}. Check the spelling (names are case sensitive). If it is your own file, it must be ${m[1]}.py next to your program. If it is a package, it may need pip install first.`,
+  },
+  {
+    test: /^ImportError: cannot import name '(.+?)' from '(.+?)'/,
+    explain: (m) => `The module ${m[2]} has no name ${m[1]} to copy out. Check the spelling, or use dir(${m[2]}) to list what it has.`,
+  },
+  {
+    test: /^AttributeError: module '(.+?)' has no attribute '(.+?)'(?:\. Did you mean: '(.+?)'\?)?/,
+    explain: (m) => `The module ${m[1]} has no name ${m[2]}.${m[3] ? ` Did you mean ${m[1]}.${m[3]}?` : ` Check the spelling, or list its names with dir(${m[1]}).`}`,
   },
   {
     test: /^NameError: name '(.+?)' is not defined(?:\. Did you mean: '(.+?)'\?)?/,

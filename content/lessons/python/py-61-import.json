@@ -1,0 +1,2218 @@
+{
+  "id": "py-61-import",
+  "track": "python",
+  "unit": "py-u11",
+  "order": 61,
+  "title": "import: using a module",
+  "summary": "Bring in ready-made code with import math and reach its names with a dot, copy one name with from math import sqrt, and give a module or a name a new name with as.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "modules",
+    "memory"
+  ],
+  "intro": {
+    "text": "In Unit 10 you copied lines like `import csv` and `from pathlib import Path` without knowing what they did. Now you will.\n\nA **module** is a box of ready-made names (functions and values) that lives in its own file. Python comes with a lot of them. **math** is one:\n\n```\nimport math\n\nprint(math.sqrt(16))\nprint(math.pi)\n```\n\n- `import math` finds the math module, loads it into a box, and makes the name `math` in your program point at that box.\n- The **dot** looks inside the box: `math.sqrt` is the sqrt function that lives in math. `math.pi` is a number that lives there.\n- `from math import sqrt` loads the same box, then **copies one name** into your program. Now you write `sqrt(16)` with no dot. There is no name `math` this time.\n- `as` gives a new name: `import math as m` (then `m.sqrt`), or `from math import pi as half_turn`.\n- An import is a line that runs, like any other. A name from a module only exists after its import line, so imports go at the top.\n\nSo `import csv` gave you the name csv (and `csv.reader`), and `from pathlib import Path` copied the name Path. The modules panel shows each module box, its names, and the names in your program that point at it.",
+    "analogy": "A module is a toolbox on a shelf. import math puts the box on your desk with a label, and you reach in with the dot: math.sqrt. from math import sqrt takes one tool out and puts it on your desk on its own."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "import math",
+        "print(math.sqrt(25))"
+      ],
+      "kind": "choice",
+      "options": [
+        "5.0",
+        "5",
+        "25",
+        "sqrt(25)"
+      ],
+      "why": "math.sqrt gives back a float, so 5.0, not 5.",
+      "gen": {
+        "hash": "255daae6f70bdb3c94be7b89476f62f6856e4ec1390461046fb142dfb7b1821d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "5.0\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ],
+        "output": "5.0",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "from math import pi",
+        "print(round(pi, 3))"
+      ],
+      "kind": "choice",
+      "options": [
+        "3.142",
+        "3.14",
+        "pi",
+        "3"
+      ],
+      "why": "from copied the name pi, so it works with no dot. round(pi, 3) keeps 3 places.",
+      "gen": {
+        "hash": "bd4a3ebdccab5789bc73c42f936718b2b4f6c299f5436914e9c01d09b8cead37",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "pi"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "names": [
+                  {
+                    "name": "pi"
+                  }
+                ],
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "3.142\n",
+            "vars": {
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "pi"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ],
+        "output": "3.142",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "import math as m",
+        "print(m.sqrt(81) + 1)"
+      ],
+      "kind": "choice",
+      "options": [
+        "10.0",
+        "10",
+        "82",
+        "9.0"
+      ],
+      "why": "m is the math module under a new name. sqrt(81) is 9.0, plus 1 is 10.0.",
+      "gen": {
+        "hash": "ecd7f52631a78130ae1cb631aa4f1373e81920b63a8053bba30dbbe5ee18144c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "as": "m",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "10.0\n",
+            "vars": {
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ],
+        "output": "10.0",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "modules",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "from math import sqrt",
+        "print(sqrt(4))",
+        "print(math.sqrt(9))"
+      ],
+      "kind": "choice",
+      "options": [
+        "2.0\nNameError",
+        "2.0\n3.0",
+        "NameError",
+        "2.0\nAttributeError"
+      ],
+      "why": "from copies sqrt only. It does not make the name math, so line 3 fails.",
+      "gen": {
+        "hash": "2a0ba1b400616025358910098ee4af09335b49edd7e25490fd92200761971d6c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "names": [
+                  {
+                    "name": "sqrt"
+                  }
+                ],
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "2.0\n",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ],
+        "output": "2.0\nNameError",
+        "error": {
+          "type": "NameError",
+          "message": "NameError: name 'math' is not defined. Did you forget to import 'math'?",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "NameError",
+              "message": "NameError: name 'math' is not defined. Did you forget to import 'math'?",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "NameError",
+            "message": "NameError: name 'math' is not defined. Did you forget to import 'math'?",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "import and the dot",
+      "knobs": [
+        {
+          "line": 2,
+          "find": "49",
+          "label": "the number",
+          "kind": "number",
+          "min": 0,
+          "max": 400
+        }
+      ],
+      "lines": [
+        {
+          "code": "import math",
+          "explain": "Python loads the math module into a box and makes the name math point at it. The modules panel shows the box and some of its names.",
+          "task": "Import the math module.",
+          "note": "loads the box"
+        },
+        {
+          "code": "side = math.sqrt(49)",
+          "explain": "The dot looks inside math for sqrt, the square root function. The square root of 49 is 7.0. Try other numbers with the knob.",
+          "task": "Store the square root of 49 in side, using math.",
+          "circle": "math.sqrt"
+        },
+        {
+          "code": "print(side)",
+          "explain": "7.0: sqrt always gives back a float.",
+          "task": "Print side."
+        },
+        {
+          "code": "area = math.pi * 3 ** 2",
+          "explain": "math.pi is a value, not a function, so no brackets. This is the area of a circle with radius 3.",
+          "task": "Store pi times 3 squared in area, using math.",
+          "note": "no ( ) for a value"
+        },
+        {
+          "code": "print(round(area, 1))",
+          "explain": "28.3, rounded to 1 place.",
+          "task": "Print area rounded to 1 place."
+        }
+      ],
+      "gen": {
+        "hash": "cbaaba09c34bbb4fdf81a731dc2d864907c1a3dff6e4f2b9ac7aff2b994576c2",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "side": {
+                "repr": "7.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "7.0\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "side": {
+                "repr": "7.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "side": {
+                "repr": "7.0",
+                "type": "float"
+              },
+              "area": {
+                "repr": "28.274333882308138",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "28.3\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "side": {
+                "repr": "7.0",
+                "type": "float"
+              },
+              "area": {
+                "repr": "28.274333882308138",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "from copies a name",
+      "lines": [
+        {
+          "code": "from math import sqrt, pi",
+          "explain": "Python loads math, then copies two names, sqrt and pi, into your program. There is no name math: look at memory.",
+          "task": "From math, import sqrt and pi.",
+          "note": "copies 2 names"
+        },
+        {
+          "code": "a = sqrt(16)",
+          "explain": "sqrt is in your program now, so no dot: 4.0.",
+          "task": "Store the square root of 16 in a."
+        },
+        {
+          "code": "b = sqrt(2)",
+          "explain": "A long float: 1.4142135623730951.",
+          "task": "Store the square root of 2 in b."
+        },
+        {
+          "code": "print(a, round(b, 3))",
+          "explain": "4.0 1.414",
+          "task": "Print a and b rounded to 3 places."
+        },
+        {
+          "code": "print(round(pi, 4))",
+          "explain": "pi was copied too: 3.1416.",
+          "task": "Print pi rounded to 4 places."
+        }
+      ],
+      "gen": {
+        "hash": "384c755b7a822b6469e21904664f312154cc08bd09aaf5701e6f48fa755103ce",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              },
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "names": [
+                  {
+                    "name": "sqrt"
+                  },
+                  {
+                    "name": "pi"
+                  }
+                ],
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              },
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              },
+              "a": {
+                "repr": "4.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              },
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              },
+              "a": {
+                "repr": "4.0",
+                "type": "float"
+              },
+              "b": {
+                "repr": "1.4142135623730951",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "4.0 1.414\n",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              },
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              },
+              "a": {
+                "repr": "4.0",
+                "type": "float"
+              },
+              "b": {
+                "repr": "1.4142135623730951",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "3.1416\n",
+            "vars": {
+              "sqrt": {
+                "repr": "<function sqrt>",
+                "type": "builtin_function_or_method"
+              },
+              "pi": {
+                "repr": "3.141592653589793",
+                "type": "float"
+              },
+              "a": {
+                "repr": "4.0",
+                "type": "float"
+              },
+              "b": {
+                "repr": "1.4142135623730951",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "pi",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "as gives a new name",
+      "lines": [
+        {
+          "code": "import math",
+          "explain": "The math box, with the name math.",
+          "task": "Import the math module."
+        },
+        {
+          "code": "import math as m",
+          "explain": "math is loaded already, so Python reuses the same box and just adds a second name, m. Both names point at one module.",
+          "task": "Import math again, calling it m.",
+          "note": "same box, new name"
+        },
+        {
+          "code": "from math import prod as product",
+          "explain": "prod multiplies all the numbers in a list. as copies it in under the name product.",
+          "task": "From math, import prod, calling it product."
+        },
+        {
+          "code": "sizes = [2, 3, 4]",
+          "explain": "A list of numbers.",
+          "task": "Store the list 2, 3, 4 in sizes."
+        },
+        {
+          "code": "print(product(sizes))",
+          "explain": "2 times 3 times 4: 24.",
+          "task": "Print the product of sizes."
+        },
+        {
+          "code": "print(m.sqrt(product(sizes) + 1))",
+          "explain": "m.sqrt is math.sqrt. The square root of 25 is 5.0.",
+          "task": "Print the square root of the product of sizes plus 1, using m."
+        }
+      ],
+      "gen": {
+        "hash": "35706747983d7a7e04bf541d24931e3480043bad8649100ca7a7a7c3437dbf0c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "prod",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "prod",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 2,
+                "module": "math",
+                "as": "m",
+                "ref": "o1",
+                "first": false
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "product": {
+                "repr": "<function prod>",
+                "type": "builtin_function_or_method"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "prod",
+                  "sqrt"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 3,
+                "module": "math",
+                "names": [
+                  {
+                    "name": "prod",
+                    "as": "product"
+                  }
+                ],
+                "ref": "o1",
+                "first": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "product": {
+                "repr": "<function prod>",
+                "type": "builtin_function_or_method"
+              },
+              "sizes": {
+                "repr": "[2, 3, 4]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "prod",
+                  "sqrt"
+                ],
+                "more": 32
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "24\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "product": {
+                "repr": "<function prod>",
+                "type": "builtin_function_or_method"
+              },
+              "sizes": {
+                "repr": "[2, 3, 4]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "prod",
+                  "sqrt"
+                ],
+                "more": 32
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "5.0\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "product": {
+                "repr": "<function prod>",
+                "type": "builtin_function_or_method"
+              },
+              "sizes": {
+                "repr": "[2, 3, 4]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "prod",
+                  "sqrt"
+                ],
+                "more": 32
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is in side after line 2?",
+      "options": [
+        "7.0",
+        "7",
+        "49",
+        "sqrt(49)"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "side"
+      },
+      "why": "sqrt gives back a float."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 1,
+      "q": "After line 1, which new names are in your program?",
+      "options": [
+        "sqrt and pi",
+        "math",
+        "math, sqrt and pi",
+        "None: from makes no names"
+      ],
+      "answer": 0,
+      "why": "from copies the names it lists. It does not make the name math."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 2,
+      "q": "What does line 2 do?",
+      "options": [
+        "Gives the same math module a second name, m",
+        "Loads a second copy of math",
+        "Removes the name math",
+        "Copies sqrt into the program"
+      ],
+      "answer": 0,
+      "why": "math was loaded on line 1. Line 2 reuses it and adds the name m."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 5,
+      "q": "What does line 5 print?",
+      "options": [
+        "24",
+        "9",
+        "[2, 3, 4]",
+        "234"
+      ],
+      "answer": 0,
+      "why": "prod multiplies the numbers: 2 times 3 times 4."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank to use the square root function from math. The program prints:\n12.0",
+      "code": [
+        "import math",
+        "print(math.___(144))"
+      ],
+      "answers": [
+        "sqrt"
+      ],
+      "gen": {
+        "hash": "ed1d2721b2af002b2eacee590197c4dd8f4817b1fb2e0c309973031bef20bb96",
+        "expected": {
+          "stdout": "12.0",
+          "vars": {
+            "math": {
+              "repr": "<module 'math'>",
+              "type": "module"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks to copy the name pi out of math, so it works with no dot. The program prints:\n3.1",
+      "code": [
+        "___ math import ___",
+        "print(round(pi, 1))"
+      ],
+      "answers": [
+        "from",
+        "pi"
+      ],
+      "gen": {
+        "hash": "cdcabc24d3d1bb869dc7962593e39b7b6da9bf853f06dd5c8c918428d439e28f",
+        "expected": {
+          "stdout": "3.1",
+          "vars": {
+            "pi": {
+              "repr": "3.141592653589793",
+              "type": "float"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": false,
+      "prompt": "Put the lines in order: copy sqrt from math, then work out the long side of a triangle with sides 6 and 8. The program prints:\n10.0",
+      "lines": [
+        "from math import sqrt",
+        "legs = [6, 8]",
+        "long_side = sqrt(legs[0] ** 2 + legs[1] ** 2)",
+        "print(long_side)"
+      ],
+      "gen": {
+        "hash": "42d3508a03fd21aeaf4da98dc8a45ddbeab5845be5e97041a3dff744d796af37",
+        "expected": {
+          "stdout": "10.0",
+          "vars": {
+            "sqrt": {
+              "repr": "<function sqrt>",
+              "type": "builtin_function_or_method"
+            },
+            "legs": {
+              "repr": "[6, 8]",
+              "type": "list"
+            },
+            "long_side": {
+              "repr": "10.0",
+              "type": "float"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\n9.0\nIt stops with a NameError. Fix the line that uses sqrt.",
+      "code": [
+        "import math",
+        "print(sqrt(81))"
+      ],
+      "solution": [
+        "import math",
+        "print(math.sqrt(81))"
+      ],
+      "tests": [
+        {
+          "name": "prints 9.0",
+          "stdout": "9.0"
+        }
+      ],
+      "hint": "import math gives you the name math. sqrt lives inside it: math.sqrt.",
+      "gen": {
+        "hash": "feccaf7348334069d07ddb68e62b916653586365c2eee20296749c76a0826d72",
+        "error": "NameError: name 'sqrt' is not defined"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program prints the area of a circle with radius 3. Change it to also print the distance around the circle (2 times math.pi times r), rounded to 2 places, on a second line. It prints:\n28.27\n18.85",
+      "code": [
+        "import math",
+        "r = 3",
+        "print(round(math.pi * r ** 2, 2))"
+      ],
+      "solution": [
+        "import math",
+        "r = 3",
+        "print(round(math.pi * r ** 2, 2))",
+        "print(round(2 * math.pi * r, 2))"
+      ],
+      "tests": [
+        {
+          "name": "area and distance around",
+          "stdout": "28.27\n18.85"
+        }
+      ],
+      "hint": "Add print(round(2 * math.pi * r, 2)) at the end.",
+      "gen": {
+        "hash": "f4a21de7069c3fde4ce4797d7e5b7cb42f167911b57b1bde4da78032b449fc09"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program copies sqrt out of math. Change it to import math with the short name m instead (import math as m), use m.sqrt, and print each root as a whole number with int(). It prints:\n4\n5\n6",
+      "code": [
+        "from math import sqrt",
+        "nums = [16, 25, 36]",
+        "for n in nums:",
+        "    print(sqrt(n))"
+      ],
+      "solution": [
+        "import math as m",
+        "nums = [16, 25, 36]",
+        "for n in nums:",
+        "    print(int(m.sqrt(n)))"
+      ],
+      "tests": [
+        {
+          "name": "whole number roots, with m",
+          "stdout": "4\n5\n6",
+          "post": "assert \"m\" in dir() and m.__name__ == \"math\", \"import math as m, so the name m is the math module\""
+        }
+      ],
+      "hint": "The first line becomes import math as m. In the loop: print(int(m.sqrt(n))).",
+      "gen": {
+        "hash": "358a5c521a2c0e82404ae2c72e53ffdbe658e095fd92f687419e8483d579cc33"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 0
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function circle_area(r) that gives back math.pi times r squared, rounded to 2 places. Import math at the top. Then print circle_area(1) and circle_area(2.5) on two lines. It prints:\n3.14\n19.63",
+      "solution": [
+        "import math",
+        "",
+        "",
+        "def circle_area(r):",
+        "    return round(math.pi * r ** 2, 2)",
+        "",
+        "",
+        "print(circle_area(1))",
+        "print(circle_area(2.5))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "3.14\n19.63"
+        },
+        {
+          "name": "radius 10",
+          "post": "assert circle_area(10) == 314.16, \"circle_area(10) should give back 314.16\""
+        }
+      ],
+      "hints": [
+        "import math goes on the first line",
+        "return round(math.pi * r ** 2, 2)"
+      ],
+      "gen": {
+        "hash": "12e0893d77ac6d6eb00a08591a92a2975b103d6f4c68a2e15cc2800c257fbea1"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does import math do?",
+      "options": [
+        "Loads the math module and makes the name math point at it",
+        "Copies every name in math into your program",
+        "Downloads math from the internet",
+        "Makes a variable math that holds the number pi"
+      ],
+      "answer": 0,
+      "why": "You then reach its names with the dot, like math.sqrt."
+    },
+    {
+      "q": "After from math import sqrt, how do you get the square root of 9?",
+      "options": [
+        "sqrt(9)",
+        "math.sqrt(9)",
+        "math(sqrt(9))",
+        "import sqrt(9)"
+      ],
+      "answer": 0,
+      "why": "from copied the name sqrt into your program, so no dot is needed."
+    },
+    {
+      "q": "After import math as m, which works?",
+      "options": [
+        "m.sqrt(9)",
+        "math.sqrt(9)",
+        "sqrt(9)",
+        "as.sqrt(9)"
+      ],
+      "answer": 0,
+      "why": "as gives the module the name m instead of math."
+    },
+    {
+      "q": "What does the dot in math.pi mean?",
+      "options": [
+        "Look for the name pi inside the math module",
+        "Multiply math by pi",
+        "A decimal point",
+        "Call the function pi"
+      ],
+      "answer": 0,
+      "why": "The dot reaches a name that lives in a module."
+    },
+    {
+      "q": "Why put import lines at the top of a program?",
+      "options": [
+        "The names only exist after the import line runs",
+        "Python ignores imports lower down",
+        "Imports are slower anywhere else",
+        "It is a rule only for math"
+      ],
+      "answer": 0,
+      "why": "An import is a normal line. Code above it cannot use the module yet."
+    },
+    {
+      "q": "A program has import math on line 1 and import math again on line 5. What happens on line 5?",
+      "options": [
+        "Python reuses the module it already loaded",
+        "Python loads a second copy",
+        "An error: math is already imported",
+        "The name math is removed"
+      ],
+      "answer": 0,
+      "why": "A module is loaded once per run. Later imports get the same box."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Leaving out the module name",
+      "code": [
+        "import math",
+        "print(sqrt(9))"
+      ],
+      "explain": "import math only makes the name math. Reach sqrt through it with the dot, or copy it with from math import sqrt.",
+      "fix": [
+        "import math",
+        "print(math.sqrt(9))"
+      ],
+      "gen": {
+        "hash": "4aa351ecb1a6fc522a9d7ec494b209dbdae0dee32874ec32fd62297edd8b5a7c",
+        "error": "NameError: name 'sqrt' is not defined",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Using the module name after from",
+      "code": [
+        "from math import sqrt",
+        "print(math.sqrt(9))"
+      ],
+      "explain": "from copies sqrt only. There is no name math, so use sqrt on its own.",
+      "fix": [
+        "from math import sqrt",
+        "print(sqrt(9))"
+      ],
+      "gen": {
+        "hash": "19ab585f144c9065eaf46792a35006bdfc8a75f9b0083b78356bdf50bf2aa768",
+        "error": "NameError: name 'math' is not defined. Did you forget to import 'math'?",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Wrong case in the module name",
+      "code": [
+        "import Math"
+      ],
+      "explain": "Module names are case sensitive, like variable names. The module is math, all lowercase.",
+      "fix": [
+        "import math"
+      ],
+      "gen": {
+        "hash": "dc07ef80fa7dbd66aa3d8d09e1cccd5c6ec69c3ec72a792cf58702cfcad6cd41",
+        "error": "ModuleNotFoundError: No module named 'Math'",
+        "line": 1
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: modules",
+      "url": "https://docs.python.org/3/tutorial/modules.html"
+    },
+    {
+      "title": "The math module",
+      "url": "https://docs.python.org/3/library/math.html"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 22. Modules: The Big Picture"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 23. Module Coding Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 25. Advanced Module Topics"
+    }
+  ]
+}

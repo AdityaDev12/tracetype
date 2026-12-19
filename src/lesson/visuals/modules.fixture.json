@@ -1,0 +1,634 @@
+{
+ "stdlib": {
+  "code": [
+   "import math",
+   "from math import sqrt as root, pi",
+   "side = root(49)",
+   "low = math.floor(2.7)",
+   "import math as m"
+  ],
+  "files": {},
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "math": {
+      "repr": "<module 'math'>",
+      "type": "module",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "math",
+      "source": "python",
+      "names": [
+       "acos",
+       "acosh",
+       "asin",
+       "asinh",
+       "atan",
+       "atan2",
+       "atanh",
+       "cbrt",
+       "ceil",
+       "comb",
+       "copysign",
+       "cos",
+       "cosh",
+       "degrees",
+       "dist",
+       "e",
+       "erf",
+       "erfc",
+       "exp",
+       "exp2",
+       "expm1",
+       "fabs",
+       "factorial",
+       "floor",
+       "fma",
+       "fmod",
+       "frexp",
+       "fsum",
+       "pi",
+       "sqrt"
+      ],
+      "more": 32
+     }
+    },
+    "events": [
+     {
+      "kind": "import",
+      "line": 1,
+      "module": "math",
+      "ref": "o1",
+      "first": true
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "math": {
+      "repr": "<module 'math'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "root": {
+      "repr": "<function sqrt>",
+      "type": "builtin_function_or_method"
+     },
+     "pi": {
+      "repr": "3.141592653589793",
+      "type": "float"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "math",
+      "source": "python",
+      "names": [
+       "acos",
+       "acosh",
+       "asin",
+       "asinh",
+       "atan",
+       "atan2",
+       "atanh",
+       "cbrt",
+       "ceil",
+       "comb",
+       "copysign",
+       "cos",
+       "cosh",
+       "degrees",
+       "dist",
+       "e",
+       "erf",
+       "erfc",
+       "exp",
+       "exp2",
+       "expm1",
+       "fabs",
+       "factorial",
+       "floor",
+       "fma",
+       "fmod",
+       "frexp",
+       "fsum",
+       "pi",
+       "sqrt"
+      ],
+      "more": 32
+     }
+    },
+    "events": [
+     {
+      "kind": "import",
+      "line": 2,
+      "module": "math",
+      "names": [
+       {
+        "name": "sqrt",
+        "as": "root"
+       },
+       {
+        "name": "pi"
+       }
+      ],
+      "ref": "o1",
+      "first": false
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "math": {
+      "repr": "<module 'math'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "root": {
+      "repr": "<function sqrt>",
+      "type": "builtin_function_or_method"
+     },
+     "pi": {
+      "repr": "3.141592653589793",
+      "type": "float"
+     },
+     "side": {
+      "repr": "7.0",
+      "type": "float"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "math",
+      "source": "python",
+      "names": [
+       "acos",
+       "acosh",
+       "asin",
+       "asinh",
+       "atan",
+       "atan2",
+       "atanh",
+       "cbrt",
+       "ceil",
+       "comb",
+       "copysign",
+       "cos",
+       "cosh",
+       "degrees",
+       "dist",
+       "e",
+       "erf",
+       "erfc",
+       "exp",
+       "exp2",
+       "expm1",
+       "fabs",
+       "factorial",
+       "floor",
+       "fma",
+       "fmod",
+       "frexp",
+       "fsum",
+       "pi",
+       "sqrt"
+      ],
+      "more": 32
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "math": {
+      "repr": "<module 'math'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "root": {
+      "repr": "<function sqrt>",
+      "type": "builtin_function_or_method"
+     },
+     "pi": {
+      "repr": "3.141592653589793",
+      "type": "float"
+     },
+     "side": {
+      "repr": "7.0",
+      "type": "float"
+     },
+     "low": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "math",
+      "source": "python",
+      "names": [
+       "acos",
+       "acosh",
+       "asin",
+       "asinh",
+       "atan",
+       "atan2",
+       "atanh",
+       "cbrt",
+       "ceil",
+       "comb",
+       "copysign",
+       "cos",
+       "cosh",
+       "degrees",
+       "dist",
+       "e",
+       "erf",
+       "erfc",
+       "exp",
+       "exp2",
+       "expm1",
+       "fabs",
+       "factorial",
+       "floor",
+       "fma",
+       "fmod",
+       "frexp",
+       "fsum",
+       "pi",
+       "sqrt"
+      ],
+      "more": 32
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "math": {
+      "repr": "<module 'math'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "root": {
+      "repr": "<function sqrt>",
+      "type": "builtin_function_or_method"
+     },
+     "pi": {
+      "repr": "3.141592653589793",
+      "type": "float"
+     },
+     "side": {
+      "repr": "7.0",
+      "type": "float"
+     },
+     "low": {
+      "repr": "2",
+      "type": "int"
+     },
+     "m": {
+      "repr": "<module 'math'>",
+      "type": "module",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "math",
+      "source": "python",
+      "names": [
+       "acos",
+       "acosh",
+       "asin",
+       "asinh",
+       "atan",
+       "atan2",
+       "atanh",
+       "cbrt",
+       "ceil",
+       "comb",
+       "copysign",
+       "cos",
+       "cosh",
+       "degrees",
+       "dist",
+       "e",
+       "erf",
+       "erfc",
+       "exp",
+       "exp2",
+       "expm1",
+       "fabs",
+       "factorial",
+       "floor",
+       "fma",
+       "fmod",
+       "frexp",
+       "fsum",
+       "pi",
+       "sqrt"
+      ],
+      "more": 32
+     }
+    },
+    "events": [
+     {
+      "kind": "import",
+      "line": 5,
+      "module": "math",
+      "as": "m",
+      "ref": "o1",
+      "first": false
+     }
+    ]
+   }
+  ]
+ },
+ "own": {
+  "code": [
+   "import shapes",
+   "import shapes",
+   "area = shapes.square(shapes.SIDE)",
+   "shapes.SIDE = 5",
+   "from shapes import square"
+  ],
+  "files": {
+   "shapes.py": "print('shapes loading')\nSIDE = 4\n\ndef square(n):\n    return n * n\n"
+  },
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "shapes loading\n",
+    "vars": {
+     "shapes": {
+      "repr": "<module 'shapes'>",
+      "type": "module",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "shapes",
+      "source": "yours",
+      "file": "shapes.py",
+      "attrs": {
+       "SIDE": {
+        "repr": "4",
+        "type": "int"
+       },
+       "square": {
+        "repr": "<function square>",
+        "type": "function",
+        "ref": "o2"
+       }
+      },
+      "modname": "shapes"
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "square",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "import",
+      "line": 1,
+      "module": "shapes",
+      "ref": "o1",
+      "first": true
+     }
+    ],
+    "files": {
+     "shapes.py": "print('shapes loading')\nSIDE = 4\n\ndef square(n):\n    return n * n\n"
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "shapes": {
+      "repr": "<module 'shapes'>",
+      "type": "module",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "shapes",
+      "source": "yours",
+      "file": "shapes.py",
+      "attrs": {
+       "SIDE": {
+        "repr": "4",
+        "type": "int"
+       },
+       "square": {
+        "repr": "<function square>",
+        "type": "function",
+        "ref": "o2"
+       }
+      },
+      "modname": "shapes"
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "square",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "import",
+      "line": 2,
+      "module": "shapes",
+      "ref": "o1",
+      "first": false
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "shapes": {
+      "repr": "<module 'shapes'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "area": {
+      "repr": "16",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "shapes",
+      "source": "yours",
+      "file": "shapes.py",
+      "attrs": {
+       "SIDE": {
+        "repr": "4",
+        "type": "int"
+       },
+       "square": {
+        "repr": "<function square>",
+        "type": "function",
+        "ref": "o2"
+       }
+      },
+      "modname": "shapes"
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "square",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "shapes": {
+      "repr": "<module 'shapes'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "area": {
+      "repr": "16",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "shapes",
+      "source": "yours",
+      "file": "shapes.py",
+      "attrs": {
+       "SIDE": {
+        "repr": "5",
+        "type": "int"
+       },
+       "square": {
+        "repr": "<function square>",
+        "type": "function",
+        "ref": "o2"
+       }
+      },
+      "modname": "shapes"
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "square",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "shapes": {
+      "repr": "<module 'shapes'>",
+      "type": "module",
+      "ref": "o1"
+     },
+     "area": {
+      "repr": "16",
+      "type": "int"
+     },
+     "square": {
+      "repr": "<function square>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "module",
+      "type": "module",
+      "name": "shapes",
+      "source": "yours",
+      "file": "shapes.py",
+      "attrs": {
+       "SIDE": {
+        "repr": "5",
+        "type": "int"
+       },
+       "square": {
+        "repr": "<function square>",
+        "type": "function",
+        "ref": "o2"
+       }
+      },
+      "modname": "shapes"
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "square",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "import",
+      "line": 5,
+      "module": "shapes",
+      "names": [
+       {
+        "name": "square"
+       }
+      ],
+      "ref": "o1",
+      "first": false
+     }
+    ]
+   }
+  ]
+ }
+}

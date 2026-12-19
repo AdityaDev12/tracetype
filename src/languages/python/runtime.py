@@ -40,6 +40,7 @@ import builtins
 import copy
 import dis
 import hashlib
+import importlib
 import inspect
 import io
 import json
@@ -64,11 +65,13 @@ MAX_HEAP = 150
 MAX_FILE = 4000
 MAX_FILES = 20
 MAX_EXPR_STEPS = 40
+MAX_NAMES = 30  # names listed for a module that comes with Python (the ones the code uses first)
 HELPER = "__tt_v"
 SUB_HELPER = "__tt_s"
 FMT_HELPER = "__tt_f"
 PIPE_HELPER = "__tt_p"
 _ADDRESS = re.compile(r" at 0x[0-9a-fA-F]+")
+_IMPORT_PATH = re.compile(r" \((?:/|[A-Za-z]:\\|unknown location)[^()]*\)$")
 CO_OPTIMIZED = 0x1
 
 
@@ -174,6 +177,8 @@ class Heap:
         self.ids = {}
         self.keep = []
         self.plain_ids = plain_ids  # also give str/int/float... values an "id"
+        self.home = None  # the sandbox folder: modules from there are the learner's own files
+        self.wanted = set()  # names the code reads with a dot or copies with from
 
     def ref(self, obj):
         key = id(obj)
@@ -236,7 +241,7 @@ class Heap:
             if defaults:
                 o["defaults"] = defaults
         elif kind == "module":
-            o["name"] = v.__name__
+            o.update(self.module(v, todo))
         elif kind == "generator":
             frame = v.gi_frame
             state = _gen_state(v)
@@ -273,6 +278,39 @@ class Heap:
                 attrs = {s: getattr(v, s) for s in getattr(type(v), "__slots__", ()) if hasattr(v, s)}
             o["attrs"] = {k: self.value(x, todo) for k, x in list(attrs.items())[:MAX_ITEMS]}
         return o
+
+    def module(self, v, todo):
+        """A module box: where it comes from and the names inside it. A file from
+        the virtual folder shows its names with their values; a module that
+        comes with Python (or an installed package) lists its names only."""
+        out = {"name": v.__name__}
+        file = getattr(v, "__file__", None)
+        names = sorted(k for k in vars(v) if isinstance(k, str))
+        home = self.home
+        full = os.path.realpath(file) if isinstance(file, str) else None
+        if home and full and full.startswith(os.path.realpath(home) + os.sep):
+            out["source"] = "yours"
+            out["file"] = os.path.relpath(full, os.path.realpath(home)).replace(os.sep, "/")
+            attrs = {}
+            for k in list(vars(v)):  # in the order the file made them
+                if not isinstance(k, str) or k.startswith("__"):
+                    continue
+                attrs[k] = self.value(vars(v)[k], todo)
+                if len(attrs) >= MAX_ITEMS:
+                    break
+            out["attrs"] = attrs
+            out["modname"] = getattr(v, "__name__", "")
+            return out
+        # Built in or from the standard library: the same "comes with Python"
+        # (math is built into Pyodide but a separate file in CPython).
+        out["source"] = "package" if full and "site-packages" in full else "python"
+        public = [k for k in names if not k.startswith("_")]
+        used = [k for k in public if k in self.wanted]
+        rest = [k for k in public if k not in self.wanted]
+        out["names"] = sorted(used + rest[: max(0, MAX_NAMES - len(used))])
+        if len(public) > len(out["names"]):
+            out["more"] = len(public) - len(out["names"])
+        return out
 
     def snapshot(self, todo):
         heap = {}
@@ -314,6 +352,9 @@ def error_info(exc):
     te = traceback.TracebackException.from_exception(exc)
     message = "".join(te.format_exception_only()).strip().splitlines()[-1]
     message = _ADDRESS.sub("", message)
+    if isinstance(exc, ImportError):
+        # "cannot import name 'x' from 'm' (/path/to/m.py)": the path differs on every computer.
+        message = _IMPORT_PATH.sub("", message)
     return {"type": type(exc).__name__, "message": message, "line": line}
 
 
@@ -419,6 +460,12 @@ class Sandbox:
             with open(path, "w", encoding="utf-8") as f:
                 f.write(text)
         os.chdir(self.dir)
+        # import finds the learner's own modules in the virtual folder, like a
+        # script's own folder. No __pycache__ is written there.
+        sys.path.insert(0, self.dir)
+        self._bytecode = sys.dont_write_bytecode
+        sys.dont_write_bytecode = True
+        importlib.invalidate_caches()
         self._warn = warnings.catch_warnings()
         self._warn.__enter__()
         warnings.simplefilter("ignore", ResourceWarning)
@@ -426,6 +473,15 @@ class Sandbox:
 
     def __exit__(self, *exc):
         self._warn.__exit__(None, None, None)
+        # Forget the learner's modules, so the next run imports (and runs) them fresh.
+        home = os.path.realpath(self.dir) + os.sep
+        for name, mod in list(sys.modules.items()):
+            file = getattr(mod, "__file__", None)
+            if isinstance(file, str) and (os.path.realpath(file).startswith(home) or file.startswith(self.dir + os.sep)):
+                del sys.modules[name]
+        if self.dir in sys.path:
+            sys.path.remove(self.dir)
+        sys.dont_write_bytecode = self._bytecode
         os.chdir(self.old_cwd)
         shutil.rmtree(self.dir, ignore_errors=True)
         return False
@@ -477,6 +533,7 @@ class Shape:
         self.finally_lines = set()
         self.for_lines = set()
         self.with_lines = set()  # a with line runs again when its block ends (closing up)
+        self.imports = {}  # line -> [{"module", "as"} or {"module", "names": [{"name", "as"}]}]
         self._walk(tree, lines, None)
 
     def _walk(self, node, lines, loop):
@@ -502,6 +559,20 @@ class Shape:
                     self.head_of.setdefault(n, child.lineno)
             elif isinstance(child, (ast.With, ast.AsyncWith)):
                 self.with_lines.add(child.lineno)
+            elif isinstance(child, ast.Import):
+                for a in child.names:
+                    imp = {"module": a.name}
+                    if a.asname:
+                        imp["as"] = a.asname
+                    self.imports.setdefault(child.lineno, []).append(imp)
+            elif isinstance(child, ast.ImportFrom) and child.module and not child.level:
+                names = []
+                for a in child.names:
+                    n = {"name": a.name}
+                    if a.asname:
+                        n["as"] = a.asname
+                    names.append(n)
+                self.imports.setdefault(child.lineno, []).append({"module": child.module, "names": names})
             elif isinstance(child, (ast.Try, ast.TryStar)) and child.finalbody:
                 a, b = _span(child.finalbody)
                 self.finally_lines.update(range(a, b + 1))
@@ -887,6 +958,7 @@ def run_trace(source, options=None):
     seen_exc = {}
     gen_frames = set()
     records = {}  # frame id -> [(expr node id, repr)]
+    loaded = []  # modules imported so far, in order (kept in the heap every step)
     lines = source.split("\n")
 
     try:
@@ -894,6 +966,11 @@ def run_trace(source, options=None):
     except SyntaxError as exc:
         return {"version": TRACE_VERSION, "steps": [], "stdout": "", "vars": {}, "error": error_info(exc)}
     shape = Shape(tree, lines)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Attribute):
+            heap.wanted.add(node.attr)
+        elif isinstance(node, ast.alias):
+            heap.wanted.add(node.name)
     plan = ExprPlan(tree, lines, set(options.get("expr") or []))
     pipes = None
     if options.get("pipes"):
@@ -1077,9 +1154,26 @@ def run_trace(source, options=None):
         out.reverse()
         return out
 
-    def record(frame, line, nxt):
+    def imported(line, failed):
+        """import events for a line that just ran: which module, the name it got
+        (or the names copied out with from), and whether it was loaded (and,
+        for a file of your own, run) for the first time."""
+        out = []
+        for imp in shape.imports.get(line, []):
+            mod = sys.modules.get(imp["module"])
+            if failed or mod is None:
+                continue
+            ev = {"kind": "import", "line": line, **copy.deepcopy(imp)}
+            ev["ref"] = heap.ref(mod)
+            ev["first"] = not any(m is mod for m in loaded)
+            if ev["first"]:
+                loaded.append(mod)
+            out.append(ev)
+        return out
+
+    def record(frame, line, nxt, failed=False):
         text = box.buffer.getvalue()
-        todo = []
+        todo = list(loaded)
         step = {"line": line, "stdout": text[state["printed"] :], "vars": heap.names(namespace, todo)}
         state["printed"] = len(text)
         frames = user_frames(frame)
@@ -1106,6 +1200,12 @@ def run_trace(source, options=None):
         key = id(frame)
         evs = list(events)
         events.clear()
+        if line in shape.imports:
+            evs.extend(imported(line, failed))
+            todo.extend(m for m in loaded if heap.ref(m) not in h)
+            h.update(heap.snapshot(todo))
+            if h:
+                step["heap"] = h
         info = shape.tests.get(line)
         if info:
             a, b = info["body"]
@@ -1162,9 +1262,10 @@ def run_trace(source, options=None):
                     emit({"kind": "caught", "type": tname, "line": shape.head_of.get(ln, ln)})
             if key in pending and pending[key] == ln and ln not in shape.tests:
                 return local_tracer  # same line again (a comprehension): one step
+            failed = key in raised
             raised.discard(key)
             if key in pending:
-                record(frame, pending[key], ln)
+                record(frame, pending[key], ln, failed)
             pending[key] = ln
         elif event == "exception":
             exc_type, exc, _tb = arg
@@ -1241,6 +1342,7 @@ def run_trace(source, options=None):
 
     error_holder = []
     with box:
+        heap.home = box.dir
         old = sys.gettrace()
         sys.settrace(global_tracer)
         try:

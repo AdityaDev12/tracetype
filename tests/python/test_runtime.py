@@ -564,3 +564,76 @@ class Pipes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Modules(unittest.TestCase):
+    HELPERS = {"helpers.py": "print('loading')\nSIZE = 3\n\ndef double(n):\n    return n * 2\n"}
+
+    def test_import_event_and_module_box(self):
+        r = trace("import math\nx = math.sqrt(16)\n")
+        ev = events(r, "import")
+        self.assertEqual(len(ev), 1)
+        self.assertEqual((ev[0]["module"], ev[0]["first"], ev[0]["line"]), ("math", True, 1))
+        box = r["steps"][0]["heap"][ev[0]["ref"]]
+        self.assertEqual((box["kind"], box["name"], box["source"]), ("module", "math", "python"))
+        self.assertIn("sqrt", box["names"])  # used by the code, so always listed
+        self.assertLessEqual(len(box["names"]), rt.MAX_NAMES)
+        self.assertGreater(box["more"], 0)
+
+    def test_from_import_copies_names_and_keeps_the_module_box(self):
+        r = trace("from math import floor, pi as half_turn\nn = floor(2.5)\n")
+        ev = events(r, "import")[0]
+        self.assertEqual(ev["names"], [{"name": "floor"}, {"name": "pi", "as": "half_turn"}])
+        self.assertNotIn("math", r["steps"][0]["vars"])
+        self.assertIn(ev["ref"], r["steps"][1]["heap"])  # the box stays, though no name points at it
+        self.assertEqual(r["steps"][0]["vars"]["half_turn"]["repr"], "3.141592653589793")
+
+    def test_own_module_from_the_virtual_folder_runs_once(self):
+        src = "import helpers\nimport helpers\nprint(helpers.double(helpers.SIZE))\n"
+        r = trace(src, files=self.HELPERS)
+        self.assertIsNone(r["error"])
+        self.assertEqual(r["stdout"], "loading\n6\n")
+        first, again = events(r, "import")
+        self.assertEqual((first["first"], again["first"]), (True, False))
+        self.assertEqual(r["steps"][0]["stdout"], "loading\n")
+        box = r["steps"][0]["heap"][first["ref"]]
+        self.assertEqual((box["source"], box["file"], box["modname"]), ("yours", "helpers.py", "helpers"))
+        self.assertEqual(list(box["attrs"]), ["SIZE", "double"])
+        self.assertEqual(r["steps"][0]["heap"][box["attrs"]["double"]["ref"]]["kind"], "function")
+
+    def test_each_run_imports_the_module_fresh_and_leaves_no_trace(self):
+        src = "import helpers\nhelpers.SIZE = 10\nprint(helpers.SIZE)\n"
+        for _ in range(2):
+            r = trace(src, files=self.HELPERS)
+            self.assertEqual(r["stdout"], "loading\n10\n")
+        self.assertNotIn("helpers", sys.modules)
+        self.assertFalse(any(p.startswith(os.path.realpath(rt.tempfile.gettempdir())) and "tt_" in p for p in sys.path))
+        self.assertEqual(sorted(r["files"]), ["helpers.py"])  # no __pycache__ written
+        res = rt.run_tests(src, [{"name": "t", "files": self.HELPERS, "stdout": "loading\n10"}])
+        self.assertTrue(res[0]["ok"])
+
+    def test_dunder_name_inside_and_outside(self):
+        files = {"tool.py": "def main():\n    return 1\n\nif __name__ == '__main__':\n    print('run directly')\n"}
+        r = trace("import tool\nprint(__name__, tool.__name__)\n", files=files)
+        self.assertEqual(r["stdout"], "__main__ tool\n")
+
+    def test_failed_import_has_no_import_event(self):
+        r = trace("try:\n    import nothing_here_xyz\nexcept ModuleNotFoundError:\n    print('missing')\n")
+        self.assertEqual(r["stdout"], "missing\n")
+        self.assertEqual(events(r, "import"), [])
+        r = trace("from math import nope\n")
+        self.assertEqual(r["error"]["type"], "ImportError")
+        self.assertEqual(events(r, "import"), [])
+
+    def test_stdlib_code_is_never_traced(self):
+        r = trace("import random\nrandom.seed(1)\nn = random.randint(1, 6)\n")
+        self.assertEqual(lines(r), [1, 2, 3])
+        self.assertEqual(events(r, "call"), [])
+
+
+class ImportMessages(unittest.TestCase):
+    def test_import_error_message_has_no_path(self):
+        r = trace("from math import squareroot\n")
+        self.assertEqual(r["error"]["message"], "ImportError: cannot import name 'squareroot' from 'math'")
+        r = trace("from helpers import nope\n", files={"helpers.py": "x = 1\n"})
+        self.assertEqual(r["error"]["message"], "ImportError: cannot import name 'nope' from 'helpers'")

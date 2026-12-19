@@ -39,7 +39,23 @@ export type HeapObject =
   | { kind: 'dict'; type: string; items: [VarValue, VarValue][]; more?: number }
   | { kind: 'range'; type: string; start: number; stop: number; step: number; len: number }
   | { kind: 'function'; type: string; name: string; params: string[]; defaults?: Record<string, VarValue> }
-  | { kind: 'module'; type: string; name: string }
+  | {
+      kind: 'module'
+      type: string
+      name: string
+      /** python: comes with Python (built in or standard library); yours: a .py file in the virtual folder; package: installed. */
+      source?: 'python' | 'yours' | 'package'
+      /** yours: the file, e.g. "helpers.py". */
+      file?: string
+      /** yours: the module's own __name__. */
+      modname?: string
+      /** yours: the names the file made, with their values, in the order it made them. */
+      attrs?: Record<string, VarValue>
+      /** python, package: some of its public names (always the ones the code uses), sorted. */
+      names?: string[]
+      /** How many more public names it has. */
+      more?: number
+    }
   | { kind: 'generator'; type: string; name: string; state: 'new' | 'running' | 'paused' | 'done'; line: number | null }
   | { kind: 'file'; type: string; name: string; mode: string; closed: boolean; pos?: number; /** Characters read so far (the read cursor). */ read?: number; /** Characters written but not saved to the file yet. */ unsaved?: number }
   | {
@@ -96,6 +112,8 @@ export type TraceEvent =
   /** An error left a with block: the with line closed up (the file) on the way out. */
   | { kind: 'exit'; line: number }
   | { kind: 'input'; prompt: string; value: string; index: number }
+  /** An import line ran: import m (as a), or from m import names. first: loaded for the first time in this run. */
+  | { kind: 'import'; line: number; module: string; ref: string; first: boolean; as?: string; names?: { name: string; as?: string }[] }
   | { kind: 'expr'; line: number; steps: ExprStep[] }
   | {
       kind: 'index'
@@ -390,7 +408,7 @@ export interface Mistake extends WithRunOptions {
 }
 
 /** Visual panels (docs: content/syllabus.md "Visuals"). Output is always shown. */
-export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests', 'files'] as const
+export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests', 'files', 'modules'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
 export interface Lesson {

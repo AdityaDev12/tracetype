@@ -111,3 +111,14 @@ describe('explainPythonError', () => {
     expect(explainPythonError('AssertionError')).toContain('came out False')
   })
 })
+
+describe('module errors (Unit 11)', () => {
+  it('explains a missing import, a missing module and a missing name', () => {
+    expect(explainPythonError("NameError: name 'math' is not defined. Did you forget to import 'math'?")).toMatch(/add import math at the top/)
+    expect(explainPythonError("ModuleNotFoundError: No module named 'Math'")).toMatch(/no module called Math\. Check the spelling/)
+    expect(explainPythonError("ModuleNotFoundError: No module named 'math.sqrt'; 'math' is not a package")).toMatch(/Write import math/)
+    expect(explainPythonError("ImportError: cannot import name 'squareroot' from 'math'")).toMatch(/has no name squareroot to copy out/)
+    expect(explainPythonError("AttributeError: module 'random' has no attribute 'randit'. Did you mean: 'randint'?")).toMatch(/Did you mean random\.randint\?/)
+    expect(explainPythonError("AttributeError: module 'math' has no attribute 'squareroot'")).toMatch(/dir\(math\)/)
+  })
+})
