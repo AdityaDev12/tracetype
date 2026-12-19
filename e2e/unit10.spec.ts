@@ -97,3 +97,13 @@ test('the folder is a tree and the path is built piece by piece', async ({ page 
   await expect(path.locator('.path-part')).toHaveText(['data', '/mar.csv'], { timeout: 120_000 })
   await expect(path.locator('.path-target')).toHaveText('→ nothing there yet')
 })
+
+test('csv lines turn into rows of the grid', async ({ page }) => {
+  await page.goto('#/lesson/py-59-csv/examples')
+  await stepForward(page, 6)
+  await expect(page.locator('.viz-files .file-line.justread')).toHaveText(/Ava,7,9/)
+  await page.keyboard.press('ArrowRight')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-grid .mgrid tbody tr')).toHaveCount(2)
+  await expect(page.locator('.viz-grid .mgrid')).toContainText('Ava')
+})

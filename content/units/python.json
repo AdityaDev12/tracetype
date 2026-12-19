@@ -135,7 +135,8 @@
         "py-55-reading-files",
         "py-56-writing-files",
         "py-57-with-blocks",
-        "py-58-pathlib"
+        "py-58-pathlib",
+        "py-59-csv"
       ]
     }
   ]

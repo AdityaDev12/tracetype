@@ -1,0 +1,5551 @@
+{
+  "id": "py-59-csv",
+  "track": "python",
+  "unit": "py-u10",
+  "order": 59,
+  "title": "Table data: CSV",
+  "summary": "Read and write tables saved as CSV text: split each line into fields, turn fields into numbers, and let the csv module read rows (even with commas inside quotes) and write them.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "files",
+    "grid"
+  ],
+  "intro": {
+    "text": "A **CSV** file (comma separated values) is a table saved as text. One row per line, the fields split by commas, often with a header line of column names first:\n\n```\nname,maths,art\nAva,7,9\nLeo,8,6\n```\n\n**By hand:** `line.strip().split(\",\")` turns one line into a list of fields: `['Ava', '7', '9']`. Strip first, or the last field keeps its `\\n`. All the rows together make a list of lists, shown as a grid: `rows[1][2]` is row 1, column 2.\n\n**Every field is text.** `\"7\" + \"9\"` is `\"79\"`. Use `int()` or `float()` before doing math. Skip the header line first (with `readline()` or `next()`), or `int(\"maths\")` fails.\n\n**The csv module** does the splitting for you, and also handles a field that has a comma inside quotes, like `\"Lee, Jo\"`, which split cannot:\n\n```\nimport csv\nwith open(\"team.csv\", newline=\"\") as f:\n    reader = csv.reader(f)\n    header = next(reader)\n    for row in reader:\n        print(row)\n```\n\n- `csv.reader(f)` gives one list per row. `next(reader)` takes the next row, here the header.\n- `csv.writer(f)` and `writer.writerow([...])` write a row, adding the commas (and quotes when needed). Numbers become text for you.\n- Open CSV files with `newline=\"\"`, as the csv docs ask.\n- `import csv` brings in the module. Unit 11 explains import; for now, copy it.",
+    "analogy": "A CSV file is a table written out on lined paper, with commas where the column lines would be. Splitting at the commas draws the column lines back in."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "visuals": [
+        "memory"
+      ],
+      "code": [
+        "line = \"pen,2\\n\"",
+        "print(line.strip().split(\",\"))"
+      ],
+      "kind": "choice",
+      "options": [
+        "['pen', '2']",
+        "['pen', 2]",
+        "['pen', '2\\n']",
+        "pen,2"
+      ],
+      "why": "strip takes the newline off, split cuts at the comma. The 2 is still text.",
+      "gen": {
+        "hash": "ac824250534e1f45ea66e2073d07e5e00495a604a769f04012011ad190c732db",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "line": {
+                "repr": "'pen,2\\n'",
+                "type": "str",
+                "text": "pen,2\n"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "['pen', '2']\n",
+            "vars": {
+              "line": {
+                "repr": "'pen,2\\n'",
+                "type": "str",
+                "text": "pen,2\n"
+              }
+            }
+          }
+        ],
+        "output": "['pen', '2']",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "visuals": [
+        "memory"
+      ],
+      "code": [
+        "a, b = \"4,5\".split(\",\")",
+        "print(a + b)"
+      ],
+      "kind": "choice",
+      "options": [
+        "45",
+        "9",
+        "4,5",
+        "TypeError"
+      ],
+      "why": "Both fields are strings, so + joins them. int(a) + int(b) would give 9.",
+      "gen": {
+        "hash": "46d27ad369ecb9794551359d543fc5e8b35981dc5f5887d39c4bbd7c647010f6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "a": {
+                "repr": "'4'",
+                "type": "str",
+                "text": "4"
+              },
+              "b": {
+                "repr": "'5'",
+                "type": "str",
+                "text": "5"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "45\n",
+            "vars": {
+              "a": {
+                "repr": "'4'",
+                "type": "str",
+                "text": "4"
+              },
+              "b": {
+                "repr": "'5'",
+                "type": "str",
+                "text": "5"
+              }
+            }
+          }
+        ],
+        "output": "45",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "files": {
+        "club.csv": "x,\"y, z\"\n"
+      },
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "import csv",
+        "with open(\"club.csv\", newline=\"\") as f:",
+        "    row = next(csv.reader(f))",
+        "print(len(row))"
+      ],
+      "kind": "choice",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "why": "The comma inside the quotes belongs to the field y, z, so there are two fields.",
+      "gen": {
+        "hash": "4d9236186f48d24705954e14089730be2d88dc8bd23d69328c5f44937d5cc5d5",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              }
+            },
+            "files": {
+              "club.csv": "x,\"y, z\"\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='club.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "club.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='club.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "row": {
+                "repr": "['x', 'y, z']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "club.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 9
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y, z'",
+                    "type": "str",
+                    "text": "y, z"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='club.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "row": {
+                "repr": "['x', 'y, z']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "club.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 9
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y, z'",
+                    "type": "str",
+                    "text": "y, z"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "2\n",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='club.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "row": {
+                "repr": "['x', 'y, z']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "club.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 9
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'x'",
+                    "type": "str",
+                    "text": "x"
+                  },
+                  {
+                    "repr": "'y, z'",
+                    "type": "str",
+                    "text": "y, z"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "2",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "files": {
+        "tally.csv": "score\n5\n3\n"
+      },
+      "visuals": [
+        "files",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "total = 0",
+        "with open(\"tally.csv\") as f:",
+        "    for line in f:",
+        "        total += int(line)",
+        "print(total)"
+      ],
+      "kind": "choice",
+      "options": [
+        "ValueError",
+        "8",
+        "0",
+        "TypeError"
+      ],
+      "why": "The first line is the header score, and int(\"score\\n\") fails. Skip the header first.",
+      "gen": {
+        "hash": "6153ed995de7de231027efee312b132e354d83a7ee87ce5e0d42b565ab40bbd1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "files": {
+              "tally.csv": "score\n5\n3\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tally.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tally.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tally.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'score\\n'",
+                "type": "str",
+                "text": "score\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tally.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 6
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tally.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'score\\n'",
+                "type": "str",
+                "text": "score\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tally.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 6
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: 'score\\n'",
+                "line": 4,
+                "func": "<module>"
+              },
+              {
+                "kind": "exit",
+                "line": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tally.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'score\\n'",
+                "type": "str",
+                "text": "score\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tally.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 6
+              }
+            }
+          }
+        ],
+        "output": "ValueError",
+        "error": {
+          "type": "ValueError",
+          "message": "ValueError: invalid literal for int() with base 10: 'score\\n'",
+          "line": 4,
+          "tb": [
+            {
+              "line": 4,
+              "func": "<module>"
+            }
+          ]
+        },
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Lines into fields, by hand",
+      "files": {
+        "marks.csv": "name,maths,art\nAva,7,9\nLeo,8,6\n"
+      },
+      "visuals": [
+        "files",
+        "grid"
+      ],
+      "focus": [
+        "rows"
+      ],
+      "lines": [
+        {
+          "code": "rows = []",
+          "explain": "The table will be a list of rows.",
+          "task": "Store an empty list in rows."
+        },
+        {
+          "code": "with open(\"marks.csv\") as f:",
+          "explain": "Three lines: the header and two pupils.",
+          "task": "Open marks.csv as f in a with block."
+        },
+        {
+          "code": "    for line in f:",
+          "explain": "One line of text per round.",
+          "task": "Loop over the lines of f."
+        },
+        {
+          "code": "        fields = line.strip().split(\",\")",
+          "explain": "'Ava,7,9\\n' becomes ['Ava', '7', '9'].",
+          "task": "Store line, stripped and split at commas, in fields.",
+          "note": "a line becomes a row"
+        },
+        {
+          "code": "        rows.append(fields)",
+          "explain": "The grid grows one row per line.",
+          "task": "Add fields to the end of rows."
+        },
+        {
+          "code": "print(rows[0])",
+          "explain": "Row 0 is the header.",
+          "task": "Print row 0 of rows."
+        },
+        {
+          "code": "print(rows[2][1])",
+          "explain": "Row 2 (Leo), column 1 (maths): '8', printed as 8. Still text.",
+          "task": "Print row 2, column 1 of rows."
+        }
+      ],
+      "gen": {
+        "hash": "a6992ff73707b32fbc69e291d76f138a07153aff32af1d0612b98f66a624c700",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "files": {
+              "marks.csv": "name,maths,art\nAva,7,9\nLeo,8,6\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'name,maths,art\\n'",
+                "type": "str",
+                "text": "name,maths,art\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 15
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'name,maths,art\\n'",
+                "type": "str",
+                "text": "name,maths,art\n"
+              },
+              "fields": {
+                "repr": "['name', 'maths', 'art']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 15
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'name,maths,art\\n'",
+                "type": "str",
+                "text": "name,maths,art\n"
+              },
+              "fields": {
+                "repr": "['name', 'maths', 'art']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 15
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Ava,7,9\\n'",
+                "type": "str",
+                "text": "Ava,7,9\n"
+              },
+              "fields": {
+                "repr": "['name', 'maths', 'art']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 23
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Ava,7,9\\n'",
+                "type": "str",
+                "text": "Ava,7,9\n"
+              },
+              "fields": {
+                "repr": "['Ava', '7', '9']",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 23
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Ava,7,9\\n'",
+                "type": "str",
+                "text": "Ava,7,9\n"
+              },
+              "fields": {
+                "repr": "['Ava', '7', '9']",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 23
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Ava', '7', '9']",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 31
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Leo', '8', '6']",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 31
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Leo'",
+                    "type": "str",
+                    "text": "Leo"
+                  },
+                  {
+                    "repr": "'8'",
+                    "type": "str",
+                    "text": "8"
+                  },
+                  {
+                    "repr": "'6'",
+                    "type": "str",
+                    "text": "6"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9'], ['Leo', '8', '6']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Leo', '8', '6']",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "['Leo', '8', '6']",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 31
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Leo'",
+                    "type": "str",
+                    "text": "Leo"
+                  },
+                  {
+                    "repr": "'8'",
+                    "type": "str",
+                    "text": "8"
+                  },
+                  {
+                    "repr": "'6'",
+                    "type": "str",
+                    "text": "6"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9'], ['Leo', '8', '6']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Leo', '8', '6']",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "['Leo', '8', '6']",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 31,
+                "read": 31
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Leo'",
+                    "type": "str",
+                    "text": "Leo"
+                  },
+                  {
+                    "repr": "'8'",
+                    "type": "str",
+                    "text": "8"
+                  },
+                  {
+                    "repr": "'6'",
+                    "type": "str",
+                    "text": "6"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9'], ['Leo', '8', '6']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Leo', '8', '6']",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "['Leo', '8', '6']",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 31
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Leo'",
+                    "type": "str",
+                    "text": "Leo"
+                  },
+                  {
+                    "repr": "'8'",
+                    "type": "str",
+                    "text": "8"
+                  },
+                  {
+                    "repr": "'6'",
+                    "type": "str",
+                    "text": "6"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "['name', 'maths', 'art']\n",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9'], ['Leo', '8', '6']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Leo', '8', '6']",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "['Leo', '8', '6']",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 31
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Leo'",
+                    "type": "str",
+                    "text": "Leo"
+                  },
+                  {
+                    "repr": "'8'",
+                    "type": "str",
+                    "text": "8"
+                  },
+                  {
+                    "repr": "'6'",
+                    "type": "str",
+                    "text": "6"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "8\n",
+            "vars": {
+              "rows": {
+                "repr": "[['name', 'maths', 'art'], ['Ava', '7', '9'], ['Leo', '8', '6']]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='marks.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'Leo,8,6\\n'",
+                "type": "str",
+                "text": "Leo,8,6\n"
+              },
+              "fields": {
+                "repr": "['Leo', '8', '6']",
+                "type": "list",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['name', 'maths', 'art']",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Ava', '7', '9']",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "['Leo', '8', '6']",
+                    "type": "list",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "marks.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 31
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Leo'",
+                    "type": "str",
+                    "text": "Leo"
+                  },
+                  {
+                    "repr": "'8'",
+                    "type": "str",
+                    "text": "8"
+                  },
+                  {
+                    "repr": "'6'",
+                    "type": "str",
+                    "text": "6"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'maths'",
+                    "type": "str",
+                    "text": "maths"
+                  },
+                  {
+                    "repr": "'art'",
+                    "type": "str",
+                    "text": "art"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ava'",
+                    "type": "str",
+                    "text": "Ava"
+                  },
+                  {
+                    "repr": "'7'",
+                    "type": "str",
+                    "text": "7"
+                  },
+                  {
+                    "repr": "'9'",
+                    "type": "str",
+                    "text": "9"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Fields to numbers",
+      "files": {
+        "sales.csv": "day,cups\nMon,14\nTue,9\nWed,21\n"
+      },
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "total = 0",
+          "explain": "Cups of coffee sold.",
+          "task": "Store 0 in total."
+        },
+        {
+          "code": "with open(\"sales.csv\") as f:",
+          "explain": "A small table with a header.",
+          "task": "Open sales.csv as f in a with block."
+        },
+        {
+          "code": "    header = f.readline()",
+          "explain": "Takes the header line off first, so the loop only sees numbers.",
+          "task": "Read the first line into header.",
+          "note": "skip the header"
+        },
+        {
+          "code": "    for line in f:",
+          "explain": "The loop starts at Mon: the cursor is past the header.",
+          "task": "Loop over the rest of the lines."
+        },
+        {
+          "code": "        day, cups = line.strip().split(\",\")",
+          "explain": "Two fields, unpacked into two names.",
+          "task": "Split the stripped line at the comma into day and cups."
+        },
+        {
+          "code": "        total += int(cups)",
+          "explain": "cups is text like '14'. int() makes it a number.",
+          "task": "Add cups as a whole number to total.",
+          "note": "text to number"
+        },
+        {
+          "code": "print(\"Cups sold:\", total)",
+          "explain": "14 + 9 + 21 = 44.",
+          "task": "Print Cups sold: and total."
+        }
+      ],
+      "gen": {
+        "hash": "819638938c7858448f53a3ccdb225c3cc7dc9307db1f20bef4b686d9c9a7639f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "files": {
+              "sales.csv": "day,cups\nMon,14\nTue,9\nWed,21\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 9,
+                "read": 9
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Mon,14\\n'",
+                "type": "str",
+                "text": "Mon,14\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 16
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Mon,14\\n'",
+                "type": "str",
+                "text": "Mon,14\n"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              },
+              "cups": {
+                "repr": "'14'",
+                "type": "str",
+                "text": "14"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 16
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "14",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Mon,14\\n'",
+                "type": "str",
+                "text": "Mon,14\n"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              },
+              "cups": {
+                "repr": "'14'",
+                "type": "str",
+                "text": "14"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 16
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "14",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Tue,9\\n'",
+                "type": "str",
+                "text": "Tue,9\n"
+              },
+              "day": {
+                "repr": "'Mon'",
+                "type": "str",
+                "text": "Mon"
+              },
+              "cups": {
+                "repr": "'14'",
+                "type": "str",
+                "text": "14"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 22
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "14",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Tue,9\\n'",
+                "type": "str",
+                "text": "Tue,9\n"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              },
+              "cups": {
+                "repr": "'9'",
+                "type": "str",
+                "text": "9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 22
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "23",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Tue,9\\n'",
+                "type": "str",
+                "text": "Tue,9\n"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              },
+              "cups": {
+                "repr": "'9'",
+                "type": "str",
+                "text": "9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 22
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "23",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Wed,21\\n'",
+                "type": "str",
+                "text": "Wed,21\n"
+              },
+              "day": {
+                "repr": "'Tue'",
+                "type": "str",
+                "text": "Tue"
+              },
+              "cups": {
+                "repr": "'9'",
+                "type": "str",
+                "text": "9"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 29
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "23",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Wed,21\\n'",
+                "type": "str",
+                "text": "Wed,21\n"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "cups": {
+                "repr": "'21'",
+                "type": "str",
+                "text": "21"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 29
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "44",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Wed,21\\n'",
+                "type": "str",
+                "text": "Wed,21\n"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "cups": {
+                "repr": "'21'",
+                "type": "str",
+                "text": "21"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 29
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "44",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Wed,21\\n'",
+                "type": "str",
+                "text": "Wed,21\n"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "cups": {
+                "repr": "'21'",
+                "type": "str",
+                "text": "21"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 29,
+                "read": 29
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "44",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Wed,21\\n'",
+                "type": "str",
+                "text": "Wed,21\n"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "cups": {
+                "repr": "'21'",
+                "type": "str",
+                "text": "21"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 29
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "Cups sold: 44\n",
+            "vars": {
+              "total": {
+                "repr": "44",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='sales.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "header": {
+                "repr": "'day,cups\\n'",
+                "type": "str",
+                "text": "day,cups\n"
+              },
+              "line": {
+                "repr": "'Wed,21\\n'",
+                "type": "str",
+                "text": "Wed,21\n"
+              },
+              "day": {
+                "repr": "'Wed'",
+                "type": "str",
+                "text": "Wed"
+              },
+              "cups": {
+                "repr": "'21'",
+                "type": "str",
+                "text": "21"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "sales.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 29
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "The csv module reads rows",
+      "files": {
+        "team.csv": "name,city\n\"Lee, Jo\",Leeds\nMo,York\n"
+      },
+      "visuals": [
+        "files",
+        "grid"
+      ],
+      "focus": [
+        "players"
+      ],
+      "lines": [
+        {
+          "code": "import csv",
+          "explain": "csv comes with Python but is not built in. This line brings it in (Unit 11 explains import).",
+          "task": "Bring in the csv module.",
+          "note": "copy this line"
+        },
+        {
+          "code": "with open(\"team.csv\", newline=\"\") as f:",
+          "explain": "newline=\"\" is what the csv docs ask for.",
+          "task": "Open team.csv as f with newline set to empty text, in a with block."
+        },
+        {
+          "code": "    reader = csv.reader(f)",
+          "explain": "A reader gives one list per row. Nothing is read yet.",
+          "task": "Make a csv reader for f and store it in reader."
+        },
+        {
+          "code": "    header = next(reader)",
+          "explain": "next() takes one row: the header.",
+          "task": "Store the next row of reader in header."
+        },
+        {
+          "code": "    players = list(reader)",
+          "explain": "All the other rows. \"Lee, Jo\" stays one field: the comma is inside quotes.",
+          "task": "Store the rest of the rows as a list in players.",
+          "note": "quotes keep the comma"
+        },
+        {
+          "code": "print(header)",
+          "explain": "['name', 'city'].",
+          "task": "Print header."
+        },
+        {
+          "code": "for name, city in players:",
+          "explain": "Each row unpacks into two names.",
+          "task": "Loop over players, unpacking each row into name and city."
+        },
+        {
+          "code": "    print(name, \"lives in\", city)",
+          "explain": "Lee, Jo lives in Leeds, then Mo lives in York.",
+          "task": "Print name, lives in, and city."
+        }
+      ],
+      "gen": {
+        "hash": "4507c6c9ef42b16c75cbcdeec90ad0bf9f0626bb3fd49cc0e5ecd0fbcc3d78c4",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              }
+            },
+            "files": {
+              "team.csv": "name,city\n\"Lee, Jo\",Leeds\nMo,York\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": false,
+                "read": 10
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 34,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "['name', 'city']\n",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "name": {
+                "repr": "'Lee, Jo'",
+                "type": "str",
+                "text": "Lee, Jo"
+              },
+              "city": {
+                "repr": "'Leeds'",
+                "type": "str",
+                "text": "Leeds"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 7,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "Lee, Jo lives in Leeds\n",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "name": {
+                "repr": "'Lee, Jo'",
+                "type": "str",
+                "text": "Lee, Jo"
+              },
+              "city": {
+                "repr": "'Leeds'",
+                "type": "str",
+                "text": "Leeds"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "name": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              },
+              "city": {
+                "repr": "'York'",
+                "type": "str",
+                "text": "York"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 7,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "Mo lives in York\n",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "name": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              },
+              "city": {
+                "repr": "'York'",
+                "type": "str",
+                "text": "York"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='team.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "reader": {
+                "repr": "<reader object>",
+                "type": "reader"
+              },
+              "header": {
+                "repr": "['name', 'city']",
+                "type": "list",
+                "ref": "o3"
+              },
+              "players": {
+                "repr": "[['Lee, Jo', 'Leeds'], ['Mo', 'York']]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "name": {
+                "repr": "'Mo'",
+                "type": "str",
+                "text": "Mo"
+              },
+              "city": {
+                "repr": "'York'",
+                "type": "str",
+                "text": "York"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "team.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 34
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'name'",
+                    "type": "str",
+                    "text": "name"
+                  },
+                  {
+                    "repr": "'city'",
+                    "type": "str",
+                    "text": "city"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Lee, Jo', 'Leeds']",
+                    "type": "list",
+                    "ref": "o5"
+                  },
+                  {
+                    "repr": "['Mo', 'York']",
+                    "type": "list",
+                    "ref": "o6"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Lee, Jo'",
+                    "type": "str",
+                    "text": "Lee, Jo"
+                  },
+                  {
+                    "repr": "'Leeds'",
+                    "type": "str",
+                    "text": "Leeds"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Mo'",
+                    "type": "str",
+                    "text": "Mo"
+                  },
+                  {
+                    "repr": "'York'",
+                    "type": "str",
+                    "text": "York"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 7,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "Writing rows with csv.writer",
+      "files": {},
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "import csv",
+          "explain": "csv comes with Python but is not built in. This line brings it in (Unit 11 explains import).",
+          "task": "Bring in the csv module."
+        },
+        {
+          "code": "scores = [[\"Kai\", 12], [\"Uma\", 15]]",
+          "explain": "A table in memory: a list of rows.",
+          "task": "Store the rows Kai 12 and Uma 15 in a list called scores."
+        },
+        {
+          "code": "with open(\"scores.csv\", \"w\", newline=\"\") as f:",
+          "explain": "A new file to write the table into.",
+          "task": "Open scores.csv for writing as f with newline set to empty text, in a with block."
+        },
+        {
+          "code": "    writer = csv.writer(f)",
+          "explain": "A writer turns lists into CSV lines.",
+          "task": "Make a csv writer for f and store it in writer."
+        },
+        {
+          "code": "    writer.writerow([\"name\", \"points\"])",
+          "explain": "The header line, commas added for you.",
+          "task": "Write the row name, points."
+        },
+        {
+          "code": "    for row in scores:",
+          "explain": "One row per player.",
+          "task": "Loop over scores, calling each one row."
+        },
+        {
+          "code": "        writer.writerow(row)",
+          "explain": "12 is a number, and writerow turns it into text: Kai,12.",
+          "task": "Write row.",
+          "note": "numbers become text"
+        },
+        {
+          "code": "with open(\"scores.csv\") as f:",
+          "explain": "Read the file back.",
+          "task": "Open scores.csv as f in a with block."
+        },
+        {
+          "code": "    print(f.read())",
+          "explain": "Three lines of CSV.",
+          "task": "Print everything in f."
+        }
+      ],
+      "gen": {
+        "hash": "0773433ddfd6df9e339de6b5e6705e9849d58f3f40bde9ef38e27fe9e3e0f0e8",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "files": {
+              "scores.csv": ""
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 12
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "files": {
+              "scores.csv": "name,points\n"
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Kai', 12]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 12
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Kai', 12]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 19
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "files": {
+              "scores.csv": "name,points\nKai,12\n"
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 19
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 26
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "files": {
+              "scores.csv": "name,points\nKai,12\nUma,15\n"
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 26
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 6,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o5"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "w",
+                "closed": true
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o6"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "name,points\nKai,12\nUma,15\n\n",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o6"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "r",
+                "closed": false,
+                "pos": 29,
+                "read": 26
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "csv": {
+                "repr": "<module 'csv'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "scores": {
+                "repr": "[['Kai', 12], ['Uma', 15]]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.csv' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o6"
+              },
+              "writer": {
+                "repr": "<writer object>",
+                "type": "writer"
+              },
+              "row": {
+                "repr": "['Uma', 15]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "csv"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "['Kai', 12]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  {
+                    "repr": "['Uma', 15]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                ]
+              },
+              "o6": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.csv",
+                "mode": "r",
+                "closed": true,
+                "read": 26
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Uma'",
+                    "type": "str",
+                    "text": "Uma"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Kai'",
+                    "type": "str",
+                    "text": "Kai"
+                  },
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 7,
+      "q": "What does line 7 print?",
+      "options": [
+        "8",
+        "7",
+        "Leo",
+        "6"
+      ],
+      "answer": 0,
+      "why": "rows[2] is ['Leo', '8', '6'] and position 1 is '8'."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 3,
+      "q": "What is in header after line 3?",
+      "options": [
+        "'day,cups\\n'",
+        "['day', 'cups']",
+        "'Mon,14\\n'",
+        "'day'"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "header"
+      },
+      "why": "readline() gives the whole first line, newline and all."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 7,
+      "q": "What is total at the end?",
+      "options": [
+        "44",
+        "35",
+        "14921",
+        "0"
+      ],
+      "answer": 0,
+      "why": "14 + 9 + 21 after int() on each field."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 8,
+      "q": "How many fields does the row for Lee, Jo have?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "4"
+      ],
+      "answer": 0,
+      "why": "The quotes keep \"Lee, Jo\" together as one field, plus Leeds."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank to split the line into fields. The program prints:\n['tea', '3']",
+      "code": [
+        "line = \"tea,3\\n\"",
+        "print(line.strip().split(___))"
+      ],
+      "answers": [
+        "\",\""
+      ],
+      "gen": {
+        "hash": "1770c3892fd903a8e8a311e1931d12c41e41e9b1ca0dea124048f40885ea80d2",
+        "expected": {
+          "stdout": "['tea', '3']",
+          "vars": {
+            "line": {
+              "repr": "'tea,3\\n'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "files": {
+        "pets.csv": "pet,legs\ndog,4\nhen,2\n"
+      },
+      "prompt": "Fill in the blanks to skip the header row and add up the legs. The program prints:\n6",
+      "code": [
+        "import csv",
+        "legs = 0",
+        "with open(\"pets.csv\", newline=\"\") as f:",
+        "    reader = csv.reader(f)",
+        "    header = ___(reader)",
+        "    for pet, n in reader:",
+        "        legs += ___(n)",
+        "print(legs)"
+      ],
+      "answers": [
+        "next",
+        "int"
+      ],
+      "gen": {
+        "hash": "7fc6e288d4e1e7b9962bd8c8f730f16aeee96694053a2d395978f9a897da675d",
+        "expected": {
+          "stdout": "6",
+          "vars": {
+            "csv": {
+              "repr": "<module 'csv'>",
+              "type": "module"
+            },
+            "legs": {
+              "repr": "6",
+              "type": "int"
+            },
+            "f": {
+              "repr": "<_io.TextIOWrapper name='pets.csv' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            },
+            "reader": {
+              "repr": "<reader object>",
+              "type": "reader"
+            },
+            "header": {
+              "repr": "['pet', 'legs']",
+              "type": "list"
+            },
+            "pet": {
+              "repr": "'hen'",
+              "type": "str"
+            },
+            "n": {
+              "repr": "'2'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "files": {
+        "fruit.csv": "fruit,kg\napple,3\npear,2\n"
+      },
+      "prompt": "Put the lines in the right order (and indent them) to print each fruit with its weight, skipping the header. The program prints:\napple 3\npear 2",
+      "lines": [
+        "import csv",
+        "with open(\"fruit.csv\", newline=\"\") as f:",
+        "    reader = csv.reader(f)",
+        "    next(reader)",
+        "    for fruit, kg in reader:",
+        "        print(fruit, kg)"
+      ],
+      "gen": {
+        "hash": "0c65c771ec139c7ead5b7bdba972275dbbf65f6b1415e42bd05c0f776d5f0da3",
+        "expected": {
+          "stdout": "apple 3\npear 2",
+          "vars": {
+            "csv": {
+              "repr": "<module 'csv'>",
+              "type": "module"
+            },
+            "f": {
+              "repr": "<_io.TextIOWrapper name='fruit.csv' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            },
+            "reader": {
+              "repr": "<reader object>",
+              "type": "reader"
+            },
+            "fruit": {
+              "repr": "'pear'",
+              "type": "str"
+            },
+            "kg": {
+              "repr": "'2'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "files": {
+        "laps.csv": "runner,laps\nIvy,5\nNed,7\n"
+      },
+      "prompt": "This program should print the total laps:\n12\nIt stops with a ValueError. Fix it.",
+      "code": [
+        "total = 0",
+        "with open(\"laps.csv\") as f:",
+        "    for line in f:",
+        "        name, laps = line.strip().split(\",\")",
+        "        total += int(laps)",
+        "print(total)"
+      ],
+      "solution": [
+        "total = 0",
+        "with open(\"laps.csv\") as f:",
+        "    f.readline()",
+        "    for line in f:",
+        "        name, laps = line.strip().split(\",\")",
+        "        total += int(laps)",
+        "print(total)"
+      ],
+      "tests": [
+        {
+          "name": "adds the laps",
+          "files": {
+            "laps.csv": "runner,laps\nIvy,5\nNed,7\n"
+          },
+          "stdout": "12"
+        }
+      ],
+      "hint": "The first line is the header laps, which is not a number. Read it before the loop.",
+      "gen": {
+        "hash": "027889d380707ab700f38b66eb6dedaedb106d27c25364d6a26a9f01c54ec985",
+        "error": "ValueError: invalid literal for int() with base 10: 'laps'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program adds up the cups sold. Change it so it prints the day with the most cups instead, like Best day: Wed. Keep the header skip.",
+      "code": [
+        "total = 0",
+        "with open(\"sales.csv\") as f:",
+        "    f.readline()",
+        "    for line in f:",
+        "        day, cups = line.strip().split(\",\")",
+        "        total += int(cups)",
+        "print(\"Total:\", total)"
+      ],
+      "solution": [
+        "best_day = \"\"",
+        "best = -1",
+        "with open(\"sales.csv\") as f:",
+        "    f.readline()",
+        "    for line in f:",
+        "        day, cups = line.strip().split(\",\")",
+        "        if int(cups) > best:",
+        "            best = int(cups)",
+        "            best_day = day",
+        "print(\"Best day:\", best_day)"
+      ],
+      "tests": [
+        {
+          "name": "Wed wins",
+          "files": {
+            "sales.csv": "day,cups\nMon,14\nTue,9\nWed,21\n"
+          },
+          "stdout": "Best day: Wed"
+        },
+        {
+          "name": "Mon wins",
+          "files": {
+            "sales.csv": "day,cups\nMon,30\nTue,2\n"
+          },
+          "stdout": "Best day: Mon"
+        }
+      ],
+      "hint": "Keep the best number so far and its day, and replace both when a day beats it.",
+      "gen": {
+        "hash": "6fc98222a918ea7e19b9a5df25a544fa3684e1bb8f3ddabf142047a68cfe7465"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program writes the rows of a table but no header. Change it so the first line of colours.csv is the header colour,count.",
+      "code": [
+        "import csv",
+        "table = [[\"red\", 4], [\"blue\", 7]]",
+        "with open(\"colours.csv\", \"w\", newline=\"\") as f:",
+        "    writer = csv.writer(f)",
+        "    for row in table:",
+        "        writer.writerow(row)"
+      ],
+      "solution": [
+        "import csv",
+        "table = [[\"red\", 4], [\"blue\", 7]]",
+        "with open(\"colours.csv\", \"w\", newline=\"\") as f:",
+        "    writer = csv.writer(f)",
+        "    writer.writerow([\"colour\", \"count\"])",
+        "    for row in table:",
+        "        writer.writerow(row)"
+      ],
+      "tests": [
+        {
+          "name": "header first",
+          "files": {},
+          "post": "assert open(\"colours.csv\").read() == \"colour,count\\nred,4\\nblue,7\\n\", \"colours.csv should start with colour,count then the two rows\""
+        }
+      ],
+      "hint": "writer.writerow([\"colour\", \"count\"]) before the loop.",
+      "gen": {
+        "hash": "a1a02dbf880d82fdd930d769bcf8765264769795879bc92c8843372223bc0c82"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "grades.csv has a header name,score and one row per pupil. Using the csv module, print the name of every pupil with a score of 50 or more, in file order, then Passed: and how many. For Ana 72, Ben 40, Cy 50 it prints:\nAna\nCy\nPassed: 2",
+      "solution": [
+        "import csv",
+        "passed = 0",
+        "with open(\"grades.csv\", newline=\"\") as f:",
+        "    reader = csv.reader(f)",
+        "    next(reader)",
+        "    for name, score in reader:",
+        "        if int(score) >= 50:",
+        "            print(name)",
+        "            passed += 1",
+        "print(\"Passed:\", passed)"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "files": {
+            "grades.csv": "name,score\nAna,72\nBen,40\nCy,50\n"
+          },
+          "stdout": "Ana\nCy\nPassed: 2"
+        },
+        {
+          "name": "nobody passed",
+          "files": {
+            "grades.csv": "name,score\nDi,12\n"
+          },
+          "stdout": "Passed: 0"
+        },
+        {
+          "name": "a name with a comma",
+          "files": {
+            "grades.csv": "name,score\n\"Ross, Eve\",90\n"
+          },
+          "stdout": "Ross, Eve\nPassed: 1"
+        }
+      ],
+      "hints": [
+        "next(reader) skips the header",
+        "for name, score in reader: then compare int(score) with 50"
+      ],
+      "gen": {
+        "hash": "0545edd02cf414950646cf40f6adcf032967a9a13d6745acf6273e2212701321"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does \"Ava,7,9\".split(\",\") give?",
+      "options": [
+        "['Ava', '7', '9']",
+        "['Ava', 7, 9]",
+        "'Ava 7 9'",
+        "('Ava', '7', '9')"
+      ],
+      "answer": 0,
+      "why": "A list of strings, one per field."
+    },
+    {
+      "q": "What type is each field read from a CSV file?",
+      "options": [
+        "str",
+        "int",
+        "It depends on the field",
+        "list"
+      ],
+      "answer": 0,
+      "why": "Always text. Convert with int() or float()."
+    },
+    {
+      "q": "Why skip the header line before adding numbers?",
+      "options": [
+        "int() cannot turn a column name into a number",
+        "The header is always empty",
+        "csv.reader needs it",
+        "It is not needed"
+      ],
+      "answer": 0,
+      "why": "int(\"score\") is a ValueError."
+    },
+    {
+      "q": "What can csv.reader do that split(\",\") cannot?",
+      "options": [
+        "Keep a quoted field with a comma inside together",
+        "Read text files",
+        "Make numbers",
+        "Sort the rows"
+      ],
+      "answer": 0,
+      "why": "\"Lee, Jo\" stays one field."
+    },
+    {
+      "q": "What does next(reader) do?",
+      "options": [
+        "Gives the next row as a list",
+        "Skips to the end",
+        "Closes the file",
+        "Counts the rows"
+      ],
+      "answer": 0,
+      "why": "Often used to take the header row."
+    },
+    {
+      "q": "What does writer.writerow([\"Kai\", 12]) write?",
+      "options": [
+        "Kai,12 and a line ending",
+        "['Kai', 12]",
+        "Kai 12",
+        "A TypeError, 12 is a number"
+      ],
+      "answer": 0,
+      "why": "writerow adds the commas and turns numbers into text."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Not skipping the header",
+      "files": {
+        "ages.csv": "age\n9\n"
+      },
+      "code": [
+        "with open(\"ages.csv\") as f:",
+        "    for line in f:",
+        "        age = int(line)"
+      ],
+      "explain": "The first line is the column name, not a number. Read it with readline() (or next() on a reader) before the loop.",
+      "fix": [
+        "with open(\"ages.csv\") as f:",
+        "    f.readline()",
+        "    for line in f:",
+        "        age = int(line)"
+      ],
+      "gen": {
+        "hash": "bb5f6fed96a7cdc44d24dff22e0d5174506ccef4f2f84749f832ed3da59dfa34",
+        "error": "ValueError: invalid literal for int() with base 10: 'age\\n'",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Adding a field without int()",
+      "files": {},
+      "code": [
+        "fields = \"Mon,14\".split(\",\")",
+        "total = 0",
+        "total += fields[1]"
+      ],
+      "explain": "fields[1] is the text '14'. Turn it into a number first: int(fields[1]).",
+      "fix": [
+        "fields = \"Mon,14\".split(\",\")",
+        "total = 0",
+        "total += int(fields[1])"
+      ],
+      "gen": {
+        "hash": "b29737b437d6af4d047f19e6e8705ffc602c65407535e25427a6f2eef6e319fb",
+        "error": "TypeError: unsupported operand type(s) for +=: 'int' and 'str'",
+        "line": 3
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Forgetting to split",
+      "files": {},
+      "code": [
+        "line = \"Ava,7\\n\"",
+        "name, score = line.strip()"
+      ],
+      "explain": "Without split(\",\") the line is one string, and unpacking takes it apart letter by letter.",
+      "fix": [
+        "line = \"Ava,7\\n\"",
+        "name, score = line.strip().split(\",\")"
+      ],
+      "gen": {
+        "hash": "1bc538eea64085bd2184ef21702de8f977b6cb7399887614befd6598591d8a4a",
+        "error": "ValueError: too many values to unpack (expected 2)",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "csv module",
+      "url": "https://docs.python.org/3/library/csv.html"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 9. Tuples, Files, and Everything Else"
+    }
+  ]
+}
