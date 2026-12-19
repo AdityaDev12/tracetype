@@ -1,0 +1,2437 @@
+{
+  "id": "py-65-pip-venv",
+  "track": "python",
+  "unit": "py-u11",
+  "order": 65,
+  "title": "Installing packages: pip and venv",
+  "summary": "Tell the standard library apart from packages like numpy and pandas, make a virtual environment for a project, install packages into it with pip, and check from Python what is installed.",
+  "language": "python",
+  "minutes": 22,
+  "visual": "memory",
+  "visuals": [
+    "modules",
+    "memory"
+  ],
+  "intro": {
+    "text": "So far every module came with Python: math, random, json, csv. That is the **standard library**. Other people make **packages** too, like **numpy** and **pandas** for data. Those do not come with Python: you install them with **pip**, in the terminal (not in Python).\n\nThe safe way is one **virtual environment** per project: a folder called `.venv` inside the project, with its own python and its own `site-packages` folder where packages go. Two projects can then use different packages without getting in each other's way. On a Mac with zsh:\n\n```\npython3 -m venv .venv\nsource .venv/bin/activate\npip install pandas\npip list\ndeactivate\n```\n\n- `python3 -m venv .venv` makes the `.venv` folder (once per project).\n- `source .venv/bin/activate` switches it on in this terminal. The prompt starts with `(.venv)`, and `python` and `pip` now mean the ones inside `.venv`.\n- `pip install pandas` downloads pandas, and the packages it needs, into `.venv`'s site-packages. `pip list` shows what is there.\n- `deactivate` switches it off again.\n\nFrom Python you can check where you are: `sys.prefix` is the folder of the Python that runs. Inside a venv it differs from `sys.base_prefix`. And `find_spec(\"name\")` from `importlib.util` says whether a module can be found, without importing it (None when it cannot).\n\nPython on this site runs inside your browser (a version called Pyodide). It has no terminal and no pip, so the commands below are replayed with the output they gave on a real Mac. Pyodide comes with its own copies of packages like numpy and pandas, which a page can load for you.",
+    "analogy": "The standard library is the kitchen that came with the house. A package is a gadget you buy. A virtual environment is a separate cupboard for each recipe project, so the gadgets for one project never get mixed up with another's.",
+    "shell": {
+      "title": "terminal (zsh on a Mac)",
+      "folder": "my_project",
+      "note": "Real output from Python 3.14 and pip 26.0 on macOS. ... marks lines left out. Version numbers change over time.",
+      "steps": [
+        {
+          "cmd": "python3 -m venv .venv",
+          "out": "",
+          "explain": "Makes the .venv folder in my_project, with its own python, its own pip, and an empty site-packages (only pip itself). It prints nothing when it works.",
+          "state": {
+            "venv": true,
+            "active": false,
+            "packages": [
+              "pip"
+            ]
+          }
+        },
+        {
+          "cmd": "source .venv/bin/activate",
+          "out": "",
+          "explain": "Switches the venv on in this terminal. The prompt now starts with (.venv), and python and pip mean the ones in .venv/bin.",
+          "state": {
+            "venv": true,
+            "active": true,
+            "packages": [
+              "pip"
+            ]
+          }
+        },
+        {
+          "cmd": "pip list",
+          "out": "Package Version\n------- -------\npip     26.0",
+          "explain": "A fresh venv has nothing but pip. The packages installed elsewhere on the computer are not visible here.",
+          "state": {
+            "venv": true,
+            "active": true,
+            "packages": [
+              "pip"
+            ]
+          }
+        },
+        {
+          "cmd": "python -c \"import pandas\"",
+          "out": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import pandas\nModuleNotFoundError: No module named 'pandas'",
+          "explain": "python -c runs one line of Python. pandas is not installed in this venv yet, so the import fails.",
+          "state": {
+            "venv": true,
+            "active": true,
+            "packages": [
+              "pip"
+            ]
+          }
+        },
+        {
+          "cmd": "pip install pandas",
+          "out": "Collecting pandas\n...\nCollecting numpy>=2.3.3 (from pandas)\n...\nInstalling collected packages: tzdata, numpy, python-dateutil, pandas\n\nSuccessfully installed numpy-2.5.5 pandas-3.1.2 python-dateutil-4.0.0 tzdata-2026.6",
+          "explain": "pip downloads pandas and the packages pandas needs (numpy and two more), and saves them in .venv's site-packages. Watch them appear in the folder below.",
+          "state": {
+            "venv": true,
+            "active": true,
+            "packages": [
+              "numpy",
+              "pandas",
+              "pip",
+              "python-dateutil",
+              "tzdata"
+            ]
+          }
+        },
+        {
+          "cmd": "pip list",
+          "out": "Package         Version\n--------------- -------\nnumpy           2.5.5\npandas          3.1.2\npip             26.0\npython-dateutil 4.0.0\ntzdata          2026.6",
+          "explain": "Everything in this venv, with its version.",
+          "state": {
+            "venv": true,
+            "active": true,
+            "packages": [
+              "numpy",
+              "pandas",
+              "pip",
+              "python-dateutil",
+              "tzdata"
+            ]
+          }
+        },
+        {
+          "cmd": "python -c \"import pandas; print(pandas.__version__)\"",
+          "out": "3.1.2",
+          "explain": "Now the import works: pandas is in site-packages, where import looks.",
+          "state": {
+            "venv": true,
+            "active": true,
+            "packages": [
+              "numpy",
+              "pandas",
+              "pip",
+              "python-dateutil",
+              "tzdata"
+            ]
+          }
+        },
+        {
+          "cmd": "deactivate",
+          "out": "",
+          "explain": "Switches the venv off. The packages stay in the .venv folder for next time: run source .venv/bin/activate again to use them.",
+          "state": {
+            "venv": true,
+            "active": false,
+            "packages": [
+              "numpy",
+              "pandas",
+              "pip",
+              "python-dateutil",
+              "tzdata"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "import sys",
+        "print(sys.prefix == sys.base_prefix)"
+      ],
+      "kind": "choice",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "sys.prefix"
+      ],
+      "why": "No virtual environment is switched on here, so both are the same folder. Inside an active venv this prints False.",
+      "gen": {
+        "hash": "1bc3f8fc726ab042ced4b15c43451c8d21c9e0cd40774add774daac6a1be1439",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "sys": {
+                "repr": "<module 'sys'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "sys",
+                "source": "python",
+                "names": [
+                  "abiflags",
+                  "activate_stack_trampoline",
+                  "addaudithook",
+                  "api_version",
+                  "argv",
+                  "audit",
+                  "base_exec_prefix",
+                  "base_prefix",
+                  "breakpointhook",
+                  "builtin_module_names",
+                  "byteorder",
+                  "call_tracing",
+                  "copyright",
+                  "deactivate_stack_trampoline",
+                  "displayhook",
+                  "dont_write_bytecode",
+                  "exc_info",
+                  "excepthook",
+                  "exception",
+                  "exec_prefix",
+                  "executable",
+                  "exit",
+                  "flags",
+                  "float_info",
+                  "float_repr_style",
+                  "get_asyncgen_hooks",
+                  "get_coroutine_origin_tracking_depth",
+                  "get_int_max_str_digits",
+                  "getallocatedblocks",
+                  "prefix"
+                ],
+                "more": 49
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "sys",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "True\n",
+            "vars": {
+              "sys": {
+                "repr": "<module 'sys'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "sys",
+                "source": "python",
+                "names": [
+                  "abiflags",
+                  "activate_stack_trampoline",
+                  "addaudithook",
+                  "api_version",
+                  "argv",
+                  "audit",
+                  "base_exec_prefix",
+                  "base_prefix",
+                  "breakpointhook",
+                  "builtin_module_names",
+                  "byteorder",
+                  "call_tracing",
+                  "copyright",
+                  "deactivate_stack_trampoline",
+                  "displayhook",
+                  "dont_write_bytecode",
+                  "exc_info",
+                  "excepthook",
+                  "exception",
+                  "exec_prefix",
+                  "executable",
+                  "exit",
+                  "flags",
+                  "float_info",
+                  "float_repr_style",
+                  "get_asyncgen_hooks",
+                  "get_coroutine_origin_tracking_depth",
+                  "get_int_max_str_digits",
+                  "getallocatedblocks",
+                  "prefix"
+                ],
+                "more": 49
+              }
+            }
+          }
+        ],
+        "output": "True",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "from importlib.util import find_spec",
+        "print(find_spec(\"json\") is None)"
+      ],
+      "kind": "choice",
+      "options": [
+        "False",
+        "True",
+        "json",
+        "None"
+      ],
+      "why": "json comes with Python, so find_spec finds it: the result is not None.",
+      "gen": {
+        "hash": "e694fb7f344b411c91597e69200d0f9ad8f684123bef23d625f501786f7accee",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "importlib.util",
+                "names": [
+                  {
+                    "name": "find_spec"
+                  }
+                ],
+                "ref": "o2",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "False\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "False",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "visuals": [
+        "errorflow",
+        "modules"
+      ],
+      "code": [
+        "try:",
+        "    import requests",
+        "    print(\"ready\")",
+        "except ModuleNotFoundError:",
+        "    print(\"not installed\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "not installed",
+        "ready",
+        "ready\nnot installed",
+        "ModuleNotFoundError"
+      ],
+      "why": "requests is a popular package, but it is not installed here. The import fails, so the except runs.",
+      "gen": {
+        "hash": "929c7729b69b712a45b4afab2c843a6a509893e47fd1c6040c3c2959b33d09ff",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ModuleNotFoundError",
+                "message": "ModuleNotFoundError: No module named 'requests'",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ModuleNotFoundError",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "not installed\n",
+            "vars": {}
+          }
+        ],
+        "output": "not installed",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "from importlib.util import find_spec",
+        "for name in [\"csv\", \"requests\", \"random\"]:",
+        "    print(name, find_spec(name) is not None)"
+      ],
+      "kind": "choice",
+      "options": [
+        "csv True\nrequests False\nrandom True",
+        "csv True\nrequests True\nrandom True",
+        "csv False\nrequests False\nrandom False",
+        "True\nFalse\nTrue"
+      ],
+      "why": "csv and random come with Python. requests would need pip install.",
+      "gen": {
+        "hash": "49c7f9b8b0d323ef5db703edf8445cbb149469484950eb9265c578c3f155d17c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "importlib.util",
+                "names": [
+                  {
+                    "name": "find_spec"
+                  }
+                ],
+                "ref": "o2",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'csv'",
+                "type": "str",
+                "text": "csv"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "csv True\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'csv'",
+                "type": "str",
+                "text": "csv"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'requests'",
+                "type": "str",
+                "text": "requests"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "requests False\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'requests'",
+                "type": "str",
+                "text": "requests"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'random'",
+                "type": "str",
+                "text": "random"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "random True\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'random'",
+                "type": "str",
+                "text": "random"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'random'",
+                "type": "str",
+                "text": "random"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          }
+        ],
+        "output": "csv True\nrequests False\nrandom True",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Which Python is running?",
+      "lines": [
+        {
+          "code": "import sys",
+          "explain": "sys holds facts about the Python that is running.",
+          "task": "Import the sys module."
+        },
+        {
+          "code": "in_venv = sys.prefix != sys.base_prefix",
+          "explain": "sys.prefix is the folder of the running Python. In a venv it is the .venv folder, and differs from base_prefix. Here it does not: False.",
+          "task": "Store whether sys.prefix differs from sys.base_prefix in in_venv.",
+          "note": "False here"
+        },
+        {
+          "code": "print(\"in a venv:\", in_venv)",
+          "explain": "in a venv: False. In your own project with .venv switched on, it says True.",
+          "task": "Print in a venv: and in_venv."
+        },
+        {
+          "code": "print(sys.version_info >= (3, 10))",
+          "explain": "version_info is the version as a tuple of numbers, so you can compare it. True: this Python is 3.10 or newer.",
+          "task": "Print whether sys.version_info is at least (3, 10)."
+        }
+      ],
+      "gen": {
+        "hash": "b046322835958e260d2cfde97046e9ee3cd22347bc0facf43e0b57ff19e0849f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "sys": {
+                "repr": "<module 'sys'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "sys",
+                "source": "python",
+                "names": [
+                  "abiflags",
+                  "activate_stack_trampoline",
+                  "addaudithook",
+                  "api_version",
+                  "argv",
+                  "audit",
+                  "base_exec_prefix",
+                  "base_prefix",
+                  "breakpointhook",
+                  "builtin_module_names",
+                  "byteorder",
+                  "call_tracing",
+                  "copyright",
+                  "deactivate_stack_trampoline",
+                  "displayhook",
+                  "dont_write_bytecode",
+                  "exc_info",
+                  "excepthook",
+                  "exception",
+                  "exec_prefix",
+                  "executable",
+                  "exit",
+                  "flags",
+                  "float_info",
+                  "float_repr_style",
+                  "get_asyncgen_hooks",
+                  "get_coroutine_origin_tracking_depth",
+                  "get_int_max_str_digits",
+                  "prefix",
+                  "version_info"
+                ],
+                "more": 49
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "sys",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "sys": {
+                "repr": "<module 'sys'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "in_venv": {
+                "repr": "False",
+                "type": "bool"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "sys",
+                "source": "python",
+                "names": [
+                  "abiflags",
+                  "activate_stack_trampoline",
+                  "addaudithook",
+                  "api_version",
+                  "argv",
+                  "audit",
+                  "base_exec_prefix",
+                  "base_prefix",
+                  "breakpointhook",
+                  "builtin_module_names",
+                  "byteorder",
+                  "call_tracing",
+                  "copyright",
+                  "deactivate_stack_trampoline",
+                  "displayhook",
+                  "dont_write_bytecode",
+                  "exc_info",
+                  "excepthook",
+                  "exception",
+                  "exec_prefix",
+                  "executable",
+                  "exit",
+                  "flags",
+                  "float_info",
+                  "float_repr_style",
+                  "get_asyncgen_hooks",
+                  "get_coroutine_origin_tracking_depth",
+                  "get_int_max_str_digits",
+                  "prefix",
+                  "version_info"
+                ],
+                "more": 49
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "in a venv: False\n",
+            "vars": {
+              "sys": {
+                "repr": "<module 'sys'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "in_venv": {
+                "repr": "False",
+                "type": "bool"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "sys",
+                "source": "python",
+                "names": [
+                  "abiflags",
+                  "activate_stack_trampoline",
+                  "addaudithook",
+                  "api_version",
+                  "argv",
+                  "audit",
+                  "base_exec_prefix",
+                  "base_prefix",
+                  "breakpointhook",
+                  "builtin_module_names",
+                  "byteorder",
+                  "call_tracing",
+                  "copyright",
+                  "deactivate_stack_trampoline",
+                  "displayhook",
+                  "dont_write_bytecode",
+                  "exc_info",
+                  "excepthook",
+                  "exception",
+                  "exec_prefix",
+                  "executable",
+                  "exit",
+                  "flags",
+                  "float_info",
+                  "float_repr_style",
+                  "get_asyncgen_hooks",
+                  "get_coroutine_origin_tracking_depth",
+                  "get_int_max_str_digits",
+                  "prefix",
+                  "version_info"
+                ],
+                "more": 49
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "True\n",
+            "vars": {
+              "sys": {
+                "repr": "<module 'sys'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "in_venv": {
+                "repr": "False",
+                "type": "bool"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "sys",
+                "source": "python",
+                "names": [
+                  "abiflags",
+                  "activate_stack_trampoline",
+                  "addaudithook",
+                  "api_version",
+                  "argv",
+                  "audit",
+                  "base_exec_prefix",
+                  "base_prefix",
+                  "breakpointhook",
+                  "builtin_module_names",
+                  "byteorder",
+                  "call_tracing",
+                  "copyright",
+                  "deactivate_stack_trampoline",
+                  "displayhook",
+                  "dont_write_bytecode",
+                  "exc_info",
+                  "excepthook",
+                  "exception",
+                  "exec_prefix",
+                  "executable",
+                  "exit",
+                  "flags",
+                  "float_info",
+                  "float_repr_style",
+                  "get_asyncgen_hooks",
+                  "get_coroutine_origin_tracking_depth",
+                  "get_int_max_str_digits",
+                  "prefix",
+                  "version_info"
+                ],
+                "more": 49
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Is a module installed?",
+      "lines": [
+        {
+          "code": "from importlib.util import find_spec",
+          "explain": "find_spec(name) looks for a module without importing it. It gives back None when there is none.",
+          "task": "From importlib.util, import find_spec."
+        },
+        {
+          "code": "for name in [\"json\", \"statistics\", \"requests\"]:",
+          "explain": "Check three names, one per round.",
+          "task": "Loop over json, statistics and requests, calling each one name."
+        },
+        {
+          "code": "    if find_spec(name) is None:",
+          "explain": "None means Python cannot find it anywhere it looks.",
+          "task": "Check whether find_spec of name is None."
+        },
+        {
+          "code": "        print(name, \"is not installed\")",
+          "explain": "Only for requests: it would need pip install requests.",
+          "task": "Print name and is not installed."
+        },
+        {
+          "code": "    else:",
+          "explain": "Found.",
+          "task": "Otherwise:"
+        },
+        {
+          "code": "        print(name, \"is ready\")",
+          "explain": "json and statistics come with Python.",
+          "task": "Print name and is ready."
+        }
+      ],
+      "gen": {
+        "hash": "41d3af1eeebdb24f23513fd054cfaee9aac3329762bd5417479c3a3b89dd6d6e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "importlib.util",
+                "names": [
+                  {
+                    "name": "find_spec"
+                  }
+                ],
+                "ref": "o2",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'json'",
+                "type": "str",
+                "text": "json"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'json'",
+                "type": "str",
+                "text": "json"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "json is ready\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'json'",
+                "type": "str",
+                "text": "json"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'statistics'",
+                "type": "str",
+                "text": "statistics"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'statistics'",
+                "type": "str",
+                "text": "statistics"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "statistics is ready\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'statistics'",
+                "type": "str",
+                "text": "statistics"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'requests'",
+                "type": "str",
+                "text": "requests"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'requests'",
+                "type": "str",
+                "text": "requests"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "requests is not installed\n",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'requests'",
+                "type": "str",
+                "text": "requests"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "find_spec": {
+                "repr": "<function find_spec>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "name": {
+                "repr": "'requests'",
+                "type": "str",
+                "text": "requests"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "module",
+                "type": "module",
+                "name": "importlib.util",
+                "source": "python",
+                "names": [
+                  "LazyLoader",
+                  "Loader",
+                  "MAGIC_NUMBER",
+                  "cache_from_source",
+                  "decode_source",
+                  "find_spec",
+                  "module_from_spec",
+                  "resolve_name",
+                  "source_from_cache",
+                  "source_hash",
+                  "spec_from_file_location",
+                  "spec_from_loader",
+                  "sys",
+                  "types"
+                ]
+              },
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "find_spec",
+                "params": [
+                  "name",
+                  "package"
+                ],
+                "defaults": {
+                  "package": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "A friendly message when a package is missing",
+      "visuals": [
+        "errorflow",
+        "modules"
+      ],
+      "lines": [
+        {
+          "code": "try:",
+          "explain": "Try the import, ready to catch it failing.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "    import requests",
+          "explain": "requests is not installed, so this raises ModuleNotFoundError.",
+          "task": "Import requests.",
+          "note": "fails here"
+        },
+        {
+          "code": "    print(\"requests is ready\")",
+          "explain": "Skipped: the line above failed.",
+          "task": "Print requests is ready."
+        },
+        {
+          "code": "except ModuleNotFoundError as err:",
+          "explain": "Caught. err is the error, and err.name is the module that was missing.",
+          "task": "Catch ModuleNotFoundError as err."
+        },
+        {
+          "code": "    print(\"Missing:\", err.name)",
+          "explain": "Missing: requests",
+          "task": "Print Missing: and err.name."
+        },
+        {
+          "code": "    print(\"Run: pip install\", err.name)",
+          "explain": "Tell the user the command that fixes it: Run: pip install requests.",
+          "task": "Print Run: pip install and err.name."
+        }
+      ],
+      "gen": {
+        "hash": "d0b63c1f698f47b02636bc00b180c429c310b5442b42becdce8e0c031c34f4ff",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ModuleNotFoundError",
+                "message": "ModuleNotFoundError: No module named 'requests'",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "err": {
+                "repr": "ModuleNotFoundError(\"No module named 'requests'\")",
+                "type": "ModuleNotFoundError"
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ModuleNotFoundError",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "Missing: requests\n",
+            "vars": {
+              "err": {
+                "repr": "ModuleNotFoundError(\"No module named 'requests'\")",
+                "type": "ModuleNotFoundError"
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "Run: pip install requests\n",
+            "vars": {}
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is in in_venv after line 2?",
+      "options": [
+        "False",
+        "True",
+        "None",
+        ".venv"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "in_venv"
+      },
+      "why": "No venv is on here, so sys.prefix and sys.base_prefix are the same."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 4,
+      "q": "How many times does line 4 run?",
+      "options": [
+        "1",
+        "3",
+        "0",
+        "2"
+      ],
+      "answer": 0,
+      "why": "Only requests is missing. json and statistics go to the else."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 3,
+      "q": "Why does line 3 never run?",
+      "options": [
+        "Line 2 raised an error, so Python jumped to the except",
+        "print is not allowed in a try",
+        "requests printed it already",
+        "Line 3 runs after the except"
+      ],
+      "answer": 0,
+      "why": "When a line in try fails, the rest of the try block is skipped."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 5,
+      "q": "What is err.name on line 5?",
+      "options": [
+        "'requests'",
+        "'ModuleNotFoundError'",
+        "'err'",
+        "None"
+      ],
+      "answer": 0,
+      "why": "A ModuleNotFoundError knows which module it could not find."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank: find_spec gives back this value when it finds nothing. csv comes with Python, so the program prints:\nFalse",
+      "code": [
+        "from importlib.util import find_spec",
+        "print(find_spec(\"csv\") is ___)"
+      ],
+      "answers": [
+        "None"
+      ],
+      "gen": {
+        "hash": "62eb2d4a259fec41d76adc9616c33af1720307fe9132710b1a20dd367f9f3e83",
+        "expected": {
+          "stdout": "False",
+          "vars": {
+            "find_spec": {
+              "repr": "<function find_spec>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks to catch a missing package. The program prints:\nplease install requests",
+      "code": [
+        "try:",
+        "    ___ requests",
+        "___ ModuleNotFoundError:",
+        "    print(\"please install requests\")"
+      ],
+      "answers": [
+        "import",
+        "except"
+      ],
+      "gen": {
+        "hash": "fd26d031d0686180ac5ffb35031110fef93f5ba1fb7cbfd4211fc217ac6740da",
+        "expected": {
+          "stdout": "please install requests",
+          "vars": {}
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order and indent them: try the import, and if requests is missing, store None in requests instead. The program prints:\nTrue",
+      "lines": [
+        "try:",
+        "    import requests",
+        "except ModuleNotFoundError:",
+        "    requests = None",
+        "print(requests is None)"
+      ],
+      "gen": {
+        "hash": "1a4633e34d858c02e012d1020c833c4b82bb38df414a1b12b8c16b67159f2583",
+        "expected": {
+          "stdout": "True",
+          "vars": {
+            "requests": {
+              "repr": "None",
+              "type": "NoneType"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program has its test the wrong way round. It should print:\ncsv is ready\nrequests is missing\nFix the if line.",
+      "code": [
+        "from importlib.util import find_spec",
+        "for name in [\"csv\", \"requests\"]:",
+        "    if find_spec(name):",
+        "        print(name, \"is missing\")",
+        "    else:",
+        "        print(name, \"is ready\")"
+      ],
+      "solution": [
+        "from importlib.util import find_spec",
+        "for name in [\"csv\", \"requests\"]:",
+        "    if find_spec(name) is None:",
+        "        print(name, \"is missing\")",
+        "    else:",
+        "        print(name, \"is ready\")"
+      ],
+      "tests": [
+        {
+          "name": "csv ready, requests missing",
+          "stdout": "csv is ready\nrequests is missing"
+        }
+      ],
+      "hint": "Missing means find_spec gave back None: if find_spec(name) is None:",
+      "gen": {
+        "hash": "cbb666853daf1f45c4f61f777817ac2d188d06a6b0b5f36c2fead162cb99f604",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program checks one name. Change it to check every name in the list [\"csv\", \"requests\", \"random\"] and print name: ready or name: missing for each. It prints:\ncsv: ready\nrequests: missing\nrandom: ready",
+      "code": [
+        "from importlib.util import find_spec",
+        "if find_spec(\"requests\") is None:",
+        "    print(\"requests: missing\")"
+      ],
+      "solution": [
+        "from importlib.util import find_spec",
+        "for name in [\"csv\", \"requests\", \"random\"]:",
+        "    if find_spec(name) is None:",
+        "        print(name + \": missing\")",
+        "    else:",
+        "        print(name + \": ready\")"
+      ],
+      "tests": [
+        {
+          "name": "three names",
+          "stdout": "csv: ready\nrequests: missing\nrandom: ready"
+        }
+      ],
+      "hint": "Loop over the list, then if find_spec(name) is None: ... else: ...",
+      "gen": {
+        "hash": "112bcc60a0a10d7f85d60504883aed3d7290b5184c76c3ea716f6fe0247cf214"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program prints True or False. Change it to print In a virtual environment when sys.prefix differs from sys.base_prefix, and Not in a virtual environment otherwise. Here it prints:\nNot in a virtual environment",
+      "code": [
+        "import sys",
+        "print(sys.prefix != sys.base_prefix)"
+      ],
+      "solution": [
+        "import sys",
+        "if sys.prefix != sys.base_prefix:",
+        "    print(\"In a virtual environment\")",
+        "else:",
+        "    print(\"Not in a virtual environment\")"
+      ],
+      "tests": [
+        {
+          "name": "no venv here",
+          "stdout": "Not in a virtual environment"
+        }
+      ],
+      "hint": "Put the comparison in an if, with an else.",
+      "gen": {
+        "hash": "33c5ce3e0a61130cbf4603866f9c8eefc658c241acf3be18368ccc46ed895193"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function is_installed(name) that gives back True when Python can find a module called name, and False when it cannot. Use find_spec from importlib.util. Then print is_installed(\"json\") and is_installed(\"requests\"). It prints:\nTrue\nFalse",
+      "solution": [
+        "from importlib.util import find_spec",
+        "",
+        "",
+        "def is_installed(name):",
+        "    return find_spec(name) is not None",
+        "",
+        "",
+        "print(is_installed(\"json\"))",
+        "print(is_installed(\"requests\"))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "True\nFalse"
+        },
+        {
+          "name": "more names",
+          "post": "assert is_installed(\"math\") is True, \"math comes with Python, so is_installed('math') should be True\"\nassert is_installed(\"no_such_module_here\") is False, \"is_installed('no_such_module_here') should be False\""
+        }
+      ],
+      "hints": [
+        "from importlib.util import find_spec at the top",
+        "return find_spec(name) is not None"
+      ],
+      "gen": {
+        "hash": "33456eae62f4c913cb735f45230b19a48015951ba00a48171052b0949b373308"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which command makes a virtual environment called .venv in your project folder?",
+      "options": [
+        "python3 -m venv .venv",
+        "pip install venv",
+        "import venv",
+        "source .venv"
+      ],
+      "answer": 0,
+      "why": "Run it once in the terminal, inside the project folder."
+    },
+    {
+      "q": "On a Mac with zsh, how do you switch the virtual environment on?",
+      "options": [
+        "source .venv/bin/activate",
+        "python3 .venv",
+        "pip activate",
+        "cd .venv"
+      ],
+      "answer": 0,
+      "why": "After it, the prompt starts with (.venv)."
+    },
+    {
+      "q": "With the venv on, you run pip install pandas. Where do the files go?",
+      "options": [
+        "Into .venv's site-packages folder",
+        "Into the standard library",
+        "Into your program file",
+        "Onto the website"
+      ],
+      "answer": 0,
+      "why": "Each venv has its own site-packages, where import looks."
+    },
+    {
+      "q": "On a Mac with Homebrew's Python and no venv on, you run python3 -m pip install pandas. What happens?",
+      "options": [
+        "error: externally-managed-environment, with advice to use a virtual environment",
+        "pandas installs for every project",
+        "Nothing at all",
+        "Python opens a browser"
+      ],
+      "answer": 0,
+      "why": "Homebrew's Python refuses to mix packages into itself. A venv is the way."
+    },
+    {
+      "q": "Why give each project its own virtual environment?",
+      "options": [
+        "Each project keeps its own packages and versions, without clashing",
+        "Python runs faster",
+        "It is the only way to use math",
+        "pip needs one folder per package"
+      ],
+      "answer": 0,
+      "why": "Two projects can need different versions of the same package."
+    },
+    {
+      "q": "pip install pandas also installed numpy. Why?",
+      "options": [
+        "pandas needs numpy, so pip installs it too",
+        "pip installs numpy with every package",
+        "numpy is part of the standard library",
+        "By mistake"
+      ],
+      "answer": 0,
+      "why": "pip installs a package and the packages it depends on."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Typing a terminal command into Python",
+      "code": [
+        "pip install pandas"
+      ],
+      "explain": "pip is a terminal command, not Python code. Type it in the terminal (with the venv on), not in a .py file or the Python prompt.",
+      "fix": [
+        "# In the terminal, not in Python:",
+        "# pip install pandas"
+      ],
+      "gen": {
+        "hash": "3ee7d30c56cd9249a8899e507962a2e5ac68b1551c021131bd8343bc06921441",
+        "error": "SyntaxError: invalid syntax",
+        "line": 1
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Importing a package that is not installed",
+      "code": [
+        "import requests"
+      ],
+      "explain": "Packages that do not come with Python must be installed first: pip install requests, in the terminal, with the project's venv on.",
+      "fix": [
+        "try:",
+        "    import requests",
+        "except ModuleNotFoundError:",
+        "    print(\"Run: pip install requests\")"
+      ],
+      "gen": {
+        "hash": "1ef77e4614561736f9e647b1633cc025a54d5564c1b9d510df276d24ea544ced",
+        "error": "ModuleNotFoundError: No module named 'requests'",
+        "line": 1
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: virtual environments and packages",
+      "url": "https://docs.python.org/3/tutorial/venv.html"
+    },
+    {
+      "title": "Installing Python modules",
+      "url": "https://docs.python.org/3/installing/index.html"
+    }
+  ],
+  "bookRefs": []
+}

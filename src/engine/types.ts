@@ -411,6 +411,33 @@ export interface Mistake extends WithRunOptions {
 export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests', 'files', 'modules'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
+/** What the project folder looks like after a shell command. */
+export interface ShellState {
+  /** The .venv folder exists. */
+  venv: boolean
+  /** The virtual environment is switched on in this terminal. */
+  active: boolean
+  /** What is in .venv's site-packages. */
+  packages: string[]
+}
+
+/** One terminal command and its real output (recorded on a real computer, not run here). */
+export interface ShellStep {
+  cmd: string
+  out: string
+  explain: string
+  state: ShellState
+}
+
+export interface ShellReplay {
+  title: string
+  /** The project folder the commands run in. */
+  folder: string
+  /** Where the output was recorded. */
+  note: string
+  steps: ShellStep[]
+}
+
 export interface Lesson {
   id: string
   track: string
@@ -424,7 +451,7 @@ export interface Lesson {
   visual: VisualKind
   /** Default panels for this lesson's items. */
   visuals?: VisualKind[]
-  intro: { text: string; analogy: string }
+  intro: { text: string; analogy: string; /** Terminal commands replayed one by one (shown, never run). */ shell?: ShellReplay }
   predict: PredictItem[]
   examples: Example[]
   investigate: InvestigateItem[]

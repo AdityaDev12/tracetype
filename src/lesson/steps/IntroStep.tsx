@@ -2,6 +2,7 @@ import { Mascot } from '../../brand/Mascot.tsx'
 import { RichText } from '../../components/RichText.tsx'
 import { useLesson } from '../LessonContext.tsx'
 import { StepLayout } from '../common.tsx'
+import { ShellPanel } from '../visuals/ShellPanel.tsx'
 
 export function IntroStep({ onDone }: { onDone: () => void }) {
   const { lesson } = useLesson()
@@ -15,6 +16,12 @@ export function IntroStep({ onDone }: { onDone: () => void }) {
             <span className="analogy-label">think of it like this</span>
             <p>{lesson.intro.analogy}</p>
           </div>
+          {lesson.intro.shell && (
+            <>
+              <span className="box-label">{'> replay the commands'}</span>
+              <ShellPanel replay={lesson.intro.shell} />
+            </>
+          )}
           <div className="row-gap">
             <button className="tt-btn primary" onClick={onDone} autoFocus>
               Start →

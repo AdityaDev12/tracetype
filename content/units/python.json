@@ -149,8 +149,10 @@
         "py-61-import",
         "py-62-handy-modules",
         "py-63-own-module",
-        "py-64-dir-help"
-      ]
+        "py-64-dir-help",
+        "py-65-pip-venv"
+      ],
+      "project": "py-u11-project"
     }
   ]
 }

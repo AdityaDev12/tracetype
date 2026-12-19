@@ -1547,7 +1547,7 @@
   "modify": [
     {
       "id": "m1",
-      "prompt": "shop.py is in the folder:\n\nTAX = 0.2\n\ndef total(price):\n    return round(price * (1 + TAX), 2)\n\nThe program prints the total for 50. Change it to first print the tax rate from the module, like Tax: 0.2. It prints:\nTax: 0.2\n60.0",
+      "prompt": "shop.py is in the folder:\n\n```\nTAX = 0.2\n\ndef total(price):\n    return round(price * (1 + TAX), 2)\n```\n\nThe program prints the total for 50. Change it to first print the tax rate from the module, like Tax: 0.2. It prints:\nTax: 0.2\n60.0",
       "code": [
         "import shop",
         "print(shop.total(50))"
@@ -1575,7 +1575,7 @@
       ],
       "hint": "print(\"Tax:\", shop.TAX) before the other print.",
       "gen": {
-        "hash": "10087ddcce51d201a4637452fdf10e3c6ec5289a4f95dd4b62c3396c1861f4e5"
+        "hash": "65972999f843594ed8234ba2b1a47501da69d2522e94a65b0be4558e721d4ef2"
       }
     },
     {
@@ -1616,7 +1616,7 @@
   "make": [
     {
       "id": "k1",
-      "prompt": "units.py is in the folder:\n\ndef km_to_miles(km):\n    return round(km * 0.621, 1)\n\nWrite a program that imports units and, for each distance in the list [5, 10, 21], prints a line like 5 km is 3.1 miles, using km_to_miles from the module. It prints:\n5 km is 3.1 miles\n10 km is 6.2 miles\n21 km is 13.0 miles",
+      "prompt": "units.py is in the folder:\n\n```\ndef km_to_miles(km):\n    return round(km * 0.621, 1)\n```\n\nWrite a program that imports units and, for each distance in the list [5, 10, 21], prints a line like 5 km is 3.1 miles, using km_to_miles from the module. It prints:\n5 km is 3.1 miles\n10 km is 6.2 miles\n21 km is 13.0 miles",
       "solution": [
         "import units",
         "for km in [5, 10, 21]:",
@@ -1643,7 +1643,7 @@
         "for km in [5, 10, 21]: then print(km, \"km is\", units.km_to_miles(km), \"miles\")"
       ],
       "gen": {
-        "hash": "c25a4552c4a00fd77117a5aa60f9c2f46bc1dce75dcf8ce66b8ff151082f4a02"
+        "hash": "c7bc0b1bfc29e7b4923268c47bf991d58dac4f8c931fd85c3081d729e5f8dcdc"
       }
     }
   ],

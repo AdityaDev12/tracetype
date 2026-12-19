@@ -115,7 +115,12 @@ function noteFor(ev: ImportEvent, box: ModuleObject | null, firstLine: number): 
     return `from ${ev.module} import ${list}: ${start} copied ${copied.length === 1 ? 'the name' : 'the names'} ${copied.join(', ')} into your program. There is no name ${ev.module}.`
   }
   const name = ev.as ?? ev.module
-  const named = ev.as ? `, and called it ${ev.as} (not ${ev.module})` : `, and made the name ${name} point at it`
+  const top = ev.module.split('.')[0]
+  const named = ev.as
+    ? `, and called it ${ev.as} (not ${ev.module})`
+    : top !== ev.module
+      ? `, and made the name ${top} point at the ${top} package (${ev.module.slice(top.length + 1)} is inside it)`
+      : `, and made the name ${name} point at it`
   if (!ev.first) {
     return `import ${ev.module}${ev.as ? ' as ' + ev.as : ''}: already loaded at line ${firstLine}, so Python reused the same module${mine ? ' (the file did not run again)' : ''}${ev.as ? ` and called it ${ev.as}` : ''}.`
   }

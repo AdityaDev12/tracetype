@@ -49,6 +49,17 @@ describe('validateLesson (format v2)', () => {
     expect(validateLesson(l).join()).not.toMatch(/files panel/)
   })
 
+  it('checks the terminal replay in the intro', () => {
+    const l = clone()
+    const state = { venv: true, active: false, packages: ['pip'] }
+    ;(l.intro as Record<string, unknown>).shell = { title: 't', folder: 'proj', note: 'n', steps: [{ cmd: 'python3 -m venv .venv', out: '', explain: 'x', state }] }
+    expect(validateLesson(l).join()).not.toMatch(/intro.shell/)
+    ;(l.intro as Record<string, unknown>).shell = { title: 't', folder: 'proj', note: 'n', steps: [{ cmd: '', out: '', explain: 'x', state: { venv: 1 } }] }
+    const errors = validateLesson(l).join()
+    expect(errors).toMatch(/intro.shell.steps\[0\] needs cmd, out and explain/)
+    expect(errors).toMatch(/intro.shell.steps\[0\].state needs venv, active and packages/)
+  })
+
   it('needs raises when a predict program errors', () => {
     const l = clone()
     l.predict[0].gen.error = { type: 'NameError', message: 'NameError: x', line: 1 }

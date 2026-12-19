@@ -1160,7 +1160,10 @@ def run_trace(source, options=None):
         for a file of your own, run) for the first time."""
         out = []
         for imp in shape.imports.get(line, []):
-            mod = sys.modules.get(imp["module"])
+            name = imp["module"]
+            if "names" not in imp and "as" not in imp:
+                name = name.split(".")[0]  # import a.b makes the name a, the top package
+            mod = sys.modules.get(name)
             if failed or mod is None:
                 continue
             ev = {"kind": "import", "line": line, **copy.deepcopy(imp)}

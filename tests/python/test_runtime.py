@@ -637,3 +637,14 @@ class ImportMessages(unittest.TestCase):
         self.assertEqual(r["error"]["message"], "ImportError: cannot import name 'squareroot' from 'math'")
         r = trace("from helpers import nope\n", files={"helpers.py": "x = 1\n"})
         self.assertEqual(r["error"]["message"], "ImportError: cannot import name 'nope' from 'helpers'")
+
+
+class DottedImports(unittest.TestCase):
+    def test_import_a_dot_b_points_at_the_top_package(self):
+        r = trace("import importlib.util\nok = importlib.util.find_spec('json') is not None\n")
+        ev = events(r, "import")[0]
+        self.assertEqual(ev["module"], "importlib.util")
+        self.assertEqual(r["steps"][0]["vars"]["importlib"]["ref"], ev["ref"])
+        r = trace("from importlib.util import find_spec\n")
+        ev = events(r, "import")[0]
+        self.assertEqual(r["steps"][0]["heap"][ev["ref"]]["name"], "importlib.util")

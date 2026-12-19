@@ -78,3 +78,32 @@ test('dir() lights the module box it lists, and help shows a function', async ({
   await expect(mods.locator('.mod-attr.used')).toHaveText(/tip/)
   await expect(page.locator('.toutput')).toContainText('tip(bill, percent=15)')
 })
+
+test('the terminal replay: commands one by one, and packages landing in .venv', async ({ page }) => {
+  await page.goto('#/lesson/py-65-pip-venv/intro')
+  const venv = page.locator('.viz-venv')
+  await expect(venv.locator('.venv-missing')).toContainText('not made yet')
+  const next = page.getByRole('button', { name: 'Next command →' })
+  await next.click()
+  await expect(page.locator('.shell-entry.current .shell-cmd')).toHaveText('my_project % python3 -m venv .venv')
+  await expect(venv.locator('.venv-pkg')).toHaveText(['pip'])
+  await next.click()
+  await expect(page.locator('.shell-waiting .shell-prompt')).toHaveText('(.venv) my_project %')
+  await expect(venv.locator('.venv-python')).toContainText('.venv/bin/python')
+  for (let i = 0; i < 3; i++) await next.click()
+  await expect(page.locator('.shell-entry.current .shell-out')).toContainText('Successfully installed numpy-2.5.5 pandas-3.1.2')
+  await expect(venv.locator('.venv-pkg.fresh')).toHaveText(['numpy', 'pandas', 'python-dateutil', 'tzdata'])
+  for (let i = 0; i < 3; i++) await next.click()
+  await expect(next).toBeDisabled()
+  await expect(venv.locator('.term-label')).toHaveText('.venv is off')
+})
+
+test('the dice statistics project opens', async ({ page }) => {
+  await page.goto('#/project/py-u11-project')
+  await expect(page.getByText('Dice statistics').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the modules unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u11')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: modules')
+})

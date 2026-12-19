@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import { textBlocks } from './textBlocks.ts'
 
-// Tiny formatter for lesson text: **bold**, `code`, blank line = new paragraph.
+// Tiny formatter for lesson text: **bold**, `code`, blank line = new paragraph,
+// lines starting with "- " = a list, ``` on its own line = a code block.
 // Builds React nodes directly, so lesson text can never inject HTML.
 
 function inline(text: string): ReactNode[] {
@@ -21,12 +23,23 @@ function inline(text: string): ReactNode[] {
 }
 
 export function RichText({ text, className }: { text: string; className?: string }) {
-  const paras = text.split(/\n\s*\n/)
   return (
     <div className={className}>
-      {paras.map((p, i) => (
-        <p key={i}>{inline(p)}</p>
-      ))}
+      {textBlocks(text).map((b, i) =>
+        b.kind === 'code' ? (
+          <pre key={i} className="text-code">
+            <code>{b.lines.join('\n')}</code>
+          </pre>
+        ) : b.kind === 'ul' ? (
+          <ul key={i} className="text-list">
+            {b.items.map((t, k) => (
+              <li key={k}>{inline(t)}</li>
+            ))}
+          </ul>
+        ) : (
+          <p key={i}>{inline(b.text)}</p>
+        ),
+      )}
     </div>
   )
 }

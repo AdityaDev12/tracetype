@@ -114,6 +114,25 @@ function checkChoice(c: Checker, q: Obj, where: string) {
   c.need(nonEmpty(q.why), `${where}.why must explain the answer`)
 }
 
+/** intro.shell: terminal commands with their recorded output and the folder after each. */
+function checkShell(c: Checker, shell: unknown) {
+  if (!c.need(isObj(shell), 'intro.shell must be an object')) return
+  const sh = shell as Obj
+  c.need(nonEmpty(sh.title) && nonEmpty(sh.folder) && nonEmpty(sh.note), 'intro.shell needs a title, a folder and a note')
+  if (!c.need(Array.isArray(sh.steps) && sh.steps.length > 0, 'intro.shell.steps needs at least one command')) return
+  ;(sh.steps as unknown[]).forEach((raw, i) => {
+    const w = `intro.shell.steps[${i}]`
+    if (!c.need(isObj(raw), `${w} must be an object`)) return
+    const st = raw as Obj
+    c.need(nonEmpty(st.cmd) && isStr(st.out) && nonEmpty(st.explain), `${w} needs cmd, out and explain`)
+    const state = st.state as Obj
+    c.need(
+      isObj(state) && typeof state.venv === 'boolean' && typeof state.active === 'boolean' && Array.isArray(state.packages) && state.packages.every(nonEmpty),
+      `${w}.state needs venv, active and packages`,
+    )
+  })
+}
+
 /** Copy of a lesson or project without any generated fields. */
 export function stripGen(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stripGen)
@@ -139,6 +158,7 @@ export function validateLesson(data: unknown): string[] {
   c.need(data.visual === 'memory', '"visual" must be "memory"')
   checkVisuals(c, data, [], 'lesson')
   c.need(isObj(data.intro) && nonEmpty(data.intro.text) && nonEmpty(data.intro.analogy), '"intro" needs text and an analogy')
+  if (isObj(data.intro) && data.intro.shell !== undefined) checkShell(c, data.intro.shell)
 
   // Minimum counts per step (docs/PLAN.md section 3).
   for (const [key, min] of Object.entries(STEP_MINIMUMS)) {
