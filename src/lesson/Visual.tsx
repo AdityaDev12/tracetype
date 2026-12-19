@@ -7,6 +7,7 @@ import type { TraceStep, VisualKind } from '../engine/types.ts'
 import { matrixOf } from './visuals/collections.ts'
 import { loopRunAt, pairedNames } from './visuals/loops.ts'
 import { ScopePanel, StackPanel } from './visuals/CallPanels.tsx'
+import { FilesPanel } from './visuals/FilesPanel.tsx'
 import { PipelinePanel } from './visuals/PipelinePanel.tsx'
 import { ErrorFlowPanel, TestsPanel } from './visuals/ErrorPanels.tsx'
 import { DictPanel, MatrixGrid, TreePanel, UnpackStrip, VennPanel } from './visuals/CollectionPanels.tsx'
@@ -24,6 +25,8 @@ export interface VisualProps {
   error?: RunError | null
   /** Typed answers for input(). */
   stdin?: string[]
+  /** The virtual folder before the run (the item's seeded files). */
+  files?: Record<string, string>
   /** Names the cells and history panels focus on. */
   focus?: string[]
   /** Number of code lines (for "never ran"). */
@@ -33,7 +36,7 @@ export interface VisualProps {
 }
 
 /** The right-hand panels, chosen by the item's (or lesson's) visuals list. */
-export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, focus, lineCount = 0, code = [] }: VisualProps) {
+export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, files, focus, lineCount = 0, code = [] }: VisualProps) {
   const list: VisualKind[] = kinds?.length ? kinds : ['memory']
   const t = trace ?? []
   const atEnd = t.length > 0 && view.index >= t.length - 1
@@ -86,6 +89,8 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
         return <ErrorFlowPanel key={k} trace={t} index={view.index} code={code} error={error} file={file} />
       case 'tests':
         return <TestsPanel key={k} trace={t} index={view.index} code={code} error={error} />
+      case 'files':
+        return <FilesPanel key={k} trace={t} index={view.index} seed={files} />
     }
   })
   return (

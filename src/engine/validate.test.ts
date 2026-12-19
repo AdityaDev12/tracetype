@@ -41,6 +41,14 @@ describe('validateLesson (format v2)', () => {
     expect(errors).not.toMatch(/knobs\[0\]/)
   })
 
+  it('needs seeded files for the files panel', () => {
+    const l = clone()
+    l.examples[0].visuals = ['files']
+    expect(validateLesson(l).join()).toMatch(/examples\[0\] shows the files panel, so it needs "files"/)
+    l.examples[0].files = {}
+    expect(validateLesson(l).join()).not.toMatch(/files panel/)
+  })
+
   it('needs raises when a predict program errors', () => {
     const l = clone()
     l.predict[0].gen.error = { type: 'NameError', message: 'NameError: x', line: 1 }

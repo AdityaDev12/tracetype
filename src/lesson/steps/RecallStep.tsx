@@ -147,6 +147,7 @@ export function RecallView({ exampleIndex, itemId, onNext, last }: { exampleInde
             trace={ran!.steps}
             error={ran!.error}
             stdin={ex.stdin}
+            files={ex.files}
             focus={ex.focus}
             lineCount={code.split('\n').length}
             code={code.split('\n')}

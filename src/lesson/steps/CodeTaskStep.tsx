@@ -178,6 +178,7 @@ export function CodeTaskView({
             trace={run.steps}
             error={run.error}
             stdin={usesInput ? stdinLines(typedIn) : undefined}
+            files={sample?.files}
             lineCount={code.split('\n').length}
             code={code.split('\n')}
           />

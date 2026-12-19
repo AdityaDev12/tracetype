@@ -1,0 +1,677 @@
+{
+ "read": {
+  "code": [
+   "f = open(\"todo.txt\")",
+   "first = f.readline()",
+   "for line in f:",
+   "    print(line.strip())",
+   "f.close()"
+  ],
+  "files": {
+   "todo.txt": "milk\neggs\nbread\n"
+  },
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "pos": 0,
+      "read": 0
+     }
+    },
+    "files": {
+     "todo.txt": "milk\neggs\nbread\n"
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "pos": 5,
+      "read": 5
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     },
+     "line": {
+      "repr": "'eggs\\n'",
+      "type": "str",
+      "text": "eggs\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "read": 10
+     }
+    },
+    "events": [
+     {
+      "kind": "loop",
+      "line": 3,
+      "stmt": "for",
+      "round": 1
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "stdout": "eggs\n",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     },
+     "line": {
+      "repr": "'eggs\\n'",
+      "type": "str",
+      "text": "eggs\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "read": 10
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     },
+     "line": {
+      "repr": "'bread\\n'",
+      "type": "str",
+      "text": "bread\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "read": 16
+     }
+    },
+    "events": [
+     {
+      "kind": "loop",
+      "line": 3,
+      "stmt": "for",
+      "round": 2
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "stdout": "bread\n",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     },
+     "line": {
+      "repr": "'bread\\n'",
+      "type": "str",
+      "text": "bread\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "read": 16
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     },
+     "line": {
+      "repr": "'bread\\n'",
+      "type": "str",
+      "text": "bread\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": false,
+      "pos": 16,
+      "read": 16
+     }
+    },
+    "events": [
+     {
+      "kind": "loop",
+      "line": 3,
+      "stmt": "for",
+      "round": 2,
+      "done": true
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='todo.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "first": {
+      "repr": "'milk\\n'",
+      "type": "str",
+      "text": "milk\n"
+     },
+     "line": {
+      "repr": "'bread\\n'",
+      "type": "str",
+      "text": "bread\n"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "todo.txt",
+      "mode": "r",
+      "closed": true,
+      "read": 16
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "write": {
+  "code": [
+   "f = open(\"log.txt\", \"w\")",
+   "f.write(\"one\")",
+   "f.write(\"two\\n\")",
+   "f.close()",
+   "g = open(\"log.txt\", \"a\")",
+   "g.write(\"three\\n\")",
+   "g.close()"
+  ],
+  "files": {
+   "log.txt": "old text\n"
+  },
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": false,
+      "pos": 0
+     }
+    },
+    "files": {
+     "log.txt": ""
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": false,
+      "pos": 3
+     }
+    },
+    "files": {
+     "log.txt": "one"
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": false,
+      "pos": 7
+     }
+    },
+    "files": {
+     "log.txt": "onetwo\n"
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": true
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='a' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": true
+     },
+     "o2": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "a",
+      "closed": false,
+      "pos": 7
+     }
+    }
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='a' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": true
+     },
+     "o2": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "a",
+      "closed": false,
+      "pos": 13
+     }
+    },
+    "files": {
+     "log.txt": "onetwo\nthree\n"
+    }
+   },
+   {
+    "line": 7,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "g": {
+      "repr": "<_io.TextIOWrapper name='log.txt' mode='a' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "w",
+      "closed": true
+     },
+     "o2": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "log.txt",
+      "mode": "a",
+      "closed": true
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "with": {
+  "code": [
+   "with open(\"out.txt\", \"w\") as f:",
+   "    f.write(\"hi\\n\")",
+   "done = f.closed"
+  ],
+  "files": {},
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='out.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "out.txt",
+      "mode": "w",
+      "closed": false,
+      "pos": 0
+     }
+    },
+    "files": {
+     "out.txt": ""
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='out.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "out.txt",
+      "mode": "w",
+      "closed": false,
+      "pos": 3
+     }
+    },
+    "files": {
+     "out.txt": "hi\n"
+    }
+   },
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='out.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "out.txt",
+      "mode": "w",
+      "closed": true
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='out.txt' mode='w' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "done": {
+      "repr": "True",
+      "type": "bool"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "out.txt",
+      "mode": "w",
+      "closed": true
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "paths": {
+  "code": [
+   "from pathlib import Path",
+   "folder = Path(\"data\")",
+   "p = folder / \"marks.csv\"",
+   "q = folder / \"new.txt\""
+  ],
+  "files": {
+   "data/marks.csv": "a,1\n",
+   "readme.txt": "hello"
+  },
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "Path": {
+      "repr": "<class 'Path'>",
+      "type": "type"
+     }
+    },
+    "files": {
+     "data/marks.csv": "a,1\n",
+     "readme.txt": "hello"
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "Path": {
+      "repr": "<class 'Path'>",
+      "type": "type"
+     },
+     "folder": {
+      "repr": "PosixPath('data')",
+      "type": "PosixPath"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "Path": {
+      "repr": "<class 'Path'>",
+      "type": "type"
+     },
+     "folder": {
+      "repr": "PosixPath('data')",
+      "type": "PosixPath"
+     },
+     "p": {
+      "repr": "PosixPath('data/marks.csv')",
+      "type": "PosixPath"
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "Path": {
+      "repr": "<class 'Path'>",
+      "type": "type"
+     },
+     "folder": {
+      "repr": "PosixPath('data')",
+      "type": "PosixPath"
+     },
+     "p": {
+      "repr": "PosixPath('data/marks.csv')",
+      "type": "PosixPath"
+     },
+     "q": {
+      "repr": "PosixPath('data/new.txt')",
+      "type": "PosixPath"
+     }
+    }
+   }
+  ],
+  "error": null
+ }
+}

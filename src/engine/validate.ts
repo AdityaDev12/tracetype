@@ -43,6 +43,10 @@ function checkVisuals(c: Checker, item: Obj, code: string[], where: string) {
   if (item.visuals !== undefined) {
     const ok = Array.isArray(item.visuals) && item.visuals.every((v) => (VISUAL_KINDS as readonly unknown[]).includes(v))
     c.need(ok, `${where}.visuals must be a list of: ${VISUAL_KINDS.join(', ')}`)
+    // The files panel needs the folder recorded, which the "files" run option turns on.
+    if (where !== 'lesson' && Array.isArray(item.visuals) && item.visuals.includes('files')) {
+      c.need(isObj(item.files), `${where} shows the files panel, so it needs "files" (the seeded folder, {} for an empty one)`)
+    }
   }
   if (item.focus !== undefined) c.need(Array.isArray(item.focus) && item.focus.every(nonEmpty), `${where}.focus must be a list of names`)
   if (item.knobs === undefined) return

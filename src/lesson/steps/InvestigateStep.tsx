@@ -98,6 +98,7 @@ export function InvestigateStep({ item, setItem, onDone }: { item: number; setIt
             file={`example_${q.example + 1}.py`}
             trace={trace}
             stdin={ex.stdin}
+            files={ex.files}
             focus={ex.focus}
             lineCount={ex.lines.length}
             code={ex.lines.map((l) => l.code)}

@@ -171,6 +171,7 @@ export function PredictStep({
             trace={trace}
             error={knobs.error}
             stdin={p.stdin}
+            files={p.files}
             focus={p.focus}
             lineCount={p.code.length}
             code={knobs.lines}

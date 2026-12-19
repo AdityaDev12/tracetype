@@ -126,6 +126,14 @@
         "py-54-assert-testing"
       ],
       "project": "py-u9-project"
+    },
+    {
+      "id": "py-u10",
+      "title": "Files",
+      "summary": "Read and save data: read text files line by line, write and append, let with blocks close files for you, find files with pathlib, and read and write table data as CSV and nested data as JSON.",
+      "lessons": [
+        "py-55-reading-files"
+      ]
     }
   ]
 }

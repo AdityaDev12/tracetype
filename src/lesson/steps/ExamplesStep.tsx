@@ -9,6 +9,7 @@ import { useLesson } from '../LessonContext.tsx'
 import { ItemPager, StepLayout, StepTitle } from '../common.tsx'
 import { Visual } from '../Visual.tsx'
 import { waitingLines } from '../visuals/calls.ts'
+import { withBlocks } from '../visuals/files.ts'
 import { KnobBar } from '../visuals/Knobs.tsx'
 import { useKnobs } from '../visuals/knobs.ts'
 import { Timeline } from '../visuals/Timeline.tsx'
@@ -54,6 +55,17 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
   const never = (n: number) => stoppedAt !== null && n > (stoppedAt ?? 0) && !ran.has(n) && !inTb.has(n)
   // Lines waiting for a call to finish get a "waiting" mark (the jump back).
   const waiting = waitingLines(step >= 0 ? trace[step] : undefined)
+  // With the files panel, with blocks are outlined; the outline lights while the block runs.
+  const withs = (example.visuals ?? lesson.visuals)?.includes('files') ? withBlocks(run.lines) : []
+  const prevLine = step > 0 ? trace[step - 1].line : null
+  const withClass = (n: number) => {
+    const b = withs.find((w) => n >= w.line && n <= w.end)
+    if (!b) return ''
+    const leaving = view.line === b.line && prevLine !== null && prevLine > b.line && prevLine <= b.end
+    const live = view.line !== null && view.line >= b.line && view.line <= b.end && !leaving
+    return ` with-block${n === b.line ? ' with-head' : ''}${n === b.end ? ' with-end' : ''}${live ? ' with-live' : ''}${leaving ? ' with-left' : ''}`
+  }
+  const leftWith = (n: number) => withs.some((w) => w.line === n && view.line === n && prevLine !== null && prevLine > w.line && prevLine <= w.end)
 
   // Layout effect: the keys work as soon as the code is on screen.
   useLayoutEffect(() => {
@@ -97,7 +109,7 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
                 {example.lines.map((l, i) => (
                   <div
                     key={i}
-                    className={`tline${view.line === i + 1 ? ' active' : ''}${stoppedAt === i + 1 ? ' stopped' : ''}${never(i + 1) ? ' never' : ''}${waiting.has(i + 1) && view.line !== i + 1 ? ' calling' : ''}`}
+                    className={`tline${view.line === i + 1 ? ' active' : ''}${stoppedAt === i + 1 ? ' stopped' : ''}${never(i + 1) ? ' never' : ''}${waiting.has(i + 1) && view.line !== i + 1 ? ' calling' : ''}${withClass(i + 1)}`}
                   >
                     <button
                       type="button"
@@ -113,6 +125,7 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
                     <span className="ttext">
                       <LineText code={run.lines[i]} circle={run.changed ? undefined : l.circle} active={view.line === i + 1} />
                       {waiting.has(i + 1) && view.line !== i + 1 && <span className="call-wait">{`↳ waiting for ${waiting.get(i + 1)}()`}</span>}
+                      {leftWith(i + 1) && <span className="with-left-note">↳ left the with block: the file is closed</span>}
                     </span>
                   </div>
                 ))}
@@ -160,6 +173,7 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
           trace={trace}
           error={run.error}
           stdin={example.stdin}
+          files={example.files}
           focus={example.focus}
           lineCount={example.lines.length}
           code={run.lines}

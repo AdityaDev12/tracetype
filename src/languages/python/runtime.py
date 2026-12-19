@@ -247,6 +247,9 @@ class Heap:
                     o["pos"] = v.tell()
                 except Exception:  # noqa: BLE001
                     pass
+            done = getattr(v, "_tt_read", None)
+            if done is not None and ("r" in o["mode"] or "+" in o["mode"]):
+                o["read"] = done  # characters read so far (the read cursor)
         elif kind == "class":
             o["name"] = v.__qualname__
             o["bases"] = [b.__qualname__ for b in v.__bases__ if b is not object]
@@ -312,6 +315,49 @@ def error_info(exc):
 # ---------------------------------------------------------------- sandbox
 
 
+class TextIOWrapper(io.TextIOWrapper):
+    """A real text file, as open() gives it, that also counts the characters
+    read so far (the files panel's read cursor). tell() cannot say this while
+    a for loop reads the file, so the count is kept here. Reading through
+    iteration, readlines() and csv all go through readline() or read()."""
+
+    _tt_read = 0
+
+    def read(self, size=-1):
+        text = super().read(size)
+        if self._tt_read is not None:
+            self._tt_read += len(text)
+        return text
+
+    def readline(self, size=-1):
+        text = super().readline(size)
+        if self._tt_read is not None:
+            self._tt_read += len(text)
+        return text
+
+    def seek(self, cookie, whence=0):
+        pos = super().seek(cookie, whence)
+        self._tt_read = 0 if pos == 0 else None  # elsewhere: position unknown
+        return pos
+
+    def __repr__(self):
+        return f"<_io.TextIOWrapper name={self.name!r} mode={self.mode!r} encoding={self.encoding!r}>"
+
+
+def _open(file, mode="r", buffering=-1, encoding=None, errors=None, newline=None, closefd=True, opener=None):
+    """open() for learner code: the same file object Python gives, in UTF-8 on
+    every computer (so offline and browser runs match), counting what is read."""
+    if "b" not in mode and encoding is None:
+        encoding = "utf-8"
+    f = io.open(file, mode, buffering, encoding, errors, newline, closefd, opener)
+    if type(f) is not io.TextIOWrapper:
+        return f  # binary files are left as they are
+    settings = dict(encoding=f.encoding, errors=f.errors, newline=newline, line_buffering=f.line_buffering, write_through=f.write_through)
+    wrapped = TextIOWrapper(f.detach(), **settings)
+    wrapped.mode = mode
+    return wrapped
+
+
 class Sandbox:
     """Fresh namespace, fake stdin and a private temp folder for one run."""
 
@@ -329,6 +375,7 @@ class Sandbox:
     def namespace(self):
         b = dict(builtins.__dict__)
         b["input"] = self.input
+        b["open"] = _open
         return {"__name__": "__main__", "__builtins__": b}
 
     def input(self, prompt=""):
@@ -368,7 +415,9 @@ class Sandbox:
         if not self.record_files:
             return None
         for obj in keep:  # the heap keeps file objects alive: flush what they wrote
-            if isinstance(obj, io.IOBase) and not obj.closed:
+            # Only files open for writing: flushing a file being read would
+            # change what tell() does in the learner's code.
+            if isinstance(obj, io.IOBase) and not obj.closed and obj.writable():
                 try:
                     obj.flush()
                 except Exception:  # noqa: BLE001

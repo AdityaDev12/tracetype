@@ -368,6 +368,32 @@ class Files(unittest.TestCase):
         self.assertEqual(r["steps"][1]["files"], {"a.txt": "hey"})
         self.assertEqual(r["files"], {"a.txt": "hey"})
 
+    def test_read_cursor_follows_a_for_loop(self):
+        src = 'f = open("t.txt")\nfirst = f.readline()\nfor line in f:\n    n = len(line)\nf.close()\n'
+        r = trace(src, files={"t.txt": "ab\ncde\nf\n"})
+        reads = [next(o for o in s["heap"].values() if o["kind"] == "file").get("read") for s in r["steps"]]
+        self.assertEqual(reads, [0, 3, 7, 7, 9, 9, 9, 9])
+        self.assertEqual(r["steps"][2]["vars"]["line"]["text"], "cde\n")
+
+    def test_open_behaves_like_python(self):
+        src = (
+            'f = open("t.txt")\nnext(f)\ntry:\n    f.tell()\nexcept OSError as e:\n    msg = str(e)\n'
+            'rows = open("t.txt").readlines()\nkind = type(f).__name__\nenc = f.encoding\nis_text = isinstance(f, __import__("io").TextIOWrapper)\n'
+        )
+        r = rt.run_program(src, options={"files": {"t.txt": "a\nb\n"}})
+        v = r["vars"]
+        self.assertEqual(v["msg"]["repr"], "'telling position disabled by next() call'")
+        self.assertEqual(v["rows"]["repr"], "['a\\n', 'b\\n']")
+        self.assertEqual(v["kind"]["repr"], "'TextIOWrapper'")
+        self.assertEqual(v["enc"]["repr"], "'utf-8'")
+        self.assertEqual(v["is_text"]["repr"], "True")
+        self.assertEqual(v["f"]["repr"], "<_io.TextIOWrapper name='t.txt' mode='r' encoding='utf-8'>")
+
+    def test_missing_file_error(self):
+        r = trace('f = open("nope.txt")\n', files={})
+        self.assertEqual(r["error"]["message"], "FileNotFoundError: [Errno 2] No such file or directory: 'nope.txt'")
+        self.assertEqual(r["error"]["line"], 1)
+
     def test_pathlib(self):
         r = trace('from pathlib import Path\nPath("n.txt").write_text("ok")\nt = Path("n.txt").read_text()\n', files={})
         self.assertEqual(r["steps"][-1]["vars"]["t"]["text"], "ok")

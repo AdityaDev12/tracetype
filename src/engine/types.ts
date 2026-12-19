@@ -41,7 +41,7 @@ export type HeapObject =
   | { kind: 'function'; type: string; name: string; params: string[]; defaults?: Record<string, VarValue> }
   | { kind: 'module'; type: string; name: string }
   | { kind: 'generator'; type: string; name: string; state: 'new' | 'running' | 'paused' | 'done'; line: number | null }
-  | { kind: 'file'; type: string; name: string; mode: string; closed: boolean; pos?: number }
+  | { kind: 'file'; type: string; name: string; mode: string; closed: boolean; pos?: number; /** Characters read so far (the read cursor). */ read?: number }
   | {
       kind: 'class'
       type: string
@@ -388,7 +388,7 @@ export interface Mistake extends WithRunOptions {
 }
 
 /** Visual panels (docs: content/syllabus.md "Visuals"). Output is always shown. */
-export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests'] as const
+export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests', 'files'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
 export interface Lesson {

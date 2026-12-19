@@ -2522,3 +2522,301 @@
   border-left-color: var(--pen-red);
   background: var(--red-soft);
 }
+
+/* ---------- Files (Unit 10) ---------- */
+
+.path-rows,
+.file-tree,
+.file-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.path-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 16px 0;
+}
+
+.path-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 13px;
+}
+
+.path-row[data-hl='on'] .path-name {
+  color: var(--phosphor);
+}
+
+.path-name {
+  color: var(--chalk);
+}
+
+.path-parts {
+  display: inline-flex;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+}
+
+.path-part {
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--chalk);
+}
+
+.path-part + .path-part {
+  margin-left: 2px;
+}
+
+.path-slash {
+  margin-right: 4px;
+  color: var(--phosphor);
+}
+
+.path-part.fresh {
+  border-color: var(--phosphor);
+  background: var(--phosphor-soft);
+  animation: mem-pop var(--draw) var(--ease);
+}
+
+.path-target {
+  font-size: 12px;
+  color: var(--chalk-dim);
+}
+
+.path-target.file,
+.path-target.folder {
+  color: var(--ok);
+}
+
+.file-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 16px 12px;
+}
+
+.folder-row {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--pen-blue);
+}
+
+.folder-row.pointed {
+  color: var(--phosphor);
+}
+
+.folder-icon {
+  margin-right: 6px;
+  color: var(--ghost);
+}
+
+.file-card {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color var(--mid) var(--ease);
+}
+
+.file-card.is-open {
+  border-color: rgba(139, 227, 139, 0.45);
+}
+
+.file-card.changed {
+  border-color: var(--phosphor);
+}
+
+.file-card.pointed {
+  box-shadow: inset 3px 0 0 var(--phosphor);
+}
+
+.file-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 5px 10px;
+  background: var(--panel-bar);
+  font-size: 12px;
+}
+
+.file-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--chalk);
+}
+
+.file-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--chalk-dim);
+}
+
+.file-light.none {
+  color: var(--ghost);
+}
+
+.file-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ghost);
+}
+
+.file-light.open {
+  color: var(--ok);
+}
+
+.file-light.open .file-dot {
+  background: var(--ok);
+  box-shadow: 0 0 6px var(--ok);
+}
+
+.file-mode {
+  padding: 0 6px;
+  border: 1px solid var(--pen-blue);
+  border-radius: var(--radius-sm);
+  font-family: var(--mono);
+  color: var(--pen-blue);
+}
+
+.file-var {
+  color: var(--chalk-dim);
+}
+
+.file-var[data-hl='on'] {
+  color: var(--phosphor);
+}
+
+.file-note {
+  margin-left: auto;
+  color: var(--phosphor);
+}
+
+.file-note.bad {
+  color: var(--pen-red);
+}
+
+.file-lines {
+  padding: 4px 0;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.file-line {
+  display: flex;
+  gap: 10px;
+  padding: 0 10px;
+}
+
+.file-line.read .file-text {
+  color: var(--chalk-dim);
+}
+
+.file-line.justread {
+  background: var(--phosphor-glow);
+}
+
+.file-ln {
+  flex: none;
+  width: 2ch;
+  text-align: right;
+  color: var(--ghost);
+  user-select: none;
+}
+
+.file-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--chalk);
+}
+
+.fseg.read {
+  color: var(--chalk-dim);
+}
+
+.fseg.justread {
+  color: var(--phosphor);
+}
+
+.fseg.fresh {
+  color: var(--ok);
+  background: var(--ok-soft);
+  animation: mem-pop var(--draw) var(--ease);
+}
+
+.fseg.nl {
+  color: var(--ghost);
+  font-size: 11px;
+}
+
+.fseg.nl.fresh {
+  color: var(--ok);
+}
+
+.file-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin: 0 1px;
+  vertical-align: text-bottom;
+  background: var(--phosphor);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+.file-empty,
+.file-cursor-note {
+  margin: 0;
+  padding: 4px 10px 6px;
+  font-size: 12px;
+  color: var(--chalk-dim);
+}
+
+.file-empty {
+  color: var(--ghost);
+}
+
+/* with blocks outlined in the code (shown with the files panel) */
+.tline.with-block {
+  box-shadow: inset 2px 0 0 var(--line);
+}
+
+.tline.with-block.with-live {
+  box-shadow: inset 2px 0 0 var(--ok);
+}
+
+.tline.with-head.with-left {
+  box-shadow: inset 2px 0 0 var(--ghost);
+}
+
+.with-left-note {
+  margin-left: 12px;
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  color: var(--ok);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .with-left-note {
+    display: none;
+  }
+  .file-lines {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file-caret,
+  .fseg.fresh,
+  .path-part.fresh {
+    animation: none;
+  }
+}
