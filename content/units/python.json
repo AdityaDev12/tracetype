@@ -138,7 +138,8 @@
         "py-58-pathlib",
         "py-59-csv",
         "py-60-json"
-      ]
+      ],
+      "project": "py-u10-project"
     }
   ]
 }

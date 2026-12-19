@@ -1,0 +1,113 @@
+{
+  "id": "py-u10-project",
+  "unit": "py-u10",
+  "title": "Grade report",
+  "summary": "Read a CSV of pupils' marks, work out each pupil's average and grade, and write a report file with the class average at the end.",
+  "language": "python",
+  "prompt": "scores.csv holds a header line, then one row per pupil: a name and some marks, all whole numbers (the subjects can change). Write a program that reads it and writes report.txt. Build it from small functions, each with a docstring:\n\n- read_scores(path): opens the CSV with the csv module, skips the header, and gives back a list of (name, marks) pairs, where marks is a list of ints.\n- average(marks): the mean, rounded to 1 decimal place with round(..., 1).\n- grade(avg): A from 80, B from 65, C from 50, otherwise F.\n- write_report(pupils, path): writes Grade report on the first line, then one line per pupil like Ana: 84.3 A, then Class average: and the average of the pupils' averages. Use a with block.\n\nThen read scores.csv, write report.txt and print Report saved for 3 pupils (the real number).\n\nFor the example file, report.txt ends up as:\n\nGrade report\nAna: 84.3 A\nBen: 55.0 C\nCara: 72.3 B\nClass average: 70.5",
+  "output": "Report saved for 3 pupils",
+  "steps": [
+    {
+      "text": "Write read_scores(path): a with block that opens the file with newline=\"\", a csv.reader, next() to skip the header, then for each row append (row[0], marks), where marks is every field after the name turned into an int.",
+      "hint": "marks = [int(m) for m in row[1:]] takes every field after the name."
+    },
+    {
+      "text": "Write average(marks): sum divided by len, rounded to 1 decimal place.",
+      "hint": "return round(sum(marks) / len(marks), 1)"
+    },
+    {
+      "text": "Write grade(avg) with one if per letter, from the highest down.",
+      "hint": "if avg >= 80: return \"A\", then 65, then 50, then return \"F\" at the end."
+    },
+    {
+      "text": "Write write_report(pupils, path): open path with \"w\" in a with block, write Grade report and a newline, then a line per pupil. Keep each average in a list for the class average on the last line.",
+      "hint": "out.write(f\"{name}: {avg} {grade(avg)}\\n\") inside the loop over pupils."
+    },
+    {
+      "text": "At the bottom: read scores.csv, write report.txt, and print Report saved for, the number of pupils, and pupils.",
+      "hint": "print(\"Report saved for\", len(pupils), \"pupils\")"
+    }
+  ],
+  "starter": [
+    "# Grade report",
+    "import csv",
+    ""
+  ],
+  "solution": [
+    "# Grade report",
+    "import csv",
+    "",
+    "",
+    "def read_scores(path):",
+    "    \"\"\"Read a CSV of name and marks. Give back a list of (name, marks) pairs.\"\"\"",
+    "    pupils = []",
+    "    with open(path, newline=\"\") as f:",
+    "        reader = csv.reader(f)",
+    "        next(reader)",
+    "        for row in reader:",
+    "            marks = [int(m) for m in row[1:]]",
+    "            pupils.append((row[0], marks))",
+    "    return pupils",
+    "",
+    "",
+    "def average(marks):",
+    "    \"\"\"The mean of a list of numbers, rounded to 1 decimal place.\"\"\"",
+    "    return round(sum(marks) / len(marks), 1)",
+    "",
+    "",
+    "def grade(avg):",
+    "    \"\"\"A letter for an average: A from 80, B from 65, C from 50, else F.\"\"\"",
+    "    if avg >= 80:",
+    "        return \"A\"",
+    "    if avg >= 65:",
+    "        return \"B\"",
+    "    if avg >= 50:",
+    "        return \"C\"",
+    "    return \"F\"",
+    "",
+    "",
+    "def write_report(pupils, path):",
+    "    \"\"\"Write one line per pupil and the class average to path.\"\"\"",
+    "    averages = []",
+    "    with open(path, \"w\") as out:",
+    "        out.write(\"Grade report\\n\")",
+    "        for name, marks in pupils:",
+    "            avg = average(marks)",
+    "            averages.append(avg)",
+    "            out.write(f\"{name}: {avg} {grade(avg)}\\n\")",
+    "        out.write(f\"Class average: {average(averages)}\\n\")",
+    "",
+    "",
+    "pupils = read_scores(\"scores.csv\")",
+    "write_report(pupils, \"report.txt\")",
+    "print(\"Report saved for\", len(pupils), \"pupils\")"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "files": {
+        "scores.csv": "name,maths,science,english\nAna,91,78,84\nBen,55,62,48\nCara,70,66,81\n"
+      },
+      "stdout": "Report saved for 3 pupils",
+      "post": "with open(\"report.txt\") as __f:\n    __r = __f.read()\nassert __r == \"Grade report\\nAna: 84.3 A\\nBen: 55.0 C\\nCara: 72.3 B\\nClass average: 70.5\\n\", \"report.txt should hold the title, Ana: 84.3 A, Ben: 55.0 C, Cara: 72.3 B and Class average: 70.5, one per line\""
+    },
+    {
+      "name": "other subjects and an F",
+      "files": {
+        "scores.csv": "name,art,music\nDev,40,30\nEli,100,90\n"
+      },
+      "stdout": "Report saved for 2 pupils",
+      "post": "with open(\"report.txt\") as __f:\n    __r = __f.read()\nassert __r == \"Grade report\\nDev: 35.0 F\\nEli: 95.0 A\\nClass average: 65.0\\n\", \"with marks Dev 40, 30 and Eli 100, 90 the report should show Dev: 35.0 F, Eli: 95.0 A and Class average: 65.0\""
+    },
+    {
+      "name": "the functions on their own",
+      "files": {
+        "scores.csv": "name,maths,science,english\nAna,91,78,84\nBen,55,62,48\nCara,70,66,81\n"
+      },
+      "post": "assert average([1, 2]) == 1.5, \"average([1, 2]) should be 1.5\"\nassert grade(80) == \"A\" and grade(79.9) == \"B\" and grade(50) == \"C\" and grade(49) == \"F\", \"grade() boundaries: A from 80, B from 65, C from 50\"\nassert read_scores(\"scores.csv\")[0] == (\"Ana\", [91, 78, 84]), \"read_scores should give (name, list of int marks) pairs\""
+    }
+  ],
+  "gen": {
+    "hash": "450f49d30fcb10f1be7a939eb087adacc4e266f669ad3648e6a7e3228a7af015"
+  }
+}

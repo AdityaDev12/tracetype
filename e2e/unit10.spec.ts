@@ -117,3 +117,13 @@ test('json: the data as a tree and the JSON text in the file', async ({ page }) 
   await expect(files.locator('.file-lines')).toContainText('"open": true')
   await expect(files.locator('.file-lines')).toContainText('"owner": null')
 })
+
+test('the grade report project opens', async ({ page }) => {
+  await page.goto('#/project/py-u10-project')
+  await expect(page.getByText('Grade report').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the files unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u10')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: files')
+})
