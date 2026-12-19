@@ -81,10 +81,16 @@ export function StackPanel({ trace, index, code }: { trace: TraceStep[]; index: 
       ) : (
         <div className="calls-body">
           {view.popped.map((p, i) => (
-            <p key={`${index}-${i}`} className="stack-popped">
-              <code>{p.func}()</code> finished: its frame is gone. It gave back <code className="frame-bubble">{p.value}</code>
-              {p.to !== null && ` to line ${p.to}`}.
-            </p>
+            p.error ? (
+              <p key={`${index}-${i}`} className="stack-popped stopped">
+                <code>{p.func}()</code> was stopped by a {p.error}: its frame is gone and it gave nothing back.
+              </p>
+            ) : (
+              <p key={`${index}-${i}`} className="stack-popped">
+                <code>{p.func}()</code> finished: its frame is gone. It gave back <code className="frame-bubble">{p.value}</code>
+                {p.to !== null && ` to line ${p.to}`}.
+              </p>
+            )
           ))}
           <ol className="stack-frames" key={index}>
             {[...view.frames].reverse().map((f, i) => (

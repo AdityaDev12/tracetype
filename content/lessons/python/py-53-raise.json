@@ -1,0 +1,3513 @@
+{
+  "id": "py-53-raise",
+  "track": "python",
+  "unit": "py-u9",
+  "order": 53,
+  "title": "raise: your own errors",
+  "summary": "Refuse bad arguments with raise ValueError(\"...\"), and watch the error travel up through the calls to the caller's except.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "errorflow",
+    "stack"
+  ],
+  "intro": {
+    "text": "Your own functions can make errors too:\n\n```\ndef set_age(age):\n    if age < 0:\n        raise ValueError(\"age cannot be negative\")\n    print(\"Age set to\", age)\n```\n\n`raise` stops the function **right there**, just like an error Python makes itself. The text in the brackets is the **message**.\n\nWhy? A function that gets a value that makes no sense should **refuse** it clearly instead of carrying on with a wrong answer.\n\nThe error then **travels up**: the function stops, the line that called it stops too, and so on, until Python finds a try with a matching except. If there is none, the program stops with a traceback.\n\n```\ntry:\n    set_age(-2)\nexcept ValueError as e:\n    print(\"Refused:\", e)\n```\n\nThis splits the work: the function **finds** the problem, the caller **decides** what to do about it. `print(e)` shows your message.\n\nPick a fitting type: **ValueError** for a bad value, **TypeError** for the wrong kind of value.",
+    "analogy": "A shop assistant who cannot give a refund does not invent an answer. They call the manager (raise). If the manager cannot sort it out, it goes to the head office. Whoever can handle it does (except). If nobody can, the shop closes the case (the program stops)."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "def half(n):",
+        "    if n % 2 != 0:",
+        "        raise ValueError(\"odd number\")",
+        "    return n // 2",
+        "",
+        "print(half(8))",
+        "print(half(7))"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "4\nValueError",
+        "4\n3",
+        "4\nodd number",
+        "ValueError"
+      ],
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "why": "half(8) gives back 4. For 7 the test is True, so raise stops the function and nothing catches it.",
+      "gen": {
+        "hash": "38ee85ea435e1b5d579e3db67f8961e459fafad7d1c9c27cea6f67f7e0dbfa04",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "half",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "half",
+            "locals": {
+              "n": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "half",
+                "args": {
+                  "n": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "half",
+                "line": 4,
+                "locals": {
+                  "n": {
+                    "repr": "8",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "half",
+            "locals": {
+              "n": {
+                "repr": "8",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "half",
+                "value": {
+                  "repr": "4",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "4\n",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "half": {
+                "repr": "<function half>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "half",
+                "line": 2,
+                "locals": {
+                  "n": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "half",
+            "locals": {
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "half",
+                "params": [
+                  "n"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "half",
+                "args": {
+                  "n": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          }
+        ],
+        "output": "4\nValueError",
+        "error": {
+          "type": "ValueError",
+          "message": "ValueError: odd number",
+          "line": 3,
+          "tb": [
+            {
+              "line": 7,
+              "func": "<module>"
+            },
+            {
+              "line": 3,
+              "func": "half"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "ValueError",
+              "message": "ValueError: odd number",
+              "line": 3,
+              "func": "half"
+            },
+            {
+              "kind": "unwind",
+              "func": "<module>",
+              "line": 7
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "ValueError",
+            "message": "ValueError: odd number",
+            "line": 3,
+            "func": "half"
+          },
+          {
+            "kind": "unwind",
+            "func": "<module>",
+            "line": 7
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "def check(x):",
+        "    if x == 0:",
+        "        raise ValueError(\"zero\")",
+        "    print(\"ok\", x)",
+        "",
+        "try:",
+        "    check(1)",
+        "    check(0)",
+        "    check(2)",
+        "except ValueError as e:",
+        "    print(\"stopped:\", e)"
+      ],
+      "kind": "choice",
+      "options": [
+        "ok 1\nstopped: zero",
+        "ok 1\nstopped: zero\nok 2",
+        "ok 1\nok 2",
+        "stopped: zero"
+      ],
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "why": "check(0) raises, so the rest of the try block (check(2)) is skipped and the except prints the message.",
+      "gen": {
+        "hash": "807df6a71a94426edac534def0a06e773fd93b57392b94b092c99393d5d5ada3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 2,
+                "locals": {
+                  "x": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "check",
+            "locals": {
+              "x": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "check",
+                "args": {
+                  "x": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "ok 1\n",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 4,
+                "locals": {
+                  "x": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "check",
+            "locals": {
+              "x": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "check",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 2,
+                "locals": {
+                  "x": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "check",
+            "locals": {
+              "x": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "check",
+                "args": {
+                  "x": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: zero",
+                "line": 3,
+                "func": "check"
+              },
+              {
+                "kind": "unwind",
+                "func": "<module>",
+                "line": 8
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "e": {
+                "repr": "ValueError('zero')",
+                "type": "ValueError"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 10
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "stopped: zero\n",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "x"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "ok 1\nstopped: zero",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "try:",
+        "    raise KeyError(\"cupboard\")",
+        "except KeyError:",
+        "    print(\"missing\")"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "A raised error is caught like any other: the except KeyError block runs.",
+      "gen": {
+        "hash": "ee095f2b9ce5f4dd9f3184a7570ea7f93f3cfd1360d0f797c2471fbc89cc8835",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "KeyError",
+                "message": "KeyError: 'cupboard'",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "caught",
+                "type": "KeyError",
+                "line": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "missing\n",
+            "vars": {}
+          }
+        ],
+        "output": "missing"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "raise stops the function",
+      "raises": true,
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def set_age(age):",
+          "explain": "A function that checks its argument.",
+          "task": "Start a function called set_age with a parameter age."
+        },
+        {
+          "code": "    if age < 0:",
+          "explain": "A negative age makes no sense. On the second call this is True, and the next line raises. That is the last step: read the error flow panel.",
+          "task": "Test if age is less than 0."
+        },
+        {
+          "code": "        raise ValueError(\"age cannot be negative\")",
+          "explain": "Stops the function with a ValueError and this message.",
+          "task": "Raise a ValueError with the message age cannot be negative.",
+          "circle": "raise"
+        },
+        {
+          "code": "    print(\"Age set to\", age)",
+          "explain": "Only reached when the age is fine.",
+          "task": "Print Age set to and age."
+        },
+        {
+          "code": "set_age(30)",
+          "explain": "Works: Age set to 30.",
+          "task": "Call set_age with 30."
+        },
+        {
+          "code": "set_age(-2)",
+          "explain": "The error travels up from set_age to this line. Nothing catches it, so the program stops.",
+          "task": "Call set_age with -2."
+        },
+        {
+          "code": "print(\"done\")",
+          "explain": "Never runs.",
+          "task": "Print done."
+        }
+      ],
+      "gen": {
+        "hash": "d192f2376842ccf6363d8950a84172a493b6f3121e38530cd6465215edb55a01",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "set_age": {
+                "repr": "<function set_age>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "set_age",
+                "params": [
+                  "age"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "set_age": {
+                "repr": "<function set_age>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "set_age",
+                "line": 2,
+                "locals": {
+                  "age": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "set_age",
+            "locals": {
+              "age": {
+                "repr": "30",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "set_age",
+                "params": [
+                  "age"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "set_age",
+                "args": {
+                  "age": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Age set to 30\n",
+            "vars": {
+              "set_age": {
+                "repr": "<function set_age>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "set_age",
+                "line": 4,
+                "locals": {
+                  "age": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "set_age",
+            "locals": {
+              "age": {
+                "repr": "30",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "set_age",
+                "params": [
+                  "age"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "set_age",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "set_age": {
+                "repr": "<function set_age>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "set_age",
+                "params": [
+                  "age"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "set_age": {
+                "repr": "<function set_age>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "set_age",
+                "line": 2,
+                "locals": {
+                  "age": {
+                    "repr": "-2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "set_age",
+            "locals": {
+              "age": {
+                "repr": "-2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "set_age",
+                "params": [
+                  "age"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "set_age",
+                "args": {
+                  "age": {
+                    "repr": "-2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          }
+        ],
+        "error": {
+          "type": "ValueError",
+          "message": "ValueError: age cannot be negative",
+          "line": 3,
+          "tb": [
+            {
+              "line": 6,
+              "func": "<module>"
+            },
+            {
+              "line": 3,
+              "func": "set_age"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "ValueError",
+              "message": "ValueError: age cannot be negative",
+              "line": 3,
+              "func": "set_age"
+            },
+            {
+              "kind": "unwind",
+              "func": "<module>",
+              "line": 6
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e2",
+      "title": "The caller catches it",
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def withdraw(balance, amount):",
+          "explain": "Takes money out, but only if there is enough.",
+          "task": "Start a function called withdraw with parameters balance and amount."
+        },
+        {
+          "code": "    if amount > balance:",
+          "explain": "80 is more than 50: True.",
+          "task": "Test if amount is more than balance."
+        },
+        {
+          "code": "        raise ValueError(\"not enough money\")",
+          "explain": "withdraw refuses. It does not print or decide anything else.",
+          "task": "Raise a ValueError with the message not enough money."
+        },
+        {
+          "code": "    return balance - amount",
+          "explain": "Skipped this time.",
+          "task": "Give back balance minus amount."
+        },
+        {
+          "code": "money = 50",
+          "explain": "Starting balance.",
+          "task": "Store 50 in money."
+        },
+        {
+          "code": "try:",
+          "explain": "The caller is ready for a refusal.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "    money = withdraw(money, 80)",
+          "explain": "The error raised at line 3 travels up to this line. money is not changed: the assignment never happened.",
+          "task": "Store withdraw of money and 80 in money.",
+          "note": "error comes up here"
+        },
+        {
+          "code": "except ValueError as e:",
+          "explain": "Caught. The error flow panel shows the path: raised in withdraw(), passed up, caught here.",
+          "task": "Catch a ValueError as e."
+        },
+        {
+          "code": "    print(\"Refused:\", e)",
+          "explain": "e holds the message: Refused: not enough money.",
+          "task": "Print Refused: and e."
+        },
+        {
+          "code": "print(\"Balance:\", money)",
+          "explain": "Still Balance: 50.",
+          "task": "Print Balance: and money."
+        }
+      ],
+      "gen": {
+        "hash": "47527fb04c1ba7582f8f7e93b1502273a3299d34bdf5ced66585493d09d8280c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "withdraw",
+                "line": 2,
+                "locals": {
+                  "balance": {
+                    "repr": "50",
+                    "type": "int"
+                  },
+                  "amount": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "withdraw",
+            "locals": {
+              "balance": {
+                "repr": "50",
+                "type": "int"
+              },
+              "amount": {
+                "repr": "80",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "withdraw",
+                "args": {
+                  "balance": {
+                    "repr": "50",
+                    "type": "int"
+                  },
+                  "amount": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: not enough money",
+                "line": 3,
+                "func": "withdraw"
+              },
+              {
+                "kind": "unwind",
+                "func": "<module>",
+                "line": 7
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              },
+              "e": {
+                "repr": "ValueError('not enough money')",
+                "type": "ValueError"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 8
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "Refused: not enough money\n",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            }
+          },
+          {
+            "line": 10,
+            "stdout": "Balance: 50\n",
+            "vars": {
+              "withdraw": {
+                "repr": "<function withdraw>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "money": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "withdraw",
+                "params": [
+                  "balance",
+                  "amount"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Up through two functions",
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def check_score(score):",
+          "explain": "The function that knows the rule.",
+          "task": "Start a function called check_score with a parameter score."
+        },
+        {
+          "code": "    if score < 0 or score > 100:",
+          "explain": "120 is outside 0 to 100.",
+          "task": "Test if score is below 0 or above 100."
+        },
+        {
+          "code": "        raise ValueError(\"score must be 0 to 100\")",
+          "explain": "Raised deep down, two calls away from the try.",
+          "task": "Raise a ValueError with the message score must be 0 to 100."
+        },
+        {
+          "code": "    return score",
+          "explain": "A good score goes back.",
+          "task": "Give back score."
+        },
+        {
+          "code": "def add_score(scores, score):",
+          "explain": "Has no try at all.",
+          "task": "Start a function called add_score with parameters scores and score."
+        },
+        {
+          "code": "    scores.append(check_score(score))",
+          "explain": "For 120 the error passes straight through add_score, which stops too: nothing is appended.",
+          "task": "Append check_score of score to scores."
+        },
+        {
+          "code": "marks = []",
+          "explain": "An empty list of marks.",
+          "task": "Store an empty list in marks."
+        },
+        {
+          "code": "for s in [75, 120, 90]:",
+          "explain": "Three scores, one bad.",
+          "task": "Loop over 75, 120 and 90 with s."
+        },
+        {
+          "code": "    try:",
+          "explain": "A fresh try each round.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "        add_score(marks, s)",
+          "explain": "Calls add_score, which calls check_score. Watch the stack grow, then the error unwind it.",
+          "task": "Call add_score with marks and s."
+        },
+        {
+          "code": "    except ValueError as e:",
+          "explain": "Catches the error from two calls down.",
+          "task": "Catch a ValueError as e."
+        },
+        {
+          "code": "        print(\"Skipped\", s, \"because\", e)",
+          "explain": "Prints Skipped 120 because score must be 0 to 100. The loop carries on with 90.",
+          "task": "Print Skipped, s, because and e."
+        },
+        {
+          "code": "print(marks)",
+          "explain": "[75, 90]: the bad score never got in.",
+          "task": "Print marks."
+        }
+      ],
+      "gen": {
+        "hash": "7719bbf33e343c9ddab763b1bf6224e00a09faea47eed7c925b4065d439d52bc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 8,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "check_score",
+                "line": 2,
+                "locals": {
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "check_score",
+            "locals": {
+              "score": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_score",
+                "args": {
+                  "scores": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "check_score",
+                "args": {
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "check_score",
+                "line": 4,
+                "locals": {
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "check_score",
+            "locals": {
+              "score": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "check_score",
+                "value": {
+                  "repr": "75",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[75]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "add_score",
+            "locals": {
+              "scores": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "score": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_score",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "75",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "120",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 8,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "120",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "120",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[75]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "120",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "check_score",
+                "line": 2,
+                "locals": {
+                  "score": {
+                    "repr": "120",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "check_score",
+            "locals": {
+              "score": {
+                "repr": "120",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_score",
+                "args": {
+                  "scores": {
+                    "repr": "[75]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "120",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "check_score",
+                "args": {
+                  "score": {
+                    "repr": "120",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "120",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: score must be 0 to 100",
+                "line": 3,
+                "func": "check_score"
+              },
+              {
+                "kind": "unwind",
+                "func": "add_score",
+                "line": 6
+              },
+              {
+                "kind": "unwind",
+                "func": "<module>",
+                "line": 10
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "120",
+                "type": "int"
+              },
+              "e": {
+                "repr": "ValueError('score must be 0 to 100')",
+                "type": "ValueError"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 11
+              }
+            ]
+          },
+          {
+            "line": 12,
+            "stdout": "Skipped 120 because score must be 0 to 100\n",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "120",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 8,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[75]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "check_score",
+                "line": 2,
+                "locals": {
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "check_score",
+            "locals": {
+              "score": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_score",
+                "args": {
+                  "scores": {
+                    "repr": "[75]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "check_score",
+                "args": {
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "test",
+                "line": 2,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[75]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "func": "check_score",
+                "line": 4,
+                "locals": {
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "check_score",
+            "locals": {
+              "score": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "check_score",
+                "value": {
+                  "repr": "90",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75, 90]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_score",
+                "line": 6,
+                "locals": {
+                  "scores": {
+                    "repr": "[75, 90]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "score": {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "add_score",
+            "locals": {
+              "scores": {
+                "repr": "[75, 90]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "score": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_score",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75, 90]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75, 90]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 8,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 13,
+            "stdout": "[75, 90]\n",
+            "vars": {
+              "check_score": {
+                "repr": "<function check_score>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "add_score": {
+                "repr": "<function add_score>",
+                "type": "function",
+                "ref": "o2"
+              },
+              "marks": {
+                "repr": "[75, 90]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "s": {
+                "repr": "90",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check_score",
+                "params": [
+                  "score"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "add_score",
+                "params": [
+                  "scores",
+                  "score"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "75",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "90",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 1,
+      "line": 9,
+      "q": "What does line 9 print?",
+      "options": [
+        "Refused: not enough money",
+        "Refused: ValueError",
+        "Refused: e",
+        "Refused: 50"
+      ],
+      "answer": 0,
+      "why": "e holds the error, and printing it shows the message given to raise."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 10,
+      "q": "What is stored in money at the end?",
+      "options": [
+        "50",
+        "-30",
+        "80",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 10,
+        "name": "money"
+      },
+      "why": "withdraw raised before giving anything back, so money = ... never happened."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 3,
+      "q": "For the score 120, which function raises the error?",
+      "options": [
+        "check_score",
+        "add_score",
+        "The main program",
+        "append"
+      ],
+      "answer": 0,
+      "why": "check_score knows the rule and raises. add_score just lets it pass up."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 13,
+      "q": "What does print(marks) show?",
+      "options": [
+        "[75, 90]",
+        "[75, 120, 90]",
+        "[75]",
+        "[]"
+      ],
+      "answer": 0,
+      "why": "check_score raised for 120 before append could run."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so bad sides are refused with an error. The program prints:\n12",
+      "code": [
+        "def area(w, h):",
+        "    if w <= 0 or h <= 0:",
+        "        ___ ValueError(\"sides must be positive\")",
+        "    return w * h",
+        "",
+        "print(area(3, 4))"
+      ],
+      "answers": [
+        "raise"
+      ],
+      "gen": {
+        "hash": "572601afb68afb207e45b12844537748fb300f3e6b827fc9163904d0cec88302",
+        "expected": {
+          "stdout": "12",
+          "vars": {
+            "area": {
+              "repr": "<function area>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the caller catches the error. The program prints:\nError: no item 5",
+      "code": [
+        "def pick(items, i):",
+        "    if i >= len(items):",
+        "        raise IndexError(\"no item \" + str(i))",
+        "    return items[i]",
+        "",
+        "try:",
+        "    print(pick([\"a\", \"b\"], 5))",
+        "except ___ as e:",
+        "    print(\"Error:\", e)"
+      ],
+      "answers": [
+        "IndexError"
+      ],
+      "gen": {
+        "hash": "f573d1b0172757f25ccd51edf28c0b58af8e6022de9f73057cfc66cccd863044",
+        "expected": {
+          "stdout": "Error: no item 5",
+          "vars": {
+            "pick": {
+              "repr": "<function pick>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so the function refuses a negative number and the caller catches it. The program prints:\nbad: negative",
+      "lines": [
+        "def root(n):",
+        "    if n < 0:",
+        "        raise ValueError(\"negative\")",
+        "    return n ** 0.5",
+        "try:",
+        "    print(root(-4))",
+        "except ValueError as e:",
+        "    print(\"bad:\", e)"
+      ],
+      "gen": {
+        "hash": "cebe3258d3a702e4f53c1fa4c8428b7d82ac8710ae9372039e89dbb9ba0550f1",
+        "expected": {
+          "stdout": "bad: negative",
+          "vars": {
+            "root": {
+              "repr": "<function root>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nError: too big\nIt stops with a TypeError instead, because only error objects can be raised. Fix the raise line.",
+      "code": [
+        "def limit(n):",
+        "    if n > 10:",
+        "        raise \"too big\"",
+        "    return n",
+        "",
+        "try:",
+        "    limit(50)",
+        "except ValueError as e:",
+        "    print(\"Error:\", e)"
+      ],
+      "solution": [
+        "def limit(n):",
+        "    if n > 10:",
+        "        raise ValueError(\"too big\")",
+        "    return n",
+        "",
+        "try:",
+        "    limit(50)",
+        "except ValueError as e:",
+        "    print(\"Error:\", e)"
+      ],
+      "tests": [
+        {
+          "name": "prints Error: too big",
+          "stdout": "Error: too big"
+        }
+      ],
+      "hint": "Put the message inside an error: raise ValueError(\"too big\").",
+      "gen": {
+        "hash": "35d9f547ec4049a23a4947b5f32d94571b4ce19860df03a8a4f9f33a0cdccb69",
+        "error": "TypeError: exceptions must derive from BaseException"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "to_kmh gives back the text error for a negative speed, which could end up in a sum by mistake. Change it to raise ValueError(\"speed cannot be negative\") instead. The program should still print:\n36.0",
+      "code": [
+        "def to_kmh(ms):",
+        "    if ms < 0:",
+        "        return \"error\"",
+        "    return ms * 3.6",
+        "",
+        "print(to_kmh(10))"
+      ],
+      "solution": [
+        "def to_kmh(ms):",
+        "    if ms < 0:",
+        "        raise ValueError(\"speed cannot be negative\")",
+        "    return ms * 3.6",
+        "",
+        "print(to_kmh(10))"
+      ],
+      "tests": [
+        {
+          "name": "prints 36.0",
+          "stdout": "36.0"
+        },
+        {
+          "name": "refuses a negative speed",
+          "post": "try:\n    to_kmh(-1)\n    raise AssertionError('to_kmh(-1) should raise a ValueError')\nexcept ValueError as e:\n    assert str(e) == 'speed cannot be negative', 'the message should be: speed cannot be negative'"
+        }
+      ],
+      "hint": "Replace the return \"error\" line with raise ValueError(\"speed cannot be negative\").",
+      "gen": {
+        "hash": "2c785eb5b4f481030f7cbfdfc997271f7a5739700d4759571f92fae22d250d9c"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "take raises a ValueError and the program stops. Catch it in the caller: print Cannot: and the message, and keep left at 3. The program should print:\nCannot: only 3 left\n3",
+      "code": [
+        "def take(stock, n):",
+        "    if n > stock:",
+        "        raise ValueError(\"only \" + str(stock) + \" left\")",
+        "    return stock - n",
+        "",
+        "left = take(3, 5)",
+        "print(left)"
+      ],
+      "solution": [
+        "def take(stock, n):",
+        "    if n > stock:",
+        "        raise ValueError(\"only \" + str(stock) + \" left\")",
+        "    return stock - n",
+        "",
+        "try:",
+        "    left = take(3, 5)",
+        "except ValueError as e:",
+        "    print(\"Cannot:\", e)",
+        "    left = 3",
+        "print(left)"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "Cannot: only 3 left\n3"
+        },
+        {
+          "name": "take still raises",
+          "post": "try:\n    take(1, 2)\n    raise AssertionError('take(1, 2) should still raise a ValueError')\nexcept ValueError:\n    pass"
+        }
+      ],
+      "hint": "try: left = take(3, 5), then except ValueError as e: print the message and set left = 3.",
+      "gen": {
+        "hash": "c25cb9b8ee4d6efbe872e0ccaa967095ef7b9f465398b9ed0f79c92c8bce7066"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function make_username(name). If name is shorter than 3 characters, raise ValueError(\"name too short\"). If it has a space in it, raise ValueError(\"no spaces allowed\"). Otherwise give back the name in lower case. Then loop over [\"Ana\", \"Bo\", \"Sam Lee\", \"Kai\"]: print the username, or the name, a colon and the message when it raised. The program should print:\nana\nBo: name too short\nSam Lee: no spaces allowed\nkai",
+      "solution": [
+        "def make_username(name):",
+        "    if len(name) < 3:",
+        "        raise ValueError(\"name too short\")",
+        "    if \" \" in name:",
+        "        raise ValueError(\"no spaces allowed\")",
+        "    return name.lower()",
+        "",
+        "for n in [\"Ana\", \"Bo\", \"Sam Lee\", \"Kai\"]:",
+        "    try:",
+        "        print(make_username(n))",
+        "    except ValueError as e:",
+        "        print(n + \":\", e)"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "ana\nBo: name too short\nSam Lee: no spaces allowed\nkai"
+        },
+        {
+          "name": "a good name",
+          "post": "assert make_username(\"ZOE\") == \"zoe\", 'make_username(\"ZOE\") should give back zoe'"
+        },
+        {
+          "name": "too short raises",
+          "post": "try:\n    make_username(\"Al\")\n    raise AssertionError('make_username(\"Al\") should raise a ValueError')\nexcept ValueError as e:\n    assert str(e) == 'name too short', 'the message should be: name too short'"
+        },
+        {
+          "name": "a space raises",
+          "post": "try:\n    make_username(\"a b c\")\n    raise AssertionError('make_username(\"a b c\") should raise a ValueError')\nexcept ValueError as e:\n    assert str(e) == 'no spaces allowed', 'the message should be: no spaces allowed'"
+        }
+      ],
+      "hints": [
+        "Two if tests at the top of the function, each with its own raise",
+        "In the loop, try: print(make_username(n)) and except ValueError as e: print(n + \":\", e)"
+      ],
+      "gen": {
+        "hash": "11d6b0763752d21cda05d2d445ea3bd0ee261173e2815582c609880423b41b20"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does `raise ValueError(\"too big\")` do?",
+      "options": [
+        "Stops the function with a ValueError whose message is too big",
+        "Prints too big",
+        "Gives back the text too big",
+        "Checks whether a ValueError happened"
+      ],
+      "answer": 0,
+      "why": "raise makes an error, exactly like one Python makes."
+    },
+    {
+      "q": "A function raises and has no try. Where does the error go?",
+      "options": [
+        "Up to the line that called the function",
+        "Nowhere, it is ignored",
+        "To the next line of the function",
+        "Back to the def line"
+      ],
+      "answer": 0,
+      "why": "Errors travel up through the calls until an except catches them."
+    },
+    {
+      "q": "f calls g, g calls h, and h raises. Only f has a try around the call to g. Who catches it?",
+      "options": [
+        "f's except",
+        "g",
+        "h",
+        "Nobody"
+      ],
+      "answer": 0,
+      "why": "The error passes up through g, which has no try, and reaches f."
+    },
+    {
+      "q": "What does `print(e)` show after `except ValueError as e:` when the error came from `raise ValueError(\"no stock\")`?",
+      "options": [
+        "no stock",
+        "ValueError",
+        "e",
+        "ValueError(no stock)"
+      ],
+      "answer": 0,
+      "why": "Printing the error shows its message."
+    },
+    {
+      "q": "Why raise instead of returning a text like \"error\"?",
+      "options": [
+        "The caller cannot miss it, and a wrong value never gets used",
+        "It is shorter",
+        "Functions cannot return text",
+        "raise is faster"
+      ],
+      "answer": 0,
+      "why": "A returned \"error\" can slip into later code. An error stops it until someone handles it."
+    },
+    {
+      "q": "Which type fits a function that gets a negative number of people?",
+      "options": [
+        "ValueError",
+        "NameError",
+        "KeyError",
+        "SyntaxError"
+      ],
+      "answer": 0,
+      "why": "The type (int) is right, the value is not: ValueError."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Raising plain text",
+      "code": [
+        "def check(n):",
+        "    if n < 0:",
+        "        raise \"negative\"",
+        "check(-1)"
+      ],
+      "explain": "Only error objects can be raised. Put the message inside one: raise ValueError(\"negative\").",
+      "fix": [
+        "def check(n):",
+        "    if n < 0:",
+        "        raise ValueError(\"negative\")",
+        "try:",
+        "    check(-1)",
+        "except ValueError:",
+        "    print(\"refused\")"
+      ],
+      "gen": {
+        "hash": "5b9e455b09522aef5f08722c4de002c3df2cac2ed44226443b4ac24b559212cc",
+        "error": "TypeError: exceptions must derive from BaseException",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "A call outside the try",
+      "code": [
+        "def check(n):",
+        "    if n < 0:",
+        "        raise ValueError(\"negative\")",
+        "    return n",
+        "try:",
+        "    a = check(5)",
+        "except ValueError:",
+        "    a = 0",
+        "b = check(-1)"
+      ],
+      "explain": "Only calls inside the try block are protected. The call on line 9 is outside it, so its error stops the program.",
+      "fix": [
+        "def check(n):",
+        "    if n < 0:",
+        "        raise ValueError(\"negative\")",
+        "    return n",
+        "try:",
+        "    a = check(5)",
+        "    b = check(-1)",
+        "except ValueError:",
+        "    b = 0"
+      ],
+      "gen": {
+        "hash": "9569f56b43c730446bd69974d9f16869279762ad331437fab3e15ba4830b2fe5",
+        "error": "ValueError: negative",
+        "line": 3
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: raising exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html#raising-exceptions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 34. Exception Coding Details"
+    }
+  ]
+}

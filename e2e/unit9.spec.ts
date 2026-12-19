@@ -70,3 +70,17 @@ test('make it fail or work: the knob switches between else and except', async ({
   await expect(flow.locator('.ef-clause.except')).toHaveClass(/caught/, { timeout: 120_000 })
   await expect(flow.locator('.ef-clause.else')).toHaveClass(/skipped/)
 })
+
+test('a raised error travels up two calls and the stack shows the frames it stopped', async ({ page }) => {
+  await openExample(page, 'py-53-raise', 3)
+  await stepForward(page, 13)
+  const flow = page.locator('.viz-errorflow')
+  await expect(flow.locator('.ef-hop')).toHaveText([
+    /ValueError raised at line 3 in check_score\(\)/,
+    /passed up to add_score\(\), line 6/,
+    /passed up to the main program, line 10/,
+  ])
+  await expect(page.locator('.viz-stack .stack-popped.stopped')).toHaveCount(2)
+  await page.keyboard.press('ArrowRight')
+  await expect(flow.locator('.ef-hop.caught')).toContainText('caught by line 11')
+})

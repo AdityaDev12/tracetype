@@ -46,6 +46,8 @@ export interface Popped {
   to: number | null
   /** Its local names, which are gone now. */
   names: string[]
+  /** It was stopped by this error instead of returning. */
+  error?: string
 }
 
 export interface StackView {
@@ -231,7 +233,11 @@ export function stackAt(trace: TraceStep[], index: number, code: string[]): Stac
     for (let d = was.length - 1; d >= stack.length; d--) {
       const f = was[d]
       const ret = prevReturns.find((r) => r.func === f.func)
-      popped.push({ func: f.func, value: ret?.value.repr ?? 'None', to: callerLine(prev, d), names: Object.keys(f.locals) })
+      const p: Popped = { func: f.func, value: ret?.value.repr ?? 'None', to: callerLine(prev, d), names: Object.keys(f.locals) }
+      const evs = step.events ?? []
+      const raised = evs.find((e) => e.kind === 'raise')
+      if (raised && evs.some((e) => (e.kind === 'raise' || e.kind === 'unwind') && e.func === f.func)) p.error = (raised as { type: string }).type
+      popped.push(p)
     }
   }
   return { frames, mainLine: stack.length ? (step.main ?? null) : null, popped }

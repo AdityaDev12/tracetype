@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import type { RunError } from '../../engine/grade.ts'
 import type { TraceStep } from '../../engine/types.ts'
 import { assertTest, checksAt, errorFlowAt, splitMessage, tracebackLines, tryBlocks } from './errorflow.ts'
+import { stackAt } from './calls.ts'
 import fixture from './errorflow.fixture.json'
 
 // The fixture traces come from the real runtime:
@@ -162,5 +163,14 @@ describe('checksAt', () => {
       [6, 'fail'],
     ])
     expect(rows[2]).toMatchObject({ compared: '4 == 5', result: 'False', message: 'two and two' })
+  })
+})
+
+describe('the stack when an error unwinds it', () => {
+  it('says the frame was stopped by the error, not that it returned', () => {
+    const { trace, code } = runs.flow
+    const [p] = stackAt(trace, 4, code).popped
+    expect(p.func).toBe('half')
+    expect(p.error).toBe('ValueError')
   })
 })

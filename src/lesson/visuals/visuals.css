@@ -2517,3 +2517,8 @@
     padding-right: 10px;
   }
 }
+
+.stack-popped.stopped {
+  border-left-color: var(--pen-red);
+  background: var(--red-soft);
+}
