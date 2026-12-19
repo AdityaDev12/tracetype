@@ -160,7 +160,8 @@
       "summary": "Make your own types of objects: see that every value is an object, write a class with __init__ and self, add methods, control how objects print with __str__ and __repr__, build on a class with inheritance, and put objects inside other objects.",
       "lessons": [
         "py-66-objects-everywhere",
-        "py-67-first-class"
+        "py-67-first-class",
+        "py-68-methods"
       ]
     }
   ]

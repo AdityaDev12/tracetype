@@ -1,0 +1,5313 @@
+{
+  "id": "py-68-methods",
+  "track": "python",
+  "unit": "py-u12",
+  "order": 68,
+  "title": "Methods",
+  "summary": "Give a class its own methods: self is the object before the dot, some methods change the object, some give back a value, and a method can call another one through self.",
+  "language": "python",
+  "minutes": 22,
+  "visual": "memory",
+  "visuals": [
+    "objects",
+    "stack",
+    "memory"
+  ],
+  "intro": {
+    "text": "A **method** is a def inside a class. Every object of the class can use it:\n\n```\nclass Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0\n\n    def deposit(self, amount):\n        self.balance = self.balance + amount\n\n\nmine = Account(\"Ana\")\nmine.deposit(50)\n```\n\n- `mine.deposit(50)` looks up deposit (not in the object, so in its class) and calls it with **self = the object before the dot** and amount = 50. It means the same as `Account.deposit(mine, 50)`.\n- Inside the method, `self.balance` is that one object's balance. Call it on another account and self is that account instead.\n- Some methods **change the object** (deposit) and give back None. Some **give back a value** and change nothing (`return self.side * self.side`). Some do both.\n- A method can call another method of the same object through self: `self.add(item)`.\n- The methods live once, in the class. The data lives in each object.\n\nThe objects panel lights the method that is running and marks the object that is self. The lookup path shows where Python found each name after a dot.",
+    "analogy": "Methods are the buttons on a remote, and every TV of one model has the same buttons. Pressing volume up on your remote changes your TV, not your neighbour's: self is the TV the remote is pointed at."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "class Coin:",
+        "    def __init__(self, value):",
+        "        self.value = value",
+        "",
+        "    def double(self):",
+        "        return self.value * 2",
+        "",
+        "",
+        "c = Coin(5)",
+        "print(c.double())"
+      ],
+      "kind": "choice",
+      "options": [
+        "10",
+        "5",
+        "None",
+        "self.value * 2"
+      ],
+      "why": "double gives back the coin's value times 2.",
+      "gen": {
+        "hash": "d118469d224910eabc3de2157580527b4993d0753fc9fa63b245fa3a209bdf5f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "double"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Coin object>",
+                    "type": "Coin",
+                    "ref": "o2"
+                  },
+                  "value": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Coin object>",
+                "type": "Coin",
+                "ref": "o2"
+              },
+              "value": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "double"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "value": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Coin object>",
+                    "type": "Coin",
+                    "ref": "o2"
+                  },
+                  "value": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "<Coin object>",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "double"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "value": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "<Coin object>",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "double",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Coin object>",
+                    "type": "Coin",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "double",
+            "locals": {
+              "self": {
+                "repr": "<Coin object>",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "double"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "value": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "double",
+                "args": {
+                  "self": {
+                    "repr": "<Coin object>",
+                    "type": "Coin",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "double",
+                "value": {
+                  "repr": "10",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "10\n",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "<Coin object>",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "double"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "value": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "10",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "class Tank:",
+        "    def __init__(self):",
+        "        self.fuel = 10",
+        "",
+        "    def fill(self, amount):",
+        "        self.fuel = self.fuel + amount",
+        "",
+        "",
+        "t = Tank()",
+        "print(t.fill(5))",
+        "print(t.fuel)"
+      ],
+      "kind": "choice",
+      "options": [
+        "None\n15",
+        "15\n15",
+        "15\n10",
+        "None\n10"
+      ],
+      "why": "fill changes the object but has no return, so it gives back None. The fuel is now 15.",
+      "gen": {
+        "hash": "ffd47b13115b246007a80d3f5b133894847553a7f0ac64c5cbf468f99c95657c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Tank": {
+                "repr": "<class 'Tank'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Tank",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "fill"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Tank": {
+                "repr": "<class 'Tank'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Tank object>",
+                    "type": "Tank",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Tank object>",
+                "type": "Tank",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Tank",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "fill"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Tank",
+                "cls": "Tank",
+                "classRef": "o1",
+                "attrs": {
+                  "fuel": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Tank object>",
+                    "type": "Tank",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Tank": {
+                "repr": "<class 'Tank'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "t": {
+                "repr": "<Tank object>",
+                "type": "Tank",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Tank",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "fill"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Tank",
+                "cls": "Tank",
+                "classRef": "o1",
+                "attrs": {
+                  "fuel": {
+                    "repr": "10",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Tank": {
+                "repr": "<class 'Tank'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "t": {
+                "repr": "<Tank object>",
+                "type": "Tank",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "fill",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Tank object>",
+                    "type": "Tank",
+                    "ref": "o2"
+                  },
+                  "amount": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "fill",
+            "locals": {
+              "self": {
+                "repr": "<Tank object>",
+                "type": "Tank",
+                "ref": "o2"
+              },
+              "amount": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Tank",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "fill"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Tank",
+                "cls": "Tank",
+                "classRef": "o1",
+                "attrs": {
+                  "fuel": {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "fill",
+                "args": {
+                  "self": {
+                    "repr": "<Tank object>",
+                    "type": "Tank",
+                    "ref": "o2"
+                  },
+                  "amount": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "fill",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "None\n",
+            "vars": {
+              "Tank": {
+                "repr": "<class 'Tank'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "t": {
+                "repr": "<Tank object>",
+                "type": "Tank",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Tank",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "fill"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Tank",
+                "cls": "Tank",
+                "classRef": "o1",
+                "attrs": {
+                  "fuel": {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 11,
+            "stdout": "15\n",
+            "vars": {
+              "Tank": {
+                "repr": "<class 'Tank'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "t": {
+                "repr": "<Tank object>",
+                "type": "Tank",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Tank",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "fill"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Tank",
+                "cls": "Tank",
+                "classRef": "o1",
+                "attrs": {
+                  "fuel": {
+                    "repr": "15",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "None\n15",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "class Score:",
+        "    def __init__(self):",
+        "        self.points = 0",
+        "",
+        "    def win(self):",
+        "        self.points = self.points + 3",
+        "",
+        "",
+        "x = Score()",
+        "y = Score()",
+        "x.win()",
+        "x.win()",
+        "y.win()",
+        "print(x.points, y.points)"
+      ],
+      "kind": "choice",
+      "options": [
+        "6 3",
+        "9 9",
+        "3 3",
+        "6 6"
+      ],
+      "why": "Each call changes only the object before the dot.",
+      "gen": {
+        "hash": "aa24055eaa4c83beca8a10e7ebfdde5e4bd95caec360cf9c794d89d49bae4d15",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "win",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "win",
+            "locals": {
+              "self": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "win",
+                "args": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "win",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "win",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 12,
+            "func": "win",
+            "locals": {
+              "self": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "win",
+                "args": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "win",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 12,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "win",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 13,
+            "func": "win",
+            "locals": {
+              "self": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "win",
+                "args": {
+                  "self": {
+                    "repr": "<Score object>",
+                    "type": "Score",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "win",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 13,
+            "stdout": "",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 14,
+            "stdout": "6 3\n",
+            "vars": {
+              "Score": {
+                "repr": "<class 'Score'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "x": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o2"
+              },
+              "y": {
+                "repr": "<Score object>",
+                "type": "Score",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Score",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "win"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Score",
+                "cls": "Score",
+                "classRef": "o1",
+                "attrs": {
+                  "points": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "6 3",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "objects",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "class Bell:",
+        "    def ring():",
+        "        return \"ding\"",
+        "",
+        "",
+        "b = Bell()",
+        "print(b.ring())"
+      ],
+      "kind": "choice",
+      "options": [
+        "TypeError",
+        "ding",
+        "NameError",
+        "None"
+      ],
+      "why": "b.ring() passes b as the first argument, but ring has no parameter for it.",
+      "gen": {
+        "hash": "70e2ff7f549c3a7daf3ac792c34e4cbb5b9973f300945b74322cde5dd6e4d6be",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Bell": {
+                "repr": "<class 'Bell'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bell",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "ring"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Bell": {
+                "repr": "<class 'Bell'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "b": {
+                "repr": "<Bell object>",
+                "type": "Bell",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Bell",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "ring"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Bell",
+                "cls": "Bell",
+                "classRef": "o1",
+                "attrs": {}
+              }
+            }
+          }
+        ],
+        "output": "TypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: Bell.ring() takes 0 positional arguments but 1 was given",
+          "line": 7,
+          "tb": [
+            {
+              "line": 7,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: Bell.ring() takes 0 positional arguments but 1 was given",
+              "line": 7,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: Bell.ring() takes 0 positional arguments but 1 was given",
+            "line": 7,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A method that gives back a value",
+      "knobs": [
+        {
+          "line": 6,
+          "find": "4",
+          "label": "side",
+          "kind": "number",
+          "min": 1,
+          "max": 12
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Square:",
+          "explain": "A class with two methods: __init__ and area. The objects panel lists both in the class box.",
+          "task": "Start a class called Square."
+        },
+        {
+          "code": "    def __init__(self, side):",
+          "explain": "Fills in each new square.",
+          "task": "Define __init__ with self and side."
+        },
+        {
+          "code": "        self.side = side",
+          "explain": "The new square gets its side.",
+          "task": "Store side in the object."
+        },
+        {
+          "code": "    def area(self):",
+          "explain": "A method of our own. Like __init__, its first parameter is self.",
+          "task": "Define a method area with self.",
+          "note": "a method"
+        },
+        {
+          "code": "        return self.side * self.side",
+          "explain": "tile.area() called this with self = the tile object. self.side is 4, so it gives back 16.",
+          "task": "Give back the side times the side.",
+          "circle": "self.side"
+        },
+        {
+          "code": "tile = Square(4)",
+          "explain": "One Square object with side 4.",
+          "task": "Make a square with side 4, called tile."
+        },
+        {
+          "code": "print(tile.area())",
+          "explain": "Python finds area in the class Square, runs it with self = tile, and prints what it gave back: 16.",
+          "task": "Print the area of tile.",
+          "circle": "tile.area()"
+        }
+      ],
+      "gen": {
+        "hash": "f233d3463c7ef51edceeea2f88de7993b36462403809b8d60975909024345a9f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Square": {
+                "repr": "<class 'Square'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Square",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "area"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Square": {
+                "repr": "<class 'Square'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Square object>",
+                    "type": "Square",
+                    "ref": "o2"
+                  },
+                  "side": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Square object>",
+                "type": "Square",
+                "ref": "o2"
+              },
+              "side": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Square",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "area"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Square",
+                "cls": "Square",
+                "classRef": "o1",
+                "attrs": {
+                  "side": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Square object>",
+                    "type": "Square",
+                    "ref": "o2"
+                  },
+                  "side": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Square": {
+                "repr": "<class 'Square'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "tile": {
+                "repr": "<Square object>",
+                "type": "Square",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Square",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "area"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Square",
+                "cls": "Square",
+                "classRef": "o1",
+                "attrs": {
+                  "side": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Square": {
+                "repr": "<class 'Square'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "tile": {
+                "repr": "<Square object>",
+                "type": "Square",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "area",
+                "line": 5,
+                "locals": {
+                  "self": {
+                    "repr": "<Square object>",
+                    "type": "Square",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "area",
+            "locals": {
+              "self": {
+                "repr": "<Square object>",
+                "type": "Square",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Square",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "area"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Square",
+                "cls": "Square",
+                "classRef": "o1",
+                "attrs": {
+                  "side": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "area",
+                "args": {
+                  "self": {
+                    "repr": "<Square object>",
+                    "type": "Square",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "area",
+                "value": {
+                  "repr": "16",
+                  "type": "int"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "16\n",
+            "vars": {
+              "Square": {
+                "repr": "<class 'Square'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "tile": {
+                "repr": "<Square object>",
+                "type": "Square",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Square",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "area"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Square",
+                "cls": "Square",
+                "classRef": "o1",
+                "attrs": {
+                  "side": {
+                    "repr": "4",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A method that changes the object",
+      "knobs": [
+        {
+          "line": 8,
+          "find": "50",
+          "label": "first deposit",
+          "kind": "number",
+          "min": 0,
+          "max": 200
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Account:",
+          "explain": "A bank account class with __init__ and deposit.",
+          "task": "Start a class called Account."
+        },
+        {
+          "code": "    def __init__(self, owner):",
+          "explain": "Each account has an owner.",
+          "task": "Define __init__ with self and owner."
+        },
+        {
+          "code": "        self.owner = owner",
+          "explain": "The owner goes in the object.",
+          "task": "Store owner in the object."
+        },
+        {
+          "code": "        self.balance = 0",
+          "explain": "Every new account starts with balance 0. This value is not passed in.",
+          "task": "Set the object's balance to 0."
+        },
+        {
+          "code": "    def deposit(self, amount):",
+          "explain": "self is the account before the dot, amount is the value in the brackets.",
+          "task": "Define a method deposit with self and amount."
+        },
+        {
+          "code": "        self.balance = self.balance + amount",
+          "explain": "Changes the balance inside self. No return: this method changes the object and gives back None.",
+          "task": "Add amount to the object's balance.",
+          "note": "changes self"
+        },
+        {
+          "code": "mine = Account(\"Ana\")",
+          "explain": "Ana's account, balance 0.",
+          "task": "Make an account for Ana, called mine."
+        },
+        {
+          "code": "mine.deposit(50)",
+          "explain": "Runs deposit with self = mine and amount = 50. The balance goes from 0 to 50.",
+          "task": "Deposit 50 into mine."
+        },
+        {
+          "code": "mine.deposit(20)",
+          "explain": "The same method again: 50 + 20 = 70.",
+          "task": "Deposit 20 into mine."
+        },
+        {
+          "code": "print(mine.owner, mine.balance)",
+          "explain": "Ana 70",
+          "task": "Print the owner and balance of mine."
+        }
+      ],
+      "gen": {
+        "hash": "92a405f170f6baeae8525be62ff6e4defaa9045214c637ddc7e26e159c6c42ca",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              },
+              "owner": {
+                "repr": "'Ana'",
+                "type": "str",
+                "text": "Ana"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              },
+              "owner": {
+                "repr": "'Ana'",
+                "type": "str",
+                "text": "Ana"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "mine": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "mine": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "deposit",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "amount": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "deposit",
+            "locals": {
+              "self": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              },
+              "amount": {
+                "repr": "50",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "deposit",
+                "args": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "amount": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "deposit",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "mine": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "50",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "mine": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "deposit",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "amount": {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "deposit",
+            "locals": {
+              "self": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              },
+              "amount": {
+                "repr": "20",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "70",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "deposit",
+                "args": {
+                  "self": {
+                    "repr": "<Account object>",
+                    "type": "Account",
+                    "ref": "o2"
+                  },
+                  "amount": {
+                    "repr": "20",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "deposit",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "mine": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "70",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 10,
+            "stdout": "Ana 70\n",
+            "vars": {
+              "Account": {
+                "repr": "<class 'Account'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "mine": {
+                "repr": "<Account object>",
+                "type": "Account",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Account",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "deposit"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Account",
+                "cls": "Account",
+                "classRef": "o1",
+                "attrs": {
+                  "owner": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "balance": {
+                    "repr": "70",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "self is each object in turn",
+      "lines": [
+        {
+          "code": "class Counter:",
+          "explain": "A counter you can click.",
+          "task": "Start a class called Counter."
+        },
+        {
+          "code": "    def __init__(self, label):",
+          "explain": "Each counter has a label.",
+          "task": "Define __init__ with self and label."
+        },
+        {
+          "code": "        self.label = label",
+          "explain": "The label goes in the object.",
+          "task": "Store label in the object."
+        },
+        {
+          "code": "        self.count = 0",
+          "explain": "Each counter starts at 0.",
+          "task": "Set the object's count to 0."
+        },
+        {
+          "code": "    def click(self):",
+          "explain": "One method, shared by every counter.",
+          "task": "Define a method click with self."
+        },
+        {
+          "code": "        self.count = self.count + 1",
+          "explain": "Adds 1 to the count of self: whichever counter was before the dot. Watch which object is marked self.",
+          "task": "Add 1 to the object's count.",
+          "note": "which one is self?"
+        },
+        {
+          "code": "a = Counter(\"door\")",
+          "explain": "Counter 1, the door.",
+          "task": "Make a counter labelled door, called a."
+        },
+        {
+          "code": "b = Counter(\"bell\")",
+          "explain": "Counter 2, the bell.",
+          "task": "Make a counter labelled bell, called b."
+        },
+        {
+          "code": "a.click()",
+          "explain": "self is a: the door counter goes to 1.",
+          "task": "Click a."
+        },
+        {
+          "code": "a.click()",
+          "explain": "The door counter goes to 2.",
+          "task": "Click a again."
+        },
+        {
+          "code": "b.click()",
+          "explain": "self is b now: the bell counter goes to 1. The door counter is not touched.",
+          "task": "Click b."
+        },
+        {
+          "code": "print(a.label, a.count, b.label, b.count)",
+          "explain": "door 2 bell 1",
+          "task": "Print the label and count of a, then of b."
+        }
+      ],
+      "gen": {
+        "hash": "d5a167d3c8f20531ce3399baa4b44c14080b2452138c328aed4cfce0dfbf49e8",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  },
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "label": {
+                "repr": "'door'",
+                "type": "str",
+                "text": "door"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  },
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  },
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "label": {
+                "repr": "'door'",
+                "type": "str",
+                "text": "door"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o3"
+                  },
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              },
+              "label": {
+                "repr": "'bell'",
+                "type": "str",
+                "text": "bell"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o3"
+                  },
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o3"
+                  },
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              },
+              "label": {
+                "repr": "'bell'",
+                "type": "str",
+                "text": "bell"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "click",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "click",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "click",
+                "args": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "click",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "click",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "click",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "click",
+                "args": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "click",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "stack": [
+              {
+                "func": "click",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "click",
+            "locals": {
+              "self": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "click",
+                "args": {
+                  "self": {
+                    "repr": "<Counter object>",
+                    "type": "Counter",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "click",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 12,
+            "stdout": "door 2 bell 1\n",
+            "vars": {
+              "Counter": {
+                "repr": "<class 'Counter'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o2"
+              },
+              "b": {
+                "repr": "<Counter object>",
+                "type": "Counter",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Counter",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "click"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'door'",
+                    "type": "str",
+                    "text": "door"
+                  },
+                  "count": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Counter",
+                "cls": "Counter",
+                "classRef": "o1",
+                "attrs": {
+                  "label": {
+                    "repr": "'bell'",
+                    "type": "str",
+                    "text": "bell"
+                  },
+                  "count": {
+                    "repr": "1",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "A method that calls another one",
+      "lines": [
+        {
+          "code": "class Basket:",
+          "explain": "A basket with three methods.",
+          "task": "Start a class called Basket."
+        },
+        {
+          "code": "    def __init__(self):",
+          "explain": "No values to pass in: every basket starts the same.",
+          "task": "Define __init__ with only self."
+        },
+        {
+          "code": "        self.items = []",
+          "explain": "Each new basket gets its own empty list.",
+          "task": "Give the object an empty list called items."
+        },
+        {
+          "code": "    def add(self, item):",
+          "explain": "Puts one thing in the basket.",
+          "task": "Define a method add with self and item."
+        },
+        {
+          "code": "        self.items.append(item)",
+          "explain": "self.items is this basket's list. append changes it.",
+          "task": "Append item to the object's items."
+        },
+        {
+          "code": "    def add_two(self, first, second):",
+          "explain": "Puts two things in, by using add.",
+          "task": "Define a method add_two with self, first and second."
+        },
+        {
+          "code": "        self.add(first)",
+          "explain": "A method calls another method of the same object through self. Python finds add in the class Basket. The call stack now has two frames, both with the same self.",
+          "task": "Add first through self.",
+          "circle": "self.add",
+          "note": "calls a method on self"
+        },
+        {
+          "code": "        self.add(second)",
+          "explain": "And again for the second thing.",
+          "task": "Add second through self."
+        },
+        {
+          "code": "bag = Basket()",
+          "explain": "One empty basket.",
+          "task": "Make a basket called bag."
+        },
+        {
+          "code": "bag.add_two(\"egg\", \"milk\")",
+          "explain": "add_two runs, and it runs add twice.",
+          "task": "Add egg and milk to bag with add_two."
+        },
+        {
+          "code": "print(bag.items)",
+          "explain": "['egg', 'milk']",
+          "task": "Print the items of bag."
+        }
+      ],
+      "gen": {
+        "hash": "f05e27ac984c2ec121f8b8b14eb3d41bce8d6f41456135999a03f0d85b7572c3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_two",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "first": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  "second": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              },
+              {
+                "func": "add",
+                "line": 5,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "item": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "add",
+            "locals": {
+              "self": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'egg'",
+                "type": "str",
+                "text": "egg"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "['egg']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add_two",
+                "args": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "first": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  "second": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "add",
+                "args": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "item": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_two",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "first": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  "second": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "add_two",
+            "locals": {
+              "self": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              },
+              "first": {
+                "repr": "'egg'",
+                "type": "str",
+                "text": "egg"
+              },
+              "second": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "['egg']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_two",
+                "line": 8,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "first": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  "second": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              },
+              {
+                "func": "add",
+                "line": 5,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "item": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "add",
+            "locals": {
+              "self": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "['egg', 'milk']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "add",
+                "args": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "item": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "add",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "add_two",
+                "line": 8,
+                "locals": {
+                  "self": {
+                    "repr": "<Basket object>",
+                    "type": "Basket",
+                    "ref": "o2"
+                  },
+                  "first": {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  "second": {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "add_two",
+            "locals": {
+              "self": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              },
+              "first": {
+                "repr": "'egg'",
+                "type": "str",
+                "text": "egg"
+              },
+              "second": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "['egg', 'milk']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "add_two",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "['egg', 'milk']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 11,
+            "stdout": "['egg', 'milk']\n",
+            "vars": {
+              "Basket": {
+                "repr": "<class 'Basket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bag": {
+                "repr": "<Basket object>",
+                "type": "Basket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Basket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "add",
+                  "add_two"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Basket",
+                "cls": "Basket",
+                "classRef": "o1",
+                "attrs": {
+                  "items": {
+                    "repr": "['egg', 'milk']",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'egg'",
+                    "type": "str",
+                    "text": "egg"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 5,
+      "q": "When line 5 runs, what does self point at?",
+      "options": [
+        "The Square object that tile points at",
+        "The class Square",
+        "The number 4",
+        "The method area"
+      ],
+      "answer": 0,
+      "why": "tile.area() passes tile, the object before the dot, as self."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 9,
+      "q": "What is mine.balance after line 9?",
+      "options": [
+        "70",
+        "20",
+        "50",
+        "0"
+      ],
+      "answer": 0,
+      "why": "0, then 50, then 70."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 11,
+      "q": "Which object does line 11 change?",
+      "options": [
+        "The bell counter, b",
+        "The door counter, a",
+        "Both counters",
+        "The class Counter"
+      ],
+      "answer": 0,
+      "why": "self is the object before the dot: b."
+    },
+    {
+      "id": "i4",
+      "example": 3,
+      "line": 7,
+      "q": "Where does Python find add when line 7 runs self.add(first)?",
+      "options": [
+        "In the class Basket",
+        "In the basket object itself",
+        "In the list items",
+        "Nowhere: it is an error"
+      ],
+      "answer": 0,
+      "why": "Methods live in the class. The object holds only items."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks so width works on the circle it is called on. The program prints:\n6",
+      "code": [
+        "class Circle:",
+        "    def __init__(self, r):",
+        "        self.r = r",
+        "",
+        "    def width(___):",
+        "        return ___.r * 2",
+        "",
+        "",
+        "wheel = Circle(3)",
+        "print(wheel.width())"
+      ],
+      "answers": [
+        "self",
+        "self"
+      ],
+      "gen": {
+        "hash": "5d93d1bd62bd611858c9768d677de3ffe69faeb1df398a1a9e8a6f84df7effbd",
+        "expected": {
+          "stdout": "6",
+          "vars": {
+            "Circle": {
+              "repr": "<class 'Circle'>",
+              "type": "type"
+            },
+            "wheel": {
+              "repr": "<Circle object>",
+              "type": "Circle"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks to switch the lamp on with its method, then print its attribute. The program prints:\nTrue",
+      "code": [
+        "class Light:",
+        "    def __init__(self):",
+        "        self.on = False",
+        "",
+        "    def switch(self):",
+        "        self.on = not self.on",
+        "",
+        "",
+        "lamp = Light()",
+        "lamp.___()",
+        "print(lamp.___)"
+      ],
+      "answers": [
+        "switch",
+        "on"
+      ],
+      "gen": {
+        "hash": "cea6cc3eb0ac45f99e110a4d93527b054d0024b3d2ad72dc56f6ff745fa90dd7",
+        "expected": {
+          "stdout": "True",
+          "vars": {
+            "Light": {
+              "repr": "<class 'Light'>",
+              "type": "type"
+            },
+            "lamp": {
+              "repr": "<Light object>",
+              "type": "Light"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order and indent them. The program prints:\n12",
+      "lines": [
+        "class Wallet:",
+        "    def __init__(self):",
+        "        self.cash = 0",
+        "    def earn(self, amount):",
+        "        self.cash = self.cash + amount",
+        "w = Wallet()",
+        "w.earn(12)",
+        "print(w.cash)"
+      ],
+      "gen": {
+        "hash": "4685ddcca0e83107ccc73618cf1ff5cbacb6b48dc8ed614492e108d81bc7b688",
+        "expected": {
+          "stdout": "12",
+          "vars": {
+            "Wallet": {
+              "repr": "<class 'Wallet'>",
+              "type": "type"
+            },
+            "w": {
+              "repr": "<Wallet object>",
+              "type": "Wallet"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "The clock ticks twice, so this program should print:\n2\nIt prints 0. Fix the tick method.",
+      "code": [
+        "class Timer:",
+        "    def __init__(self):",
+        "        self.seconds = 0",
+        "",
+        "    def tick(self):",
+        "        seconds = self.seconds + 1",
+        "",
+        "",
+        "clock = Timer()",
+        "clock.tick()",
+        "clock.tick()",
+        "print(clock.seconds)"
+      ],
+      "solution": [
+        "class Timer:",
+        "    def __init__(self):",
+        "        self.seconds = 0",
+        "",
+        "    def tick(self):",
+        "        self.seconds = self.seconds + 1",
+        "",
+        "",
+        "clock = Timer()",
+        "clock.tick()",
+        "clock.tick()",
+        "print(clock.seconds)"
+      ],
+      "tests": [
+        {
+          "name": "two ticks",
+          "stdout": "2"
+        }
+      ],
+      "hint": "seconds = ... makes a local name that is thrown away. Store it in the object: self.seconds = ...",
+      "gen": {
+        "hash": "0d373007b3b5643cecca54cf56c33cdc4496ad648cf8caa0cf16251c27d6ca72",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Add a method withdraw(amount) that takes amount away from the balance. After the deposit, withdraw 50, then print the balance. It prints:\n80",
+      "code": [
+        "class Account:",
+        "    def __init__(self):",
+        "        self.balance = 100",
+        "",
+        "    def deposit(self, amount):",
+        "        self.balance = self.balance + amount",
+        "",
+        "",
+        "acct = Account()",
+        "acct.deposit(30)",
+        "print(acct.balance)"
+      ],
+      "solution": [
+        "class Account:",
+        "    def __init__(self):",
+        "        self.balance = 100",
+        "",
+        "    def deposit(self, amount):",
+        "        self.balance = self.balance + amount",
+        "",
+        "    def withdraw(self, amount):",
+        "        self.balance = self.balance - amount",
+        "",
+        "",
+        "acct = Account()",
+        "acct.deposit(30)",
+        "acct.withdraw(50)",
+        "print(acct.balance)"
+      ],
+      "tests": [
+        {
+          "name": "deposit 30, withdraw 50",
+          "stdout": "80"
+        },
+        {
+          "name": "withdraw on its own",
+          "post": "a = Account()\na.withdraw(10)\nassert a.balance == 90, \"after withdraw(10) a new account should have 90\""
+        }
+      ],
+      "hint": "def withdraw(self, amount): then self.balance = self.balance - amount. Call acct.withdraw(50).",
+      "gen": {
+        "hash": "a0afcc56e23025f32c4aa64f9b6ecbdc0649f3fcad583797ab372acffc4b78d6"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Add a method speed() that gives back km divided by hours, and print ride.speed() instead of working it out outside. It prints:\n60.0",
+      "code": [
+        "class Trip:",
+        "    def __init__(self, km, hours):",
+        "        self.km = km",
+        "        self.hours = hours",
+        "",
+        "",
+        "ride = Trip(120, 2)",
+        "print(ride.km / ride.hours)"
+      ],
+      "solution": [
+        "class Trip:",
+        "    def __init__(self, km, hours):",
+        "        self.km = km",
+        "        self.hours = hours",
+        "",
+        "    def speed(self):",
+        "        return self.km / self.hours",
+        "",
+        "",
+        "ride = Trip(120, 2)",
+        "print(ride.speed())"
+      ],
+      "tests": [
+        {
+          "name": "the speed of the ride",
+          "stdout": "60.0"
+        },
+        {
+          "name": "speed is a method",
+          "post": "assert Trip(10, 4).speed() == 2.5, \"Trip(10, 4).speed() should give back 2.5\""
+        }
+      ],
+      "hint": "def speed(self): return self.km / self.hours",
+      "gen": {
+        "hash": "312ce571021e27bfd37fec559a409a98d586432f71dfb23fbc245e49a8c5c317"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a class Thermometer. __init__ takes degrees and keeps it. A method warm(by) adds by to degrees. A method in_f() gives back degrees times 9 divided by 5, plus 32. Make t = Thermometer(20), warm it by 5, then print t.degrees and t.in_f(). It prints:\n25\n77.0",
+      "solution": [
+        "class Thermometer:",
+        "    def __init__(self, degrees):",
+        "        self.degrees = degrees",
+        "",
+        "    def warm(self, by):",
+        "        self.degrees = self.degrees + by",
+        "",
+        "    def in_f(self):",
+        "        return self.degrees * 9 / 5 + 32",
+        "",
+        "",
+        "t = Thermometer(20)",
+        "t.warm(5)",
+        "print(t.degrees)",
+        "print(t.in_f())"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "25\n77.0"
+        },
+        {
+          "name": "the methods on their own",
+          "post": "x = Thermometer(0)\nassert x.in_f() == 32, \"Thermometer(0).in_f() should be 32\"\nx.warm(100)\nassert x.degrees == 100, \"warm(100) should add 100 to degrees\""
+        }
+      ],
+      "hints": [
+        "Three defs inside the class: __init__, warm and in_f, each with self first.",
+        "warm changes self.degrees. in_f uses return."
+      ],
+      "gen": {
+        "hash": "4d625f6629d012f731950472d1f13f5787eafec98ad7fc6918162e1621b92ed3"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "In acct.deposit(50), what is self inside deposit?",
+      "options": [
+        "The object acct points at",
+        "The class Account",
+        "50",
+        "Nothing: self is filled in later"
+      ],
+      "answer": 0,
+      "why": "self is the object before the dot."
+    },
+    {
+      "q": "What is a method?",
+      "options": [
+        "A function defined inside a class",
+        "Any attribute of an object",
+        "A variable inside __init__",
+        "A class inside a class"
+      ],
+      "answer": 0,
+      "why": "A def inside a class makes a method that every object can use."
+    },
+    {
+      "q": "A method changes self.balance and has no return. What does calling it give back?",
+      "options": [
+        "None",
+        "The new balance",
+        "self",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "A function without return gives back None, methods too."
+    },
+    {
+      "q": "Inside a method, how do you read the object's attribute balance?",
+      "options": [
+        "self.balance",
+        "balance",
+        "Account.balance",
+        "this.balance"
+      ],
+      "answer": 0,
+      "why": "Attributes are reached through self."
+    },
+    {
+      "q": "a and b are two Counter objects. a.click() adds 1 to self.count. What changes?",
+      "options": [
+        "Only a's count",
+        "Only b's count",
+        "Both counts",
+        "The class Counter"
+      ],
+      "answer": 0,
+      "why": "self is a, so only a's attribute changes."
+    },
+    {
+      "q": "acct.deposit(50) means the same as:",
+      "options": [
+        "Account.deposit(acct, 50)",
+        "deposit(50)",
+        "Account.deposit(50)",
+        "acct.deposit(acct, 50)"
+      ],
+      "answer": 0,
+      "why": "Python finds deposit in the class and passes the object as self."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "No self in a method",
+      "code": [
+        "class Bell:",
+        "    def ring():",
+        "        return \"ding\"",
+        "",
+        "",
+        "b = Bell()",
+        "print(b.ring())"
+      ],
+      "explain": "b.ring() passes b as the first argument, and ring has no parameter for it. Every method needs self first.",
+      "fix": [
+        "class Bell:",
+        "    def ring(self):",
+        "        return \"ding\"",
+        "",
+        "",
+        "b = Bell()",
+        "print(b.ring())"
+      ],
+      "gen": {
+        "hash": "f0e904844255ce5603090c58212ad1a80d7a46c1faceb703fc7a50944ed705d3",
+        "error": "TypeError: Bell.ring() takes 0 positional arguments but 1 was given",
+        "line": 7
+      }
+    },
+    {
+      "id": "c2",
+      "title": "An attribute without self",
+      "code": [
+        "class Account:",
+        "    def __init__(self):",
+        "        self.balance = 0",
+        "",
+        "    def deposit(self, amount):",
+        "        balance = balance + amount",
+        "",
+        "",
+        "acct = Account()",
+        "acct.deposit(5)"
+      ],
+      "explain": "Inside the method, balance is a local name with no value yet. The object's balance is self.balance.",
+      "fix": [
+        "class Account:",
+        "    def __init__(self):",
+        "        self.balance = 0",
+        "",
+        "    def deposit(self, amount):",
+        "        self.balance = self.balance + amount",
+        "",
+        "",
+        "acct = Account()",
+        "acct.deposit(5)"
+      ],
+      "gen": {
+        "hash": "74911d0fc0401ae1170e3d51abba8958f57bc0325bec892985398431f18e9b52",
+        "error": "UnboundLocalError: cannot access local variable 'balance' where it is not associated with a value",
+        "line": 6
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Calling a method on the class",
+      "code": [
+        "class Account:",
+        "    def __init__(self):",
+        "        self.balance = 0",
+        "",
+        "    def deposit(self, amount):",
+        "        self.balance = self.balance + amount",
+        "",
+        "",
+        "acct = Account()",
+        "Account.deposit(50)"
+      ],
+      "explain": "Through the class, Python does not know which account you mean, so 50 went to self and amount is missing. Call it on the object: acct.deposit(50).",
+      "fix": [
+        "class Account:",
+        "    def __init__(self):",
+        "        self.balance = 0",
+        "",
+        "    def deposit(self, amount):",
+        "        self.balance = self.balance + amount",
+        "",
+        "",
+        "acct = Account()",
+        "acct.deposit(50)"
+      ],
+      "gen": {
+        "hash": "e8f17e0a8af354606f75ffeacd6c9864a3b2c5987679f2fdd5db6aa32ee4ae96",
+        "error": "TypeError: Account.deposit() missing 1 required positional argument: 'amount'",
+        "line": 10
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: method objects",
+      "url": "https://docs.python.org/3/tutorial/classes.html#method-objects"
+    },
+    {
+      "title": "Python tutorial: random remarks (about self)",
+      "url": "https://docs.python.org/3/tutorial/classes.html#random-remarks"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 27. Class Coding Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 28. A More Realistic Example"
+    }
+  ]
+}
