@@ -251,7 +251,7 @@ class Heap:
                 except Exception:  # noqa: BLE001
                     pass
             if getattr(v, "_tt_pending", "") and not v.closed:
-                o["unsaved"] = len(v._tt_pending)  # written, not saved to the file yet
+                o["unsaved"] = len(v._tt_pending.replace("\r\n", "\n"))  # written, not saved to the file yet
             done = getattr(v, "_tt_read", None)
             if done is not None and ("r" in o["mode"] or "+" in o["mode"]):
                 o["read"] = done  # characters read so far (the read cursor)
@@ -453,7 +453,8 @@ class Sandbox:
                 full = name if os.path.isabs(name) else os.path.join(self.dir, name)
                 rel = os.path.relpath(os.path.normpath(full), self.dir).replace(os.sep, "/")
                 if rel in out:
-                    out[rel] = (out[rel] + obj._tt_pending)[:MAX_FILE]
+                    # Shown as a reader sees it: \r\n (csv rows) becomes \n, as for saved text.
+                    out[rel] = (out[rel] + obj._tt_pending.replace("\r\n", "\n"))[:MAX_FILE]
         return dict(sorted(out.items()))
 
 

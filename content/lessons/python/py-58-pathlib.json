@@ -1,0 +1,1732 @@
+{
+  "id": "py-58-pathlib",
+  "track": "python",
+  "unit": "py-u10",
+  "order": 58,
+  "title": "Paths and folders: pathlib",
+  "summary": "Work with file names as Path values: join folder and file with /, read the parts with name, stem and suffix, ask exists(), read and write in one call, and list a folder with glob.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "files",
+    "memory"
+  ],
+  "intro": {
+    "text": "Files often sit in folders, like `data/jan.csv`. Python's **pathlib** gives you a **Path**: a value that holds a place in the folder.\n\n```\nfrom pathlib import Path\n\np = Path(\"data\") / \"jan.csv\"\nprint(p.name, p.exists())\n```\n\n- The first line brings in Path. It is not built in like print. (Unit 11 explains import; for now, copy the line.)\n- `Path(\"data\")` is a path. Making a Path does not make or open a file. It can point at something that does not exist yet.\n- `/` joins pieces: `Path(\"data\") / \"jan.csv\"` is `data/jan.csv`. No need to get the slashes right by hand.\n- The parts: `.name` (`jan.csv`), `.stem` (`jan`), `.suffix` (`.csv`), `.parent` (`data`).\n- `.exists()` asks the folder: is something really there?\n- `.read_text()` opens, reads everything and closes, in one call. `.write_text(text)` opens with \"w\", writes and closes (so the old text is gone).\n- `folder.glob(\"*.csv\")` finds the paths in a folder that match a pattern. `*` means any text. The order is not fixed, so wrap it in `sorted()`.\n\nThe files panel shows the folder as a tree, and each path in memory piece by piece, with what it points at.",
+    "analogy": "A Path is like an address written on an envelope. Writing the address does not build the house. exists() is walking there to see if the house is real."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "files": {},
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "from pathlib import Path",
+        "song = Path(\"music/song.mp3\")",
+        "print(song.suffix)"
+      ],
+      "kind": "choice",
+      "options": [
+        ".mp3",
+        "mp3",
+        "song",
+        "song.mp3"
+      ],
+      "why": "suffix is the ending, dot included.",
+      "gen": {
+        "hash": "4acf61861c7ee697e644af545ab658837de832e73dc55c622b58a67ffb3fb7ae",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "song": {
+                "repr": "PosixPath('music/song.mp3')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": ".mp3\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "song": {
+                "repr": "PosixPath('music/song.mp3')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ],
+        "output": ".mp3",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "files": {},
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "from pathlib import Path",
+        "p = Path(\"box\") / \"toys\" / \"car.txt\"",
+        "print(p)"
+      ],
+      "kind": "choice",
+      "options": [
+        "box/toys/car.txt",
+        "boxtoyscar.txt",
+        "box / toys / car.txt",
+        "car.txt"
+      ],
+      "why": "Each / adds one piece, with a slash between.",
+      "gen": {
+        "hash": "5f2fe52ff38f8abe3662c6d4fb4e8c89df40c047bb1ae4f31d73b648d8a0dd6a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('box/toys/car.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "box/toys/car.txt\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('box/toys/car.txt')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ],
+        "output": "box/toys/car.txt",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "files": {
+        "real.txt": "here\n"
+      },
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "from pathlib import Path",
+        "ghost = Path(\"ghost.txt\")",
+        "print(ghost.exists())"
+      ],
+      "kind": "choice",
+      "options": [
+        "False",
+        "True",
+        "ghost.txt",
+        "FileNotFoundError"
+      ],
+      "why": "Making a Path is fine even when nothing is there. exists() says False.",
+      "gen": {
+        "hash": "cc649a1d10f5b99c254eca9c788b6c709cff56661353498da760bb38c0b5f8c7",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {
+              "real.txt": "here\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "ghost": {
+                "repr": "PosixPath('ghost.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "False\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "ghost": {
+                "repr": "PosixPath('ghost.txt')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ],
+        "output": "False",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "files": {},
+      "visuals": [
+        "files",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "from pathlib import Path",
+        "folder = Path(\"data\")",
+        "p = folder + \"/a.csv\"",
+        "print(p)"
+      ],
+      "kind": "choice",
+      "options": [
+        "TypeError",
+        "data/a.csv",
+        "data//a.csv",
+        "NameError"
+      ],
+      "why": "+ does not join a Path and text. Use / instead.",
+      "gen": {
+        "hash": "9f3edc66ae63ced35f1fb78e45904c714113ecf91b9874a1a9e31dc79bf12f8d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ],
+        "output": "TypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "The parts of a path",
+      "files": {
+        "letters/thanks.txt": "Thank you!\n"
+      },
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "from pathlib import Path",
+          "explain": "Path is not built in like print. This line brings it in from pathlib, a module that comes with Python. Unit 11 explains import; for now, copy this line to the top.",
+          "task": "Bring in Path from pathlib.",
+          "note": "copy this line"
+        },
+        {
+          "code": "p = Path(\"letters/thanks.txt\")",
+          "explain": "A path to a file inside the letters folder. The files panel shows it points at a real file.",
+          "task": "Store the path letters/thanks.txt in p."
+        },
+        {
+          "code": "print(p.name)",
+          "explain": "The last piece: thanks.txt.",
+          "task": "Print the name of p."
+        },
+        {
+          "code": "print(p.stem)",
+          "explain": "The name without its ending: thanks.",
+          "task": "Print the stem of p."
+        },
+        {
+          "code": "print(p.suffix)",
+          "explain": "Just the ending: .txt.",
+          "task": "Print the suffix of p."
+        },
+        {
+          "code": "print(p.parent)",
+          "explain": "The folder it is in: letters.",
+          "task": "Print the parent of p."
+        },
+        {
+          "code": "print(p.exists())",
+          "explain": "True: the file is really in the folder.",
+          "task": "Print whether p exists."
+        }
+      ],
+      "gen": {
+        "hash": "44ed1ad0783087f497b3c34d86405159f81e5b0679e69d1f0b619701202457d5",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {
+              "letters/thanks.txt": "Thank you!\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('letters/thanks.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "thanks.txt\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('letters/thanks.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "thanks\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('letters/thanks.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": ".txt\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('letters/thanks.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "letters\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('letters/thanks.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "True\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "p": {
+                "repr": "PosixPath('letters/thanks.txt')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Joining with /",
+      "files": {
+        "data/jan.csv": "day,steps\n1,4100\n2,5200\n",
+        "data/feb.csv": "day,steps\n1,3900\n2,6100\n3,4700\n",
+        "data/notes.txt": "check feb\n"
+      },
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 3,
+          "find": "\"feb\"",
+          "label": "the month",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "from pathlib import Path",
+          "explain": "Path is not built in like print. This line brings it in from pathlib, a module that comes with Python. Unit 11 explains import; for now, copy this line to the top.",
+          "task": "Bring in Path from pathlib."
+        },
+        {
+          "code": "folder = Path(\"data\")",
+          "explain": "The data folder. The panel lights it in the tree.",
+          "task": "Store the path data in folder."
+        },
+        {
+          "code": "month = \"feb\"",
+          "explain": "Which month to look for. Try mar with the knob.",
+          "task": "Store feb in month.",
+          "note": "try mar"
+        },
+        {
+          "code": "path = folder / (month + \".csv\")",
+          "explain": "/ adds one more piece: data/feb.csv. The brackets make the file name first.",
+          "task": "Store folder joined with month plus .csv in path.",
+          "note": "/ joins"
+        },
+        {
+          "code": "print(path)",
+          "explain": "Printing a path shows the plain text.",
+          "task": "Print path."
+        },
+        {
+          "code": "print(path.exists())",
+          "explain": "True for feb. With mar the path is fine, but nothing is there: False.",
+          "task": "Print whether path exists."
+        }
+      ],
+      "gen": {
+        "hash": "9d7cab8fe489fcb513ed2a45eda4f00b24669ce1e82d66f7adc9ac2cba7a0464",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {
+              "data/feb.csv": "day,steps\n1,3900\n2,6100\n3,4700\n",
+              "data/jan.csv": "day,steps\n1,4100\n2,5200\n",
+              "data/notes.txt": "check feb\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "month": {
+                "repr": "'feb'",
+                "type": "str",
+                "text": "feb"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "month": {
+                "repr": "'feb'",
+                "type": "str",
+                "text": "feb"
+              },
+              "path": {
+                "repr": "PosixPath('data/feb.csv')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "data/feb.csv\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "month": {
+                "repr": "'feb'",
+                "type": "str",
+                "text": "feb"
+              },
+              "path": {
+                "repr": "PosixPath('data/feb.csv')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "True\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "month": {
+                "repr": "'feb'",
+                "type": "str",
+                "text": "feb"
+              },
+              "path": {
+                "repr": "PosixPath('data/feb.csv')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "read_text and write_text",
+      "files": {
+        "todo.txt": "paint fence\n"
+      },
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "from pathlib import Path",
+          "explain": "Path is not built in like print. This line brings it in from pathlib, a module that comes with Python. Unit 11 explains import; for now, copy this line to the top.",
+          "task": "Bring in Path from pathlib."
+        },
+        {
+          "code": "todo = Path(\"todo.txt\")",
+          "explain": "Points at the to-do file.",
+          "task": "Store the path todo.txt in todo."
+        },
+        {
+          "code": "task = todo.read_text()",
+          "explain": "Opens, reads it all and closes in one call. No with block needed.",
+          "task": "Read all of todo into task.",
+          "note": "open, read, close"
+        },
+        {
+          "code": "done = Path(\"done.txt\")",
+          "explain": "Nothing is there yet, and that is fine for a Path.",
+          "task": "Store the path done.txt in done."
+        },
+        {
+          "code": "print(done.exists())",
+          "explain": "False.",
+          "task": "Print whether done exists."
+        },
+        {
+          "code": "done.write_text(task)",
+          "explain": "Opens with \"w\", writes and closes: done.txt appears in the folder.",
+          "task": "Write task into done.",
+          "note": "makes the file"
+        },
+        {
+          "code": "todo.write_text(\"\")",
+          "explain": "Writing empty text leaves todo.txt empty.",
+          "task": "Write empty text into todo."
+        },
+        {
+          "code": "print(done.read_text().strip())",
+          "explain": "paint fence moved from one file to the other.",
+          "task": "Print the text of done without the newline."
+        }
+      ],
+      "gen": {
+        "hash": "8984e1c0d4c6a2458cb0d877ebc99fd77a37ca372154e3c6ed5822f7bb4763c9",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {
+              "todo.txt": "paint fence\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              },
+              "task": {
+                "repr": "'paint fence\\n'",
+                "type": "str",
+                "text": "paint fence\n"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              },
+              "task": {
+                "repr": "'paint fence\\n'",
+                "type": "str",
+                "text": "paint fence\n"
+              },
+              "done": {
+                "repr": "PosixPath('done.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "False\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              },
+              "task": {
+                "repr": "'paint fence\\n'",
+                "type": "str",
+                "text": "paint fence\n"
+              },
+              "done": {
+                "repr": "PosixPath('done.txt')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              },
+              "task": {
+                "repr": "'paint fence\\n'",
+                "type": "str",
+                "text": "paint fence\n"
+              },
+              "done": {
+                "repr": "PosixPath('done.txt')",
+                "type": "PosixPath"
+              }
+            },
+            "files": {
+              "done.txt": "paint fence\n",
+              "todo.txt": "paint fence\n"
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              },
+              "task": {
+                "repr": "'paint fence\\n'",
+                "type": "str",
+                "text": "paint fence\n"
+              },
+              "done": {
+                "repr": "PosixPath('done.txt')",
+                "type": "PosixPath"
+              }
+            },
+            "files": {
+              "done.txt": "paint fence\n",
+              "todo.txt": ""
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "paint fence\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "todo": {
+                "repr": "PosixPath('todo.txt')",
+                "type": "PosixPath"
+              },
+              "task": {
+                "repr": "'paint fence\\n'",
+                "type": "str",
+                "text": "paint fence\n"
+              },
+              "done": {
+                "repr": "PosixPath('done.txt')",
+                "type": "PosixPath"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "List a folder with glob",
+      "files": {
+        "data/jan.csv": "day,steps\n1,4100\n2,5200\n",
+        "data/feb.csv": "day,steps\n1,3900\n2,6100\n3,4700\n",
+        "data/notes.txt": "check feb\n"
+      },
+      "visuals": [
+        "files",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "from pathlib import Path",
+          "explain": "Path is not built in like print. This line brings it in from pathlib, a module that comes with Python. Unit 11 explains import; for now, copy this line to the top.",
+          "task": "Bring in Path from pathlib."
+        },
+        {
+          "code": "folder = Path(\"data\")",
+          "explain": "Three files inside: two .csv files and a .txt file.",
+          "task": "Store the path data in folder."
+        },
+        {
+          "code": "for p in sorted(folder.glob(\"*.csv\")):",
+          "explain": "glob finds the paths that end in .csv. sorted() puts them in a fixed order: feb before jan.",
+          "task": "Loop over the sorted .csv paths in folder, calling each one p.",
+          "note": "* means any text"
+        },
+        {
+          "code": "    rows = p.read_text().strip().split(\"\\n\")",
+          "explain": "All the lines of that file as a list.",
+          "task": "Store the lines of p's text, stripped and split at newlines, in rows."
+        },
+        {
+          "code": "    print(p.stem, len(rows) - 1, \"days\")",
+          "explain": "Minus 1 for the header line: feb 3 days, jan 2 days. notes.txt was never picked.",
+          "task": "Print the stem of p, the number of rows minus 1, and days."
+        }
+      ],
+      "gen": {
+        "hash": "e98aacc2e64675aaf3afc8124e936b589a0037733f22b9b85d1038948111a79e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              }
+            },
+            "files": {
+              "data/feb.csv": "day,steps\n1,3900\n2,6100\n3,4700\n",
+              "data/jan.csv": "day,steps\n1,4100\n2,5200\n",
+              "data/notes.txt": "check feb\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/feb.csv')",
+                "type": "PosixPath"
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/feb.csv')",
+                "type": "PosixPath"
+              },
+              "rows": {
+                "repr": "['day,steps', '1,3900', '2,6100', '3,4700']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'day,steps'",
+                    "type": "str",
+                    "text": "day,steps"
+                  },
+                  {
+                    "repr": "'1,3900'",
+                    "type": "str",
+                    "text": "1,3900"
+                  },
+                  {
+                    "repr": "'2,6100'",
+                    "type": "str",
+                    "text": "2,6100"
+                  },
+                  {
+                    "repr": "'3,4700'",
+                    "type": "str",
+                    "text": "3,4700"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "feb 3 days\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/feb.csv')",
+                "type": "PosixPath"
+              },
+              "rows": {
+                "repr": "['day,steps', '1,3900', '2,6100', '3,4700']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'day,steps'",
+                    "type": "str",
+                    "text": "day,steps"
+                  },
+                  {
+                    "repr": "'1,3900'",
+                    "type": "str",
+                    "text": "1,3900"
+                  },
+                  {
+                    "repr": "'2,6100'",
+                    "type": "str",
+                    "text": "2,6100"
+                  },
+                  {
+                    "repr": "'3,4700'",
+                    "type": "str",
+                    "text": "3,4700"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/jan.csv')",
+                "type": "PosixPath"
+              },
+              "rows": {
+                "repr": "['day,steps', '1,3900', '2,6100', '3,4700']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'day,steps'",
+                    "type": "str",
+                    "text": "day,steps"
+                  },
+                  {
+                    "repr": "'1,3900'",
+                    "type": "str",
+                    "text": "1,3900"
+                  },
+                  {
+                    "repr": "'2,6100'",
+                    "type": "str",
+                    "text": "2,6100"
+                  },
+                  {
+                    "repr": "'3,4700'",
+                    "type": "str",
+                    "text": "3,4700"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/jan.csv')",
+                "type": "PosixPath"
+              },
+              "rows": {
+                "repr": "['day,steps', '1,4100', '2,5200']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'day,steps'",
+                    "type": "str",
+                    "text": "day,steps"
+                  },
+                  {
+                    "repr": "'1,4100'",
+                    "type": "str",
+                    "text": "1,4100"
+                  },
+                  {
+                    "repr": "'2,5200'",
+                    "type": "str",
+                    "text": "2,5200"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "jan 2 days\n",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/jan.csv')",
+                "type": "PosixPath"
+              },
+              "rows": {
+                "repr": "['day,steps', '1,4100', '2,5200']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'day,steps'",
+                    "type": "str",
+                    "text": "day,steps"
+                  },
+                  {
+                    "repr": "'1,4100'",
+                    "type": "str",
+                    "text": "1,4100"
+                  },
+                  {
+                    "repr": "'2,5200'",
+                    "type": "str",
+                    "text": "2,5200"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Path": {
+                "repr": "<class 'Path'>",
+                "type": "type"
+              },
+              "folder": {
+                "repr": "PosixPath('data')",
+                "type": "PosixPath"
+              },
+              "p": {
+                "repr": "PosixPath('data/jan.csv')",
+                "type": "PosixPath"
+              },
+              "rows": {
+                "repr": "['day,steps', '1,4100', '2,5200']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'day,steps'",
+                    "type": "str",
+                    "text": "day,steps"
+                  },
+                  {
+                    "repr": "'1,4100'",
+                    "type": "str",
+                    "text": "1,4100"
+                  },
+                  {
+                    "repr": "'2,5200'",
+                    "type": "str",
+                    "text": "2,5200"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 4,
+      "q": "What does line 4 print?",
+      "options": [
+        "thanks",
+        "thanks.txt",
+        ".txt",
+        "letters"
+      ],
+      "answer": 0,
+      "why": "stem is the name without the suffix."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 4,
+      "q": "What is in path after line 4?",
+      "options": [
+        "PosixPath('data/feb.csv')",
+        "'data/feb.csv'",
+        "PosixPath('feb.csv')",
+        "PosixPath('data')"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "path"
+      },
+      "why": "A path value, shown in memory as PosixPath with its text."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 5,
+      "q": "What does line 5 print?",
+      "options": [
+        "False",
+        "True",
+        "paint fence",
+        "done.txt"
+      ],
+      "answer": 0,
+      "why": "done.txt is only made by write_text on line 6."
+    },
+    {
+      "id": "i4",
+      "example": 3,
+      "line": 5,
+      "q": "How many times does line 5 run?",
+      "options": [
+        "2",
+        "3",
+        "1",
+        "0"
+      ],
+      "answer": 0,
+      "why": "glob(\"*.csv\") picks feb.csv and jan.csv, not notes.txt."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "files": {},
+      "prompt": "Fill in the blank to join the folder and the file name. The program prints:\nshop/price.txt",
+      "code": [
+        "from pathlib import Path",
+        "p = Path(\"shop\") ___ \"price.txt\"",
+        "print(p)"
+      ],
+      "answers": [
+        "/"
+      ],
+      "gen": {
+        "hash": "80588845a211c5aa06f57002daefdb0af0bd15d90b1157821f26a738c027cc64",
+        "expected": {
+          "stdout": "shop/price.txt",
+          "vars": {
+            "Path": {
+              "repr": "<class 'Path'>",
+              "type": "type"
+            },
+            "p": {
+              "repr": "PosixPath('shop/price.txt')",
+              "type": "PosixPath"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "files": {
+        "msg.txt": "Hi Sam\n"
+      },
+      "prompt": "Fill in the blanks to read the whole file in one call and show its name without the ending. The program prints:\nHi Sam\nmsg",
+      "code": [
+        "from pathlib import Path",
+        "m = Path(\"msg.txt\")",
+        "print(m.___().strip())",
+        "print(m.___)"
+      ],
+      "answers": [
+        "read_text",
+        "stem"
+      ],
+      "gen": {
+        "hash": "675afcc7753980e13a731d15b936dc3ce7ad66ced99b426b47d8145dd2d05490",
+        "expected": {
+          "stdout": "Hi Sam\nmsg",
+          "vars": {
+            "Path": {
+              "repr": "<class 'Path'>",
+              "type": "type"
+            },
+            "m": {
+              "repr": "PosixPath('msg.txt')",
+              "type": "PosixPath"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": false,
+      "files": {},
+      "prompt": "Put the lines in the right order: make the path, write the file, then read it back. The program prints:\nsaved",
+      "lines": [
+        "from pathlib import Path",
+        "box = Path(\"box.txt\")",
+        "box.write_text(\"saved\")",
+        "print(box.read_text())"
+      ],
+      "gen": {
+        "hash": "aeab017a1e96d84c829cd31804164a1bb4222a7bcbf77a834f352fb7a2d8c040",
+        "expected": {
+          "stdout": "saved",
+          "vars": {
+            "Path": {
+              "repr": "<class 'Path'>",
+              "type": "type"
+            },
+            "box": {
+              "repr": "PosixPath('box.txt')",
+              "type": "PosixPath"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "files": {
+        "notes/a.txt": "apple\n"
+      },
+      "prompt": "This program should print:\napple\nIt stops with a TypeError. Fix the line that joins the path.",
+      "code": [
+        "from pathlib import Path",
+        "p = Path(\"notes\") + \"a.txt\"",
+        "print(p.read_text().strip())"
+      ],
+      "solution": [
+        "from pathlib import Path",
+        "p = Path(\"notes\") / \"a.txt\"",
+        "print(p.read_text().strip())"
+      ],
+      "tests": [
+        {
+          "name": "prints apple",
+          "files": {
+            "notes/a.txt": "apple\n"
+          },
+          "stdout": "apple"
+        }
+      ],
+      "hint": "Paths are joined with /, not +.",
+      "gen": {
+        "hash": "30f6798dfe0ff16df17e054931797eb245e929aae988dbdb10f743680066ff0f",
+        "error": "TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program lists the .txt files in docs. Change it to list the .md files instead, printing their stems. For docs with intro.md and setup.md it prints:\nintro\nsetup",
+      "code": [
+        "from pathlib import Path",
+        "for p in sorted(Path(\"docs\").glob(\"*.txt\")):",
+        "    print(p.name)"
+      ],
+      "solution": [
+        "from pathlib import Path",
+        "for p in sorted(Path(\"docs\").glob(\"*.md\")):",
+        "    print(p.stem)"
+      ],
+      "tests": [
+        {
+          "name": "two md files",
+          "files": {
+            "docs/setup.md": "x",
+            "docs/intro.md": "y",
+            "docs/todo.txt": "z"
+          },
+          "stdout": "intro\nsetup"
+        },
+        {
+          "name": "one md file",
+          "files": {
+            "docs/faq.md": "x",
+            "docs/a.txt": "y"
+          },
+          "stdout": "faq"
+        }
+      ],
+      "hint": "Change the pattern to \"*.md\" and print p.stem.",
+      "gen": {
+        "hash": "7365f9d53bf1863ea6d8fd5eaf5b636cf80d5946382c379ddbd21ab4d154373b"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program always writes settings.txt, which wipes it. Change it so it only writes when the file does not exist yet, and prints Already there otherwise.",
+      "code": [
+        "from pathlib import Path",
+        "s = Path(\"settings.txt\")",
+        "s.write_text(\"theme=dark\\n\")",
+        "print(\"Saved\")"
+      ],
+      "solution": [
+        "from pathlib import Path",
+        "s = Path(\"settings.txt\")",
+        "if s.exists():",
+        "    print(\"Already there\")",
+        "else:",
+        "    s.write_text(\"theme=dark\\n\")",
+        "    print(\"Saved\")"
+      ],
+      "tests": [
+        {
+          "name": "no file yet",
+          "files": {},
+          "stdout": "Saved",
+          "post": "assert open(\"settings.txt\").read() == \"theme=dark\\n\", \"settings.txt should hold theme=dark\""
+        },
+        {
+          "name": "file already there",
+          "files": {
+            "settings.txt": "theme=light\n"
+          },
+          "stdout": "Already there",
+          "post": "assert open(\"settings.txt\").read() == \"theme=light\\n\", \"the old settings must stay\""
+        }
+      ],
+      "hint": "if s.exists(): print Already there, else: write and print Saved.",
+      "gen": {
+        "hash": "f0b7b5ad2da83ba1b54b9fb5b2ecdfbdb9db08c6cd57df9cebd7406262f3f8ef"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "The folder notes has some .txt files. For each one, in sorted order, print its name and how many words it has, like a.txt 3. Use Path, glob and read_text. For notes/a.txt with one two three and notes/b.txt with hi it prints:\na.txt 3\nb.txt 1",
+      "solution": [
+        "from pathlib import Path",
+        "for p in sorted(Path(\"notes\").glob(\"*.txt\")):",
+        "    words = p.read_text().split()",
+        "    print(p.name, len(words))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "files": {
+            "notes/b.txt": "hi\n",
+            "notes/a.txt": "one two three\n"
+          },
+          "stdout": "a.txt 3\nb.txt 1"
+        },
+        {
+          "name": "skips other files",
+          "files": {
+            "notes/x.txt": "a b\nc d\n",
+            "notes/pic.png": "not text"
+          },
+          "stdout": "x.txt 4"
+        }
+      ],
+      "hints": [
+        "sorted(Path(\"notes\").glob(\"*.txt\")) gives the paths in order",
+        "split() with nothing inside cuts at spaces and newlines"
+      ],
+      "gen": {
+        "hash": "773359537cf5ee0d80fb34f9fb68478245e0054dbd4139dffc809c84cc24d6cc"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does Path(\"plan.txt\") do?",
+      "options": [
+        "Makes a path value; it does not touch the file",
+        "Creates plan.txt",
+        "Opens plan.txt",
+        "Reads plan.txt"
+      ],
+      "answer": 0,
+      "why": "A Path is just a place. exists() checks it."
+    },
+    {
+      "q": "How do you join a folder and a file name into one path?",
+      "options": [
+        "Path(\"data\") / \"a.csv\"",
+        "Path(\"data\") + \"a.csv\"",
+        "Path(\"data\", \"a.csv\").join()",
+        "Path(\"data\") & \"a.csv\""
+      ],
+      "answer": 0,
+      "why": "/ joins pieces of a path."
+    },
+    {
+      "q": "What is Path(\"photo.jpg\").stem?",
+      "options": [
+        "photo",
+        "photo.jpg",
+        ".jpg",
+        "jpg"
+      ],
+      "answer": 0,
+      "why": "The name without its suffix."
+    },
+    {
+      "q": "What does p.write_text(\"hi\") do when the file already has text?",
+      "options": [
+        "Replaces it with hi",
+        "Adds hi at the end",
+        "Stops with an error",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "write_text opens with \"w\", which empties the file first."
+    },
+    {
+      "q": "Why wrap glob() in sorted()?",
+      "options": [
+        "glob gives the paths in no fixed order",
+        "glob gives a string",
+        "glob only works inside sorted",
+        "To remove duplicates"
+      ],
+      "answer": 0,
+      "why": "sorted() makes the order the same every time."
+    },
+    {
+      "q": "What does \"*.csv\" match in glob?",
+      "options": [
+        "Every name that ends in .csv",
+        "Only a file called *.csv",
+        "Every file",
+        "Only folders"
+      ],
+      "answer": 0,
+      "why": "* stands for any text."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Joining with +",
+      "files": {},
+      "code": [
+        "from pathlib import Path",
+        "p = Path(\"data\") + \"jan.csv\""
+      ],
+      "explain": "+ does not work between a Path and text. Join pieces with /.",
+      "fix": [
+        "from pathlib import Path",
+        "p = Path(\"data\") / \"jan.csv\""
+      ],
+      "gen": {
+        "hash": "3e56932880e90c3c9963a2043f26bd2e8b2a530723bdea581dce73ed96845515",
+        "error": "TypeError: unsupported operand type(s) for +: 'PosixPath' and 'str'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Forgetting the import line",
+      "files": {},
+      "code": [
+        "p = Path(\"jan.csv\")"
+      ],
+      "explain": "Path only exists after from pathlib import Path at the top.",
+      "fix": [
+        "from pathlib import Path",
+        "p = Path(\"jan.csv\")"
+      ],
+      "gen": {
+        "hash": "bba3ec4e73b050b8a30b02599045e776bd03c4bfbfec7fdc1475f859ce32cff3",
+        "error": "NameError: name 'Path' is not defined",
+        "line": 1
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Reading a path that is not there",
+      "files": {
+        "data/jan.csv": "day,steps\n"
+      },
+      "code": [
+        "from pathlib import Path",
+        "text = Path(\"jan.csv\").read_text()"
+      ],
+      "explain": "The file is inside the data folder, so the path must include it: Path(\"data\") / \"jan.csv\".",
+      "fix": [
+        "from pathlib import Path",
+        "text = (Path(\"data\") / \"jan.csv\").read_text()"
+      ],
+      "gen": {
+        "hash": "529a1766d227019974d2a9d467c419786a819a540fb1b67f0f9ba1c54c8ab31f",
+        "error": "FileNotFoundError: [Errno 2] No such file or directory: 'jan.csv'",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "pathlib: basic use",
+      "url": "https://docs.python.org/3/library/pathlib.html#basic-use"
+    },
+    {
+      "title": "pathlib: reading and writing files",
+      "url": "https://docs.python.org/3/library/pathlib.html#reading-and-writing-files"
+    }
+  ],
+  "bookRefs": []
+}
