@@ -103,6 +103,8 @@ const RULES: Rule[] = [
   { test: /^TypeError: '(.+?)' object is not callable/, explain: (m) => `You put ( ) after something that is a ${m[1]}, not a function.` },
   { test: /^TypeError: can only concatenate list \(not "(.+?)"\) to list/, explain: (m) => `+ joins a list to another list, not to a ${m[1]}. Put the value in brackets, like [x], or use append(x).` },
   { test: /^TypeError: sequence item (\d+): expected str instance, (.+?) found/, explain: (m) => `join() only joins text. Item ${m[1]} is not text (its type is ${m[2]}), so turn each item into text with str() first.` },
+  { test: /^TypeError: write\(\) argument must be str, not (\w+)/, explain: (m) => `write() only takes text, but this is ${m[1] === 'int' ? 'a whole number' : m[1] === 'float' ? 'a decimal number' : `a ${m[1]}`}. Turn it into text first with str() or an f-string.` },
+  { test: /^TypeError: Object of type (\w+) is not JSON serializable/, explain: (m) => `JSON can hold dicts, lists, text, numbers, True, False and None, but not a ${m[1]}. Turn it into one of those first, for example a list.` },
   { test: /^TypeError/, explain: () => 'A value of the wrong type was used here.' },
   {
     test: /^UnboundLocalError: cannot access local variable '(.+?)'/,
@@ -110,7 +112,12 @@ const RULES: Rule[] = [
   },
   { test: /^AssertionError: (.+)/, explain: (m) => `An assert check came out False, so Python stopped here. Its message says what was wrong: ${m[1]}` },
   { test: /^AssertionError/, explain: () => 'An assert check came out False, so Python stopped here. Add a message after a comma to say what went wrong.' },
+  { test: /^FileNotFoundError: \[Errno 2\] No such file or directory: '(.+?)'/, explain: (m) => `There is no file called ${m[1]} in the folder. Check the spelling and the ending (.txt, .csv). Opening with "w" or "a" makes a new file instead.` },
+  { test: /^(?:io\.)?UnsupportedOperation: not readable/, explain: () => 'This file was opened for writing ("w" or "a"), so it cannot be read. Open it again with "r" to read it.' },
+  { test: /^(?:io\.)?UnsupportedOperation: not writable/, explain: () => 'This file was opened for reading, so it cannot be written. Open it with "w" or "a" to write.' },
   { test: /^ZeroDivisionError/, explain: () => 'You divided by zero, which has no answer.' },
+  { test: /^ValueError: I\/O operation on closed file/, explain: () => 'The file was already closed (by close() or at the end of its with block). Read or write it before it is closed.' },
+  { test: /^(?:json\.decoder\.)?JSONDecodeError: (.+?): line/, explain: (m) => `json could not read this text: ${m[1].toLowerCase()}. JSON text uses double quotes and no comma after the last item.` },
   { test: /^ValueError: Unknown format code '(.)' for object of type '(.+?)'/, explain: (m) => `The format :${m[1]} does not work on a ${m[2]}. Check that the value is a number, or convert it with float() first.` },
   {
     test: /^ValueError: too many values to unpack \(expected (\d+)(?:, got (\d+))?\)/,

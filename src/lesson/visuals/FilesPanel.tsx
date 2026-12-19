@@ -47,7 +47,7 @@ function Line({ line, n }: { line: LineView; n: number }) {
   line.segments.forEach((s, k) => {
     if (line.cursor !== undefined && line.cursor === at) parts.push(caret)
     parts.push(
-      <span key={k} className={`fseg ${s.kind}${s.nl ? ' nl' : ''}`}>
+      <span key={k} className={`fseg ${s.kind}${s.nl ? ' nl' : ''}${s.unsaved ? ' unsaved' : ''}`}>
         {s.nl ? '↵' : s.text}
       </span>,
     )
@@ -101,6 +101,7 @@ function FileCard({ f }: { f: FileView }) {
         </ol>
       )}
       {cur && <p className="file-cursor-note">{cur}</p>}
+      {f.handle && !f.handle.closed && f.handle.unsaved ? <p className="file-cursor-note unsaved">{'dashed text: written, but kept in memory until the file is closed'}</p> : null}
     </li>
   )
 }

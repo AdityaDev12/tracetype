@@ -16,6 +16,8 @@ export interface Segment {
   kind: 'plain' | 'read' | 'justread' | 'fresh'
   /** The segment is the line's newline character. */
   nl?: boolean
+  /** Written, but still waiting in memory: close() saves it. */
+  unsaved?: boolean
 }
 
 export interface LineView {
@@ -32,6 +34,8 @@ export interface Handle {
   closed: boolean
   /** Characters read so far, for a file opened for reading. */
   read?: number
+  /** Characters written but not saved yet. */
+  unsaved?: number
 }
 
 export interface FileView {
@@ -135,6 +139,7 @@ export function handlesAt(step: TraceStep | undefined): Map<string, Handle> {
       mode: o.mode,
       closed: o.closed,
       read: o.read,
+      unsaved: o.unsaved,
     }
     const old = out.get(path)
     if (!old || !h.closed || old.closed) out.set(path, h)
@@ -158,8 +163,8 @@ function splitKeep(text: string): string[] {
 
 /** Draw a file's text as lines of segments: what was read before, what this
  * step read, what this step wrote, and where the read cursor is. */
-export function fileLines(text: string, opts: { before?: number; cursor?: number; freshFrom?: number } = {}): LineView[] {
-  const { before, cursor, freshFrom } = opts
+export function fileLines(text: string, opts: { before?: number; cursor?: number; freshFrom?: number; unsavedFrom?: number } = {}): LineView[] {
+  const { before, cursor, freshFrom, unsavedFrom } = opts
   const kindAt = (i: number): Segment['kind'] => {
     if (freshFrom !== undefined && i >= freshFrom) return 'fresh'
     if (cursor !== undefined && i < cursor) return before !== undefined && i >= before ? 'justread' : 'read'
@@ -172,9 +177,14 @@ export function fileLines(text: string, opts: { before?: number; cursor?: number
     for (let k = 0; k < raw.length; k++) {
       const nl = raw[k] === '\n'
       const kind = kindAt(offset + k)
+      const unsaved = unsavedFrom !== undefined && offset + k >= unsavedFrom
       const last = segments[segments.length - 1]
-      if (!nl && last && !last.nl && last.kind === kind) last.text += raw[k]
-      else segments.push(nl ? { text: '\n', kind, nl: true } : { text: raw[k], kind })
+      if (!nl && last && !last.nl && last.kind === kind && !!last.unsaved === unsaved) last.text += raw[k]
+      else {
+        const seg: Segment = nl ? { text: '\n', kind, nl: true } : { text: raw[k], kind }
+        if (unsaved) seg.unsaved = true
+        segments.push(seg)
+      }
     }
     const line: LineView = { segments }
     if (cursor !== undefined && cursor >= offset && cursor < offset + raw.length) line.cursor = cursor - offset
@@ -235,7 +245,8 @@ export function filesAt(trace: TraceStep[], index: number, seed?: Record<string,
         const ph = prevHandles.get(path)
         prevRead = ph && ph.ref === handle.ref && ph.read !== undefined ? ph.read : 0
       }
-      const lines = fileLines(text, { cursor, before: prevRead, freshFrom: fresh ? text.length - fresh.length : undefined })
+      const waiting = handle && !handle.closed && handle.unsaved ? Math.min(handle.unsaved, text.length) : 0
+      const lines = fileLines(text, { cursor, before: prevRead, freshFrom: fresh ? text.length - fresh.length : undefined, unsavedFrom: waiting ? text.length - waiting : undefined })
       const parts = path.split('/')
       return {
         path,
@@ -287,4 +298,11 @@ export function withBlocks(code: string[]): { line: number; end: number }[] {
     if (end > k + 1) out.push({ line: k + 1, end })
   })
   return out
+}
+
+/** A file object's repr is long; memory boxes show the part that matters
+ * (the full repr goes in the title). */
+export function shortRepr(repr: string): string {
+  const m = /^<_io\.TextIOWrapper (name=.* mode='[^']*') encoding='[^']*'>$/.exec(repr)
+  return m ? `<file ${m[1]}>` : repr
 }

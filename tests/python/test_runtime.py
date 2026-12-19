@@ -389,6 +389,17 @@ class Files(unittest.TestCase):
         self.assertEqual(v["is_text"]["repr"], "True")
         self.assertEqual(v["f"]["repr"], "<_io.TextIOWrapper name='t.txt' mode='r' encoding='utf-8'>")
 
+    def test_tracing_does_not_save_written_text_early(self):
+        # Python keeps small writes in memory until close: another reader sees nothing yet.
+        src = 'f = open("a.txt", "w")\nf.write("hi")\nseen = open("a.txt").read()\nf.close()\nafter = open("a.txt").read()\n'
+        r = trace(src, files={})
+        last = r["steps"][-1]["vars"]
+        self.assertEqual(last["seen"]["repr"], "''")
+        self.assertEqual(last["after"]["repr"], "'hi'")
+        self.assertEqual(r["steps"][1]["files"], {"a.txt": "hi"})  # the panel still shows it
+        f = r["steps"][1]["heap"]["o1"]
+        self.assertEqual(f["unsaved"], 2)
+
     def test_missing_file_error(self):
         r = trace('f = open("nope.txt")\n', files={})
         self.assertEqual(r["error"]["message"], "FileNotFoundError: [Errno 2] No such file or directory: 'nope.txt'")

@@ -1,0 +1,2665 @@
+{
+  "id": "py-56-writing-files",
+  "track": "python",
+  "unit": "py-u10",
+  "order": 56,
+  "title": "Writing and appending",
+  "summary": "Save text in a file: open with \"w\" to write a fresh file (it empties an old one) or \"a\" to add to the end, and remember that write() adds no newline and only takes strings.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "files",
+    "memory"
+  ],
+  "intro": {
+    "text": "To save something, open the file with a **mode** as the second argument:\n\n```\nf = open(\"notes.txt\", \"w\")\nf.write(\"First line\\n\")\nf.close()\n```\n\n- `\"r\"` read (the default you used so far).\n- `\"w\"` write. It makes the file if it is missing. If the file is there, **it is emptied at once**, before you write anything.\n- `\"a\"` append. It also makes a missing file, but keeps the old text and adds yours at the end.\n\n`f.write(text)` puts a string in the file:\n\n- It does **not** add a newline. Two writes run together on one line unless you add `\\n` yourself.\n- It only takes a string. A number must go through `str()` or an f-string first.\n\nPython keeps small writes in memory for a moment and saves them to the file when you call `f.close()`. In the files panel that waiting text has a dashed line under it. So close the file when you are done, and before you read it back.",
+    "analogy": "\"w\" is a fresh sheet of paper that replaces the old page in the folder. \"a\" is the same page with your new lines added at the bottom."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "files": {},
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "f = open(\"note.txt\", \"w\")",
+        "f.write(\"Hi\")",
+        "f.write(\"there\")",
+        "f.close()",
+        "f = open(\"note.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "kind": "choice",
+      "options": [
+        "Hithere",
+        "Hi there",
+        "Hi\nthere",
+        "there"
+      ],
+      "why": "write() adds nothing of its own, not even a space or a newline.",
+      "gen": {
+        "hash": "a5e762a5064e0b13f2d9d9cf29c11172eb2f4ceb68b44133eb0554bd83d6c752",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "note.txt": ""
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 2
+              }
+            },
+            "files": {
+              "note.txt": "Hi"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 7
+              }
+            },
+            "files": {
+              "note.txt": "Hithere"
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "Hithere\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 7,
+                "read": 7
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='note.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "note.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 7
+              }
+            }
+          }
+        ],
+        "output": "Hithere",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "files": {
+        "log.txt": "old\n"
+      },
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "f = open(\"log.txt\", \"w\")",
+        "f.write(\"new\\n\")",
+        "f.close()",
+        "f = open(\"log.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "kind": "choice",
+      "options": [
+        "new",
+        "old\nnew",
+        "new\nold",
+        "old"
+      ],
+      "why": "\"w\" empties the file the moment it opens, so old is gone.",
+      "gen": {
+        "hash": "5c75fec8fc598187bee57dc6bc126f32fa2bec33f9d51646f585ce9575b2110d",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "log.txt": ""
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 4
+              }
+            },
+            "files": {
+              "log.txt": "new\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "new\n\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 4,
+                "read": 4
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 4
+              }
+            }
+          }
+        ],
+        "output": "new",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "files": {
+        "log.txt": "Mon\n"
+      },
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "f = open(\"log.txt\", \"a\")",
+        "f.write(\"Tue\\n\")",
+        "f.close()",
+        "f = open(\"log.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "kind": "choice",
+      "options": [
+        "Mon\nTue",
+        "Tue",
+        "Tue\nMon",
+        "MonTue"
+      ],
+      "why": "\"a\" keeps Mon and adds Tue at the end, on its own line thanks to the \\n after Mon.",
+      "gen": {
+        "hash": "d1333d5cbf758635254c5e27855d122aaad1425885571c60690d8b7f684e780b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "a",
+                "closed": false
+              }
+            },
+            "files": {
+              "log.txt": "Mon\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "a",
+                "closed": false,
+                "unsaved": 4
+              }
+            },
+            "files": {
+              "log.txt": "Mon\nTue\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "a",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Mon\nTue\n\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 8,
+                "read": 8
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='log.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "log.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 8
+              }
+            }
+          }
+        ],
+        "output": "Mon\nTue",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "files": {},
+      "visuals": [
+        "files",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "score = 42",
+        "f = open(\"best.txt\", \"w\")",
+        "f.write(score)",
+        "print(\"Saved\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "TypeError",
+        "Saved",
+        "42\nSaved",
+        "ValueError"
+      ],
+      "why": "write() only takes a string, and 42 is a number. str(score) would work.",
+      "gen": {
+        "hash": "d4326c5b4566a9c42b5c7a99c99fcde53bc709a1bf4e4461cf71e7a75d54afee",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "42",
+                "type": "int"
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "score": {
+                "repr": "42",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='best.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "best.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "best.txt": ""
+            }
+          }
+        ],
+        "output": "TypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: write() argument must be str, not int",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: write() argument must be str, not int",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: write() argument must be str, not int",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Write a new file",
+      "files": {},
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "f = open(\"hello.txt\", \"w\")",
+          "explain": "The folder was empty. Mode w makes a new, empty file called hello.txt.",
+          "task": "Open hello.txt for writing as f.",
+          "note": "w: write"
+        },
+        {
+          "code": "f.write(\"Hello\")",
+          "explain": "Hello goes in the file. The dashed line means it is still waiting in memory.",
+          "task": "Write Hello."
+        },
+        {
+          "code": "f.write(\"World\")",
+          "explain": "No newline was added, so it reads HelloWorld on one line.",
+          "task": "Write World.",
+          "note": "no newline!"
+        },
+        {
+          "code": "f.write(\"\\n\")",
+          "explain": "Now the line ends.",
+          "task": "Write a newline."
+        },
+        {
+          "code": "f.write(\"Bye\\n\")",
+          "explain": "A second line, with its own newline.",
+          "task": "Write Bye and a newline."
+        },
+        {
+          "code": "f.close()",
+          "explain": "Closing saves the text: the dashes go, the light goes off.",
+          "task": "Close f."
+        }
+      ],
+      "gen": {
+        "hash": "ed0c3fdabfd38eb5fb2acd7def7dfc0557658424347caf053d38428db4e00a44",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='hello.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "hello.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "hello.txt": ""
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='hello.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "hello.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 5
+              }
+            },
+            "files": {
+              "hello.txt": "Hello"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='hello.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "hello.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 10
+              }
+            },
+            "files": {
+              "hello.txt": "HelloWorld"
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='hello.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "hello.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 11
+              }
+            },
+            "files": {
+              "hello.txt": "HelloWorld\n"
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='hello.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "hello.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 15
+              }
+            },
+            "files": {
+              "hello.txt": "HelloWorld\nBye\n"
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='hello.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "hello.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "\"w\" starts over, \"a\" adds",
+      "files": {
+        "diary.txt": "Day 1: rain\n"
+      },
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 1,
+          "find": "\"w\"",
+          "label": "the mode",
+          "kind": "choice",
+          "options": [
+            "\"w\"",
+            "\"a\""
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "code": "f = open(\"diary.txt\", \"w\")",
+          "explain": "The diary already has Day 1. With \"w\" it is emptied right away. Switch the knob to \"a\" and the old line stays.",
+          "task": "Open diary.txt for writing as f.",
+          "note": "flip the knob"
+        },
+        {
+          "code": "f.write(\"Day 2: sun\\n\")",
+          "explain": "With \"w\" this is the only line. With \"a\" it goes after Day 1.",
+          "task": "Write Day 2: sun and a newline."
+        },
+        {
+          "code": "f.close()",
+          "explain": "Saved.",
+          "task": "Close f."
+        },
+        {
+          "code": "f = open(\"diary.txt\")",
+          "explain": "Open it again, this time to read.",
+          "task": "Open diary.txt for reading as f."
+        },
+        {
+          "code": "print(f.read())",
+          "explain": "Shows what the file holds now.",
+          "task": "Print everything in f."
+        },
+        {
+          "code": "f.close()",
+          "explain": "Done.",
+          "task": "Close f."
+        }
+      ],
+      "gen": {
+        "hash": "b25422cc5e06b29c98d51b8239e7e6b2142fad441a3a5b4b998ccceeac74c3ad",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='diary.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "diary.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "diary.txt": ""
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='diary.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "diary.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 11
+              }
+            },
+            "files": {
+              "diary.txt": "Day 2: sun\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='diary.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "diary.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='diary.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "diary.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Day 2: sun\n\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='diary.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "diary.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 11,
+                "read": 11
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='diary.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "diary.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 11
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "A log that grows",
+      "files": {
+        "visits.txt": "Mia\n"
+      },
+      "visuals": [
+        "files",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "guests = [\"Raj\", \"Zoe\"]",
+          "explain": "Today's visitors.",
+          "task": "Store Raj and Zoe in a list called guests."
+        },
+        {
+          "code": "f = open(\"visits.txt\", \"a\")",
+          "explain": "Mode a keeps Mia from last time.",
+          "task": "Open visits.txt for appending as f."
+        },
+        {
+          "code": "for name in guests:",
+          "explain": "One write per guest.",
+          "task": "Loop over guests, calling each one name."
+        },
+        {
+          "code": "    f.write(name + \"\\n\")",
+          "explain": "Adds the name and a newline at the end of the file.",
+          "task": "Write name with a newline after it.",
+          "note": "+ \"\\n\""
+        },
+        {
+          "code": "f.close()",
+          "explain": "Saved: Mia, Raj and Zoe.",
+          "task": "Close f."
+        },
+        {
+          "code": "f = open(\"visits.txt\")",
+          "explain": "Read it back.",
+          "task": "Open visits.txt for reading as f."
+        },
+        {
+          "code": "print(f.read())",
+          "explain": "Three names, one per line.",
+          "task": "Print everything in f."
+        },
+        {
+          "code": "f.close()",
+          "explain": "Done.",
+          "task": "Close f."
+        }
+      ],
+      "gen": {
+        "hash": "6df5d6312ee17d570a86aa121bcd2403c6a22f7ac3876a75fee14a7a2f70f944",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              }
+            },
+            "files": {
+              "visits.txt": "Mia\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": false
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Raj'",
+                "type": "str",
+                "text": "Raj"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": false
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Raj'",
+                "type": "str",
+                "text": "Raj"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": false,
+                "unsaved": 4
+              }
+            },
+            "files": {
+              "visits.txt": "Mia\nRaj\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": false,
+                "unsaved": 4
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": false,
+                "unsaved": 8
+              }
+            },
+            "files": {
+              "visits.txt": "Mia\nRaj\nZoe\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": false,
+                "unsaved": 8
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='a' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "a",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "Mia\nRaj\nZoe\n\n",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 12,
+                "read": 12
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "guests": {
+                "repr": "['Raj', 'Zoe']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='visits.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o3"
+              },
+              "name": {
+                "repr": "'Zoe'",
+                "type": "str",
+                "text": "Zoe"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Raj'",
+                    "type": "str",
+                    "text": "Raj"
+                  },
+                  {
+                    "repr": "'Zoe'",
+                    "type": "str",
+                    "text": "Zoe"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "visits.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "Writing numbers",
+      "files": {},
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "prices = {\"tea\": 2.5, \"cake\": 4}",
+          "explain": "A small price list.",
+          "task": "Store tea 2.5 and cake 4 in a dictionary called prices."
+        },
+        {
+          "code": "f = open(\"menu.txt\", \"w\")",
+          "explain": "A new file.",
+          "task": "Open menu.txt for writing as f."
+        },
+        {
+          "code": "for item in prices:",
+          "explain": "One line per item.",
+          "task": "Loop over the keys of prices, calling each one item."
+        },
+        {
+          "code": "    f.write(f\"{item}: {prices[item]}\\n\")",
+          "explain": "The f-string turns the number into text, so write() takes it.",
+          "task": "Write the item, a colon and its price, then a newline.",
+          "note": "numbers as text"
+        },
+        {
+          "code": "f.write(\"Items: \" + str(len(prices)) + \"\\n\")",
+          "explain": "str() also works: Items: 2.",
+          "task": "Write Items: and the number of items as text, then a newline."
+        },
+        {
+          "code": "f.close()",
+          "explain": "Saved.",
+          "task": "Close f."
+        }
+      ],
+      "gen": {
+        "hash": "3a8f3f8f2cb17cd27532a5efda2bebc908b5a625d5fc5764f4edba1e50d75d2e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "menu.txt": ""
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'tea'",
+                "type": "str",
+                "text": "tea"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'tea'",
+                "type": "str",
+                "text": "tea"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 9
+              }
+            },
+            "files": {
+              "menu.txt": "tea: 2.5\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'cake'",
+                "type": "str",
+                "text": "cake"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 9
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'cake'",
+                "type": "str",
+                "text": "cake"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 17
+              }
+            },
+            "files": {
+              "menu.txt": "tea: 2.5\ncake: 4\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'cake'",
+                "type": "str",
+                "text": "cake"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 17
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'cake'",
+                "type": "str",
+                "text": "cake"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 26
+              }
+            },
+            "files": {
+              "menu.txt": "tea: 2.5\ncake: 4\nItems: 2\n"
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2.5, 'cake': 4}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='menu.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'cake'",
+                "type": "str",
+                "text": "cake"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2.5",
+                      "type": "float"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "menu.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "After line 3, what is the first line of hello.txt?",
+      "options": [
+        "HelloWorld",
+        "Hello World",
+        "Hello",
+        "World"
+      ],
+      "answer": 0,
+      "why": "write() adds no space and no newline."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 1,
+      "q": "With the mode \"w\", what is in diary.txt right after line 1?",
+      "options": [
+        "Nothing, it is empty",
+        "Day 1: rain",
+        "Day 2: sun",
+        "Day 1: rain and Day 2: sun"
+      ],
+      "answer": 0,
+      "why": "\"w\" empties the file as it opens, before anything is written."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 4,
+      "q": "How many times does line 4 run?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "why": "Once per guest, and there are two guests."
+    },
+    {
+      "id": "i4",
+      "example": 1,
+      "line": 5,
+      "q": "Switch the knob to \"a\". What does line 5 print then?",
+      "options": [
+        "Day 1: rain and Day 2: sun, on two lines",
+        "Only Day 2: sun",
+        "Only Day 1: rain",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "\"a\" keeps the old line and adds the new one after it."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "files": {
+        "tasks.txt": "wash up\n"
+      },
+      "prompt": "Fill in the mode so the old task stays and the new one is added. The program prints:\nwash up\nwalk dog",
+      "code": [
+        "f = open(\"tasks.txt\", ___)",
+        "f.write(\"walk dog\\n\")",
+        "f.close()",
+        "f = open(\"tasks.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "answers": [
+        "\"a\""
+      ],
+      "gen": {
+        "hash": "d74a47f4e6cd1b107c70c8b8128e54618ad96642924656ed450e1d70296c92ab",
+        "expected": {
+          "stdout": "wash up\nwalk dog",
+          "vars": {
+            "f": {
+              "repr": "<_io.TextIOWrapper name='tasks.txt' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "files": {},
+      "prompt": "Fill in the blanks so each word goes on its own line. The program prints:\nsun\nmoon",
+      "code": [
+        "f = open(\"sky.txt\", \"w\")",
+        "f.write(\"sun\" + ___)",
+        "f.write(\"moon\\n\")",
+        "f.___()",
+        "f = open(\"sky.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "answers": [
+        "\"\\n\"",
+        "close"
+      ],
+      "gen": {
+        "hash": "bc831af6254031cc6ff3e327c2c578b9944ed7839194149fae4dd89515a5cf5a",
+        "expected": {
+          "stdout": "sun\nmoon",
+          "vars": {
+            "f": {
+              "repr": "<_io.TextIOWrapper name='sky.txt' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "files": {},
+      "prompt": "Put the lines in the right order (and indent them) to write 1, 2 and 3 on separate lines, then show the file. The program prints:\n1\n2\n3",
+      "lines": [
+        "f = open(\"count.txt\", \"w\")",
+        "for n in range(1, 4):",
+        "    f.write(str(n) + \"\\n\")",
+        "f.close()",
+        "f = open(\"count.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "gen": {
+        "hash": "66a364669f350573c1b86b303a61a5e64ad7975b810896f884a87ba416a8d994",
+        "expected": {
+          "stdout": "1\n2\n3",
+          "vars": {
+            "f": {
+              "repr": "<_io.TextIOWrapper name='count.txt' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            },
+            "n": {
+              "repr": "3",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "files": {
+        "scores.txt": "Ann 7\n"
+      },
+      "prompt": "This program should add Ben 9 to the scores and keep Ann's line. It prints:\nAnn 7\nBen 9\nBut Ann's score disappears. Fix it.",
+      "code": [
+        "f = open(\"scores.txt\", \"w\")",
+        "f.write(\"Ben 9\\n\")",
+        "f.close()",
+        "f = open(\"scores.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "solution": [
+        "f = open(\"scores.txt\", \"a\")",
+        "f.write(\"Ben 9\\n\")",
+        "f.close()",
+        "f = open(\"scores.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "tests": [
+        {
+          "name": "keeps Ann",
+          "files": {
+            "scores.txt": "Ann 7\n"
+          },
+          "stdout": "Ann 7\nBen 9"
+        }
+      ],
+      "hint": "Which mode keeps the old text?",
+      "gen": {
+        "hash": "14f5e6e5f349e18649d876320a2b63765197faa86c73287e4462374202fa1763",
+        "error": null
+      }
+    },
+    {
+      "id": "x2",
+      "files": {},
+      "prompt": "This program should save the total in total.txt, so the file holds 15. It stops with a TypeError. Fix it.",
+      "code": [
+        "total = 7 + 8",
+        "f = open(\"total.txt\", \"w\")",
+        "f.write(total)",
+        "f.close()"
+      ],
+      "solution": [
+        "total = 7 + 8",
+        "f = open(\"total.txt\", \"w\")",
+        "f.write(str(total))",
+        "f.close()"
+      ],
+      "tests": [
+        {
+          "name": "the file holds 15",
+          "files": {},
+          "post": "assert open(\"total.txt\").read() == \"15\", \"total.txt should hold 15\""
+        }
+      ],
+      "hint": "write() only takes text.",
+      "gen": {
+        "hash": "c9b71b95d67518804089f965482aebd91acac8dd4810fce83257bb975018de2c",
+        "error": "TypeError: write() argument must be str, not int"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program writes the colours with no newlines, so the file reads redgreenblue. Change it so each colour is on its own line. The program then prints:\nred\ngreen\nblue",
+      "code": [
+        "colours = [\"red\", \"green\", \"blue\"]",
+        "f = open(\"colours.txt\", \"w\")",
+        "for c in colours:",
+        "    f.write(c)",
+        "f.close()",
+        "f = open(\"colours.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "solution": [
+        "colours = [\"red\", \"green\", \"blue\"]",
+        "f = open(\"colours.txt\", \"w\")",
+        "for c in colours:",
+        "    f.write(c + \"\\n\")",
+        "f.close()",
+        "f = open(\"colours.txt\")",
+        "print(f.read())",
+        "f.close()"
+      ],
+      "tests": [
+        {
+          "name": "one colour per line",
+          "files": {},
+          "stdout": "red\ngreen\nblue"
+        },
+        {
+          "name": "the file itself",
+          "files": {},
+          "post": "assert open(\"colours.txt\").read() == \"red\\ngreen\\nblue\\n\", \"each colour should end with a newline\""
+        }
+      ],
+      "hint": "Add \"\\n\" to each colour as you write it.",
+      "gen": {
+        "hash": "90b4afa8c353ad2591a2a5cf8e98a801ab1bab6087fc38c4aeb65a683a1b17fb"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program saves one temperature. Change it so it adds the new reading to readings.txt instead of replacing what is there, as a line like 21 C. With 18 C already in the file it then holds:\n18 C\n21 C",
+      "code": [
+        "temp = 21",
+        "f = open(\"readings.txt\", \"w\")",
+        "f.write(str(temp))",
+        "f.close()"
+      ],
+      "solution": [
+        "temp = 21",
+        "f = open(\"readings.txt\", \"a\")",
+        "f.write(f\"{temp} C\\n\")",
+        "f.close()"
+      ],
+      "tests": [
+        {
+          "name": "adds to the old reading",
+          "files": {
+            "readings.txt": "18 C\n"
+          },
+          "post": "assert open(\"readings.txt\").read() == \"18 C\\n21 C\\n\", \"readings.txt should hold 18 C and 21 C on two lines\""
+        },
+        {
+          "name": "a new file",
+          "files": {},
+          "post": "assert open(\"readings.txt\").read() == \"21 C\\n\", \"readings.txt should hold 21 C and a newline\""
+        }
+      ],
+      "hint": "Use mode \"a\", and write an f-string with the temperature, a space, C and a newline.",
+      "gen": {
+        "hash": "136042a37757e00d91a844b724e9575060d9257320ea1bb2e710c612f30fb865"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a program that saves a times table: open table.txt with \"w\" and write the 3 times table from 1 to 5, one line each, like 3 x 1 = 3. Close the file. The file then holds:\n3 x 1 = 3\n3 x 2 = 6\n3 x 3 = 9\n3 x 4 = 12\n3 x 5 = 15",
+      "solution": [
+        "f = open(\"table.txt\", \"w\")",
+        "for n in range(1, 6):",
+        "    f.write(f\"3 x {n} = {3 * n}\\n\")",
+        "f.close()"
+      ],
+      "tests": [
+        {
+          "name": "the file",
+          "files": {},
+          "post": "assert open(\"table.txt\").read() == \"3 x 1 = 3\\n3 x 2 = 6\\n3 x 3 = 9\\n3 x 4 = 12\\n3 x 5 = 15\\n\", \"table.txt should hold the five lines, each ending with a newline\""
+        },
+        {
+          "name": "starts fresh",
+          "files": {
+            "table.txt": "old\n"
+          },
+          "post": "assert open(\"table.txt\").read().startswith(\"3 x 1 = 3\"), \"the old text should be gone\""
+        }
+      ],
+      "hints": [
+        "A for loop over range(1, 6)",
+        "f.write(f\"3 x {n} = {3 * n}\\n\")"
+      ],
+      "gen": {
+        "hash": "4c4ea46374a13e5fb05bd4a3f7e9c2e944a320339d40ccd6e201aaa4185ca11d"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What happens to the old text when you open a file with \"w\"?",
+      "options": [
+        "It is deleted right away",
+        "It stays and new text goes after it",
+        "Python asks first",
+        "It moves to a backup file"
+      ],
+      "answer": 0,
+      "why": "\"w\" starts the file over, even before you write."
+    },
+    {
+      "q": "Which mode adds to the end of a file and keeps what is there?",
+      "options": [
+        "\"a\"",
+        "\"w\"",
+        "\"r\"",
+        "\"e\""
+      ],
+      "answer": 0,
+      "why": "a is for append."
+    },
+    {
+      "q": "f.write(\"x\") then f.write(\"y\"). What is in the file?",
+      "options": [
+        "xy",
+        "x y",
+        "x and y on two lines",
+        "y"
+      ],
+      "answer": 0,
+      "why": "write() adds nothing between the strings."
+    },
+    {
+      "q": "What does f.write(10) do?",
+      "options": [
+        "Stops with a TypeError",
+        "Writes 10",
+        "Writes ten",
+        "Writes nothing"
+      ],
+      "answer": 0,
+      "why": "write() needs a string: f.write(str(10))."
+    },
+    {
+      "q": "You open a file that does not exist yet with \"w\". What happens?",
+      "options": [
+        "A new empty file is made",
+        "FileNotFoundError",
+        "Nothing until you write",
+        "It is made with the text None"
+      ],
+      "answer": 0,
+      "why": "\"w\" and \"a\" both make a missing file."
+    },
+    {
+      "q": "Why call f.close() after writing?",
+      "options": [
+        "It saves the text that is still waiting in memory",
+        "It deletes the file",
+        "It is only needed for reading",
+        "It adds a newline at the end"
+      ],
+      "answer": 0,
+      "why": "Small writes wait in memory until the file is closed."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Writing a number",
+      "files": {},
+      "code": [
+        "count = 3",
+        "f = open(\"count.txt\", \"w\")",
+        "f.write(count)",
+        "f.close()"
+      ],
+      "explain": "write() only takes strings. Turn the number into text with str() or an f-string.",
+      "fix": [
+        "count = 3",
+        "f = open(\"count.txt\", \"w\")",
+        "f.write(str(count))",
+        "f.close()"
+      ],
+      "gen": {
+        "hash": "de57416adebb2cfc7628f03799d249cf12917840278d7362a25ed72487792b5c",
+        "error": "TypeError: write() argument must be str, not int",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Reading a file opened with \"w\"",
+      "files": {
+        "plan.txt": "rest\n"
+      },
+      "code": [
+        "f = open(\"plan.txt\", \"w\")",
+        "text = f.read()"
+      ],
+      "explain": "A file opened for writing cannot be read, and \"w\" has already emptied it. Open it with \"r\" (or no mode) to read.",
+      "fix": [
+        "f = open(\"plan.txt\")",
+        "text = f.read()"
+      ],
+      "gen": {
+        "hash": "f975c19a665954b03a43d50077bfbed22bf2c4774ed0ca64db5f0cf0f1d0d1fa",
+        "error": "io.UnsupportedOperation: not readable",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: reading and writing files",
+      "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+    },
+    {
+      "title": "Python tutorial: methods of file objects",
+      "url": "https://docs.python.org/3/tutorial/inputoutput.html#methods-of-file-objects"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 9. Tuples, Files, and Everything Else"
+    }
+  ]
+}

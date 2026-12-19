@@ -2820,3 +2820,12 @@
     animation: none;
   }
 }
+
+.fseg.unsaved {
+  text-decoration: underline dashed var(--phosphor);
+  text-underline-offset: 3px;
+}
+
+.file-cursor-note.unsaved {
+  color: var(--phosphor);
+}

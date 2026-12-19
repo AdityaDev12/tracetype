@@ -41,7 +41,7 @@ export type HeapObject =
   | { kind: 'function'; type: string; name: string; params: string[]; defaults?: Record<string, VarValue> }
   | { kind: 'module'; type: string; name: string }
   | { kind: 'generator'; type: string; name: string; state: 'new' | 'running' | 'paused' | 'done'; line: number | null }
-  | { kind: 'file'; type: string; name: string; mode: string; closed: boolean; pos?: number; /** Characters read so far (the read cursor). */ read?: number }
+  | { kind: 'file'; type: string; name: string; mode: string; closed: boolean; pos?: number; /** Characters read so far (the read cursor). */ read?: number; /** Characters written but not saved to the file yet. */ unsaved?: number }
   | {
       kind: 'class'
       type: string

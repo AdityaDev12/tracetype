@@ -1,5 +1,6 @@
 import type { VarView } from '../engine/trace.ts'
 import { useHoverName } from '../lesson/visuals/hover.ts'
+import { shortRepr } from '../lesson/visuals/files.ts'
 import { roughLine } from './sketch.ts'
 
 /** v2 memory boxes: a labelled cell per variable.
@@ -34,20 +35,20 @@ export function MemoryBoxes({ vars, empty = 'nothing stored yet' }: { vars: VarV
             <div className="mem-cell">
               {changed && (
                 <span className="mem-old" aria-hidden>
-                  {v.was!.repr}
+                  {shortRepr(v.was!.repr)}
                   <svg className="mem-old-strike" viewBox="0 0 100 10" preserveAspectRatio="none">
                     <path d={roughLine({ x: 0, y: 6 }, { x: 100, y: 4 }, v.name.length + 7, 0.02)} pathLength={1} />
                   </svg>
                 </span>
               )}
-              <div className="mem-value" data-anno={`val-${v.name}`}>
-                {v.value.repr}
+              <div className="mem-value" data-anno={`val-${v.name}`} title={shortRepr(v.value.repr) !== v.value.repr ? v.value.repr : undefined}>
+                {shortRepr(v.value.repr)}
               </div>
             </div>
             {v.was && (
               <div className="mem-was">
                 <span className="mem-was-text">
-                  was {v.was.repr}
+                  was {shortRepr(v.was.repr)}
                   <svg className="mem-was-strike" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden>
                     <path d={roughLine({ x: 0, y: 6 }, { x: 100, y: 4 }, v.name.length, 0.02)} pathLength={1} />
                   </svg>

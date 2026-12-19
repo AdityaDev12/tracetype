@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { TraceStep } from '../../engine/types.ts'
-import { fileLines, filesAt, folderAt, normPath, pathText, withBlocks, type FileView } from './files.ts'
+import { fileLines, filesAt, folderAt, normPath, pathText, shortRepr, withBlocks, type FileView } from './files.ts'
 import fixture from './files.fixture.json'
 
 // The fixture traces come from the real runtime:
@@ -80,6 +80,14 @@ describe('writing', () => {
     expect(text(f, 'fresh')).toBe('two\n')
   })
 
+  it('marks text that is written but not saved until the file is closed', () => {
+    const f = file('write', 2, 'log.txt')
+    expect(f.handle?.unsaved).toBe(7)
+    expect(f.lines.flatMap((l) => l.segments).filter((s) => s.unsaved).map((s) => s.text).join('')).toBe('onetwo\n')
+    const closed = file('write', 3, 'log.txt')
+    expect(closed.lines.flatMap((l) => l.segments).some((s) => s.unsaved)).toBe(false)
+  })
+
   it('"a" adds to the end', () => {
     const f = file('write', 5, 'log.txt')
     expect(f.handle?.mode).toBe('a')
@@ -149,5 +157,12 @@ describe('fileLines', () => {
       ['lo', 'plain'],
       ['\n', 'plain'],
     ])
+  })
+})
+
+describe('shortRepr', () => {
+  it('shortens a file object and leaves other values alone', () => {
+    expect(shortRepr("<_io.TextIOWrapper name='a.txt' mode='w' encoding='utf-8'>")).toBe("<file name='a.txt' mode='w'>")
+    expect(shortRepr("'a.txt'")).toBe("'a.txt'")
   })
 })

@@ -242,11 +242,15 @@ class Heap:
             o.update(name=v.__name__, state=state, line=frame.f_lineno if frame and state != "new" else None)
         elif kind == "file":
             o.update(name=str(getattr(v, "name", "")), mode=getattr(v, "mode", ""), closed=v.closed)
-            if not v.closed:
+            # tell() flushes a file open for writing, which would save its text
+            # early, so the position is only asked of files being read.
+            if not v.closed and not v.writable():
                 try:
                     o["pos"] = v.tell()
                 except Exception:  # noqa: BLE001
                     pass
+            if getattr(v, "_tt_pending", "") and not v.closed:
+                o["unsaved"] = len(v._tt_pending)  # written, not saved to the file yet
             done = getattr(v, "_tt_read", None)
             if done is not None and ("r" in o["mode"] or "+" in o["mode"]):
                 o["read"] = done  # characters read so far (the read cursor)
@@ -319,9 +323,23 @@ class TextIOWrapper(io.TextIOWrapper):
     """A real text file, as open() gives it, that also counts the characters
     read so far (the files panel's read cursor). tell() cannot say this while
     a for loop reads the file, so the count is kept here. Reading through
-    iteration, readlines() and csv all go through readline() or read()."""
+    iteration, readlines() and csv all go through readline() or read().
+    It also keeps the text written but not saved yet: Python holds small
+    writes in memory until the file is flushed or closed, and the tracer
+    shows that text without flushing (which would change what the program
+    sees)."""
 
     _tt_read = 0
+    _tt_pending = ""
+
+    def write(self, text):
+        n = super().write(text)
+        self._tt_pending += text
+        return n
+
+    def flush(self):
+        super().flush()
+        self._tt_pending = ""
 
     def read(self, size=-1):
         text = super().read(size)
@@ -414,14 +432,6 @@ class Sandbox:
     def files(self, keep=()):
         if not self.record_files:
             return None
-        for obj in keep:  # the heap keeps file objects alive: flush what they wrote
-            # Only files open for writing: flushing a file being read would
-            # change what tell() does in the learner's code.
-            if isinstance(obj, io.IOBase) and not obj.closed and obj.writable():
-                try:
-                    obj.flush()
-                except Exception:  # noqa: BLE001
-                    pass
         out = {}
         for root, _dirs, names in os.walk(self.dir):
             for n in sorted(names):
@@ -435,6 +445,14 @@ class Sandbox:
                 out[rel] = text[:MAX_FILE]
                 if len(out) >= MAX_FILES:
                     return out
+        # Text written but not saved yet (the heap keeps the file objects alive).
+        for obj in keep:
+            if isinstance(obj, TextIOWrapper) and not obj.closed and 0 < len(obj._tt_pending) < 8192:
+                name = str(obj.name)
+                full = name if os.path.isabs(name) else os.path.join(self.dir, name)
+                rel = os.path.relpath(os.path.normpath(full), self.dir).replace(os.sep, "/")
+                if rel in out:
+                    out[rel] = (out[rel] + obj._tt_pending)[:MAX_FILE]
         return dict(sorted(out.items()))
 
 

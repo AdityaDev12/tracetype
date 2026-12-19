@@ -13,6 +13,16 @@ describe('explainPythonError', () => {
     expect(explainPythonError("NameError: name 'blue' is not defined")).toMatch(/If it is text, it needs quotes/)
   })
 
+  it('explains file errors (Unit 10)', () => {
+    expect(explainPythonError("FileNotFoundError: [Errno 2] No such file or directory: 'score.txt'")).toMatch(/no file called score\.txt/)
+    expect(explainPythonError('io.UnsupportedOperation: not readable')).toMatch(/opened for writing/)
+    expect(explainPythonError('io.UnsupportedOperation: not writable')).toMatch(/opened for reading/)
+    expect(explainPythonError('ValueError: I/O operation on closed file.')).toMatch(/already closed/)
+    expect(explainPythonError('TypeError: write() argument must be str, not int')).toMatch(/only takes text, but this is a whole number/)
+    expect(explainPythonError('json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)')).toMatch(/double quotes/)
+    expect(explainPythonError('TypeError: Object of type set is not JSON serializable')).toMatch(/not a set/)
+  })
+
   it('explains common syntax errors', () => {
     expect(explainPythonError('SyntaxError: invalid decimal literal')).toMatch(/cannot start with a digit/)
     expect(explainPythonError("SyntaxError: '(' was never closed")).toBe('A ( was opened but never closed.')
