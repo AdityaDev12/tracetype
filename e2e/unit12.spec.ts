@@ -97,3 +97,21 @@ test('inheritance: the lookup path climbs to the parent, super() runs the parent
     'isinstance(t, Shape): True, the Triangle object is a Triangle, and Shape is a parent of Triangle.',
   ])
 })
+
+test('objects inside objects: what holds each object, and a change seen through the cart', async ({ page }) => {
+  await page.goto('#/lesson/py-71-composition/examples')
+  await stepForward(page, 5)
+  const objs = page.locator('.viz-objects')
+  await expect(objs.locator('.obj-inst[data-object="Car object"] .obj-attr')).toHaveText([/model\s*=\s*'Mini'/, /engine\s*=\s*→ Engine object/])
+  await expect(objs.locator('.obj-inst[data-object="Engine object"] .obj-held')).toHaveText('Car object.engine')
+  await openExample(page, 'py-71-composition', 2)
+  await stepForward(page, 15)
+  await expect(objs.locator('.obj-inst[data-object="Team object"] .obj-points')).toHaveText('→ Player 1, Player 2')
+  await expect(objs.locator('.obj-inst[data-object="Player 1"] .obj-names')).toContainText('ana')
+  await expect(objs.locator('.obj-inst[data-object="Player 2"] .obj-held')).toHaveText('Team object.players[1]')
+  await openExample(page, 'py-71-composition', 4)
+  await stepForward(page, 10)
+  await expect(objs.locator('.obj-inst[data-object="Item object"] .obj-names')).toContainText('pen')
+  await expect(objs.locator('.obj-inst[data-object="Item object"] .obj-held')).toHaveText('Cart object.items[0]')
+  await expect(page.locator('.toutput')).toContainText('3')
+})

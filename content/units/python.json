@@ -163,7 +163,8 @@
         "py-67-first-class",
         "py-68-methods",
         "py-69-str-repr",
-        "py-70-inheritance"
+        "py-70-inheritance",
+        "py-71-composition"
       ]
     }
   ]
