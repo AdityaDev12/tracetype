@@ -202,7 +202,7 @@ export function errorFlowAt(trace: TraceStep[], index: number, code: string[], e
     if (holdsNow) state = 'now'
     else if (ran(c)) state = 'ran'
     else if (c.kind === 'except' && head(c)) state = 'nomatch'
-    else if (done || later) state = 'skipped'
+    else if (done || later || (c.kind === 'else' && !!failStep)) state = 'skipped'
     else state = 'waiting'
     const view: ClauseView = { ...c, state }
     if (c.kind === 'try' && failStep && inBody(c, failStep.line)) view.failedAt = failStep.line

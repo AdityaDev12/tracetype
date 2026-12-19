@@ -1,0 +1,2430 @@
+{
+  "id": "py-52-else-finally",
+  "track": "python",
+  "unit": "py-u9",
+  "order": 52,
+  "title": "else and finally",
+  "summary": "Add an else block that runs only when nothing failed, and a finally block that always runs, in the order try, except, else, finally.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "errorflow",
+    "memory"
+  ],
+  "intro": {
+    "text": "A try statement can have two more parts:\n\n```\ntry:\n    number = int(text)\nexcept ValueError:\n    print(\"Not a number\")\nelse:\n    print(\"Doubled:\", number * 2)\nfinally:\n    print(\"Bye\")\n```\n\n- **else** runs only when the try block finished with **no error**. Put your \"it worked\" code here, not inside the try, so its own mistakes are not caught by accident.\n- **finally** runs **every time** on the way out: when nothing failed, when an error was caught, and even when an error was not caught. In that last case the error carries on after the finally block and still stops the program.\n\nThe order is fixed: **try, except, else, finally**. Python refuses any other order, and else needs at least one except before it.\n\nThe paths to know:\n\n- No error: try, else, finally.\n- An error that is caught: try (up to the failing line), except, finally.\n- An error that is not caught: try, finally, then the program stops.",
+    "analogy": "Baking with an oven timer. try: bake the cake. except: it burned, so you make toast instead. else: it came out fine, so you add the icing. finally: whatever happened, you switch the oven off."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "try:",
+        "    n = int(\"5\")",
+        "except ValueError:",
+        "    print(\"bad\")",
+        "else:",
+        "    print(\"good\", n)",
+        "finally:",
+        "    print(\"done\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "good 5\ndone",
+        "good 5",
+        "bad\ndone",
+        "done\ngood 5"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "Nothing failed, so except is skipped, else runs, then finally.",
+      "gen": {
+        "hash": "4b9fd1a7329137e7f12cbd239a738f716e66bd073efef0387e31164459919013",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "good 5\n",
+            "vars": {
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "done\n",
+            "vars": {
+              "n": {
+                "repr": "5",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "output": "good 5\ndone",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "try:",
+        "    n = int(\"five\")",
+        "except ValueError:",
+        "    print(\"bad\")",
+        "else:",
+        "    print(\"good\", n)",
+        "finally:",
+        "    print(\"done\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "bad\ndone",
+        "bad",
+        "bad\ngood 5\ndone",
+        "done"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "int(\"five\") fails, so except runs, else is skipped, and finally runs anyway.",
+      "gen": {
+        "hash": "93355bb3491661750f44186a9b9e47d3a7b15f23856948b97ae91d108758bd6b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: 'five'",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "bad\n",
+            "vars": {}
+          },
+          {
+            "line": 8,
+            "stdout": "done\n",
+            "vars": {}
+          }
+        ],
+        "output": "bad\ndone",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "try:",
+        "    x = 1 / 0",
+        "finally:",
+        "    print(\"cleaning up\")",
+        "print(\"after\")"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "cleaning up\nZeroDivisionError",
+        "cleaning up\nafter",
+        "ZeroDivisionError",
+        "after"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "No except catches the error. finally still runs on the way out, then the error carries on and stops the program, so after is never printed.",
+      "gen": {
+        "hash": "4571baf3223abc8c99a75c9129ef109d806884dd51407b50f0c503d0591fa942",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ZeroDivisionError",
+                "message": "ZeroDivisionError: division by zero",
+                "line": 2,
+                "func": "<module>"
+              },
+              {
+                "kind": "finally",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "cleaning up\n",
+            "vars": {}
+          }
+        ],
+        "output": "cleaning up\nZeroDivisionError",
+        "error": {
+          "type": "ZeroDivisionError",
+          "message": "ZeroDivisionError: division by zero",
+          "line": 2,
+          "tb": [
+            {
+              "line": 2,
+              "func": "<module>"
+            }
+          ]
+        },
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "def check(text):",
+        "    try:",
+        "        value = int(text)",
+        "    except ValueError:",
+        "        return \"bad\"",
+        "    else:",
+        "        return \"ok\"",
+        "    finally:",
+        "        print(\"checked\", text)",
+        "",
+        "print(check(\"3\"))"
+      ],
+      "kind": "choice",
+      "options": [
+        "checked 3\nok",
+        "ok\nchecked 3",
+        "ok",
+        "checked 3"
+      ],
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "why": "Even a return does not skip finally: it prints first, then the function gives back ok and print shows it.",
+      "gen": {
+        "hash": "558767ec2a4006f527b01fb49ae67ff20a36323802be301e9cb5c926cca1a93b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 2,
+                "locals": {
+                  "text": {
+                    "repr": "'3'",
+                    "type": "str",
+                    "text": "3"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "check",
+            "locals": {
+              "text": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "check",
+                "args": {
+                  "text": {
+                    "repr": "'3'",
+                    "type": "str",
+                    "text": "3"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 3,
+                "locals": {
+                  "text": {
+                    "repr": "'3'",
+                    "type": "str",
+                    "text": "3"
+                  },
+                  "value": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "check",
+            "locals": {
+              "text": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              },
+              "value": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 7,
+                "locals": {
+                  "text": {
+                    "repr": "'3'",
+                    "type": "str",
+                    "text": "3"
+                  },
+                  "value": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "check",
+            "locals": {
+              "text": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              },
+              "value": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "checked 3\n",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "check",
+                "line": 9,
+                "locals": {
+                  "text": {
+                    "repr": "'3'",
+                    "type": "str",
+                    "text": "3"
+                  },
+                  "value": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "check",
+            "locals": {
+              "text": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              },
+              "value": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "text"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "check",
+                "value": {
+                  "repr": "'ok'",
+                  "type": "str",
+                  "text": "ok"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "ok\n",
+            "vars": {
+              "check": {
+                "repr": "<function check>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "check",
+                "params": [
+                  "text"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "checked 3\nok",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "else runs when nothing failed",
+      "visuals": [
+        "errorflow",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 1,
+          "find": "\"42\"",
+          "label": "make it fail or work",
+          "kind": "choice",
+          "options": [
+            "\"42\"",
+            "\"4two\""
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "code": "text = \"42\"",
+          "explain": "Text made of digits. Use the knob to switch to 4two and watch the other path.",
+          "task": "Store 42 in text.",
+          "note": "flip the knob"
+        },
+        {
+          "code": "try:",
+          "explain": "The error flow panel lists the parts: try, except, else. None has run yet.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "    number = int(text)",
+          "explain": "Works: number is 42. No error, so the except block will be skipped.",
+          "task": "Store int of text in number."
+        },
+        {
+          "code": "except ValueError:",
+          "explain": "Only for a failed int().",
+          "task": "Catch a ValueError."
+        },
+        {
+          "code": "    print(\"Not a number\")",
+          "explain": "Runs only on the 4two path.",
+          "task": "Print Not a number."
+        },
+        {
+          "code": "else:",
+          "explain": "The else line itself is not a step: Python goes straight to its body.",
+          "task": "Otherwise, if nothing failed."
+        },
+        {
+          "code": "    print(\"Doubled:\", number * 2)",
+          "explain": "Nothing failed, so else runs: Doubled: 84. The panel shows except skipped, else ran.",
+          "task": "Print Doubled: and number times 2.",
+          "note": "only if no error"
+        },
+        {
+          "code": "print(\"Bye\")",
+          "explain": "After the whole try statement. Now flip the knob to 4two: except runs and else is skipped.",
+          "task": "Print Bye."
+        }
+      ],
+      "gen": {
+        "hash": "f405da78fa7869a2ddda097b7f8d403eeece4d6722281d5023ce931bdd117e07",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'42'",
+                "type": "str",
+                "text": "42"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'42'",
+                "type": "str",
+                "text": "42"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'42'",
+                "type": "str",
+                "text": "42"
+              },
+              "number": {
+                "repr": "42",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "Doubled: 84\n",
+            "vars": {
+              "text": {
+                "repr": "'42'",
+                "type": "str",
+                "text": "42"
+              },
+              "number": {
+                "repr": "42",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "Bye\n",
+            "vars": {
+              "text": {
+                "repr": "'42'",
+                "type": "str",
+                "text": "42"
+              },
+              "number": {
+                "repr": "42",
+                "type": "int"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "finally always runs",
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def safe_divide(a, b):",
+          "explain": "A division that cannot crash.",
+          "task": "Start a function called safe_divide with parameters a and b."
+        },
+        {
+          "code": "    print(\"Dividing\", a, \"by\", b)",
+          "explain": "Says what it is about to do.",
+          "task": "Print Dividing, a, by and b."
+        },
+        {
+          "code": "    try:",
+          "explain": "The risky part starts.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "        result = a / b",
+          "explain": "8 / 2 works. 5 / 0 fails with a ZeroDivisionError.",
+          "task": "Store a divided by b in result."
+        },
+        {
+          "code": "    except ZeroDivisionError:",
+          "explain": "Catches the division by zero.",
+          "task": "Catch a ZeroDivisionError."
+        },
+        {
+          "code": "        result = None",
+          "explain": "No answer, so None.",
+          "task": "Store None in result."
+        },
+        {
+          "code": "    finally:",
+          "explain": "The finally line is not a step of its own.",
+          "task": "Finally, always."
+        },
+        {
+          "code": "        print(\"Finished one division\")",
+          "explain": "Runs on both calls: after a clean try, and after the except.",
+          "task": "Print Finished one division.",
+          "note": "both times"
+        },
+        {
+          "code": "    return result",
+          "explain": "Gives back 4.0, then None.",
+          "task": "Give back result."
+        },
+        {
+          "code": "print(safe_divide(8, 2))",
+          "explain": "Path: try, finally. Prints 4.0.",
+          "task": "Print safe_divide of 8 and 2."
+        },
+        {
+          "code": "print(safe_divide(5, 0))",
+          "explain": "Path: try, except, finally. Prints None.",
+          "task": "Print safe_divide of 5 and 0."
+        }
+      ],
+      "gen": {
+        "hash": "c03682062fb19237d09f820ad00d301c55a71f97494d87c51ea3c9cd8607967c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Dividing 8 by 2\n",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 2,
+                "locals": {
+                  "a": {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "8",
+                "type": "int"
+              },
+              "b": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "safe_divide",
+                "args": {
+                  "a": {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 3,
+                "locals": {
+                  "a": {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "8",
+                "type": "int"
+              },
+              "b": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 4,
+                "locals": {
+                  "a": {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "result": {
+                    "repr": "4.0",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "8",
+                "type": "int"
+              },
+              "b": {
+                "repr": "2",
+                "type": "int"
+              },
+              "result": {
+                "repr": "4.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "Finished one division\n",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 8,
+                "locals": {
+                  "a": {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "result": {
+                    "repr": "4.0",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "8",
+                "type": "int"
+              },
+              "b": {
+                "repr": "2",
+                "type": "int"
+              },
+              "result": {
+                "repr": "4.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 9,
+                "locals": {
+                  "a": {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "result": {
+                    "repr": "4.0",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "8",
+                "type": "int"
+              },
+              "b": {
+                "repr": "2",
+                "type": "int"
+              },
+              "result": {
+                "repr": "4.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "safe_divide",
+                "value": {
+                  "repr": "4.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "4.0\n",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Dividing 5 by 0\n",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 2,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "safe_divide",
+                "args": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 3,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 4,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ZeroDivisionError",
+                "message": "ZeroDivisionError: division by zero",
+                "line": 4,
+                "func": "safe_divide"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 5,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ZeroDivisionError",
+                "line": 5
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 6,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "result": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              },
+              "result": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "Finished one division\n",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 8,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "result": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              },
+              "result": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "safe_divide",
+                "line": 9,
+                "locals": {
+                  "a": {
+                    "repr": "5",
+                    "type": "int"
+                  },
+                  "b": {
+                    "repr": "0",
+                    "type": "int"
+                  },
+                  "result": {
+                    "repr": "None",
+                    "type": "NoneType"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "safe_divide",
+            "locals": {
+              "a": {
+                "repr": "5",
+                "type": "int"
+              },
+              "b": {
+                "repr": "0",
+                "type": "int"
+              },
+              "result": {
+                "repr": "None",
+                "type": "NoneType"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "safe_divide",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "None\n",
+            "vars": {
+              "safe_divide": {
+                "repr": "<function safe_divide>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "safe_divide",
+                "params": [
+                  "a",
+                  "b"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "All four parts",
+      "visuals": [
+        "errorflow",
+        "dict"
+      ],
+      "knobs": [
+        {
+          "line": 2,
+          "find": "\"kiwi\"",
+          "label": "the fruit",
+          "kind": "choice",
+          "options": [
+            "\"kiwi\"",
+            "\"apple\"",
+            "\"pear\""
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "code": "stock = {\"apple\": 4, \"pear\": 0}",
+          "explain": "What the shop has.",
+          "task": "Store apple 4 and pear 0 in a dictionary called stock."
+        },
+        {
+          "code": "fruit = \"kiwi\"",
+          "explain": "Not sold here. Try apple with the knob.",
+          "task": "Store kiwi in fruit."
+        },
+        {
+          "code": "try:",
+          "explain": "Look it up.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "    count = stock[fruit]",
+          "explain": "No key kiwi: a KeyError.",
+          "task": "Store the count of fruit in count."
+        },
+        {
+          "code": "except KeyError:",
+          "explain": "It is a KeyError, so this catches it.",
+          "task": "Catch a KeyError."
+        },
+        {
+          "code": "    print(\"We do not sell\", fruit)",
+          "explain": "Prints We do not sell kiwi. else will be skipped.",
+          "task": "Print We do not sell and fruit."
+        },
+        {
+          "code": "else:",
+          "explain": "Only when the lookup worked.",
+          "task": "Otherwise."
+        },
+        {
+          "code": "    print(fruit, \"in stock:\", count)",
+          "explain": "With apple: apple in stock: 4.",
+          "task": "Print fruit, in stock: and count."
+        },
+        {
+          "code": "finally:",
+          "explain": "Always.",
+          "task": "Finally."
+        },
+        {
+          "code": "    print(\"Thanks for asking\")",
+          "explain": "Runs on every path. The map shows try, except, else skipped, finally.",
+          "task": "Print Thanks for asking."
+        },
+        {
+          "code": "print(\"Next\")",
+          "explain": "After the whole try statement.",
+          "task": "Print Next."
+        }
+      ],
+      "gen": {
+        "hash": "a7d6c2992213cb8c75c90a9aa0e9c7f67f5019dd667d766b34652bf7155f545f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "KeyError",
+                "message": "KeyError: 'kiwi'",
+                "line": 4,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "KeyError",
+                "line": 5
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "We do not sell kiwi\n",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 10,
+            "stdout": "Thanks for asking\n",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 11,
+            "stdout": "Next\n",
+            "vars": {
+              "stock": {
+                "repr": "{'apple': 4, 'pear': 0}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "fruit": {
+                "repr": "'kiwi'",
+                "type": "str",
+                "text": "kiwi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'apple'",
+                      "type": "str",
+                      "text": "apple"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'pear'",
+                      "type": "str",
+                      "text": "pear"
+                    },
+                    {
+                      "repr": "0",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 7,
+      "q": "With the text 42, which block is skipped?",
+      "options": [
+        "The except block",
+        "The else block",
+        "The try block",
+        "None of them"
+      ],
+      "answer": 0,
+      "why": "Nothing failed, so there was nothing to catch."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 8,
+      "q": "How many times does line 8 (Finished one division) run?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3"
+      ],
+      "answer": 0,
+      "why": "finally runs on both calls, with and without the error."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 11,
+      "q": "What does safe_divide(5, 0) give back?",
+      "options": [
+        "None",
+        "0",
+        "5",
+        "It stops with an error"
+      ],
+      "answer": 0,
+      "why": "The except block stores None in result, and that is returned."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 2,
+      "q": "What is stored in fruit after line 2?",
+      "options": [
+        "'kiwi'",
+        "'apple'",
+        "4",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "fruit"
+      },
+      "why": "fruit holds the text kiwi."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the last block runs only when nothing failed. The program prints:\n9",
+      "code": [
+        "try:",
+        "    n = int(\"8\")",
+        "except ValueError:",
+        "    print(\"bad\")",
+        "___:",
+        "    print(n + 1)"
+      ],
+      "answers": [
+        "else"
+      ],
+      "gen": {
+        "hash": "73589fe47a375ce4cca2e5e4e7bd1d948fc468b565f0c7fadbfab819c95057ba",
+        "expected": {
+          "stdout": "9",
+          "vars": {
+            "n": {
+              "repr": "8",
+              "type": "int"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the last block runs every time. The program prints:\nx is 0",
+      "code": [
+        "try:",
+        "    x = int(\"x\")",
+        "except ValueError:",
+        "    x = 0",
+        "___:",
+        "    print(\"x is\", x)"
+      ],
+      "answers": [
+        "finally"
+      ],
+      "gen": {
+        "hash": "b74129a5a84b0ec38c70935609b018939b5336789a7004c8b484168ff1696fe9",
+        "expected": {
+          "stdout": "x is 0",
+          "vars": {
+            "x": {
+              "repr": "0",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in the right order (and indent them). The parts must go try, except, else, finally. The program prints:\n6",
+      "lines": [
+        "try:",
+        "    size = int(\"3\")",
+        "except ValueError:",
+        "    size = 1",
+        "else:",
+        "    size = size * 2",
+        "finally:",
+        "    print(size)"
+      ],
+      "gen": {
+        "hash": "b8182ba79b1ae7705b8b0fb36f1e7ffd488e95e399b229f05440438444293792",
+        "expected": {
+          "stdout": "6",
+          "vars": {
+            "size": {
+              "repr": "6",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nok 12\nPython refuses to run it. Put the parts in the right order.",
+      "code": [
+        "try:",
+        "    n = int(\"12\")",
+        "else:",
+        "    print(\"ok\", n)",
+        "except ValueError:",
+        "    print(\"bad\")"
+      ],
+      "solution": [
+        "try:",
+        "    n = int(\"12\")",
+        "except ValueError:",
+        "    print(\"bad\")",
+        "else:",
+        "    print(\"ok\", n)"
+      ],
+      "tests": [
+        {
+          "name": "prints ok 12",
+          "stdout": "ok 12"
+        }
+      ],
+      "hint": "The order is try, except, else, finally.",
+      "gen": {
+        "hash": "0c2a5cadc692ab409eb84f139029338f1f26aac5d110fd15ad38c323d6c1c52c",
+        "error": "SyntaxError: expected 'except' or 'finally' block"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Saved age is printed even when the age was bad. Move it into an else block so it only shows when int() worked. Typed abc, it shows:\nAge? abc\nBad age",
+      "code": [
+        "text = input(\"Age? \")",
+        "try:",
+        "    age = int(text)",
+        "except ValueError:",
+        "    print(\"Bad age\")",
+        "print(\"Saved age\")"
+      ],
+      "solution": [
+        "text = input(\"Age? \")",
+        "try:",
+        "    age = int(text)",
+        "except ValueError:",
+        "    print(\"Bad age\")",
+        "else:",
+        "    print(\"Saved age\")"
+      ],
+      "tests": [
+        {
+          "name": "a bad age",
+          "stdin": [
+            "abc"
+          ],
+          "stdout": "Age? abc\nBad age"
+        },
+        {
+          "name": "a good age",
+          "stdin": [
+            "30"
+          ],
+          "stdout": "Age? 30\nSaved age"
+        }
+      ],
+      "hint": "Add else: after the except block and indent the print under it.",
+      "gen": {
+        "hash": "bc15d185bac4cc3b42fdaa3ebf266b6f3e33f8d1c49b058cd2ef3ff629c7f19c"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Add a finally block that prints Done, so it shows after every answer. Typed 6, it shows:\nNumber? 6\nHalf: 3.0\nDone",
+      "code": [
+        "text = input(\"Number? \")",
+        "try:",
+        "    n = int(text)",
+        "    print(\"Half:\", n / 2)",
+        "except ValueError:",
+        "    print(\"Not a number\")"
+      ],
+      "solution": [
+        "text = input(\"Number? \")",
+        "try:",
+        "    n = int(text)",
+        "    print(\"Half:\", n / 2)",
+        "except ValueError:",
+        "    print(\"Not a number\")",
+        "finally:",
+        "    print(\"Done\")"
+      ],
+      "tests": [
+        {
+          "name": "a number",
+          "stdin": [
+            "6"
+          ],
+          "stdout": "Number? 6\nHalf: 3.0\nDone"
+        },
+        {
+          "name": "not a number",
+          "stdin": [
+            "six"
+          ],
+          "stdout": "Number? six\nNot a number\nDone"
+        }
+      ],
+      "hint": "finally: goes last, at the same indent as try and except.",
+      "gen": {
+        "hash": "ab872a878c2fca2665044a05167cc755bd48171eafc4458262b1cb2bb928408f"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function describe(text) with all four parts. try int(text). If that fails, print not a number. If it worked, print even or odd. Always print checked at the end, with finally. Then call describe(\"4\") and describe(\"x\"). The program should print:\neven\nchecked\nnot a number\nchecked",
+      "solution": [
+        "def describe(text):",
+        "    try:",
+        "        n = int(text)",
+        "    except ValueError:",
+        "        print(\"not a number\")",
+        "    else:",
+        "        if n % 2 == 0:",
+        "            print(\"even\")",
+        "        else:",
+        "            print(\"odd\")",
+        "    finally:",
+        "        print(\"checked\")",
+        "",
+        "describe(\"4\")",
+        "describe(\"x\")"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "even\nchecked\nnot a number\nchecked"
+        },
+        {
+          "name": "an odd number",
+          "post": "describe(\"7\")",
+          "stdout": "even\nchecked\nnot a number\nchecked\nodd\nchecked"
+        }
+      ],
+      "hints": [
+        "Inside else, an if/else with n % 2 == 0 picks even or odd",
+        "finally: print(\"checked\") goes last, at the same indent as try"
+      ],
+      "gen": {
+        "hash": "f640320d7e1fa260d670dbbd8f387bbe7a802fea5693ae3c06efea3f3389e887"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When does the else block of a try run?",
+      "options": [
+        "Only when the try block had no error",
+        "Only when there was an error",
+        "Always",
+        "Never, it is for if statements"
+      ],
+      "answer": 0,
+      "why": "else is the \"it worked\" part."
+    },
+    {
+      "q": "When does the finally block run?",
+      "options": [
+        "Every time, error or not",
+        "Only when there was an error",
+        "Only when there was no error",
+        "Only if the error was caught"
+      ],
+      "answer": 0,
+      "why": "finally runs on the way out of the try statement, whatever happened."
+    },
+    {
+      "q": "What is the right order of the parts?",
+      "options": [
+        "try, except, else, finally",
+        "try, else, except, finally",
+        "try, finally, except, else",
+        "Any order works"
+      ],
+      "answer": 0,
+      "why": "Python refuses any other order with a SyntaxError."
+    },
+    {
+      "q": "An error happens and no except catches it, but there is a finally. What happens?",
+      "options": [
+        "finally runs, then the program stops with the error",
+        "finally runs and the error is gone",
+        "The program stops and finally is skipped",
+        "The else block runs"
+      ],
+      "answer": 0,
+      "why": "finally does not catch the error. It only runs on the way out."
+    },
+    {
+      "q": "Why put \"it worked\" code in else instead of at the end of the try block?",
+      "options": [
+        "So its own errors are not caught by the except by mistake",
+        "It runs faster",
+        "The try block can only have one line",
+        "else runs first"
+      ],
+      "answer": 0,
+      "why": "Keep the try block to the line that may fail."
+    },
+    {
+      "q": "Can you write else without any except?",
+      "options": [
+        "No, else needs at least one except",
+        "Yes, always",
+        "Only with finally",
+        "Only inside a loop"
+      ],
+      "answer": 0,
+      "why": "try with else and no except is a SyntaxError."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "else before except",
+      "code": [
+        "try:",
+        "    n = int(\"3\")",
+        "else:",
+        "    print(n)",
+        "except ValueError:",
+        "    n = 0"
+      ],
+      "explain": "The order is fixed: try, except, else, finally.",
+      "fix": [
+        "try:",
+        "    n = int(\"3\")",
+        "except ValueError:",
+        "    n = 0",
+        "else:",
+        "    print(n)"
+      ],
+      "gen": {
+        "hash": "6198dff7693758936ee2184ab08a114c3813c3c400be1b221f6b010a1b9bb67d",
+        "error": "SyntaxError: expected 'except' or 'finally' block",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Thinking finally stops the error",
+      "code": [
+        "try:",
+        "    total = 10 / 0",
+        "finally:",
+        "    print(\"done\")",
+        "print(total)"
+      ],
+      "explain": "finally runs, but the error carries on and stops the program. To handle it, add an except.",
+      "fix": [
+        "try:",
+        "    total = 10 / 0",
+        "except ZeroDivisionError:",
+        "    total = 0",
+        "finally:",
+        "    print(\"done\")",
+        "print(total)"
+      ],
+      "gen": {
+        "hash": "8e3bc0d1667a04ebb87fe26eec69d9536aead067bebff86faff0deb5cb4d0a94",
+        "error": "ZeroDivisionError: division by zero",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: defining clean-up actions",
+      "url": "https://docs.python.org/3/tutorial/errors.html#defining-clean-up-actions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 34. Exception Coding Details"
+    }
+  ]
+}

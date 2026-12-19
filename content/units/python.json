@@ -120,7 +120,8 @@
       "summary": "Expect problems and handle them: read tracebacks, catch errors with try and except, clean up with else and finally, raise your own errors, and test your functions with assert.",
       "lessons": [
         "py-50-reading-errors",
-        "py-51-try-except"
+        "py-51-try-except",
+        "py-52-else-finally"
       ]
     }
   ]
