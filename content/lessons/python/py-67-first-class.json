@@ -1,0 +1,3157 @@
+{
+  "id": "py-67-first-class",
+  "track": "python",
+  "unit": "py-u12",
+  "order": 67,
+  "title": "Your first class",
+  "summary": "Make a new type of object with class: __init__ fills in each new object through self, attributes live inside each object, and one class can make many separate objects.",
+  "language": "python",
+  "minutes": 22,
+  "visual": "memory",
+  "visuals": [
+    "objects",
+    "stack",
+    "memory"
+  ],
+  "intro": {
+    "text": "So far you used types that come with Python. With `class` you make your own:\n\n```\nclass Dog:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\nrex = Dog(\"Rex\", 3)\nprint(rex.name)\n```\n\n- `class Dog:` makes a **class**: a plan for Dog objects. No dog exists yet. The def lines inside it belong to the class.\n- `Dog(\"Rex\", 3)` calls the class like a function. Python makes a new, empty Dog **object** (an instance), then runs `__init__` on it.\n- `__init__` gets the new object as its first parameter, **self**. The values in the brackets go to the parameters after self: name = \"Rex\", age = 3.\n- `self.name = name` puts an **attribute** called name inside that object. An attribute is a name that lives in one object. Read it with the dot: `rex.name`.\n- Call the class again and you get another, separate object with its own attributes. Every object remembers its class.\n- By habit class names start with a capital letter: Dog, BankAccount.\n\nThe objects panel shows the class box with its methods, each object with its attributes and an arrow to its class. The call stack shows `self` inside `__init__`.",
+    "analogy": "A class is a cookie cutter and the objects are the cookies. One cutter makes many cookies. __init__ is the decorating step that runs on every new cookie, and self is the cookie being decorated right now."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "class Plant:",
+        "    def __init__(self, kind):",
+        "        self.kind = kind",
+        "",
+        "",
+        "fern = Plant(\"fern\")",
+        "print(fern.kind)"
+      ],
+      "kind": "choice",
+      "options": [
+        "fern",
+        "kind",
+        "Plant",
+        "self.kind"
+      ],
+      "why": "__init__ stored \"fern\" in the object's attribute kind, and fern.kind reads it.",
+      "gen": {
+        "hash": "70e9225b32f3568d8edf5bf9b87a71de06d8708fd8555c1b832e0fea923276c0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Plant": {
+                "repr": "<class 'Plant'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Plant",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Plant": {
+                "repr": "<class 'Plant'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Plant object>",
+                    "type": "Plant",
+                    "ref": "o2"
+                  },
+                  "kind": {
+                    "repr": "'fern'",
+                    "type": "str",
+                    "text": "fern"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Plant object>",
+                "type": "Plant",
+                "ref": "o2"
+              },
+              "kind": {
+                "repr": "'fern'",
+                "type": "str",
+                "text": "fern"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Plant",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Plant",
+                "cls": "Plant",
+                "classRef": "o1",
+                "attrs": {
+                  "kind": {
+                    "repr": "'fern'",
+                    "type": "str",
+                    "text": "fern"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Plant object>",
+                    "type": "Plant",
+                    "ref": "o2"
+                  },
+                  "kind": {
+                    "repr": "'fern'",
+                    "type": "str",
+                    "text": "fern"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Plant": {
+                "repr": "<class 'Plant'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "fern": {
+                "repr": "<Plant object>",
+                "type": "Plant",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Plant",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Plant",
+                "cls": "Plant",
+                "classRef": "o1",
+                "attrs": {
+                  "kind": {
+                    "repr": "'fern'",
+                    "type": "str",
+                    "text": "fern"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "fern\n",
+            "vars": {
+              "Plant": {
+                "repr": "<class 'Plant'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "fern": {
+                "repr": "<Plant object>",
+                "type": "Plant",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Plant",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Plant",
+                "cls": "Plant",
+                "classRef": "o1",
+                "attrs": {
+                  "kind": {
+                    "repr": "'fern'",
+                    "type": "str",
+                    "text": "fern"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "fern",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "class Box:",
+        "    def __init__(self, size):",
+        "        self.size = size",
+        "",
+        "",
+        "small = Box(2)",
+        "big = Box(9)",
+        "print(small.size, big.size)"
+      ],
+      "kind": "choice",
+      "options": [
+        "2 9",
+        "9 9",
+        "2 2",
+        "size size"
+      ],
+      "why": "Each call makes a separate object with its own size.",
+      "gen": {
+        "hash": "fd517442eff1acb7dd87af47e991b186aa4ad63b2dd8c9065b5ace30114fb68e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Box": {
+                "repr": "<class 'Box'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Box",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Box": {
+                "repr": "<class 'Box'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Box object>",
+                    "type": "Box",
+                    "ref": "o2"
+                  },
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o2"
+              },
+              "size": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Box",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Box object>",
+                    "type": "Box",
+                    "ref": "o2"
+                  },
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Box": {
+                "repr": "<class 'Box'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "small": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Box",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Box": {
+                "repr": "<class 'Box'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "small": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Box object>",
+                    "type": "Box",
+                    "ref": "o3"
+                  },
+                  "size": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o3"
+              },
+              "size": {
+                "repr": "9",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Box",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Box object>",
+                    "type": "Box",
+                    "ref": "o3"
+                  },
+                  "size": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Box": {
+                "repr": "<class 'Box'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "small": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o2"
+              },
+              "big": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Box",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "2 9\n",
+            "vars": {
+              "Box": {
+                "repr": "<class 'Box'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "small": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o2"
+              },
+              "big": {
+                "repr": "<Box object>",
+                "type": "Box",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Box",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Box",
+                "cls": "Box",
+                "classRef": "o1",
+                "attrs": {
+                  "size": {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "2 9",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "class Lamp:",
+        "    def __init__(self):",
+        "        self.on = False",
+        "",
+        "",
+        "desk = Lamp()",
+        "desk.on = True",
+        "hall = Lamp()",
+        "print(desk.on, hall.on)"
+      ],
+      "kind": "choice",
+      "options": [
+        "True False",
+        "True True",
+        "False False",
+        "False True"
+      ],
+      "why": "desk.on = True changes only the desk object. hall is a new object that starts with False.",
+      "gen": {
+        "hash": "270972ea85a28721b8f88c6d3c6e428a492d8fec1f236db936c55d6fad7cfae7",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Lamp object>",
+                    "type": "Lamp",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "False",
+                    "type": "bool"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Lamp object>",
+                    "type": "Lamp",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "desk": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "False",
+                    "type": "bool"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "desk": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "True",
+                    "type": "bool"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "desk": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Lamp object>",
+                    "type": "Lamp",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "True",
+                    "type": "bool"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "False",
+                    "type": "bool"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Lamp object>",
+                    "type": "Lamp",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "desk": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o2"
+              },
+              "hall": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "True",
+                    "type": "bool"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "False",
+                    "type": "bool"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "True False\n",
+            "vars": {
+              "Lamp": {
+                "repr": "<class 'Lamp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "desk": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o2"
+              },
+              "hall": {
+                "repr": "<Lamp object>",
+                "type": "Lamp",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Lamp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "True",
+                    "type": "bool"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Lamp",
+                "cls": "Lamp",
+                "classRef": "o1",
+                "attrs": {
+                  "on": {
+                    "repr": "False",
+                    "type": "bool"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "True False",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "objects",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "class Car:",
+        "    def __init__(color):",
+        "        self.color = color",
+        "",
+        "",
+        "print(\"start\")",
+        "red = Car(\"red\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "start\nTypeError",
+        "start\nred",
+        "start\nNameError",
+        "TypeError"
+      ],
+      "why": "Python passes the new object and \"red\": two values, but __init__ only has room for one. self is missing.",
+      "gen": {
+        "hash": "0c024894519048bf3960d799953979a215b1555c0d7fb74f4fd9121f94ebe74a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Car": {
+                "repr": "<class 'Car'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Car",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "start\n",
+            "vars": {
+              "Car": {
+                "repr": "<class 'Car'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Car",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "start\nTypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: Car.__init__() takes 1 positional argument but 2 were given",
+          "line": 7,
+          "tb": [
+            {
+              "line": 7,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: Car.__init__() takes 1 positional argument but 2 were given",
+              "line": 7,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: Car.__init__() takes 1 positional argument but 2 were given",
+            "line": 7,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A class and one object",
+      "knobs": [
+        {
+          "line": 4,
+          "find": "\"Zed\"",
+          "label": "the robot's name",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Robot:",
+          "explain": "class makes a class called Robot: a plan for robot objects. The def inside becomes its method __init__. The objects panel shows the class box, and no robot exists yet.",
+          "task": "Start a class called Robot.",
+          "note": "the plan"
+        },
+        {
+          "code": "    def __init__(self, name):",
+          "explain": "__init__ runs by itself each time a new Robot is made. self will be the new robot. name is the value you pass in.",
+          "task": "Define __init__ with self and name."
+        },
+        {
+          "code": "        self.name = name",
+          "explain": "Line 4 called the class, so Python made an empty Robot object and ran __init__ on it. self points at that new object. This line puts an attribute name = 'Zed' inside it.",
+          "task": "Store name in the object's attribute name.",
+          "note": "self is the new robot",
+          "circle": "self.name"
+        },
+        {
+          "code": "bot = Robot(\"Zed\")",
+          "explain": "__init__ is done, and the name bot points at the new Robot object.",
+          "task": "Make a Robot called Zed and store it in bot."
+        },
+        {
+          "code": "print(bot.name)",
+          "explain": "Zed: the dot reads the attribute name inside the object bot points at.",
+          "task": "Print the name of bot."
+        }
+      ],
+      "gen": {
+        "hash": "1686358c403da8583cec3819f3ed563566da8342f65fed08f2466d26a91c4443",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Robot": {
+                "repr": "<class 'Robot'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Robot",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Robot": {
+                "repr": "<class 'Robot'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Robot object>",
+                    "type": "Robot",
+                    "ref": "o2"
+                  },
+                  "name": {
+                    "repr": "'Zed'",
+                    "type": "str",
+                    "text": "Zed"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Robot object>",
+                "type": "Robot",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'Zed'",
+                "type": "str",
+                "text": "Zed"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Robot",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Robot",
+                "cls": "Robot",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Zed'",
+                    "type": "str",
+                    "text": "Zed"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Robot object>",
+                    "type": "Robot",
+                    "ref": "o2"
+                  },
+                  "name": {
+                    "repr": "'Zed'",
+                    "type": "str",
+                    "text": "Zed"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Robot": {
+                "repr": "<class 'Robot'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bot": {
+                "repr": "<Robot object>",
+                "type": "Robot",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Robot",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Robot",
+                "cls": "Robot",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Zed'",
+                    "type": "str",
+                    "text": "Zed"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Zed\n",
+            "vars": {
+              "Robot": {
+                "repr": "<class 'Robot'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "bot": {
+                "repr": "<Robot object>",
+                "type": "Robot",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Robot",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Robot",
+                "cls": "Robot",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'Zed'",
+                    "type": "str",
+                    "text": "Zed"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Two objects from one class",
+      "knobs": [
+        {
+          "line": 5,
+          "find": "80",
+          "label": "red pen's ink",
+          "kind": "number",
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Pen:",
+          "explain": "A plan for pens. Every pen will have a color and an amount of ink.",
+          "task": "Start a class called Pen."
+        },
+        {
+          "code": "    def __init__(self, color, ink):",
+          "explain": "Three parameters: self (the new pen), color and ink.",
+          "task": "Define __init__ with self, color and ink."
+        },
+        {
+          "code": "        self.color = color",
+          "explain": "self is the pen being made right now. It gets its color.",
+          "task": "Store color in the object."
+        },
+        {
+          "code": "        self.ink = ink",
+          "explain": "And its ink.",
+          "task": "Store ink in the object."
+        },
+        {
+          "code": "red = Pen(\"red\", 80)",
+          "explain": "The first object: Pen 1, with color 'red' and ink 80. red points at it.",
+          "task": "Make a red pen with 80 ink, called red."
+        },
+        {
+          "code": "blue = Pen(\"blue\", 35)",
+          "explain": "The same __init__ runs again, but self is a new object this time: Pen 2. The class box says 2 objects.",
+          "task": "Make a blue pen with 35 ink, called blue.",
+          "note": "a separate object"
+        },
+        {
+          "code": "print(red.color, red.ink)",
+          "explain": "red 80: the attributes of Pen 1.",
+          "task": "Print the color and ink of red."
+        },
+        {
+          "code": "print(blue.color, blue.ink)",
+          "explain": "blue 35: Pen 2 has its own values.",
+          "task": "Print the color and ink of blue."
+        }
+      ],
+      "gen": {
+        "hash": "b6dafa6ca1cb6c18cc82ffb93e9319a7eca914672b0b5f24e68ef0fc829346e5",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Pen object>",
+                    "type": "Pen",
+                    "ref": "o2"
+                  },
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              },
+              "color": {
+                "repr": "'red'",
+                "type": "str",
+                "text": "red"
+              },
+              "ink": {
+                "repr": "80",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Pen object>",
+                    "type": "Pen",
+                    "ref": "o2"
+                  },
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Pen object>",
+                    "type": "Pen",
+                    "ref": "o2"
+                  },
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              },
+              "color": {
+                "repr": "'red'",
+                "type": "str",
+                "text": "red"
+              },
+              "ink": {
+                "repr": "80",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Pen object>",
+                    "type": "Pen",
+                    "ref": "o3"
+                  },
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o3"
+              },
+              "color": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue"
+              },
+              "ink": {
+                "repr": "35",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Pen object>",
+                    "type": "Pen",
+                    "ref": "o3"
+                  },
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Pen object>",
+                    "type": "Pen",
+                    "ref": "o3"
+                  },
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 6,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o3"
+              },
+              "color": {
+                "repr": "'blue'",
+                "type": "str",
+                "text": "blue"
+              },
+              "ink": {
+                "repr": "35",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              },
+              "blue": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "red 80\n",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              },
+              "blue": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "blue 35\n",
+            "vars": {
+              "Pen": {
+                "repr": "<class 'Pen'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "red": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o2"
+              },
+              "blue": {
+                "repr": "<Pen object>",
+                "type": "Pen",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Pen",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'red'",
+                    "type": "str",
+                    "text": "red"
+                  },
+                  "ink": {
+                    "repr": "80",
+                    "type": "int"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Pen",
+                "cls": "Pen",
+                "classRef": "o1",
+                "attrs": {
+                  "color": {
+                    "repr": "'blue'",
+                    "type": "str",
+                    "text": "blue"
+                  },
+                  "ink": {
+                    "repr": "35",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Changing an attribute",
+      "knobs": [
+        {
+          "line": 5,
+          "find": "2",
+          "label": "seats",
+          "kind": "number",
+          "min": 1,
+          "max": 9
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Ticket:",
+          "explain": "A plan for tickets, each with a film and a number of seats.",
+          "task": "Start a class called Ticket."
+        },
+        {
+          "code": "    def __init__(self, film, seats):",
+          "explain": "The new ticket, then the film and the seats.",
+          "task": "Define __init__ with self, film and seats."
+        },
+        {
+          "code": "        self.film = film",
+          "explain": "The new ticket gets its film.",
+          "task": "Store film in the object."
+        },
+        {
+          "code": "        self.seats = seats",
+          "explain": "And its seats.",
+          "task": "Store seats in the object."
+        },
+        {
+          "code": "show = Ticket(\"Up\", 2)",
+          "explain": "show points at a Ticket object with film 'Up' and seats 2.",
+          "task": "Make a ticket for Up with 2 seats, called show."
+        },
+        {
+          "code": "show.seats = show.seats + 1",
+          "explain": "You can change an attribute from outside with the dot, like a variable: seats was 2, now 3.",
+          "task": "Add 1 to the seats of show.",
+          "circle": "show.seats"
+        },
+        {
+          "code": "print(show.film, show.seats)",
+          "explain": "Up 3",
+          "task": "Print the film and seats of show."
+        },
+        {
+          "code": "print(type(show) == Ticket)",
+          "explain": "True: the object remembers its class. Ticket is now a type, just like str or list.",
+          "task": "Print whether the type of show is Ticket."
+        }
+      ],
+      "gen": {
+        "hash": "87d13ca60c7f1e898b3df1b8070be7258c25682395fa4d103f0841fe3698cd20",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Ticket object>",
+                    "type": "Ticket",
+                    "ref": "o2"
+                  },
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Ticket object>",
+                "type": "Ticket",
+                "ref": "o2"
+              },
+              "film": {
+                "repr": "'Up'",
+                "type": "str",
+                "text": "Up"
+              },
+              "seats": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Ticket",
+                "cls": "Ticket",
+                "classRef": "o1",
+                "attrs": {
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Ticket object>",
+                    "type": "Ticket",
+                    "ref": "o2"
+                  },
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Ticket object>",
+                    "type": "Ticket",
+                    "ref": "o2"
+                  },
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Ticket object>",
+                "type": "Ticket",
+                "ref": "o2"
+              },
+              "film": {
+                "repr": "'Up'",
+                "type": "str",
+                "text": "Up"
+              },
+              "seats": {
+                "repr": "2",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Ticket",
+                "cls": "Ticket",
+                "classRef": "o1",
+                "attrs": {
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "show": {
+                "repr": "<Ticket object>",
+                "type": "Ticket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Ticket",
+                "cls": "Ticket",
+                "classRef": "o1",
+                "attrs": {
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "show": {
+                "repr": "<Ticket object>",
+                "type": "Ticket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Ticket",
+                "cls": "Ticket",
+                "classRef": "o1",
+                "attrs": {
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "Up 3\n",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "show": {
+                "repr": "<Ticket object>",
+                "type": "Ticket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Ticket",
+                "cls": "Ticket",
+                "classRef": "o1",
+                "attrs": {
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "True\n",
+            "vars": {
+              "Ticket": {
+                "repr": "<class 'Ticket'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "show": {
+                "repr": "<Ticket object>",
+                "type": "Ticket",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Ticket",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Ticket",
+                "cls": "Ticket",
+                "classRef": "o1",
+                "attrs": {
+                  "film": {
+                    "repr": "'Up'",
+                    "type": "str",
+                    "text": "Up"
+                  },
+                  "seats": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "When line 3 runs, what does self point at?",
+      "options": [
+        "The new Robot object that line 4 is making",
+        "The class Robot",
+        "The text 'Zed'",
+        "Nothing yet"
+      ],
+      "answer": 0,
+      "why": "Calling the class makes the object first, then runs __init__ with self pointing at it."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 6,
+      "q": "How many Pen objects exist after line 6?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0: Pen is only a plan"
+      ],
+      "answer": 0,
+      "why": "Each call of Pen(...) made one object."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 8,
+      "q": "What does line 8 print?",
+      "options": [
+        "blue 35",
+        "red 80",
+        "blue 80",
+        "color ink"
+      ],
+      "answer": 0,
+      "why": "blue points at the second object, which has its own color and ink."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 6,
+      "q": "What is show.seats after line 6?",
+      "options": [
+        "3",
+        "2",
+        "1",
+        "An error: attributes cannot change"
+      ],
+      "answer": 0,
+      "why": "It was 2 and line 6 added 1."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks so every Cup object keeps its drink. The program prints:\ntea",
+      "code": [
+        "class Cup:",
+        "    def ___(self, drink):",
+        "        ___.drink = drink",
+        "",
+        "",
+        "mine = Cup(\"tea\")",
+        "print(mine.drink)"
+      ],
+      "answers": [
+        "__init__",
+        "self"
+      ],
+      "gen": {
+        "hash": "f2a3c1219e37715516fa5a323633c1ce3ad3d8c6206bf5b9f130dcb3e6c8785a",
+        "expected": {
+          "stdout": "tea",
+          "vars": {
+            "Cup": {
+              "repr": "<class 'Cup'>",
+              "type": "type"
+            },
+            "mine": {
+              "repr": "<Cup object>",
+              "type": "Cup"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks to store both values and make a planet. The program prints:\nEarth 1",
+      "code": [
+        "class Planet:",
+        "    def __init__(self, name, moons):",
+        "        self.name = name",
+        "        self.moons = ___",
+        "",
+        "",
+        "earth = ___(\"Earth\", 1)",
+        "print(earth.name, earth.moons)"
+      ],
+      "answers": [
+        "moons",
+        "Planet"
+      ],
+      "gen": {
+        "hash": "de43551c9231d5c723878a3da6af8c5069108703cc037264e94d387a6f68a174",
+        "expected": {
+          "stdout": "Earth 1",
+          "vars": {
+            "Planet": {
+              "repr": "<class 'Planet'>",
+              "type": "type"
+            },
+            "earth": {
+              "repr": "<Planet object>",
+              "type": "Planet"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order and indent them. The program prints:\nEmma 474",
+      "lines": [
+        "class Book:",
+        "    def __init__(self, title, pages):",
+        "        self.title = title",
+        "        self.pages = pages",
+        "novel = Book(\"Emma\", 474)",
+        "print(novel.title, novel.pages)"
+      ],
+      "gen": {
+        "hash": "e9f6bc566a4fd9112992f366859606658d8fbf9587b263c84b542eddf89c5a00",
+        "expected": {
+          "stdout": "Emma 474",
+          "vars": {
+            "Book": {
+              "repr": "<class 'Book'>",
+              "type": "type"
+            },
+            "novel": {
+              "repr": "<Book object>",
+              "type": "Book"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nYellow\nIt stops with an AttributeError. Fix __init__ so the title is kept in the object.",
+      "code": [
+        "class Song:",
+        "    def __init__(self, title):",
+        "        title = title",
+        "",
+        "",
+        "hit = Song(\"Yellow\")",
+        "print(hit.title)"
+      ],
+      "solution": [
+        "class Song:",
+        "    def __init__(self, title):",
+        "        self.title = title",
+        "",
+        "",
+        "hit = Song(\"Yellow\")",
+        "print(hit.title)"
+      ],
+      "tests": [
+        {
+          "name": "prints the title",
+          "stdout": "Yellow"
+        },
+        {
+          "name": "every song keeps its title",
+          "post": "assert Song(\"Hello\").title == \"Hello\", \"Song('Hello').title should be Hello\""
+        }
+      ],
+      "hint": "title = title only changes the local name. Put it in the object: self.title = title.",
+      "gen": {
+        "hash": "9042a61d2dd135800667580c6ce47454daf2f2ebdce261359850671cce317c58",
+        "error": "AttributeError: 'Song' object has no attribute 'title'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Give Pet a second attribute, sound, passed in when the pet is made. Make cat with Pet(\"Mog\", \"purr\") and print its name and sound. It prints:\nMog purr",
+      "code": [
+        "class Pet:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "cat = Pet(\"Mog\")",
+        "print(cat.name)"
+      ],
+      "solution": [
+        "class Pet:",
+        "    def __init__(self, name, sound):",
+        "        self.name = name",
+        "        self.sound = sound",
+        "",
+        "",
+        "cat = Pet(\"Mog\", \"purr\")",
+        "print(cat.name, cat.sound)"
+      ],
+      "tests": [
+        {
+          "name": "name and sound",
+          "stdout": "Mog purr"
+        },
+        {
+          "name": "every pet keeps its sound",
+          "post": "assert Pet(\"Rex\", \"woof\").sound == \"woof\", \"Pet('Rex', 'woof').sound should be woof\""
+        }
+      ],
+      "hint": "Add sound to the def line, then self.sound = sound.",
+      "gen": {
+        "hash": "53b65eca4d30a8a5e574aa88ab3f93250c1f002f24d167422877c95e11bef08a"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Make a second City called b for Bergen with 291 people (in thousands) and print it like the first. Then print the total people of both cities. It prints:\nOslo 709\nBergen 291\n1000",
+      "code": [
+        "class City:",
+        "    def __init__(self, name, people):",
+        "        self.name = name",
+        "        self.people = people",
+        "",
+        "",
+        "a = City(\"Oslo\", 709)",
+        "print(a.name, a.people)"
+      ],
+      "solution": [
+        "class City:",
+        "    def __init__(self, name, people):",
+        "        self.name = name",
+        "        self.people = people",
+        "",
+        "",
+        "a = City(\"Oslo\", 709)",
+        "b = City(\"Bergen\", 291)",
+        "print(a.name, a.people)",
+        "print(b.name, b.people)",
+        "print(a.people + b.people)"
+      ],
+      "tests": [
+        {
+          "name": "two cities and the total",
+          "stdout": "Oslo 709\nBergen 291\n1000",
+          "post": "assert b.name == \"Bergen\", \"b should be a City for Bergen\""
+        }
+      ],
+      "hint": "b = City(\"Bergen\", 291), then print(a.people + b.people).",
+      "gen": {
+        "hash": "19ab50e1aab435e1cdb44aefaf9643941efff3cf03e7bada23395f4294d3d492"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 0
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a class Rectangle whose __init__ takes width and height and keeps both as attributes. Make a 3 by 5 rectangle called r and print its area (width times height). It prints:\n15",
+      "solution": [
+        "class Rectangle:",
+        "    def __init__(self, width, height):",
+        "        self.width = width",
+        "        self.height = height",
+        "",
+        "",
+        "r = Rectangle(3, 5)",
+        "print(r.width * r.height)"
+      ],
+      "tests": [
+        {
+          "name": "the area of a 3 by 5 rectangle",
+          "stdout": "15"
+        },
+        {
+          "name": "keeps width and height",
+          "post": "box = Rectangle(2, 4)\nassert box.width == 2 and box.height == 4, \"Rectangle(2, 4) should have width 2 and height 4\""
+        }
+      ],
+      "hints": [
+        "class Rectangle: then def __init__(self, width, height):",
+        "self.width = width and self.height = height, then r = Rectangle(3, 5)"
+      ],
+      "gen": {
+        "hash": "31f011da1f8a826f26721cc765fa0c7cd32e0be6f6212bfac17b0c573f12b8e3"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does the line class Dog: make?",
+      "options": [
+        "A class: a plan for Dog objects, with no dog yet",
+        "One Dog object",
+        "A function called Dog that runs now",
+        "A variable holding a str"
+      ],
+      "answer": 0,
+      "why": "Objects are made later, by calling the class."
+    },
+    {
+      "q": "When does __init__ run?",
+      "options": [
+        "Each time a new object is made by calling the class",
+        "Once, when the class line runs",
+        "Only when you call obj.__init__()",
+        "When the program ends"
+      ],
+      "answer": 0,
+      "why": "Python runs it on every new object."
+    },
+    {
+      "q": "In def __init__(self, name):, what is self?",
+      "options": [
+        "The new object being made",
+        "The class",
+        "The value of name",
+        "A keyword you must not change"
+      ],
+      "answer": 0,
+      "why": "Python passes the new object as the first argument."
+    },
+    {
+      "q": "a = Dog(\"Rex\") and b = Dog(\"Bo\"). How many Dog objects are there?",
+      "options": [
+        "2",
+        "1",
+        "0",
+        "3, with the class"
+      ],
+      "answer": 0,
+      "why": "Each call makes a separate object. The class is not one of its own objects."
+    },
+    {
+      "q": "What does self.name = name do in __init__?",
+      "options": [
+        "Puts an attribute called name inside the new object",
+        "Makes a global variable",
+        "Renames the class",
+        "Nothing until you print it"
+      ],
+      "answer": 0,
+      "why": "Attributes set on self live in that object."
+    },
+    {
+      "q": "__init__(self, film, seats). Which value goes to seats in Ticket(\"Up\", 2)?",
+      "options": [
+        "2",
+        "\"Up\"",
+        "The new object",
+        "Nothing: seats needs a default"
+      ],
+      "answer": 0,
+      "why": "Python fills in self, so the values in the brackets go to film and seats."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Leaving out self",
+      "code": [
+        "class Robot:",
+        "    def __init__(name):",
+        "        name = name",
+        "",
+        "",
+        "bot = Robot(\"Zed\")"
+      ],
+      "explain": "Python always passes the new object first, so __init__ needs a parameter for it. Put self first.",
+      "fix": [
+        "class Robot:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "bot = Robot(\"Zed\")"
+      ],
+      "gen": {
+        "hash": "815fa5395511117717bc7285c3b09b3fb8a07a89fcc391caa0d53889eb948ce6",
+        "error": "TypeError: Robot.__init__() takes 1 positional argument but 2 were given",
+        "line": 6
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Spelling __init__ wrong",
+      "code": [
+        "class Robot:",
+        "    def __int__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "bot = Robot(\"Zed\")"
+      ],
+      "explain": "__int__ is not __init__, so Python never finds a method to fill the object in and does not expect any values. Two underscores, init, two underscores.",
+      "fix": [
+        "class Robot:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "",
+        "bot = Robot(\"Zed\")"
+      ],
+      "gen": {
+        "hash": "ebf8b84698ff2259e1fa02acf8d30cc69212aae723536827d4788355083383c9",
+        "error": "TypeError: Robot() takes no arguments",
+        "line": 6
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Too few values for __init__",
+      "code": [
+        "class Pen:",
+        "    def __init__(self, color, ink):",
+        "        self.color = color",
+        "        self.ink = ink",
+        "",
+        "",
+        "red = Pen(\"red\")"
+      ],
+      "explain": "__init__ needs a color and an ink. Pass a value for every parameter after self.",
+      "fix": [
+        "class Pen:",
+        "    def __init__(self, color, ink):",
+        "        self.color = color",
+        "        self.ink = ink",
+        "",
+        "",
+        "red = Pen(\"red\", 80)"
+      ],
+      "gen": {
+        "hash": "c8f4a283ace441d3e04f385735652a63f3d30b5fa5be8844b3b1dc1cdcafc422",
+        "error": "TypeError: Pen.__init__() missing 1 required positional argument: 'ink'",
+        "line": 7
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: class objects",
+      "url": "https://docs.python.org/3/tutorial/classes.html#class-objects"
+    },
+    {
+      "title": "Python tutorial: instance objects",
+      "url": "https://docs.python.org/3/tutorial/classes.html#instance-objects"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 27. Class Coding Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 28. A More Realistic Example"
+    }
+  ]
+}
