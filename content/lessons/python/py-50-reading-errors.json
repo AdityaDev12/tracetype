@@ -1,0 +1,1952 @@
+{
+  "id": "py-50-reading-errors",
+  "track": "python",
+  "unit": "py-u9",
+  "order": 50,
+  "title": "Reading error messages",
+  "summary": "Read a traceback from the bottom up: the error type, its message, the line where it happened and the calls that led there.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "errorflow",
+    "memory"
+  ],
+  "intro": {
+    "text": "When a line goes wrong and nothing handles it, Python **stops** the program and prints a **traceback**:\n\n```\nTraceback (most recent call last):\n  File \"shop.py\", line 4, in <module>\n    label = \"Price: \" + price\nTypeError: can only concatenate str (not \"int\") to str\n```\n\nIt has three parts:\n\n- The heading: `Traceback (most recent call last):`\n- One **File** entry per call that was running: the file, the **line number**, the function (`<module>` means the main program), and the code of that line.\n- The **last line**: the error **type** (`TypeError`) and a **message** that says what went wrong.\n\nRead it **from the bottom up**. The type tells you the kind of problem. The message gives the details. The last File entry is where it happened. The entries above it are the calls that led there, oldest first.\n\nCommon types: `NameError` (a name that does not exist), `TypeError` (the wrong type of value), `ValueError` (the right type, a bad value), `IndexError` (no such position), `KeyError` (no such key), `ZeroDivisionError`, `AttributeError` (no such method).",
+    "analogy": "A parcel tracking page. The newest update is at the bottom: \"could not deliver, nobody home\". Above it you see every place the parcel went through to get there. You read the bottom first to know what happened, then look up to see how it got there."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "names = [\"Ada\", \"Bo\"]",
+        "print(names[0])",
+        "print(names[2])",
+        "print(\"done\")"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "Ada\nIndexError",
+        "Ada\nBo\ndone",
+        "Ada\nKeyError",
+        "IndexError"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "Line 2 prints Ada. The list has positions 0 and 1 only, so line 3 stops the program with an IndexError, and done is never printed.",
+      "gen": {
+        "hash": "59dadfb8b6391f5aafb120a68871d50b2b399bd9f7296d71de4d3ef28ebe89dc",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "names": {
+                "repr": "['Ada', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ada'",
+                    "type": "str",
+                    "text": "Ada"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Ada\n",
+            "vars": {
+              "names": {
+                "repr": "['Ada', 'Bo']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'Ada'",
+                    "type": "str",
+                    "text": "Ada"
+                  },
+                  {
+                    "repr": "'Bo'",
+                    "type": "str",
+                    "text": "Bo"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "Ada\nIndexError",
+        "error": {
+          "type": "IndexError",
+          "message": "IndexError: list index out of range",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "IndexError",
+              "message": "IndexError: list index out of range",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "IndexError",
+            "message": "IndexError: list index out of range",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "ages = {\"Kim\": 31}",
+        "print(\"start\")",
+        "print(ages[\"kim\"])"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "start\nKeyError",
+        "start\n31",
+        "start\nNameError",
+        "start\nNone"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "Keys care about capital letters: \"kim\" is not \"Kim\", so the lookup fails with a KeyError.",
+      "gen": {
+        "hash": "1482f49fd7adc878b248a6d91197b32c502ca13f7b8e390c2384609f8e87e8e5",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 31}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "start\n",
+            "vars": {
+              "ages": {
+                "repr": "{'Kim': 31}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Kim'",
+                      "type": "str",
+                      "text": "Kim"
+                    },
+                    {
+                      "repr": "31",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ],
+        "output": "start\nKeyError",
+        "error": {
+          "type": "KeyError",
+          "message": "KeyError: 'kim'",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "KeyError",
+              "message": "KeyError: 'kim'",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "KeyError",
+            "message": "KeyError: 'kim'",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "def shout(word):",
+        "    return word.upper() + \"!\"",
+        "",
+        "print(shout(\"hi\"))",
+        "print(shout(5))"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "HI!\nAttributeError",
+        "HI!\n5!",
+        "HI!\nTypeError",
+        "AttributeError"
+      ],
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "why": "The first call works. A number has no upper() method, so the second call fails inside shout with an AttributeError.",
+      "gen": {
+        "hash": "f6e89bb24ae010e7a1a5b2b67da2e55c592179a2c7896bc8acb3f7c78da900f7",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "shout",
+                "line": 2,
+                "locals": {
+                  "word": {
+                    "repr": "'hi'",
+                    "type": "str",
+                    "text": "hi"
+                  }
+                }
+              }
+            ],
+            "main": 4,
+            "func": "shout",
+            "locals": {
+              "word": {
+                "repr": "'hi'",
+                "type": "str",
+                "text": "hi"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "shout",
+                "args": {
+                  "word": {
+                    "repr": "'hi'",
+                    "type": "str",
+                    "text": "hi"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "shout",
+                "value": {
+                  "repr": "'HI!'",
+                  "type": "str",
+                  "text": "HI!"
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "HI!\n",
+            "vars": {
+              "shout": {
+                "repr": "<function shout>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "shout",
+                "params": [
+                  "word"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "HI!\nAttributeError",
+        "error": {
+          "type": "AttributeError",
+          "message": "AttributeError: 'int' object has no attribute 'upper'",
+          "line": 2,
+          "tb": [
+            {
+              "line": 5,
+              "func": "<module>"
+            },
+            {
+              "line": 2,
+              "func": "shout"
+            }
+          ],
+          "events": [
+            {
+              "kind": "call",
+              "func": "shout",
+              "args": {
+                "word": {
+                  "repr": "5",
+                  "type": "int"
+                }
+              }
+            },
+            {
+              "kind": "raise",
+              "type": "AttributeError",
+              "message": "AttributeError: 'int' object has no attribute 'upper'",
+              "line": 2,
+              "func": "shout"
+            },
+            {
+              "kind": "unwind",
+              "func": "<module>",
+              "line": 5
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "call",
+            "func": "shout",
+            "args": {
+              "word": {
+                "repr": "5",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "kind": "raise",
+            "type": "AttributeError",
+            "message": "AttributeError: 'int' object has no attribute 'upper'",
+            "line": 2,
+            "func": "shout"
+          },
+          {
+            "kind": "unwind",
+            "func": "<module>",
+            "line": 5
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "The three parts of a traceback",
+      "raises": true,
+      "visuals": [
+        "errorflow",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 4,
+          "find": "price",
+          "label": "make it fail or work",
+          "kind": "choice",
+          "options": [
+            "price",
+            "str(price)"
+          ]
+        }
+      ],
+      "lines": [
+        {
+          "code": "item = \"tea\"",
+          "explain": "Some text.",
+          "task": "Store tea in item."
+        },
+        {
+          "code": "price = 4",
+          "explain": "A whole number, an int.",
+          "task": "Store 4 in price."
+        },
+        {
+          "code": "print(\"Buying\", item)",
+          "explain": "Prints Buying tea. This is the last line that works. Next to it, the error flow panel shows the traceback Python printed when line 4 failed.",
+          "task": "Print Buying and item.",
+          "note": "last good line"
+        },
+        {
+          "code": "label = \"Price: \" + price",
+          "explain": "+ cannot join text and a number, so this line fails with a TypeError. Read the traceback from the bottom: the type, the message, then line 4.",
+          "task": "Store Price: joined with price in label.",
+          "circle": "+ price"
+        },
+        {
+          "code": "print(label)",
+          "explain": "This line never runs: the program stopped at line 4. Try the knob: str(price) turns the number into text and the error goes away.",
+          "task": "Print label."
+        }
+      ],
+      "gen": {
+        "hash": "809854fc85b54855329e17f6328b86b85d306b906d1863efb58642ca68d96d02",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "item": {
+                "repr": "'tea'",
+                "type": "str",
+                "text": "tea"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "item": {
+                "repr": "'tea'",
+                "type": "str",
+                "text": "tea"
+              },
+              "price": {
+                "repr": "4",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "Buying tea\n",
+            "vars": {
+              "item": {
+                "repr": "'tea'",
+                "type": "str",
+                "text": "tea"
+              },
+              "price": {
+                "repr": "4",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: can only concatenate str (not \"int\") to str",
+          "line": 4,
+          "tb": [
+            {
+              "line": 4,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: can only concatenate str (not \"int\") to str",
+              "line": 4,
+              "func": "<module>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e2",
+      "title": "An error inside a function",
+      "raises": true,
+      "visuals": [
+        "errorflow",
+        "stack"
+      ],
+      "lines": [
+        {
+          "code": "def average(nums):",
+          "explain": "A function that works out the average.",
+          "task": "Start a function called average with a parameter nums."
+        },
+        {
+          "code": "    total = sum(nums)",
+          "explain": "Adds up the numbers. On the second call nums is empty, so the next line divides by len(nums), which is 0. That is the last step: the error flow panel shows the traceback with three File entries, line 8 in the main program, line 5 in report and line 3 in average. Read the bottom one first.",
+          "task": "Store the sum of nums in total."
+        },
+        {
+          "code": "    return total / len(nums)",
+          "explain": "Divides by how many there are. For an empty list that is 0, and dividing by 0 fails.",
+          "task": "Give back total divided by the length of nums."
+        },
+        {
+          "code": "def report(name, nums):",
+          "explain": "A function that calls average.",
+          "task": "Start a function called report with parameters name and nums."
+        },
+        {
+          "code": "    avg = average(nums)",
+          "explain": "Calls average and waits for its answer.",
+          "task": "Store average of nums in avg."
+        },
+        {
+          "code": "    print(name, avg)",
+          "explain": "Prints Ana 7.0 on the first call. Watch the stack: report() on top while it runs.",
+          "task": "Print name and avg.",
+          "note": "first call works"
+        },
+        {
+          "code": "report(\"Ana\", [8, 6])",
+          "explain": "The first call works.",
+          "task": "Call report with Ana and the list 8, 6."
+        },
+        {
+          "code": "report(\"Ben\", [])",
+          "explain": "The second call gets an empty list and fails deep inside average.",
+          "task": "Call report with Ben and an empty list.",
+          "note": "read the last File line"
+        }
+      ],
+      "gen": {
+        "hash": "3c9c7650cccc79b8ec49f9550d429e7dfbc21a67b6308980aeddd0025ffa6238",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 5,
+                "locals": {
+                  "name": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "func": "average",
+                "line": 2,
+                "locals": {
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "total": {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "average",
+            "locals": {
+              "nums": {
+                "repr": "[8, 6]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "total": {
+                "repr": "14",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "report",
+                "args": {
+                  "name": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "average",
+                "args": {
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 5,
+                "locals": {
+                  "name": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "func": "average",
+                "line": 3,
+                "locals": {
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "total": {
+                    "repr": "14",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "average",
+            "locals": {
+              "nums": {
+                "repr": "[8, 6]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "total": {
+                "repr": "14",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "average",
+                "value": {
+                  "repr": "7.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 5,
+                "locals": {
+                  "name": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "avg": {
+                    "repr": "7.0",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "report",
+            "locals": {
+              "name": {
+                "repr": "'Ana'",
+                "type": "str",
+                "text": "Ana"
+              },
+              "nums": {
+                "repr": "[8, 6]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "avg": {
+                "repr": "7.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "Ana 7.0\n",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 6,
+                "locals": {
+                  "name": {
+                    "repr": "'Ana'",
+                    "type": "str",
+                    "text": "Ana"
+                  },
+                  "nums": {
+                    "repr": "[8, 6]",
+                    "type": "list",
+                    "ref": "o3"
+                  },
+                  "avg": {
+                    "repr": "7.0",
+                    "type": "float"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "report",
+            "locals": {
+              "name": {
+                "repr": "'Ana'",
+                "type": "str",
+                "text": "Ana"
+              },
+              "nums": {
+                "repr": "[8, 6]",
+                "type": "list",
+                "ref": "o3"
+              },
+              "avg": {
+                "repr": "7.0",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "8",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "6",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "report",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "average": {
+                "repr": "<function average>",
+                "type": "function",
+                "ref": "o1"
+              },
+              "report": {
+                "repr": "<function report>",
+                "type": "function",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "report",
+                "line": 5,
+                "locals": {
+                  "name": {
+                    "repr": "'Ben'",
+                    "type": "str",
+                    "text": "Ben"
+                  },
+                  "nums": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "func": "average",
+                "line": 2,
+                "locals": {
+                  "nums": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o4"
+                  },
+                  "total": {
+                    "repr": "0",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "average",
+            "locals": {
+              "nums": {
+                "repr": "[]",
+                "type": "list",
+                "ref": "o4"
+              },
+              "total": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "average",
+                "params": [
+                  "nums"
+                ]
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "report",
+                "params": [
+                  "name",
+                  "nums"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": []
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "report",
+                "args": {
+                  "name": {
+                    "repr": "'Ben'",
+                    "type": "str",
+                    "text": "Ben"
+                  },
+                  "nums": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              },
+              {
+                "kind": "call",
+                "func": "average",
+                "args": {
+                  "nums": {
+                    "repr": "[]",
+                    "type": "list",
+                    "ref": "o4"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "error": {
+          "type": "ZeroDivisionError",
+          "message": "ZeroDivisionError: division by zero",
+          "line": 3,
+          "tb": [
+            {
+              "line": 8,
+              "func": "<module>"
+            },
+            {
+              "line": 5,
+              "func": "report"
+            },
+            {
+              "line": 3,
+              "func": "average"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "ZeroDivisionError",
+              "message": "ZeroDivisionError: division by zero",
+              "line": 3,
+              "func": "average"
+            },
+            {
+              "kind": "unwind",
+              "func": "report",
+              "line": 5
+            },
+            {
+              "kind": "unwind",
+              "func": "<module>",
+              "line": 8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Check first, so the error never happens",
+      "visuals": [
+        "dict",
+        "branch"
+      ],
+      "lines": [
+        {
+          "code": "prices = {\"tea\": 2, \"cake\": 3}",
+          "explain": "A small menu.",
+          "task": "Store tea 2 and cake 3 in a dictionary called prices."
+        },
+        {
+          "code": "order = \"coffee\"",
+          "explain": "Not on the menu. prices[order] would stop with KeyError: 'coffee'.",
+          "task": "Store coffee in order."
+        },
+        {
+          "code": "if order in prices:",
+          "explain": "After reading a KeyError you know the cause: a missing key. So test with in first. Here it is False.",
+          "task": "Test if order is in prices.",
+          "circle": "order in prices"
+        },
+        {
+          "code": "    print(order, \"costs\", prices[order])",
+          "explain": "Only runs when the key exists, so it cannot fail.",
+          "task": "Print order, costs and the price of order."
+        },
+        {
+          "code": "else:",
+          "explain": "The key is missing.",
+          "task": "Otherwise."
+        },
+        {
+          "code": "    print(\"Sorry, no\", order)",
+          "explain": "Prints Sorry, no coffee. No traceback.",
+          "task": "Print Sorry, no and order."
+        }
+      ],
+      "gen": {
+        "hash": "30db6d3ff2b27f2476616ab2d7dd6c9cf431ba76f1e599a9c8c13986b835d879",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "order": {
+                "repr": "'coffee'",
+                "type": "str",
+                "text": "coffee"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "order": {
+                "repr": "'coffee'",
+                "type": "str",
+                "text": "coffee"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 3,
+                "stmt": "if",
+                "result": false
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "Sorry, no coffee\n",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "order": {
+                "repr": "'coffee'",
+                "type": "str",
+                "text": "coffee"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 1,
+      "line": 8,
+      "q": "The traceback has three File entries. On which line did the error really happen?",
+      "options": [
+        "Line 3",
+        "Line 8",
+        "Line 5",
+        "Line 7"
+      ],
+      "answer": 0,
+      "why": "The last File entry is where it failed: line 3, return total / len(nums). The ones above are the calls that led there."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 8,
+      "q": "What type of error stopped example 2?",
+      "options": [
+        "ZeroDivisionError",
+        "TypeError",
+        "ValueError",
+        "IndexError"
+      ],
+      "answer": 0,
+      "why": "len([]) is 0, and dividing by 0 is a ZeroDivisionError."
+    },
+    {
+      "id": "i3",
+      "example": 0,
+      "line": 4,
+      "q": "In example 1, which part of the last traceback line says what kind of problem it is?",
+      "options": [
+        "TypeError, before the colon",
+        "The message after the colon",
+        "line 4",
+        "<module>"
+      ],
+      "answer": 0,
+      "why": "The name before the colon is the error type. The message after it gives the details."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 2,
+      "q": "What is stored in order after line 2?",
+      "options": [
+        "'coffee'",
+        "'tea'",
+        "2",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "order"
+      },
+      "why": "order holds the text coffee, which is not a key of prices."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "This line would stop with a TypeError. Fill in the blank so it prints:\nTotal: 7",
+      "code": [
+        "count = 7",
+        "print(\"Total: \" + ___(count))"
+      ],
+      "answers": [
+        "str"
+      ],
+      "gen": {
+        "hash": "0b414cf391982b60008ffa647cb846e7757a104e0f7435f8c9f57ed8bf3d8ca7",
+        "expected": {
+          "stdout": "Total: 7",
+          "vars": {
+            "count": {
+              "repr": "7",
+              "type": "int"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "letters[3] stops with an IndexError. Fill in the blank with a position that works, so the program prints:\nc",
+      "code": [
+        "letters = [\"a\", \"b\", \"c\"]",
+        "print(letters[___])"
+      ],
+      "answers": [
+        "2"
+      ],
+      "gen": {
+        "hash": "8df3066bc9171b3e26a14462d65ec7a8a8dbf4d8382fd75ac7d3cfbd765e97d0",
+        "expected": {
+          "stdout": "c",
+          "vars": {
+            "letters": {
+              "repr": "['a', 'b', 'c']",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so a missing key never stops the program. It prints:\nno ink",
+      "lines": [
+        "stock = {\"pen\": 3}",
+        "item = \"ink\"",
+        "if item in stock:",
+        "    print(item, stock[item])",
+        "else:",
+        "    print(\"no\", item)"
+      ],
+      "gen": {
+        "hash": "5cea6d960f2d3de269564d86775e77898df89fc4ae90be2381b735c46616bf2b",
+        "expected": {
+          "stdout": "no ink",
+          "vars": {
+            "stock": {
+              "repr": "{'pen': 3}",
+              "type": "dict"
+            },
+            "item": {
+              "repr": "'ink'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\n15\nIt stops with a NameError. Read the message (it even suggests the right name) and fix the line.",
+      "code": [
+        "score = 10",
+        "bonus = 5",
+        "print(scor + bonus)"
+      ],
+      "solution": [
+        "score = 10",
+        "bonus = 5",
+        "print(score + bonus)"
+      ],
+      "tests": [
+        {
+          "name": "prints 15",
+          "stdout": "15"
+        }
+      ],
+      "hint": "The message says name 'scor' is not defined. Did you mean: 'score'?",
+      "gen": {
+        "hash": "12962c6fd207398610b1ec20bdbfd8da6b377b922e2c0609901d95cf57846188",
+        "error": "NameError: name 'scor' is not defined. Did you mean: 'score'?"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "average([]) stops with a ZeroDivisionError. Change average so it gives back 0 for an empty list. The program should print:\n0\n5.0",
+      "code": [
+        "def average(nums):",
+        "    return sum(nums) / len(nums)",
+        "",
+        "print(average([]))",
+        "print(average([4, 6]))"
+      ],
+      "solution": [
+        "def average(nums):",
+        "    if len(nums) == 0:",
+        "        return 0",
+        "    return sum(nums) / len(nums)",
+        "",
+        "print(average([]))",
+        "print(average([4, 6]))"
+      ],
+      "tests": [
+        {
+          "name": "prints 0 then 5.0",
+          "stdout": "0\n5.0"
+        },
+        {
+          "name": "still averages",
+          "post": "assert average([1, 2]) == 1.5, 'average([1, 2]) should give back 1.5'"
+        }
+      ],
+      "hint": "Before dividing, test if len(nums) == 0: and return 0.",
+      "gen": {
+        "hash": "76c275f7d3c21770fa429cd197fc16914263249820ab83fe55116cc9a0679261"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The second print stops with KeyError: 'sun'. Change it so a missing key prints unknown instead. The program should print:\nblue\nunknown",
+      "code": [
+        "colors = {\"sky\": \"blue\", \"grass\": \"green\"}",
+        "print(colors[\"sky\"])",
+        "print(colors[\"sun\"])"
+      ],
+      "solution": [
+        "colors = {\"sky\": \"blue\", \"grass\": \"green\"}",
+        "print(colors[\"sky\"])",
+        "print(colors.get(\"sun\", \"unknown\"))"
+      ],
+      "tests": [
+        {
+          "name": "prints blue then unknown",
+          "stdout": "blue\nunknown"
+        }
+      ],
+      "hint": "colors.get(key, default) gives back the default when the key is missing.",
+      "gen": {
+        "hash": "32177b7c64b5d0129f52ef28b4fc7a6bf1a12ceca795f78ef8e762104ddf124a"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function safe_item(items, i) that gives back items[i] when i is a position that exists (from 0 up to len(items) - 1), and None otherwise, so it never stops with an IndexError. Then print safe_item([\"x\", \"y\"], 1) and safe_item([\"x\", \"y\"], 5). The program should print:\ny\nNone",
+      "solution": [
+        "def safe_item(items, i):",
+        "    if 0 <= i < len(items):",
+        "        return items[i]",
+        "    return None",
+        "",
+        "print(safe_item([\"x\", \"y\"], 1))",
+        "print(safe_item([\"x\", \"y\"], 5))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "y\nNone"
+        },
+        {
+          "name": "first item",
+          "post": "assert safe_item([7, 8, 9], 0) == 7, 'safe_item([7, 8, 9], 0) should give back 7'"
+        },
+        {
+          "name": "just past the end",
+          "post": "assert safe_item([7, 8, 9], 3) is None, 'safe_item([7, 8, 9], 3) should give back None'"
+        },
+        {
+          "name": "empty list",
+          "post": "assert safe_item([], 0) is None, 'safe_item([], 0) should give back None'"
+        }
+      ],
+      "hints": [
+        "A position exists when 0 <= i and i < len(items)",
+        "Return items[i] inside the if, and None after it"
+      ],
+      "gen": {
+        "hash": "b0a6eb9d0954d0de010efb1bb1539f16f0ccc0d56db3f6df9223c37a2c428673"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Where should you start reading a traceback?",
+      "options": [
+        "At the bottom: the error type and message",
+        "At the top line",
+        "At the first File entry",
+        "Anywhere, they all say the same"
+      ],
+      "answer": 0,
+      "why": "The last line names the problem. Then the File entry just above it says where."
+    },
+    {
+      "q": "A traceback has three File entries. Which one is where the error happened?",
+      "options": [
+        "The last one",
+        "The first one",
+        "The middle one",
+        "None of them"
+      ],
+      "answer": 0,
+      "why": "They go from the oldest call to the newest. The newest, at the bottom, is where it failed."
+    },
+    {
+      "q": "What does `in <module>` mean in a File entry?",
+      "options": [
+        "The line is in the main program, not in a function",
+        "The error is in a module you imported",
+        "Python could not find the file",
+        "The line is inside a loop"
+      ],
+      "answer": 0,
+      "why": "<module> is Python's name for the main part of the file."
+    },
+    {
+      "q": "`int(\"ten\")` stops with which error?",
+      "options": [
+        "ValueError",
+        "TypeError",
+        "NameError",
+        "KeyError"
+      ],
+      "answer": 0,
+      "why": "It is text, which int() accepts, but its value cannot become a number."
+    },
+    {
+      "q": "`\"Age: \" + 30` stops with which error?",
+      "options": [
+        "TypeError",
+        "ValueError",
+        "SyntaxError",
+        "IndexError"
+      ],
+      "answer": 0,
+      "why": "+ cannot join a str and an int: the types do not fit."
+    },
+    {
+      "q": "What happens to the lines after the one that failed?",
+      "options": [
+        "They never run",
+        "They run after the message",
+        "Only print lines run",
+        "Python skips just one line"
+      ],
+      "answer": 0,
+      "why": "An error that nothing handles stops the whole program at that line."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Joining text and a number with +",
+      "code": [
+        "age = 30",
+        "print(\"Age: \" + age)"
+      ],
+      "explain": "+ only joins text to text. Turn the number into text with str(), or use a comma in print.",
+      "fix": [
+        "age = 30",
+        "print(\"Age: \" + str(age))"
+      ],
+      "gen": {
+        "hash": "a947d23dfa7c8db80f689006d2d3bcd4b03e256ccf3bc824bff722e96ec8bb4e",
+        "error": "TypeError: can only concatenate str (not \"int\") to str",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Asking for a position past the end",
+      "code": [
+        "days = [\"mon\", \"tue\"]",
+        "print(days[2])"
+      ],
+      "explain": "Two items have positions 0 and 1. The message list index out of range means the position does not exist.",
+      "fix": [
+        "days = [\"mon\", \"tue\"]",
+        "print(days[1])"
+      ],
+      "gen": {
+        "hash": "d5fba0c227244936b7273076a36ce15815bbeb64686dad6e95c07f75d369c4b9",
+        "error": "IndexError: list index out of range",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "A key with different capitals",
+      "code": [
+        "points = {\"Tom\": 5}",
+        "print(points[\"tom\"])"
+      ],
+      "explain": "The KeyError message shows the key that was missing: 'tom'. Keys must match exactly, capitals too.",
+      "fix": [
+        "points = {\"Tom\": 5}",
+        "print(points[\"Tom\"])"
+      ],
+      "gen": {
+        "hash": "45b1e7e514e902a713f21b0761e46808b0ef3fc228df20c72a350cc5c7ca573a",
+        "error": "KeyError: 'tom'",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: errors and exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html"
+    },
+    {
+      "title": "Built-in exceptions",
+      "url": "https://docs.python.org/3/library/exceptions.html"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 33. Exception Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 35. Exception Objects"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 15. The Documentation Interlude"
+    }
+  ]
+}

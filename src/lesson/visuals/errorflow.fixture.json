@@ -1,0 +1,1216 @@
+{
+ "flow": {
+  "code": [
+   "def half(n):",
+   "    if n < 0:",
+   "        raise ValueError(\"no negatives\")",
+   "    return n / 2",
+   "",
+   "try:",
+   "    x = int(\"12\")",
+   "    y = half(-x)",
+   "    print(\"never\")",
+   "except ValueError as e:",
+   "    print(\"bad:\", e)",
+   "else:",
+   "    print(\"ok\")",
+   "finally:",
+   "    print(\"done\")",
+   "print(\"end\")"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 7,
+    "stdout": "",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "stack": [
+     {
+      "func": "half",
+      "line": 2,
+      "locals": {
+       "n": {
+        "repr": "-12",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "half",
+    "locals": {
+     "n": {
+      "repr": "-12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "half",
+      "args": {
+       "n": {
+        "repr": "-12",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "test",
+      "line": 2,
+      "stmt": "if",
+      "result": true
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "stdout": "",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "raise",
+      "type": "ValueError",
+      "message": "ValueError: no negatives",
+      "line": 3,
+      "func": "half"
+     },
+     {
+      "kind": "unwind",
+      "func": "<module>",
+      "line": 8
+     }
+    ]
+   },
+   {
+    "line": 10,
+    "stdout": "",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     },
+     "e": {
+      "repr": "ValueError('no negatives')",
+      "type": "ValueError"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "caught",
+      "type": "ValueError",
+      "line": 10
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "stdout": "bad: no negatives\n",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 15,
+    "stdout": "done\n",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 16,
+    "stdout": "end\n",
+    "vars": {
+     "half": {
+      "repr": "<function half>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "x": {
+      "repr": "12",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "half",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "clean": {
+  "code": [
+   "try:",
+   "    n = int(\"7\")",
+   "except ValueError:",
+   "    print(\"bad\")",
+   "else:",
+   "    print(\"got\", n)",
+   "finally:",
+   "    print(\"bye\")",
+   "print(\"end\")"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {}
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "n": {
+      "repr": "7",
+      "type": "int"
+     }
+    }
+   },
+   {
+    "line": 6,
+    "stdout": "got 7\n",
+    "vars": {
+     "n": {
+      "repr": "7",
+      "type": "int"
+     }
+    }
+   },
+   {
+    "line": 8,
+    "stdout": "bye\n",
+    "vars": {
+     "n": {
+      "repr": "7",
+      "type": "int"
+     }
+    }
+   },
+   {
+    "line": 9,
+    "stdout": "end\n",
+    "vars": {
+     "n": {
+      "repr": "7",
+      "type": "int"
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "nomatch": {
+  "code": [
+   "try:",
+   "    n = int(\"x7\")",
+   "except KeyError:",
+   "    print(\"bad\")",
+   "finally:",
+   "    print(\"bye\")",
+   "print(\"end\")"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {}
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {},
+    "events": [
+     {
+      "kind": "raise",
+      "type": "ValueError",
+      "message": "ValueError: invalid literal for int() with base 10: 'x7'",
+      "line": 2,
+      "func": "<module>"
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {},
+    "events": [
+     {
+      "kind": "finally",
+      "line": 6
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "stdout": "bye\n",
+    "vars": {}
+   }
+  ],
+  "error": {
+   "type": "ValueError",
+   "message": "ValueError: invalid literal for int() with base 10: 'x7'",
+   "line": 2,
+   "tb": [
+    {
+     "line": 2,
+     "func": "<module>"
+    }
+   ]
+  }
+ },
+ "loop": {
+  "code": [
+   "while True:",
+   "    text = input(\"Age? \")",
+   "    try:",
+   "        age = int(text)",
+   "        break",
+   "    except ValueError:",
+   "        print(\"Not a number\")",
+   "print(age)"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {},
+    "events": [
+     {
+      "kind": "test",
+      "line": 1,
+      "stmt": "while",
+      "result": true
+     },
+     {
+      "kind": "loop",
+      "line": 1,
+      "stmt": "while",
+      "round": 1
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "Age? ten\n",
+    "vars": {
+     "text": {
+      "repr": "'ten'",
+      "type": "str",
+      "text": "ten"
+     }
+    },
+    "events": [
+     {
+      "kind": "input",
+      "prompt": "Age? ",
+      "value": "ten",
+      "index": 0
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'ten'",
+      "type": "str",
+      "text": "ten"
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'ten'",
+      "type": "str",
+      "text": "ten"
+     }
+    },
+    "events": [
+     {
+      "kind": "raise",
+      "type": "ValueError",
+      "message": "ValueError: invalid literal for int() with base 10: 'ten'",
+      "line": 4,
+      "func": "<module>"
+     }
+    ]
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'ten'",
+      "type": "str",
+      "text": "ten"
+     }
+    },
+    "events": [
+     {
+      "kind": "caught",
+      "type": "ValueError",
+      "line": 6
+     }
+    ]
+   },
+   {
+    "line": 7,
+    "stdout": "Not a number\n",
+    "vars": {
+     "text": {
+      "repr": "'ten'",
+      "type": "str",
+      "text": "ten"
+     }
+    }
+   },
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'ten'",
+      "type": "str",
+      "text": "ten"
+     }
+    },
+    "events": [
+     {
+      "kind": "test",
+      "line": 1,
+      "stmt": "while",
+      "result": true
+     },
+     {
+      "kind": "loop",
+      "line": 1,
+      "stmt": "while",
+      "round": 2
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "Age? 10\n",
+    "vars": {
+     "text": {
+      "repr": "'10'",
+      "type": "str",
+      "text": "10"
+     }
+    },
+    "events": [
+     {
+      "kind": "input",
+      "prompt": "Age? ",
+      "value": "10",
+      "index": 1
+     }
+    ]
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'10'",
+      "type": "str",
+      "text": "10"
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'10'",
+      "type": "str",
+      "text": "10"
+     },
+     "age": {
+      "repr": "10",
+      "type": "int"
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "text": {
+      "repr": "'10'",
+      "type": "str",
+      "text": "10"
+     },
+     "age": {
+      "repr": "10",
+      "type": "int"
+     }
+    },
+    "events": [
+     {
+      "kind": "break",
+      "line": 5,
+      "loop": 1
+     }
+    ]
+   },
+   {
+    "line": 8,
+    "stdout": "10\n",
+    "vars": {
+     "text": {
+      "repr": "'10'",
+      "type": "str",
+      "text": "10"
+     },
+     "age": {
+      "repr": "10",
+      "type": "int"
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "tb": {
+  "code": [
+   "def inner(n):",
+   "    return 10 / n",
+   "",
+   "def outer(k):",
+   "    print(\"outer\", k)",
+   "    return inner(k - 1)",
+   "",
+   "outer(1)",
+   "print(\"end\")"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "inner": {
+      "repr": "<function inner>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "inner",
+      "params": [
+       "n"
+      ]
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "inner": {
+      "repr": "<function inner>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "outer": {
+      "repr": "<function outer>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "inner",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "outer",
+      "params": [
+       "k"
+      ]
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "outer 1\n",
+    "vars": {
+     "inner": {
+      "repr": "<function inner>",
+      "type": "function",
+      "ref": "o1"
+     },
+     "outer": {
+      "repr": "<function outer>",
+      "type": "function",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "outer",
+      "line": 5,
+      "locals": {
+       "k": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 8,
+    "func": "outer",
+    "locals": {
+     "k": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "inner",
+      "params": [
+       "n"
+      ]
+     },
+     "o2": {
+      "kind": "function",
+      "type": "function",
+      "name": "outer",
+      "params": [
+       "k"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "outer",
+      "args": {
+       "k": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "error": {
+   "type": "ZeroDivisionError",
+   "message": "ZeroDivisionError: division by zero",
+   "line": 2,
+   "tb": [
+    {
+     "line": 8,
+     "func": "<module>"
+    },
+    {
+     "line": 6,
+     "func": "outer"
+    },
+    {
+     "line": 2,
+     "func": "inner"
+    }
+   ],
+   "events": [
+    {
+     "kind": "call",
+     "func": "inner",
+     "args": {
+      "n": {
+       "repr": "0",
+       "type": "int"
+      }
+     }
+    },
+    {
+     "kind": "raise",
+     "type": "ZeroDivisionError",
+     "message": "ZeroDivisionError: division by zero",
+     "line": 2,
+     "func": "inner"
+    },
+    {
+     "kind": "unwind",
+     "func": "outer",
+     "line": 6
+    },
+    {
+     "kind": "unwind",
+     "func": "<module>",
+     "line": 8
+    }
+   ]
+  }
+ },
+ "asserts": {
+  "code": [
+   "def add(a, b):",
+   "    return a + b",
+   "",
+   "assert add(2, 3) == 5",
+   "assert add(-1, 1) == 0, \"zero\"",
+   "assert add(2, 2) == 5, \"two and two\"",
+   "print(\"never\")"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ]
+     }
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 2,
+      "locals": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "3",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 4,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "3",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "3",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "5",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "expr",
+      "line": 4,
+      "steps": [
+       {
+        "text": "assert add(2, 3) == 5"
+       },
+       {
+        "text": "assert 5 == 5",
+        "part": "add(2, 3)",
+        "value": "5"
+       },
+       {
+        "text": "assert True",
+        "part": "5 == 5",
+        "value": "True"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 2,
+      "locals": {
+       "a": {
+        "repr": "-1",
+        "type": "int"
+       },
+       "b": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 5,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "-1",
+      "type": "int"
+     },
+     "b": {
+      "repr": "1",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "a": {
+        "repr": "-1",
+        "type": "int"
+       },
+       "b": {
+        "repr": "1",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "0",
+       "type": "int"
+      }
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "expr",
+      "line": 5,
+      "steps": [
+       {
+        "text": "assert add(-1, 1) == 0"
+       },
+       {
+        "text": "assert add((-1), 1) == 0",
+        "part": "-1",
+        "value": "-1"
+       },
+       {
+        "text": "assert 0 == 0",
+        "part": "add((-1), 1)",
+        "value": "0"
+       },
+       {
+        "text": "assert True",
+        "part": "0 == 0",
+        "value": "True"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "add": {
+      "repr": "<function add>",
+      "type": "function",
+      "ref": "o1"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 2,
+      "locals": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "2",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 6,
+    "func": "add",
+    "locals": {
+     "a": {
+      "repr": "2",
+      "type": "int"
+     },
+     "b": {
+      "repr": "2",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "function",
+      "type": "function",
+      "name": "add",
+      "params": [
+       "a",
+       "b"
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "a": {
+        "repr": "2",
+        "type": "int"
+       },
+       "b": {
+        "repr": "2",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "4",
+       "type": "int"
+      }
+     }
+    ]
+   }
+  ],
+  "error": {
+   "type": "AssertionError",
+   "message": "AssertionError: two and two",
+   "line": 6,
+   "tb": [
+    {
+     "line": 6,
+     "func": "<module>"
+    }
+   ],
+   "events": [
+    {
+     "kind": "expr",
+     "line": 6,
+     "steps": [
+      {
+       "text": "assert add(2, 2) == 5"
+      },
+      {
+       "text": "assert 4 == 5",
+       "part": "add(2, 2)",
+       "value": "4"
+      },
+      {
+       "text": "assert False",
+       "part": "4 == 5",
+       "value": "False"
+      }
+     ]
+    },
+    {
+     "kind": "raise",
+     "type": "AssertionError",
+     "message": "AssertionError: two and two",
+     "line": 6,
+     "func": "<module>"
+    }
+   ]
+  }
+ }
+}

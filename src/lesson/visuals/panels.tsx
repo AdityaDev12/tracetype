@@ -111,7 +111,8 @@ export function HaltPanel({
   }
   const ran = linesRun(trace)
   const never: number[] = []
-  for (let n = (error.line ?? lineCount) + 1; n <= lineCount; n++) if (!ran.has(n)) never.push(n)
+  const inTb = new Set((error.tb ?? []).map((f) => f.line))
+  for (let n = (error.line ?? lineCount) + 1; n <= lineCount; n++) if (!ran.has(n) && !inTb.has(n)) never.push(n)
   const plain = pack.explainError(error.message)
   return (
     <Terminal title="stopped" label={error.line ? `at line ${error.line}` : undefined} className="viz-halt on">

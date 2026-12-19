@@ -21,6 +21,9 @@ Trace v2, per step (one step per finished line):
   files   {path: text}               the virtual folder, only when it changed
 Values are {repr, type} plus "ref" (heap id) for containers and objects, and
 "text" (the real characters) for strings.
+An error that stops the program is {type, message, line} plus "tb" (the
+traceback, [{line, func}] oldest call first) and "events" (what happened after
+the last finished line, such as raise and the failing line's expr).
 
 Options (all optional), the same for trace, run and tests:
   stdin   ["typed", "answers"]   what input() returns, in order
@@ -400,6 +403,8 @@ class Shape:
         self.tests = {}  # line -> {"stmt", "body": (a, b)}
         self.jumps = {}  # line -> ("break" | "continue", loop line)
         self.handlers = set()
+        self.heads = {}  # except line -> first line of its body
+        self.head_of = {}  # line in an except body -> its except line
         self.finally_lines = set()
         self.for_lines = set()
         self._walk(tree, lines, None)
@@ -421,6 +426,10 @@ class Shape:
                 self.jumps[child.lineno] = ("break" if isinstance(child, ast.Break) else "continue", loop)
             elif isinstance(child, ast.ExceptHandler):
                 self.handlers.update(range(child.lineno, (child.end_lineno or child.lineno) + 1))
+                a, b = _span(child.body)
+                self.heads[child.lineno] = a
+                for n in range(a, b + 1):
+                    self.head_of.setdefault(n, child.lineno)
             elif isinstance(child, (ast.Try, ast.TryStar)) and child.finalbody:
                 a, b = _span(child.finalbody)
                 self.finally_lines.update(range(a, b + 1))
@@ -1067,13 +1076,15 @@ def run_trace(source, options=None):
         if event == "line":
             ln = frame.f_lineno
             if key in inflight:
-                tname = inflight.pop(key)
+                tname = inflight[key]
                 if ln in shape.finally_lines:
-                    inflight[key] = tname
                     if pending.get(key) not in shape.finally_lines:
                         emit({"kind": "finally", "line": ln})
+                elif ln in shape.heads and shape.heads[ln] != ln:
+                    pass  # an except line is checked: caught only if its body runs next
                 else:
-                    emit({"kind": "caught", "type": tname, "line": ln})
+                    inflight.pop(key)
+                    emit({"kind": "caught", "type": tname, "line": shape.head_of.get(ln, ln)})
             if key in pending and pending[key] == ln and ln not in shape.tests:
                 return local_tracer  # same line again (a comprehension): one step
             raised.discard(key)
@@ -1091,6 +1102,12 @@ def run_trace(source, options=None):
             func = frame.f_code.co_name
             if id(exc) not in seen_exc:
                 seen_exc[id(exc)] = exc
+                recs = records.pop(key, None)
+                if recs is not None and frame.f_lineno in plan.lines:
+                    try:  # the values worked out before the line failed (an assert test)
+                        emit({"kind": "expr", "line": frame.f_lineno, "steps": plan.steps(frame.f_lineno, recs)})
+                    except Exception:  # noqa: BLE001
+                        pass
                 emit({
                     "kind": "raise",
                     "type": exc_type.__name__,
@@ -1171,6 +1188,13 @@ def run_trace(source, options=None):
         error = error_info(error_holder[0])
         if isinstance(error_holder[0], StepLimit):
             error = {"type": "Timeout", "message": str(error_holder[0]), "line": None}
+        else:
+            # The traceback, oldest call first, as Python prints it.
+            tb = [{"line": f.lineno, "func": f.name} for f in traceback.extract_tb(error_holder[0].__traceback__) if f.filename == FILENAME]
+            if tb:
+                error["tb"] = tb
+            if events:
+                error["events"] = list(events)  # what happened after the last finished line
     for name in (HELPER, SUB_HELPER, FMT_HELPER, PIPE_HELPER):
         namespace.pop(name, None)
     out = {

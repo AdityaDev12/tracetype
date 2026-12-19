@@ -174,6 +174,17 @@ export interface TraceStep {
   files?: Record<string, string>
 }
 
+/** The error a traced program stopped with. */
+export interface TraceError {
+  type: string
+  message: string
+  line: number | null
+  /** The traceback, oldest call first. */
+  tb?: { line: number; func: string }[]
+  /** What happened after the last finished line: raise, unwind, the failing line's expr. */
+  events?: TraceEvent[]
+}
+
 /** Run options shared by tracing, running and tests. */
 export interface RunOptions {
   /** What input() returns, in order. */
@@ -264,7 +275,7 @@ export interface PredictItem extends WithRunOptions, WithVisuals {
     traceVersion?: number
     output: string
     answer?: number
-    error?: { type: string; message: string; line: number | null }
+    error?: TraceError
     events?: TraceEvent[]
   }
 }
@@ -288,7 +299,7 @@ export interface Example extends WithRunOptions, WithVisuals {
   lines: ExampleLine[]
   /** The example stops with an error on purpose (it cannot be used for Recall). */
   raises?: boolean
-  gen: Gen & { trace: TraceStep[]; traceVersion?: number; error?: { type: string; message: string; line: number | null } }
+  gen: Gen & { trace: TraceStep[]; traceVersion?: number; error?: TraceError }
 }
 
 export interface InvestigateItem {
@@ -377,7 +388,7 @@ export interface Mistake extends WithRunOptions {
 }
 
 /** Visual panels (docs: content/syllabus.md "Visuals"). Output is always shown. */
-export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline'] as const
+export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
 export interface Lesson {

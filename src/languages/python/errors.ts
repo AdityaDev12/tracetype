@@ -108,6 +108,8 @@ const RULES: Rule[] = [
     test: /^UnboundLocalError: cannot access local variable '(.+?)'/,
     explain: (m) => `${m[1]} is stored somewhere in this function, so Python treats it as a local name in the whole function, and this line reads it before it has a value. Pass the value in as a parameter and return the new one.`,
   },
+  { test: /^AssertionError: (.+)/, explain: (m) => `An assert check came out False, so Python stopped here. Its message says what was wrong: ${m[1]}` },
+  { test: /^AssertionError/, explain: () => 'An assert check came out False, so Python stopped here. Add a message after a comma to say what went wrong.' },
   { test: /^ZeroDivisionError/, explain: () => 'You divided by zero, which has no answer.' },
   { test: /^ValueError: Unknown format code '(.)' for object of type '(.+?)'/, explain: (m) => `The format :${m[1]} does not work on a ${m[2]}. Check that the value is a number, or convert it with float() first.` },
   {

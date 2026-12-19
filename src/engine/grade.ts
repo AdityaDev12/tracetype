@@ -1,11 +1,11 @@
-import type { CodeTest, Expected, RunOptions, TraceEvent, TraceStep, VarValue } from './types.ts'
+import type { CodeTest, Expected, RunOptions, TraceError, TraceEvent, TraceStep, VarValue } from './types.ts'
 import { normalizeLoose } from './typing.ts'
 
 // Grading rules (docs/PLAN.md section 4). Language neutral: code is run through a
 // CodeRunner (Pyodide for Python). When no runner is available, simpler
 // fallbacks are used so the site still works.
 
-export interface RunError {
+export interface RunError extends Partial<Pick<TraceError, 'tb' | 'events'>> {
   type: string
   message: string
   line: number | null

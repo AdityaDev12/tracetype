@@ -8,6 +8,7 @@ import { matrixOf } from './visuals/collections.ts'
 import { loopRunAt, pairedNames } from './visuals/loops.ts'
 import { ScopePanel, StackPanel } from './visuals/CallPanels.tsx'
 import { PipelinePanel } from './visuals/PipelinePanel.tsx'
+import { ErrorFlowPanel, TestsPanel } from './visuals/ErrorPanels.tsx'
 import { DictPanel, MatrixGrid, TreePanel, UnpackStrip, VennPanel } from './visuals/CollectionPanels.tsx'
 import { FormatPanel, RefsPanel } from './visuals/StringPanels.tsx'
 import { BranchPanel, CellsPanel, ExprPanel, GridPanel, HaltPanel, HistoryPanel, LoopPanel, StdinPanel, TraceTablePanel, TypesPanel } from './visuals/panels.tsx'
@@ -81,6 +82,10 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, foc
         return <ScopePanel key={k} trace={t} index={view.index} code={code} error={error} />
       case 'pipeline':
         return <PipelinePanel key={k} trace={t} index={view.index} />
+      case 'errorflow':
+        return <ErrorFlowPanel key={k} trace={t} index={view.index} code={code} error={error} file={file} />
+      case 'tests':
+        return <TestsPanel key={k} trace={t} index={view.index} code={code} error={error} />
     }
   })
   return (

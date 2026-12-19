@@ -95,4 +95,9 @@ describe('explainPythonError', () => {
     expect(explainPythonError("TypeError: 'function' object is not iterable")).toContain('the function comes first')
     expect(explainPythonError('StopIteration')).toContain('used up')
   })
+
+  it('explains a failed assert', () => {
+    expect(explainPythonError('AssertionError: total should be 10')).toContain('total should be 10')
+    expect(explainPythonError('AssertionError')).toContain('came out False')
+  })
 })

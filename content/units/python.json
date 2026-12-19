@@ -113,6 +113,14 @@
         "py-49-generators"
       ],
       "project": "py-u8-project"
+    },
+    {
+      "id": "py-u9",
+      "title": "Errors and exceptions",
+      "summary": "Expect problems and handle them: read tracebacks, catch errors with try and except, clean up with else and finally, raise your own errors, and test your functions with assert.",
+      "lessons": [
+        "py-50-reading-errors"
+      ]
     }
   ]
 }

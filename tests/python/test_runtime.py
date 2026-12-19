@@ -240,6 +240,32 @@ class Exceptions(unittest.TestCase):
     def test_trailing_events_for_uncaught(self):
         r = trace("x = 1 / 0\n")
         self.assertEqual(r["events"][0]["type"], "ZeroDivisionError")
+        self.assertEqual(r["error"]["events"][0]["type"], "ZeroDivisionError")
+
+    def test_except_that_does_not_match_is_only_checked(self):
+        src = "try:\n    int('x')\nexcept KeyError:\n    a = 1\nexcept ValueError:\n    b = 2\n"
+        r = trace(src)
+        self.assertEqual([e["line"] for e in events(r, "caught")], [5])
+        self.assertEqual([s["line"] for s in r["steps"]], [1, 2, 3, 5, 6])
+
+    def test_finally_runs_while_an_error_passes(self):
+        src = "try:\n    x = 1 / 0\nexcept KeyError:\n    a = 1\nfinally:\n    z = 1\n"
+        r = trace(src)
+        self.assertEqual(events(r, "caught"), [])
+        self.assertEqual(events(r, "finally")[0]["line"], 6)
+        self.assertEqual(r["error"]["type"], "ZeroDivisionError")
+
+    def test_traceback_oldest_call_first(self):
+        src = "def inner(n):\n    return 10 / n\ndef outer():\n    return inner(0)\nouter()\n"
+        r = trace(src)
+        self.assertEqual(r["error"]["tb"], [{"line": 5, "func": "<module>"}, {"line": 4, "func": "outer"}, {"line": 2, "func": "inner"}])
+
+    def test_failing_assert_keeps_its_values(self):
+        r = trace("a = 4\nassert a == 5, 'not five'\n", expr=[2])
+        ev = [e for e in r["error"]["events"] if e["kind"] == "expr"][0]
+        self.assertEqual(ev["line"], 2)
+        self.assertEqual(ev["steps"][-2]["text"], "assert 4 == 5")
+        self.assertEqual(ev["steps"][-1]["value"], "False")
 
 
 class Expressions(unittest.TestCase):

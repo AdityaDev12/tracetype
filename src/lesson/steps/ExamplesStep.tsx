@@ -49,7 +49,9 @@ function Learn({ example, n, onFinish }: { example: Example; n: number; onFinish
   const line = view.line ? example.lines[view.line - 1] : null
   const stoppedAt = run.error && step >= last ? run.error.line : null
   const ran = linesRun(trace)
-  const never = (n: number) => stoppedAt !== null && n > (stoppedAt ?? 0) && !ran.has(n)
+  // Lines in the traceback were running (they called the line that failed).
+  const inTb = new Set((step >= last && run.error?.tb ? run.error.tb : []).map((f) => f.line))
+  const never = (n: number) => stoppedAt !== null && n > (stoppedAt ?? 0) && !ran.has(n) && !inTb.has(n)
   // Lines waiting for a call to finish get a "waiting" mark (the jump back).
   const waiting = waitingLines(step >= 0 ? trace[step] : undefined)
 

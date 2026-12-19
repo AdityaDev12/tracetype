@@ -2230,3 +2230,290 @@
     font-size: 13px;
   }
 }
+
+/* ---------- Error flow and tests (Unit 9) ---------- */
+
+.viz-errorflow.on,
+.viz-tests.on {
+  border-color: rgba(255, 111, 94, 0.5);
+}
+
+.ef-map,
+.ef-story,
+.ef-tb {
+  padding: 8px 16px;
+}
+
+.ef-head,
+.ef-tb-hint {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--ghost);
+}
+
+.ef-clauses,
+.ef-hops,
+.check-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ef-clause {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  transition: opacity var(--mid) var(--ease), border-color var(--mid) var(--ease);
+}
+
+.ef-clause.except,
+.ef-clause.else,
+.ef-clause.finally {
+  margin-left: 14px;
+}
+
+.ef-code {
+  font-family: var(--mono);
+  color: var(--chalk);
+  overflow-wrap: anywhere;
+}
+
+.ef-note {
+  font-size: 12px;
+  color: var(--chalk-dim);
+}
+
+.ef-clause.now {
+  border-color: var(--phosphor);
+  box-shadow: inset 3px 0 0 var(--phosphor);
+}
+
+.ef-clause.ran .ef-note,
+.ef-clause.caught .ef-note {
+  color: var(--ok);
+}
+
+.ef-clause.failed {
+  border-color: rgba(255, 111, 94, 0.6);
+}
+
+.ef-clause.failed .ef-note {
+  color: var(--pen-red);
+}
+
+.ef-clause.skipped,
+.ef-clause.nomatch,
+.ef-clause.waiting {
+  opacity: 0.55;
+}
+
+.ef-clause.skipped .ef-code,
+.ef-clause.nomatch .ef-code {
+  text-decoration: line-through;
+  text-decoration-color: var(--ghost);
+}
+
+.ef-msg {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.ef-msg code {
+  font-family: var(--mono);
+  color: var(--pen-red);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ef-hop {
+  font-size: 13px;
+  color: var(--chalk);
+  animation: cell-slide-in 360ms var(--ease) both;
+}
+
+.ef-hop code {
+  font-family: var(--mono);
+  color: var(--phosphor);
+}
+
+.ef-icon {
+  display: inline-block;
+  width: 1.4em;
+  color: var(--pen-blue);
+}
+
+.ef-icon.ok {
+  color: var(--ok);
+}
+
+.ef-icon.bad {
+  color: var(--pen-red);
+}
+
+.ef-tb-text {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: var(--bg);
+}
+
+.tb-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-size: 13px;
+}
+
+.tb-line code {
+  font-family: var(--mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--chalk-dim);
+}
+
+.tb-code code {
+  color: var(--chalk);
+}
+
+.tb-file.where code {
+  color: var(--pen-yellow);
+}
+
+.tb-error code {
+  color: var(--chalk);
+}
+
+.tb-type {
+  color: var(--pen-red);
+  border: 1.5px solid var(--pen-red);
+  border-radius: 999px;
+  padding: 0 6px;
+}
+
+.tb-msg {
+  color: var(--pen-red);
+}
+
+.tb-tag {
+  font-family: var(--hand);
+  font-size: 1.05rem;
+  color: var(--pen-blue);
+}
+
+.tb-tag.path {
+  color: var(--ghost);
+}
+
+.check-rows {
+  padding: 8px 16px 12px;
+}
+
+.check-row {
+  display: grid;
+  grid-template-columns: 1.4em 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.check-row.pass {
+  border-color: rgba(139, 227, 139, 0.45);
+  background: var(--ok-soft);
+}
+
+.check-row.fail {
+  border-color: rgba(255, 111, 94, 0.6);
+  background: var(--red-soft);
+}
+
+.check-row.waiting,
+.check-row.never {
+  opacity: 0.55;
+}
+
+.check-row.fresh {
+  animation: cell-slide-in 360ms var(--ease) both;
+}
+
+.check-icon {
+  font-weight: 600;
+  color: var(--ghost);
+}
+
+.check-row.pass .check-icon {
+  color: var(--ok);
+}
+
+.check-row.fail .check-icon {
+  color: var(--pen-red);
+}
+
+.check-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.check-test,
+.check-vals code {
+  font-family: var(--mono);
+  color: var(--chalk);
+  overflow-wrap: anywhere;
+}
+
+.check-vals {
+  font-size: 12px;
+  color: var(--ghost);
+}
+
+.check-vals code {
+  color: var(--phosphor);
+}
+
+.check-msg {
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--pen-red);
+}
+
+.check-msg.dim {
+  font-family: var(--sans);
+  color: var(--ghost);
+}
+
+.check-line {
+  font-size: 12px;
+  color: var(--ghost);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ef-hop,
+  .check-row.fresh {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .ef-map,
+  .ef-story,
+  .ef-tb,
+  .check-rows {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
