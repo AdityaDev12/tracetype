@@ -133,7 +133,8 @@
       "summary": "Read and save data: read text files line by line, write and append, let with blocks close files for you, find files with pathlib, and read and write table data as CSV and nested data as JSON.",
       "lessons": [
         "py-55-reading-files",
-        "py-56-writing-files"
+        "py-56-writing-files",
+        "py-57-with-blocks"
       ]
     }
   ]

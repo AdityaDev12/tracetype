@@ -93,6 +93,8 @@ export type TraceEvent =
   | { kind: 'unwind'; func: string; line: number }
   | { kind: 'caught'; type: string; line: number }
   | { kind: 'finally'; line: number }
+  /** An error left a with block: the with line closed up (the file) on the way out. */
+  | { kind: 'exit'; line: number }
   | { kind: 'input'; prompt: string; value: string; index: number }
   | { kind: 'expr'; line: number; steps: ExprStep[] }
   | {

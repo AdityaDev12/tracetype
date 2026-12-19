@@ -12,8 +12,9 @@ import fixture from './errorflow.fixture.json'
 //  loop:    while True asks again until int() works (typed: ten, 10)
 //  tb:      outer() calls inner(), which divides by zero, nobody catches it
 //  asserts: two asserts pass, the third fails (expr on the assert lines)
+//  withexit: int() fails inside a with block, which closes the file, then except catches it
 type Run = { code: string[]; trace: TraceStep[]; error: RunError | null }
-const runs = fixture as unknown as Record<'flow' | 'clean' | 'nomatch' | 'loop' | 'tb' | 'asserts', Run>
+const runs = fixture as unknown as Record<'flow' | 'clean' | 'nomatch' | 'loop' | 'tb' | 'asserts' | 'withexit', Run>
 
 const states = (v: ReturnType<typeof errorFlowAt>) => v.clauses.map((c) => `${c.kind}:${c.state}`)
 
@@ -172,5 +173,18 @@ describe('the stack when an error unwinds it', () => {
     const [p] = stackAt(trace, 4, code).popped
     expect(p.func).toBe('half')
     expect(p.error).toBe('ValueError')
+  })
+})
+
+describe('an error leaving a with block', () => {
+  it('passes the with line (the file closes) before the except catches it', () => {
+    const { trace, code } = runs.withexit
+    const v = errorFlowAt(trace, trace.length - 1, code)
+    expect(v.story?.hops.map((h) => [h.kind, 'line' in h ? h.line : null])).toEqual([
+      ['raise', 3],
+      ['exit', 2],
+      ['caught', 4],
+    ])
+    expect(v.story?.caught).toBe(true)
   })
 })

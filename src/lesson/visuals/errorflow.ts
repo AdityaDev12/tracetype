@@ -78,6 +78,7 @@ export type Hop =
   | { kind: 'raise'; line: number; func: string; type: string; message: string }
   | { kind: 'unwind'; line: number; func: string }
   | { kind: 'finally'; line: number }
+  | { kind: 'exit'; line: number }
   | { kind: 'caught'; line: number; type: string }
   | { kind: 'uncaught' }
 
@@ -124,6 +125,7 @@ function storyFrom(evs: { ev: TraceEvent; at: number }[]): Story | null {
   for (const { ev } of evs.slice(start + 1)) {
     if (ev.kind === 'unwind') hops.push({ kind: 'unwind', line: ev.line, func: ev.func })
     else if (ev.kind === 'finally') hops.push({ kind: 'finally', line: ev.line })
+    else if (ev.kind === 'exit') hops.push({ kind: 'exit', line: ev.line })
     else if (ev.kind === 'caught') {
       hops.push({ kind: 'caught', line: ev.line, type: ev.type })
       caught = true

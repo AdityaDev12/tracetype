@@ -1212,5 +1212,156 @@
     }
    ]
   }
+ },
+ "withexit": {
+  "code": [
+   "try:",
+   "    with open(\"a.txt\") as f:",
+   "        n = int(f.read())",
+   "except ValueError:",
+   "    ok = f.closed"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {},
+    "files": {
+     "a.txt": "x"
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='a.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "a.txt",
+      "mode": "r",
+      "closed": false,
+      "pos": 0,
+      "read": 0
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='a.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "a.txt",
+      "mode": "r",
+      "closed": false,
+      "pos": 1,
+      "read": 1
+     }
+    },
+    "events": [
+     {
+      "kind": "raise",
+      "type": "ValueError",
+      "message": "ValueError: invalid literal for int() with base 10: 'x'",
+      "line": 3,
+      "func": "<module>"
+     },
+     {
+      "kind": "exit",
+      "line": 2
+     }
+    ]
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='a.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "a.txt",
+      "mode": "r",
+      "closed": true,
+      "read": 1
+     }
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='a.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "a.txt",
+      "mode": "r",
+      "closed": true,
+      "read": 1
+     }
+    },
+    "events": [
+     {
+      "kind": "caught",
+      "type": "ValueError",
+      "line": 4
+     }
+    ]
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "f": {
+      "repr": "<_io.TextIOWrapper name='a.txt' mode='r' encoding='utf-8'>",
+      "type": "TextIOWrapper",
+      "ref": "o1"
+     },
+     "ok": {
+      "repr": "True",
+      "type": "bool"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "file",
+      "type": "TextIOWrapper",
+      "name": "a.txt",
+      "mode": "r",
+      "closed": true,
+      "read": 1
+     }
+    }
+   }
+  ],
+  "error": null
  }
 }

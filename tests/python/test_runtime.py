@@ -400,6 +400,14 @@ class Files(unittest.TestCase):
         f = r["steps"][1]["heap"]["o1"]
         self.assertEqual(f["unsaved"], 2)
 
+    def test_error_leaving_a_with_block(self):
+        src = 'try:\n    with open("a.txt") as f:\n        n = int(f.read())\nexcept ValueError:\n    ok = f.closed\n'
+        r = trace(src, files={"a.txt": "x"})
+        evs = [e for s in r["steps"] for e in s.get("events", [])]
+        kinds = [(e["kind"], e.get("line")) for e in evs]
+        self.assertEqual(kinds, [("raise", 3), ("exit", 2), ("caught", 4)])
+        self.assertEqual(r["steps"][-1]["vars"]["ok"]["repr"], "True")
+
     def test_missing_file_error(self):
         r = trace('f = open("nope.txt")\n', files={})
         self.assertEqual(r["error"]["message"], "FileNotFoundError: [Errno 2] No such file or directory: 'nope.txt'")

@@ -16,7 +16,8 @@ Trace v2, per step (one step per finished line):
   heap    {id: object}               lists, dicts, sets, objects... by stable id
   events  [{kind, ...}]              what happened: call, return, yield, test,
                                      loop, break, continue, raise, unwind,
-                                     caught, finally, input, expr (and pipe,
+                                     caught, finally, exit (a with block left
+                                     by an error), input, expr (and pipe,
                                      pipeitem, piperesult with the pipes option)
   files   {path: text}               the virtual folder, only when it changed
 Values are {repr, type} plus "ref" (heap id) for containers and objects, and
@@ -474,6 +475,7 @@ class Shape:
         self.head_of = {}  # line in an except body -> its except line
         self.finally_lines = set()
         self.for_lines = set()
+        self.with_lines = set()  # a with line runs again when its block ends (closing up)
         self._walk(tree, lines, None)
 
     def _walk(self, node, lines, loop):
@@ -497,6 +499,8 @@ class Shape:
                 self.heads[child.lineno] = a
                 for n in range(a, b + 1):
                     self.head_of.setdefault(n, child.lineno)
+            elif isinstance(child, (ast.With, ast.AsyncWith)):
+                self.with_lines.add(child.lineno)
             elif isinstance(child, (ast.Try, ast.TryStar)) and child.finalbody:
                 a, b = _span(child.finalbody)
                 self.finally_lines.update(range(a, b + 1))
@@ -1149,6 +1153,9 @@ def run_trace(source, options=None):
                         emit({"kind": "finally", "line": ln})
                 elif ln in shape.heads and shape.heads[ln] != ln:
                     pass  # an except line is checked: caught only if its body runs next
+                elif ln in shape.with_lines and pending.get(key) != ln:
+                    # The with block closes its file on the way out; the error carries on.
+                    emit({"kind": "exit", "line": ln})
                 else:
                     inflight.pop(key)
                     emit({"kind": "caught", "type": tname, "line": shape.head_of.get(ln, ln)})

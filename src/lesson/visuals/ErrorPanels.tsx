@@ -58,6 +58,13 @@ function HopLine({ hop, code }: { hop: Hop; code: string[] }) {
           {`finally ran on the way out (line ${hop.line})`}
         </>
       )
+    case 'exit':
+      return (
+        <>
+          <span className="ef-icon">↻</span>
+          {`left the with block at line ${hop.line}, which closed its file`}
+        </>
+      )
     case 'caught':
       return (
         <>

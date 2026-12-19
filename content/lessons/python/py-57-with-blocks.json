@@ -1,0 +1,2705 @@
+{
+  "id": "py-57-with-blocks",
+  "track": "python",
+  "unit": "py-u10",
+  "order": 57,
+  "title": "with blocks",
+  "summary": "Let Python close files for you: with open(...) as f runs a block and closes the file when the block ends, even when an error happens inside it.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "files",
+    "memory"
+  ],
+  "intro": {
+    "text": "Remembering `close()` is easy to forget, and an error can skip it. A **with block** does it for you:\n\n```\nwith open(\"notes.txt\") as f:\n    text = f.read()\nprint(text)\n```\n\n- `with open(...) as f:` opens the file and names it `f`.\n- The indented lines under it are the **with block**. Use the file there.\n- When the block ends, Python goes back to the with line for a moment and **closes the file**. In the code the block has a line down its side, lit while the file is open.\n- It also closes the file when an **error** happens inside the block. The error still carries on (with does not catch errors, only except does), but the file is closed on the way out, like a finally.\n- After the block the name `f` is still there, but the file is closed: `f.closed` is True, and reading it gives `ValueError: I/O operation on closed file`.\n- Two files in one with: `with open(\"a.txt\") as src, open(\"b.txt\", \"w\") as dst:`.\n\nFrom now on, open files with with.",
+    "analogy": "A door that closes behind you by itself. You walk in, do your work, and when you walk out the door shuts, even if you leave in a hurry."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "files": {
+        "tip.txt": "Drink water\n"
+      },
+      "visuals": [
+        "files"
+      ],
+      "code": [
+        "with open(\"tip.txt\") as f:",
+        "    tip = f.readline()",
+        "print(f.closed)"
+      ],
+      "kind": "choice",
+      "options": [
+        "True",
+        "False",
+        "Drink water",
+        "None"
+      ],
+      "why": "The with block ended, so the file was closed for you.",
+      "gen": {
+        "hash": "5bdf8edad054fab1363a874f5740ff281b1431bf676d37b22a8977596952b6a6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tip.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tip.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            },
+            "files": {
+              "tip.txt": "Drink water\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tip.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "tip": {
+                "repr": "'Drink water\\n'",
+                "type": "str",
+                "text": "Drink water\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tip.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 12,
+                "read": 12
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tip.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "tip": {
+                "repr": "'Drink water\\n'",
+                "type": "str",
+                "text": "Drink water\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tip.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "True\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='tip.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "tip": {
+                "repr": "'Drink water\\n'",
+                "type": "str",
+                "text": "Drink water\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "tip.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              }
+            }
+          }
+        ],
+        "output": "True",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "files": {
+        "song.txt": "la\nla la\n"
+      },
+      "visuals": [
+        "files",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "with open(\"song.txt\") as f:",
+        "    first = f.readline()",
+        "print(first.strip())",
+        "second = f.readline()"
+      ],
+      "kind": "choice",
+      "options": [
+        "la\nValueError",
+        "la\nla la",
+        "la",
+        "ValueError"
+      ],
+      "why": "Line 4 is outside the block, where the file is already closed. A closed file cannot be read.",
+      "gen": {
+        "hash": "55160a5fc544bf784533090027ce46477e24b29452d3d47a96ec49c4d8b13bc8",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='song.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "song.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            },
+            "files": {
+              "song.txt": "la\nla la\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='song.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'la\\n'",
+                "type": "str",
+                "text": "la\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "song.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 3,
+                "read": 3
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='song.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'la\\n'",
+                "type": "str",
+                "text": "la\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "song.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 3
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "la\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='song.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "first": {
+                "repr": "'la\\n'",
+                "type": "str",
+                "text": "la\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "song.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 3
+              }
+            }
+          }
+        ],
+        "output": "la\nValueError",
+        "error": {
+          "type": "ValueError",
+          "message": "ValueError: I/O operation on closed file.",
+          "line": 4,
+          "tb": [
+            {
+              "line": 4,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "ValueError",
+              "message": "ValueError: I/O operation on closed file.",
+              "line": 4,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "ValueError",
+            "message": "ValueError: I/O operation on closed file.",
+            "line": 4,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "files": {
+        "n.txt": "abc\n"
+      },
+      "visuals": [
+        "files",
+        "errorflow"
+      ],
+      "code": [
+        "try:",
+        "    with open(\"n.txt\") as f:",
+        "        number = int(f.read())",
+        "except ValueError:",
+        "    print(\"closed?\", f.closed)"
+      ],
+      "kind": "choice",
+      "options": [
+        "closed? True",
+        "closed? False",
+        "abc",
+        "Nothing, it stops with ValueError"
+      ],
+      "why": "int(\"abc\\n\") fails inside the block. The with closes the file on the way out, then except catches the error.",
+      "gen": {
+        "hash": "4b9eac78cdb8aa692fb43d143cf7583635f53f983301326f56559c5cefaabc27",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "files": {
+              "n.txt": "abc\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='n.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "n.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='n.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "n.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 4,
+                "read": 4
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: 'abc\\n'",
+                "line": 3,
+                "func": "<module>"
+              },
+              {
+                "kind": "exit",
+                "line": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='n.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "n.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 4
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='n.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "n.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 4
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "closed? True\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='n.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "n.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 4
+              }
+            }
+          }
+        ],
+        "output": "closed? True",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "The file closes by itself",
+      "files": {
+        "quote.txt": "Keep going\n"
+      },
+      "visuals": [
+        "files",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "with open(\"quote.txt\") as f:",
+          "explain": "Opens quote.txt and names it f. The line down the side of the block lights up: the file is open. Later Python comes back to this line to close it.",
+          "task": "Open quote.txt as f in a with block.",
+          "note": "opens, and closes later"
+        },
+        {
+          "code": "    text = f.read()",
+          "explain": "Inside the block: read it all.",
+          "task": "Read the whole file into text."
+        },
+        {
+          "code": "    print(\"Inside:\", f.closed)",
+          "explain": "Inside: False. The file is open.",
+          "task": "Print Inside: and whether f is closed."
+        },
+        {
+          "code": "print(\"After:\", f.closed)",
+          "explain": "Python went back to the with line and closed the file. After: True.",
+          "task": "Print After: and whether f is closed.",
+          "note": "closed now"
+        },
+        {
+          "code": "print(text.strip())",
+          "explain": "text was read inside the block, so it is still here.",
+          "task": "Print text without the newline."
+        }
+      ],
+      "gen": {
+        "hash": "1686144100dc9f283f05a7b61690fac7f1c9e1213e9d609696126524d4e90570",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='quote.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "quote.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            },
+            "files": {
+              "quote.txt": "Keep going\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='quote.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "text": {
+                "repr": "'Keep going\\n'",
+                "type": "str",
+                "text": "Keep going\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "quote.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 11,
+                "read": 11
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "Inside: False\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='quote.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "text": {
+                "repr": "'Keep going\\n'",
+                "type": "str",
+                "text": "Keep going\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "quote.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 11,
+                "read": 11
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='quote.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "text": {
+                "repr": "'Keep going\\n'",
+                "type": "str",
+                "text": "Keep going\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "quote.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 11
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "After: True\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='quote.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "text": {
+                "repr": "'Keep going\\n'",
+                "type": "str",
+                "text": "Keep going\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "quote.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 11
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Keep going\n",
+            "vars": {
+              "f": {
+                "repr": "<_io.TextIOWrapper name='quote.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "text": {
+                "repr": "'Keep going\\n'",
+                "type": "str",
+                "text": "Keep going\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "quote.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 11
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Writing with a with block",
+      "files": {},
+      "visuals": [
+        "files",
+        "loop"
+      ],
+      "lines": [
+        {
+          "code": "lines = [\"eggs\", \"flour\", \"milk\"]",
+          "explain": "What to save.",
+          "task": "Store eggs, flour and milk in a list called lines."
+        },
+        {
+          "code": "with open(\"bake.txt\", \"w\") as out:",
+          "explain": "A new file, open for writing as out.",
+          "task": "Open bake.txt for writing as out in a with block."
+        },
+        {
+          "code": "    for item in lines:",
+          "explain": "One round per item.",
+          "task": "Loop over lines, calling each one item."
+        },
+        {
+          "code": "        out.write(item + \"\\n\")",
+          "explain": "Each item on its own line. The text waits in memory (dashed) until the file closes.",
+          "task": "Write item and a newline."
+        },
+        {
+          "code": "print(\"Saved\", len(lines), \"lines\")",
+          "explain": "Leaving the block closed the file, so the text is saved: no more dashes.",
+          "task": "Print Saved, the number of lines, and lines."
+        }
+      ],
+      "gen": {
+        "hash": "55cbb7ead104c69d262c779a5ef8376860ba7ce6d3597d52fa82d9b87f709aca",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "bake.txt": ""
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'eggs'",
+                "type": "str",
+                "text": "eggs"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'eggs'",
+                "type": "str",
+                "text": "eggs"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 5
+              }
+            },
+            "files": {
+              "bake.txt": "eggs\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'flour'",
+                "type": "str",
+                "text": "flour"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 5
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'flour'",
+                "type": "str",
+                "text": "flour"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 11
+              }
+            },
+            "files": {
+              "bake.txt": "eggs\nflour\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 11
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 16
+              }
+            },
+            "files": {
+              "bake.txt": "eggs\nflour\nmilk\n"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 16
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 3,
+                "stmt": "for",
+                "round": 3,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Saved 3 lines\n",
+            "vars": {
+              "lines": {
+                "repr": "['eggs', 'flour', 'milk']",
+                "type": "list",
+                "ref": "o1"
+              },
+              "out": {
+                "repr": "<_io.TextIOWrapper name='bake.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "item": {
+                "repr": "'milk'",
+                "type": "str",
+                "text": "milk"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'eggs'",
+                    "type": "str",
+                    "text": "eggs"
+                  },
+                  {
+                    "repr": "'flour'",
+                    "type": "str",
+                    "text": "flour"
+                  },
+                  {
+                    "repr": "'milk'",
+                    "type": "str",
+                    "text": "milk"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "bake.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Closed even after an error",
+      "files": {
+        "ages.txt": "12\nten\n15\n"
+      },
+      "visuals": [
+        "files",
+        "errorflow"
+      ],
+      "lines": [
+        {
+          "code": "total = 0",
+          "explain": "Adds up the ages.",
+          "task": "Store 0 in total."
+        },
+        {
+          "code": "try:",
+          "explain": "The with block goes inside a try, to catch a bad line.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "    with open(\"ages.txt\") as f:",
+          "explain": "Opens ages.txt. When the error comes, Python returns here to close the file before except runs.",
+          "task": "Open ages.txt as f in a with block.",
+          "note": "closes on the way out"
+        },
+        {
+          "code": "        for line in f:",
+          "explain": "One line per round.",
+          "task": "Loop over the lines of f."
+        },
+        {
+          "code": "            total += int(line)",
+          "explain": "12 works. Then int('ten\\n') fails with a ValueError.",
+          "task": "Add the line as a whole number to total."
+        },
+        {
+          "code": "except ValueError:",
+          "explain": "Catches it, after the with block has closed the file.",
+          "task": "Catch a ValueError."
+        },
+        {
+          "code": "    print(\"Bad line, stopped\")",
+          "explain": "The error was caught.",
+          "task": "Print Bad line, stopped."
+        },
+        {
+          "code": "print(\"Closed:\", f.closed)",
+          "explain": "Closed: True. The error did not stop the with from closing the file.",
+          "task": "Print Closed: and whether f is closed."
+        },
+        {
+          "code": "print(\"Total so far:\", total)",
+          "explain": "Only 12 was added before the error.",
+          "task": "Print Total so far: and total."
+        }
+      ],
+      "gen": {
+        "hash": "b4968cce3bfebdabf97379b37d5a017f824c2a335f5cfe41f0725db31809e88f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              }
+            },
+            "files": {
+              "ages.txt": "12\nten\n15\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "0",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'12\\n'",
+                "type": "str",
+                "text": "12\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'12\\n'",
+                "type": "str",
+                "text": "12\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 3
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 7
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 4,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 7
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: 'ten\\n'",
+                "line": 5,
+                "func": "<module>"
+              },
+              {
+                "kind": "exit",
+                "line": 3
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 7
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 7
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 6
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Bad line, stopped\n",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 7
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "Closed: True\n",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 7
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "Total so far: 12\n",
+            "vars": {
+              "total": {
+                "repr": "12",
+                "type": "int"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='ages.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "line": {
+                "repr": "'ten\\n'",
+                "type": "str",
+                "text": "ten\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "ages.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 7
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "Two files at once",
+      "files": {
+        "draft.txt": "hello\nworld\n"
+      },
+      "visuals": [
+        "files"
+      ],
+      "lines": [
+        {
+          "code": "with open(\"draft.txt\") as src, open(\"final.txt\", \"w\") as dst:",
+          "explain": "Two files in one with, split by a comma: src to read, dst to write.",
+          "task": "Open draft.txt as src and final.txt for writing as dst, in one with block.",
+          "note": "both close at the end"
+        },
+        {
+          "code": "    for line in src:",
+          "explain": "Each line of the draft.",
+          "task": "Loop over the lines of src."
+        },
+        {
+          "code": "        dst.write(line.upper())",
+          "explain": "The same line in capitals. line already has its \\n.",
+          "task": "Write line in capitals to dst."
+        },
+        {
+          "code": "with open(\"final.txt\") as check:",
+          "explain": "Both files closed. Open the result to read it.",
+          "task": "Open final.txt as check in a with block."
+        },
+        {
+          "code": "    print(check.read())",
+          "explain": "HELLO and WORLD.",
+          "task": "Print everything in check."
+        }
+      ],
+      "gen": {
+        "hash": "12998080e8e2a15694c3522d1b18ec0589cc284fc0d3f483fe57b5ececae0c32",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "files": {
+              "draft.txt": "hello\nworld\n",
+              "final.txt": ""
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'hello\\n'",
+                "type": "str",
+                "text": "hello\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 6
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": false
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'hello\\n'",
+                "type": "str",
+                "text": "hello\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 6
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 6
+              }
+            },
+            "files": {
+              "draft.txt": "hello\nworld\n",
+              "final.txt": "HELLO\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 6
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": false,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 12
+              }
+            },
+            "files": {
+              "draft.txt": "hello\nworld\n",
+              "final.txt": "HELLO\nWORLD\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 12,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 12
+              }
+            },
+            "events": [
+              {
+                "kind": "loop",
+                "line": 2,
+                "stmt": "for",
+                "round": 2,
+                "done": true
+              }
+            ]
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": true
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              },
+              "check": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": true
+              },
+              "o3": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "HELLO\nWORLD\n\n",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              },
+              "check": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": true
+              },
+              "o3": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "r",
+                "closed": false,
+                "pos": 12,
+                "read": 12
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "src": {
+                "repr": "<_io.TextIOWrapper name='draft.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o1"
+              },
+              "dst": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "line": {
+                "repr": "'world\\n'",
+                "type": "str",
+                "text": "world\n"
+              },
+              "check": {
+                "repr": "<_io.TextIOWrapper name='final.txt' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "draft.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "w",
+                "closed": true
+              },
+              "o3": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "final.txt",
+                "mode": "r",
+                "closed": true,
+                "read": 12
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What does line 3 print?",
+      "options": [
+        "Inside: False",
+        "Inside: True",
+        "Inside: Keep going",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "Inside the block the file is still open."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 4,
+      "q": "When was the file closed?",
+      "options": [
+        "When the block ended, before line 4",
+        "On line 2",
+        "Never",
+        "At the end of the program"
+      ],
+      "answer": 0,
+      "why": "Leaving the block closes it."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 9,
+      "q": "What is total at the end?",
+      "options": [
+        "12",
+        "27",
+        "0",
+        "42"
+      ],
+      "answer": 0,
+      "why": "The loop stopped at ten, so 15 was never added."
+    },
+    {
+      "id": "i4",
+      "example": 3,
+      "line": 3,
+      "q": "How many times does line 3 run?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "12"
+      ],
+      "answer": 0,
+      "why": "Once per line of draft.txt, which has two lines."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "files": {
+        "motto.txt": "Less is more\n"
+      },
+      "prompt": "Fill in the blanks to open the file in a with block. The program prints:\nLess is more",
+      "code": [
+        "___ open(\"motto.txt\") ___ f:",
+        "    print(f.read().strip())"
+      ],
+      "answers": [
+        "with",
+        "as"
+      ],
+      "gen": {
+        "hash": "2b80d9734c7a51190fb9f5bc4bd2f88df4461fc81bf66823503059831c9d30e0",
+        "expected": {
+          "stdout": "Less is more",
+          "vars": {
+            "f": {
+              "repr": "<_io.TextIOWrapper name='motto.txt' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "files": {},
+      "prompt": "Fill in the blanks to write two lines, then show whether the file is closed after the block. The program prints:\nTrue",
+      "code": [
+        "with open(\"pair.txt\", ___) as out:",
+        "    out.write(\"left\\nright\\n\")",
+        "print(out.___)"
+      ],
+      "answers": [
+        "\"w\"",
+        "closed"
+      ],
+      "gen": {
+        "hash": "0094d5137efc5a789aa97f57eebec07a13ce4266bf4e7277a7a4cc8207143992",
+        "expected": {
+          "stdout": "True",
+          "vars": {
+            "out": {
+              "repr": "<_io.TextIOWrapper name='pair.txt' mode='w' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "files": {
+        "cards.txt": "ace\nking\nqueen\n"
+      },
+      "prompt": "Put the lines in the right order (and indent them) to count the lines of cards.txt in a with block. The program prints:\n3 cards",
+      "lines": [
+        "count = 0",
+        "with open(\"cards.txt\") as f:",
+        "    for line in f:",
+        "        count += 1",
+        "print(count, \"cards\")"
+      ],
+      "gen": {
+        "hash": "c834163b3c53b3999ed344f88de1adfba79c51e25aa88198c53a917ab693a2c6",
+        "expected": {
+          "stdout": "3 cards",
+          "vars": {
+            "count": {
+              "repr": "3",
+              "type": "int"
+            },
+            "f": {
+              "repr": "<_io.TextIOWrapper name='cards.txt' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            },
+            "line": {
+              "repr": "'queen\\n'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "files": {
+        "menu.txt": "soup\nsalad\n"
+      },
+      "prompt": "This program should print:\nsoup\nsalad\nIt stops with ValueError: I/O operation on closed file. Fix it.",
+      "code": [
+        "with open(\"menu.txt\") as f:",
+        "    print(\"Menu:\")",
+        "for line in f:",
+        "    print(line.strip())"
+      ],
+      "solution": [
+        "with open(\"menu.txt\") as f:",
+        "    for line in f:",
+        "        print(line.strip())"
+      ],
+      "tests": [
+        {
+          "name": "prints the menu",
+          "files": {
+            "menu.txt": "soup\nsalad\n"
+          },
+          "stdout": "soup\nsalad"
+        }
+      ],
+      "hint": "The loop must be inside the with block, where the file is still open.",
+      "gen": {
+        "hash": "ec80ffb477231ed2adefcb47118465990e35086580590cd205c141daa2ebb865",
+        "error": "ValueError: I/O operation on closed file."
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program prints the lines of words.txt. Change it so it also saves them in lengths.txt as word and length, like cat 3, one per line, using a second with block for writing. It still prints the words.",
+      "code": [
+        "with open(\"words.txt\") as f:",
+        "    words = [line.strip() for line in f]",
+        "for w in words:",
+        "    print(w)"
+      ],
+      "solution": [
+        "with open(\"words.txt\") as f:",
+        "    words = [line.strip() for line in f]",
+        "for w in words:",
+        "    print(w)",
+        "with open(\"lengths.txt\", \"w\") as out:",
+        "    for w in words:",
+        "        out.write(f\"{w} {len(w)}\\n\")"
+      ],
+      "tests": [
+        {
+          "name": "saves the lengths",
+          "files": {
+            "words.txt": "cat\nhorse\n"
+          },
+          "stdout": "cat\nhorse",
+          "post": "assert open(\"lengths.txt\").read() == \"cat 3\\nhorse 5\\n\", \"lengths.txt should hold cat 3 and horse 5\""
+        },
+        {
+          "name": "another list",
+          "files": {
+            "words.txt": "ox\n"
+          },
+          "stdout": "ox",
+          "post": "assert open(\"lengths.txt\").read() == \"ox 2\\n\", \"lengths.txt should hold ox 2\""
+        }
+      ],
+      "hint": "with open(\"lengths.txt\", \"w\") as out: and inside it a loop with out.write(f\"{w} {len(w)}\\n\").",
+      "gen": {
+        "hash": "65f4ea805086f151c2dd453897760f03835e2a1779934953ef997ad2bf1b97bb"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program crashes when plan.txt is missing. Put the with block inside a try, and print No plan yet when there is a FileNotFoundError. With the file it still prints its text.",
+      "code": [
+        "with open(\"plan.txt\") as f:",
+        "    print(f.read().strip())"
+      ],
+      "solution": [
+        "try:",
+        "    with open(\"plan.txt\") as f:",
+        "        print(f.read().strip())",
+        "except FileNotFoundError:",
+        "    print(\"No plan yet\")"
+      ],
+      "tests": [
+        {
+          "name": "no file",
+          "files": {},
+          "stdout": "No plan yet"
+        },
+        {
+          "name": "with the file",
+          "files": {
+            "plan.txt": "Rest on Sunday\n"
+          },
+          "stdout": "Rest on Sunday"
+        }
+      ],
+      "hint": "try: on top, the with block indented under it, then except FileNotFoundError:.",
+      "gen": {
+        "hash": "0274257173e9267da450e4f7c944b704c8fc059d178395b8785c197ad78af9cf"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a program that copies notes.txt into loud.txt in capitals, using with blocks. Then it prints Copied and the number of lines copied. For a file with two lines it prints:\nCopied 2",
+      "solution": [
+        "count = 0",
+        "with open(\"notes.txt\") as src, open(\"loud.txt\", \"w\") as dst:",
+        "    for line in src:",
+        "        dst.write(line.upper())",
+        "        count += 1",
+        "print(\"Copied\", count)"
+      ],
+      "tests": [
+        {
+          "name": "two lines",
+          "files": {
+            "notes.txt": "buy bread\ncall mum\n"
+          },
+          "stdout": "Copied 2",
+          "post": "assert open(\"loud.txt\").read() == \"BUY BREAD\\nCALL MUM\\n\", \"loud.txt should hold the lines in capitals\""
+        },
+        {
+          "name": "three lines",
+          "files": {
+            "notes.txt": "a\nb\nc\n"
+          },
+          "stdout": "Copied 3",
+          "post": "assert open(\"loud.txt\").read() == \"A\\nB\\nC\\n\", \"loud.txt should hold A, B and C\""
+        }
+      ],
+      "hints": [
+        "One with can open both files: with open(...) as src, open(..., \"w\") as dst:",
+        "Inside the loop, write line.upper() and add 1 to a counter"
+      ],
+      "gen": {
+        "hash": "6268c8e3943190422e8c57d11ae9e1ec5a718dd88a32ae2ce9a9922adcd67f76"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "When does a with block close its file?",
+      "options": [
+        "When the block ends",
+        "Only when you call close()",
+        "At the end of the program",
+        "Never"
+      ],
+      "answer": 0,
+      "why": "That is the point of with."
+    },
+    {
+      "q": "An error happens inside a with block. What happens to the file?",
+      "options": [
+        "It is closed on the way out",
+        "It stays open",
+        "It is deleted",
+        "The error is ignored"
+      ],
+      "answer": 0,
+      "why": "with closes the file like a finally would."
+    },
+    {
+      "q": "Does a with block catch the error, like except?",
+      "options": [
+        "No, the error carries on after the file is closed",
+        "Yes, always",
+        "Only a ValueError",
+        "Only if the file is open for writing"
+      ],
+      "answer": 0,
+      "why": "Only except catches errors."
+    },
+    {
+      "q": "After the block, what is f.closed?",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "It is a NameError"
+      ],
+      "answer": 0,
+      "why": "The name f is still there; its file is closed."
+    },
+    {
+      "q": "What does as f do in with open(\"a.txt\") as f:?",
+      "options": [
+        "Names the file object f",
+        "Makes a copy of the file",
+        "Opens the file in write mode",
+        "Reads the file into f"
+      ],
+      "answer": 0,
+      "why": "as gives the opened file a name for the block."
+    },
+    {
+      "q": "How do you open two files in one with?",
+      "options": [
+        "Separate them with a comma",
+        "Write two as words",
+        "You cannot",
+        "Use and between them"
+      ],
+      "answer": 0,
+      "why": "with open(a) as x, open(b) as y:"
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Using the file after the block",
+      "files": {
+        "poem.txt": "Hi\n"
+      },
+      "code": [
+        "with open(\"poem.txt\") as f:",
+        "    pass",
+        "text = f.read()"
+      ],
+      "explain": "The file closed when the block ended. Read it inside the block.",
+      "fix": [
+        "with open(\"poem.txt\") as f:",
+        "    text = f.read()"
+      ],
+      "gen": {
+        "hash": "c40a68b77a89975a838117da4b48240057d5700036deb302589b4c789ec1fbea",
+        "error": "ValueError: I/O operation on closed file.",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Forgetting the colon",
+      "files": {
+        "poem.txt": "Hi\n"
+      },
+      "code": [
+        "with open(\"poem.txt\") as f",
+        "    text = f.read()"
+      ],
+      "explain": "A with line ends with a colon, like if and for.",
+      "fix": [
+        "with open(\"poem.txt\") as f:",
+        "    text = f.read()"
+      ],
+      "gen": {
+        "hash": "aaecb661ec4bfbd51ea0e67257b9db3d52767d8b2fb4aab813d9833629efa2d4",
+        "error": "SyntaxError: expected ':'",
+        "line": 1
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Leaving out as and the name",
+      "files": {
+        "poem.txt": "Hi\n"
+      },
+      "code": [
+        "with open(\"poem.txt\"):",
+        "    text = f.read()"
+      ],
+      "explain": "Without as f, the file has no name to use in the block.",
+      "fix": [
+        "with open(\"poem.txt\") as f:",
+        "    text = f.read()"
+      ],
+      "gen": {
+        "hash": "37f85280aa5770b574d15b437596f3abcd381691b1a1f9ad4e55c18f1a140f20",
+        "error": "NameError: name 'f' is not defined",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: reading and writing files",
+      "url": "https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files"
+    },
+    {
+      "title": "The with statement",
+      "url": "https://docs.python.org/3/reference/compound_stmts.html#the-with-statement"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 34. Exception Coding Details"
+    }
+  ]
+}
