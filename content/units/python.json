@@ -124,7 +124,8 @@
         "py-52-else-finally",
         "py-53-raise",
         "py-54-assert-testing"
-      ]
+      ],
+      "project": "py-u9-project"
     }
   ]
 }

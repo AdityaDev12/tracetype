@@ -98,3 +98,13 @@ test('the tests checklist turns each assert green or red with the values compare
   await expect(tests.locator('.check-row.fail')).toContainText('AssertionError: all negative')
   await expect(tests.locator('.check-row.fail .check-result')).toHaveText('False')
 })
+
+test('the safe calculator project opens', async ({ page }) => {
+  await page.goto('#/project/py-u9-project')
+  await expect(page.getByText('Safe calculator').first()).toBeVisible()
+})
+
+test('the unit review mixes items from the errors unit', async ({ page }) => {
+  await page.goto('#/unit-review/py-u9')
+  await expect(page.locator('.box-label').first()).toContainText('unit review: errors and exceptions')
+})

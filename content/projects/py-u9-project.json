@@ -1,0 +1,166 @@
+{
+  "id": "py-u9-project",
+  "unit": "py-u9",
+  "title": "Safe calculator",
+  "summary": "A calculator that never crashes: it asks again until each answer is valid, refuses to divide by zero with its own error, and checks itself with assert.",
+  "language": "python",
+  "prompt": "Write a calculator that asks for two numbers and an operator and shows the result. Whatever the user types, it must never crash. Build it from small functions, each with a docstring:\n\n- get_number(prompt): asks with input(prompt) until the answer works with float(), printing Not a number, try again. after each bad answer. Gives back the float.\n- get_operator(): asks Operator (+ - * /)? until the answer is one of + - * /, printing Unknown operator, try again. otherwise.\n- calculate(a, op, b): gives back the result. When op is / and b is 0, it raises ValueError(\"cannot divide by zero\").\n- Under calculate, three assert checks of it.\n- main(): asks First number?, the operator and Second number?, then uses try, except, else and finally: on a ValueError it prints Error: and the message, otherwise the sum like 8.0 * 2.5 = 20.0, and always Done. at the end.\n\nThe last line of the program is main().",
+  "output": "First number? ten\nNot a number, try again.\nFirst number? 8\nOperator (+ - * /)? x\nUnknown operator, try again.\nOperator (+ - * /)? *\nSecond number? 2.5\n8.0 * 2.5 = 20.0\nDone.",
+  "steps": [
+    {
+      "text": "Write get_number(prompt) with a docstring: a while True loop that asks with input(prompt), and inside a try gives back float(text). On a ValueError print Not a number, try again. and let the loop ask again.",
+      "hint": "return float(text) inside try ends the function and the loop at once."
+    },
+    {
+      "text": "Write get_operator(): a while True loop that asks Operator (+ - * /)? and gives back the answer when it is in [\"+\", \"-\", \"*\", \"/\"]. Otherwise print Unknown operator, try again.",
+      "hint": "if op in [\"+\", \"-\", \"*\", \"/\"]: return op, and the print goes after the if."
+    },
+    {
+      "text": "Write calculate(a, op, b) with one if per operator. Before dividing, raise ValueError(\"cannot divide by zero\") when b is 0.",
+      "hint": "if b == 0: raise ValueError(\"cannot divide by zero\") just before return a / b."
+    },
+    {
+      "text": "Under calculate, add three assert checks, for example calculate(2, \"+\", 3) == 5. Include an edge case such as a negative result.",
+      "hint": "assert calculate(4, \"-\", 6) == -2"
+    },
+    {
+      "text": "Write main(): get a, op and b, then try result = calculate(a, op, b). except ValueError as e: print Error: and e. else: print a, op, b, = and result. finally: print Done. Call main() on the last line.",
+      "hint": "print(a, op, b, \"=\", result) puts the spaces in for you."
+    }
+  ],
+  "starter": [
+    "# Safe calculator",
+    ""
+  ],
+  "solution": [
+    "# Safe calculator",
+    "",
+    "def get_number(prompt):",
+    "    \"\"\"Ask until the answer is a number, and give it back as a float.\"\"\"",
+    "    while True:",
+    "        text = input(prompt)",
+    "        try:",
+    "            return float(text)",
+    "        except ValueError:",
+    "            print(\"Not a number, try again.\")",
+    "",
+    "",
+    "def get_operator():",
+    "    \"\"\"Ask until the answer is one of + - * /.\"\"\"",
+    "    while True:",
+    "        op = input(\"Operator (+ - * /)? \")",
+    "        if op in [\"+\", \"-\", \"*\", \"/\"]:",
+    "            return op",
+    "        print(\"Unknown operator, try again.\")",
+    "",
+    "",
+    "def calculate(a, op, b):",
+    "    \"\"\"Give back a op b. Raise ValueError when dividing by zero.\"\"\"",
+    "    if op == \"+\":",
+    "        return a + b",
+    "    if op == \"-\":",
+    "        return a - b",
+    "    if op == \"*\":",
+    "        return a * b",
+    "    if b == 0:",
+    "        raise ValueError(\"cannot divide by zero\")",
+    "    return a / b",
+    "",
+    "",
+    "assert calculate(2, \"+\", 3) == 5",
+    "assert calculate(9, \"/\", 3) == 3",
+    "assert calculate(4, \"-\", 6) == -2",
+    "",
+    "",
+    "def main():",
+    "    a = get_number(\"First number? \")",
+    "    op = get_operator()",
+    "    b = get_number(\"Second number? \")",
+    "    try:",
+    "        result = calculate(a, op, b)",
+    "    except ValueError as e:",
+    "        print(\"Error:\", e)",
+    "    else:",
+    "        print(a, op, b, \"=\", result)",
+    "    finally:",
+    "        print(\"Done.\")",
+    "",
+    "",
+    "main()"
+  ],
+  "tests": [
+    {
+      "name": "the example",
+      "stdin": [
+        "ten",
+        "8",
+        "x",
+        "*",
+        "2.5"
+      ],
+      "stdout": "First number? ten\nNot a number, try again.\nFirst number? 8\nOperator (+ - * /)? x\nUnknown operator, try again.\nOperator (+ - * /)? *\nSecond number? 2.5\n8.0 * 2.5 = 20.0\nDone."
+    },
+    {
+      "name": "dividing by zero",
+      "stdin": [
+        "5",
+        "/",
+        "0"
+      ],
+      "stdout": "First number? 5\nOperator (+ - * /)? /\nSecond number? 0\nError: cannot divide by zero\nDone."
+    },
+    {
+      "name": "a plain sum",
+      "stdin": [
+        "1",
+        "+",
+        "2"
+      ],
+      "stdout": "First number? 1\nOperator (+ - * /)? +\nSecond number? 2\n1.0 + 2.0 = 3.0\nDone."
+    },
+    {
+      "name": "several bad answers in a row",
+      "stdin": [
+        "",
+        "one",
+        "-3",
+        "^",
+        "minus",
+        "-",
+        "abc",
+        "4"
+      ],
+      "stdout": "First number? \nNot a number, try again.\nFirst number? one\nNot a number, try again.\nFirst number? -3\nOperator (+ - * /)? ^\nUnknown operator, try again.\nOperator (+ - * /)? minus\nUnknown operator, try again.\nOperator (+ - * /)? -\nSecond number? abc\nNot a number, try again.\nSecond number? 4\n-3.0 - 4.0 = -7.0\nDone."
+    },
+    {
+      "name": "calculate works",
+      "stdin": [
+        "1",
+        "+",
+        "1"
+      ],
+      "post": "assert calculate(6, \"*\", 7) == 42, 'calculate(6, \"*\", 7) should give back 42'\nassert calculate(7, \"/\", 2) == 3.5, 'calculate(7, \"/\", 2) should give back 3.5'"
+    },
+    {
+      "name": "calculate refuses to divide by zero",
+      "stdin": [
+        "1",
+        "+",
+        "1"
+      ],
+      "post": "try:\n    calculate(1, \"/\", 0)\n    raise AssertionError('calculate(1, \"/\", 0) should raise a ValueError')\nexcept ValueError as e:\n    assert str(e) == 'cannot divide by zero', 'the message should be: cannot divide by zero'"
+    },
+    {
+      "name": "every function has a docstring",
+      "stdin": [
+        "1",
+        "+",
+        "1"
+      ],
+      "post": "for f in (get_number, get_operator, calculate):\n    assert f.__doc__, f.__name__ + ' needs a docstring'"
+    }
+  ],
+  "gen": {
+    "hash": "1886eee7becde342cdf04c7767db8ec67c7a3a23344ea9dc6361f2ea6d58e8a9"
+  }
+}
