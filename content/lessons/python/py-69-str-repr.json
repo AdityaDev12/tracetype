@@ -1,0 +1,4045 @@
+{
+  "id": "py-69-str-repr",
+  "track": "python",
+  "unit": "py-u12",
+  "order": 69,
+  "title": "Printing objects: __str__ and __repr__",
+  "summary": "Choose how your objects look when printed: __str__ for print and str(), __repr__ for repr(), lists and the shell, and why the default shows a memory address.",
+  "language": "python",
+  "minutes": 18,
+  "visual": "memory",
+  "visuals": [
+    "objects",
+    "stack",
+    "memory"
+  ],
+  "intro": {
+    "text": "Print an object of your own class and you get something like this:\n\n```\n<__main__.Point object at 0x10a3b2c50>\n```\n\nThat is the class name and the place in memory where the object sits. It tells you little, and the number changes every time the program runs. (So the examples here never print it.) You can choose better text:\n\n```\nclass Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n```\n\n- `__str__(self)` gives back the text for **print()** and **str()**. Python calls it for you when it needs the object as text.\n- `__repr__(self)` gives back text for programmers: **repr()** uses it, and so does a **list** that is printed (each item is shown with its repr). A good repr looks like the code that makes the object: `Point(2, 5)`.\n- If a class has only `__repr__`, print uses it too. If it has only `__str__`, a printed list still shows the default text. So `__repr__` alone covers every case, and `__str__` adds a friendlier print.\n- Both must **return a string**. Do not print inside them.\n\nWatch the call stack: print(spot) makes Python run `__str__` with self = spot, and the string it gives back is what lands in the output.",
+    "analogy": "__str__ is the name tag a guest wears at a party: friendly and short. __repr__ is the entry in the guest list at the door: exact, so you could find that person again."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "class Fruit:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "    def __str__(self):",
+        "        return \"a ripe \" + self.name",
+        "",
+        "",
+        "print(Fruit(\"plum\"))"
+      ],
+      "kind": "choice",
+      "options": [
+        "a ripe plum",
+        "plum",
+        "Fruit(plum)",
+        "None"
+      ],
+      "why": "print uses the string __str__ gives back.",
+      "gen": {
+        "hash": "db74c59d59d07d405b82520489159c5c6a02eb122ffb40841fe334ca5599511b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Fruit object>",
+                    "type": "Fruit",
+                    "ref": "o2"
+                  },
+                  "name": {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Fruit object>",
+                "type": "Fruit",
+                "ref": "o2"
+              },
+              "name": {
+                "repr": "'plum'",
+                "type": "str",
+                "text": "plum"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Fruit",
+                "cls": "Fruit",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Fruit object>",
+                    "type": "Fruit",
+                    "ref": "o2"
+                  },
+                  "name": {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__str__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Fruit object>",
+                    "type": "Fruit",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__str__",
+            "locals": {
+              "self": {
+                "repr": "<Fruit object>",
+                "type": "Fruit",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Fruit",
+                "cls": "Fruit",
+                "classRef": "o1",
+                "attrs": {
+                  "name": {
+                    "repr": "'plum'",
+                    "type": "str",
+                    "text": "plum"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__str__",
+                "args": {
+                  "self": {
+                    "repr": "<Fruit object>",
+                    "type": "Fruit",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__str__",
+                "value": {
+                  "repr": "'a ripe plum'",
+                  "type": "str",
+                  "text": "a ripe plum"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "a ripe plum\n",
+            "vars": {
+              "Fruit": {
+                "repr": "<class 'Fruit'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Fruit",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "a ripe plum",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "class Coin:",
+        "    def __init__(self, cents):",
+        "        self.cents = cents",
+        "",
+        "    def __repr__(self):",
+        "        return f\"Coin({self.cents})\"",
+        "",
+        "",
+        "c = Coin(25)",
+        "print(c)"
+      ],
+      "kind": "choice",
+      "options": [
+        "Coin(25)",
+        "25",
+        "c",
+        "Coin"
+      ],
+      "why": "There is no __str__, so print falls back to __repr__.",
+      "gen": {
+        "hash": "e91fae233ffc921d84ea29e99b654653c80e414d8b9ca98811090c8128661d51",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "Coin(25)",
+                    "type": "Coin",
+                    "ref": "o2"
+                  },
+                  "cents": {
+                    "repr": "25",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "Coin(25)",
+                "type": "Coin",
+                "ref": "o2"
+              },
+              "cents": {
+                "repr": "25",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "cents": {
+                    "repr": "25",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Coin object>",
+                    "type": "Coin",
+                    "ref": "o2"
+                  },
+                  "cents": {
+                    "repr": "25",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "Coin(25)",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "cents": {
+                    "repr": "25",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "Coin(25)",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "Coin(25)",
+                    "type": "Coin",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Coin(25)",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "cents": {
+                    "repr": "25",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Coin(25)",
+                    "type": "Coin",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "'Coin(25)'",
+                  "type": "str",
+                  "text": "Coin(25)"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "Coin(25)\n",
+            "vars": {
+              "Coin": {
+                "repr": "<class 'Coin'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "c": {
+                "repr": "Coin(25)",
+                "type": "Coin",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Coin",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Coin",
+                "cls": "Coin",
+                "classRef": "o1",
+                "attrs": {
+                  "cents": {
+                    "repr": "25",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "output": "Coin(25)",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "class Mark:",
+        "    def __str__(self):",
+        "        return \"A\"",
+        "",
+        "    def __repr__(self):",
+        "        return \"Mark('A')\"",
+        "",
+        "",
+        "m = Mark()",
+        "print(m, [m])"
+      ],
+      "kind": "choice",
+      "options": [
+        "A [Mark('A')]",
+        "A [A]",
+        "Mark('A') [Mark('A')]",
+        "A ['A']"
+      ],
+      "why": "print uses __str__ for m, but a list shows each item with __repr__.",
+      "gen": {
+        "hash": "300c7ae54bbc11df1b8148edd171fb02b3debe65be6684824a0860ef3d6c61a5",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Mark": {
+                "repr": "<class 'Mark'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Mark",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__str__",
+                  "__repr__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Mark": {
+                "repr": "<class 'Mark'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "Mark('A')",
+                "type": "Mark",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Mark",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Mark",
+                "cls": "Mark",
+                "classRef": "o1",
+                "attrs": {}
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Mark": {
+                "repr": "<class 'Mark'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "Mark('A')",
+                "type": "Mark",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__str__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "Mark('A')",
+                    "type": "Mark",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__str__",
+            "locals": {
+              "self": {
+                "repr": "Mark('A')",
+                "type": "Mark",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Mark",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Mark",
+                "cls": "Mark",
+                "classRef": "o1",
+                "attrs": {}
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__str__",
+                "args": {
+                  "self": {
+                    "repr": "Mark('A')",
+                    "type": "Mark",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__str__",
+                "value": {
+                  "repr": "'A'",
+                  "type": "str",
+                  "text": "A"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "A ",
+            "vars": {
+              "Mark": {
+                "repr": "<class 'Mark'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "Mark('A')",
+                "type": "Mark",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "Mark('A')",
+                    "type": "Mark",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Mark('A')",
+                "type": "Mark",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Mark",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Mark",
+                "cls": "Mark",
+                "classRef": "o1",
+                "attrs": {}
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Mark('A')",
+                    "type": "Mark",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "\"Mark('A')\"",
+                  "type": "str",
+                  "text": "Mark('A')"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "[Mark('A')]\n",
+            "vars": {
+              "Mark": {
+                "repr": "<class 'Mark'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "m": {
+                "repr": "Mark('A')",
+                "type": "Mark",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Mark",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Mark",
+                "cls": "Mark",
+                "classRef": "o1",
+                "attrs": {}
+              }
+            }
+          }
+        ],
+        "output": "A [Mark('A')]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "objects",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "class Cart:",
+        "    def __init__(self, total):",
+        "        self.total = total",
+        "",
+        "    def __str__(self):",
+        "        return self.total",
+        "",
+        "",
+        "print(\"start\")",
+        "print(Cart(30))"
+      ],
+      "kind": "choice",
+      "options": [
+        "start\nTypeError",
+        "start\n30",
+        "start\nCart(30)",
+        "start\nNameError"
+      ],
+      "why": "__str__ must give back a string, but it gave back the int 30.",
+      "gen": {
+        "hash": "f78da294db67307c2a3d98532290bf85706e43553f0faa52c28f7db24a6402e6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Cart": {
+                "repr": "<class 'Cart'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Cart",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 9,
+            "stdout": "start\n",
+            "vars": {
+              "Cart": {
+                "repr": "<class 'Cart'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Cart",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Cart": {
+                "repr": "<class 'Cart'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Cart object>",
+                    "type": "Cart",
+                    "ref": "o2"
+                  },
+                  "total": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Cart object>",
+                "type": "Cart",
+                "ref": "o2"
+              },
+              "total": {
+                "repr": "30",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Cart",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Cart",
+                "cls": "Cart",
+                "classRef": "o1",
+                "attrs": {
+                  "total": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Cart object>",
+                    "type": "Cart",
+                    "ref": "o2"
+                  },
+                  "total": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ],
+            "types": {
+              "int": [
+                "as_integer_ratio",
+                "bit_count",
+                "bit_length",
+                "conjugate",
+                "from_bytes",
+                "is_integer",
+                "to_bytes"
+              ]
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Cart": {
+                "repr": "<class 'Cart'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__str__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Cart object>",
+                    "type": "Cart",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__str__",
+            "locals": {
+              "self": {
+                "repr": "<Cart object>",
+                "type": "Cart",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Cart",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Cart",
+                "cls": "Cart",
+                "classRef": "o1",
+                "attrs": {
+                  "total": {
+                    "repr": "30",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__str__",
+                "args": {
+                  "self": {
+                    "repr": "<Cart object>",
+                    "type": "Cart",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__str__",
+                "value": {
+                  "repr": "30",
+                  "type": "int"
+                }
+              }
+            ]
+          }
+        ],
+        "output": "start\nTypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: __str__ returned non-string (type int)",
+          "line": 10,
+          "tb": [
+            {
+              "line": 10,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: __str__ returned non-string (type int)",
+              "line": 10,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: __str__ returned non-string (type int)",
+            "line": 10,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "__str__ for print",
+      "knobs": [
+        {
+          "line": 7,
+          "find": "5",
+          "label": "y",
+          "kind": "number",
+          "min": 0,
+          "max": 20
+        }
+      ],
+      "lines": [
+        {
+          "code": "class Point:",
+          "explain": "A point with x and y, and a method __str__ that says how it looks as text.",
+          "task": "Start a class called Point."
+        },
+        {
+          "code": "    def __init__(self, x, y):",
+          "explain": "Fills in x and y.",
+          "task": "Define __init__ with self, x and y."
+        },
+        {
+          "code": "        self.x = x",
+          "explain": "The new point gets x.",
+          "task": "Store x in the object."
+        },
+        {
+          "code": "        self.y = y",
+          "explain": "And y.",
+          "task": "Store y in the object."
+        },
+        {
+          "code": "    def __str__(self):",
+          "explain": "You never call this yourself. Python calls it when print() or str() needs the object as text.",
+          "task": "Define __str__ with self.",
+          "note": "Python calls this"
+        },
+        {
+          "code": "        return f\"({self.x}, {self.y})\"",
+          "explain": "Line 8 (print) and later line 9 (str) need spot as text, so Python runs __str__ with self = spot. It gives back the string (2, 5). The call stack shows the frame, and the calling line waits for it.",
+          "task": "Give back x and y in brackets, as text.",
+          "circle": "return"
+        },
+        {
+          "code": "spot = Point(2, 5)",
+          "explain": "A Point object with x 2 and y 5.",
+          "task": "Make a point at 2, 5 called spot."
+        },
+        {
+          "code": "print(spot)",
+          "explain": "(2, 5): the text __str__ gave back, not the memory address.",
+          "task": "Print spot."
+        },
+        {
+          "code": "text = str(spot)",
+          "explain": "str() runs __str__ too, and the text is stored in text.",
+          "task": "Store spot as text in text."
+        },
+        {
+          "code": "print(\"at \" + text)",
+          "explain": "at (2, 5): text is a normal str now.",
+          "task": "Print at followed by text."
+        }
+      ],
+      "gen": {
+        "hash": "e48fbf0090e3c324cb428d2512a824156184443da635db062304f591ee098f20",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  },
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "2",
+                "type": "int"
+              },
+              "y": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  },
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  },
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              },
+              "x": {
+                "repr": "2",
+                "type": "int"
+              },
+              "y": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__str__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__str__",
+            "locals": {
+              "self": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__str__",
+                "args": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__str__",
+                "value": {
+                  "repr": "'(2, 5)'",
+                  "type": "str",
+                  "text": "(2, 5)"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "(2, 5)\n",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__str__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__str__",
+            "locals": {
+              "self": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__str__",
+                "args": {
+                  "self": {
+                    "repr": "<Point object>",
+                    "type": "Point",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__str__",
+                "value": {
+                  "repr": "'(2, 5)'",
+                  "type": "str",
+                  "text": "(2, 5)"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'(2, 5)'",
+                "type": "str",
+                "text": "(2, 5)"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 10,
+            "stdout": "at (2, 5)\n",
+            "vars": {
+              "Point": {
+                "repr": "<class 'Point'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "<Point object>",
+                "type": "Point",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'(2, 5)'",
+                "type": "str",
+                "text": "(2, 5)"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Point",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Point",
+                "cls": "Point",
+                "classRef": "o1",
+                "attrs": {
+                  "x": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "y": {
+                    "repr": "5",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "__repr__ shows items in a list",
+      "lines": [
+        {
+          "code": "class Card:",
+          "explain": "A playing card, with a __repr__ that looks like the code to make it.",
+          "task": "Start a class called Card."
+        },
+        {
+          "code": "    def __init__(self, rank, suit):",
+          "explain": "Each card has a rank and a suit.",
+          "task": "Define __init__ with self, rank and suit."
+        },
+        {
+          "code": "        self.rank = rank",
+          "explain": "The rank.",
+          "task": "Store rank in the object."
+        },
+        {
+          "code": "        self.suit = suit",
+          "explain": "The suit.",
+          "task": "Store suit in the object."
+        },
+        {
+          "code": "    def __repr__(self):",
+          "explain": "The text for programmers. Lists use it for their items.",
+          "task": "Define __repr__ with self.",
+          "note": "for lists and repr()"
+        },
+        {
+          "code": "        return f\"Card({self.rank}, '{self.suit}')\"",
+          "explain": "Gives back text like Card(7, 'hearts'): what you would type to make this card.",
+          "task": "Give back Card, the rank and the suit in quotes, as text."
+        },
+        {
+          "code": "hand = [Card(7, \"hearts\"), Card(2, \"clubs\")]",
+          "explain": "A list holding two Card objects. The memory panel already shows them with their repr.",
+          "task": "Make a list hand with the 7 of hearts and the 2 of clubs."
+        },
+        {
+          "code": "print(hand[0])",
+          "explain": "Card(7, 'hearts'): there is no __str__, so print uses __repr__.",
+          "task": "Print the first card in hand."
+        },
+        {
+          "code": "print(hand)",
+          "explain": "[Card(7, 'hearts'), Card(2, 'clubs')]: a list shows each item with its __repr__.",
+          "task": "Print the whole hand."
+        }
+      ],
+      "gen": {
+        "hash": "44daa12ce8e1d94b4007010e91528df58ed948d748bc176310b70b2742b0ffb8",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Card object>",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Card object>",
+                "type": "Card",
+                "ref": "o2"
+              },
+              "rank": {
+                "repr": "7",
+                "type": "int"
+              },
+              "suit": {
+                "repr": "'hearts'",
+                "type": "str",
+                "text": "hearts"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Card object>",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "Card(7, 'hearts')",
+                "type": "Card",
+                "ref": "o2"
+              },
+              "rank": {
+                "repr": "7",
+                "type": "int"
+              },
+              "suit": {
+                "repr": "'hearts'",
+                "type": "str",
+                "text": "hearts"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "<Card object>",
+                    "type": "Card",
+                    "ref": "o3"
+                  },
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "<Card object>",
+                "type": "Card",
+                "ref": "o3"
+              },
+              "rank": {
+                "repr": "2",
+                "type": "int"
+              },
+              "suit": {
+                "repr": "'clubs'",
+                "type": "str",
+                "text": "clubs"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Card object>",
+                    "type": "Card",
+                    "ref": "o3"
+                  },
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 4,
+                "locals": {
+                  "self": {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  },
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            ],
+            "main": 7,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "Card(2, 'clubs')",
+                "type": "Card",
+                "ref": "o3"
+              },
+              "rank": {
+                "repr": "2",
+                "type": "int"
+              },
+              "suit": {
+                "repr": "'clubs'",
+                "type": "str",
+                "text": "clubs"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "hand": {
+                "repr": "[Card(7, 'hearts'), Card(2, 'clubs')]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "hand": {
+                "repr": "[Card(7, 'hearts'), Card(2, 'clubs')]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Card(7, 'hearts')",
+                "type": "Card",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "\"Card(7, 'hearts')\"",
+                  "type": "str",
+                  "text": "Card(7, 'hearts')"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "Card(7, 'hearts')\n",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "hand": {
+                "repr": "[Card(7, 'hearts'), Card(2, 'clubs')]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "hand": {
+                "repr": "[Card(7, 'hearts'), Card(2, 'clubs')]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Card(7, 'hearts')",
+                "type": "Card",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "\"Card(7, 'hearts')\"",
+                  "type": "str",
+                  "text": "Card(7, 'hearts')"
+                }
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "hand": {
+                "repr": "[Card(7, 'hearts'), Card(2, 'clubs')]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 6,
+                "locals": {
+                  "self": {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Card(2, 'clubs')",
+                "type": "Card",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "\"Card(2, 'clubs')\"",
+                  "type": "str",
+                  "text": "Card(2, 'clubs')"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "[Card(7, 'hearts'), Card(2, 'clubs')]\n",
+            "vars": {
+              "Card": {
+                "repr": "<class 'Card'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "hand": {
+                "repr": "[Card(7, 'hearts'), Card(2, 'clubs')]",
+                "type": "list",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Card",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__repr__"
+                ]
+              },
+              "o4": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "Card(7, 'hearts')",
+                    "type": "Card",
+                    "ref": "o2"
+                  },
+                  {
+                    "repr": "Card(2, 'clubs')",
+                    "type": "Card",
+                    "ref": "o3"
+                  }
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'hearts'",
+                    "type": "str",
+                    "text": "hearts"
+                  }
+                }
+              },
+              "o3": {
+                "kind": "object",
+                "type": "Card",
+                "cls": "Card",
+                "classRef": "o1",
+                "attrs": {
+                  "rank": {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  "suit": {
+                    "repr": "'clubs'",
+                    "type": "str",
+                    "text": "clubs"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Both together",
+      "lines": [
+        {
+          "code": "class Temp:",
+          "explain": "A temperature with both display methods.",
+          "task": "Start a class called Temp."
+        },
+        {
+          "code": "    def __init__(self, degrees):",
+          "explain": "One value to keep.",
+          "task": "Define __init__ with self and degrees."
+        },
+        {
+          "code": "        self.degrees = degrees",
+          "explain": "The degrees go in the object.",
+          "task": "Store degrees in the object."
+        },
+        {
+          "code": "    def __str__(self):",
+          "explain": "The friendly text, for print.",
+          "task": "Define __str__ with self."
+        },
+        {
+          "code": "        return f\"{self.degrees} C\"",
+          "explain": "21 C",
+          "task": "Give back the degrees and C, as text."
+        },
+        {
+          "code": "    def __repr__(self):",
+          "explain": "The exact text, for programmers.",
+          "task": "Define __repr__ with self."
+        },
+        {
+          "code": "        return f\"Temp({self.degrees})\"",
+          "explain": "Temp(21)",
+          "task": "Give back Temp and the degrees in brackets, as text."
+        },
+        {
+          "code": "today = Temp(21)",
+          "explain": "One Temp object.",
+          "task": "Make a Temp of 21 called today."
+        },
+        {
+          "code": "print(today)",
+          "explain": "21 C: print uses __str__ when there is one.",
+          "task": "Print today."
+        },
+        {
+          "code": "print(repr(today))",
+          "explain": "Temp(21): repr() asks for __repr__.",
+          "task": "Print the repr of today."
+        },
+        {
+          "code": "print([today])",
+          "explain": "[Temp(21)]: inside a list, Python uses __repr__.",
+          "task": "Print a list holding today."
+        }
+      ],
+      "gen": {
+        "hash": "d025b672f002b4661aac39f28ea4c7864995fcc509582e6529af81d283103eab",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "__init__",
+                "line": 3,
+                "locals": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  },
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 8,
+            "func": "__init__",
+            "locals": {
+              "self": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              },
+              "degrees": {
+                "repr": "21",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__init__",
+                "args": {
+                  "self": {
+                    "repr": "<Temp object>",
+                    "type": "Temp",
+                    "ref": "o2"
+                  },
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__init__",
+                "value": {
+                  "repr": "None",
+                  "type": "NoneType"
+                }
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__str__",
+                "line": 5,
+                "locals": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 9,
+            "func": "__str__",
+            "locals": {
+              "self": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__str__",
+                "args": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__str__",
+                "value": {
+                  "repr": "'21 C'",
+                  "type": "str",
+                  "text": "21 C"
+                }
+              }
+            ]
+          },
+          {
+            "line": 9,
+            "stdout": "21 C\n",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 10,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "'Temp(21)'",
+                  "type": "str",
+                  "text": "Temp(21)"
+                }
+              }
+            ]
+          },
+          {
+            "line": 10,
+            "stdout": "Temp(21)\n",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "stack": [
+              {
+                "func": "__repr__",
+                "line": 7,
+                "locals": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  }
+                }
+              }
+            ],
+            "main": 11,
+            "func": "__repr__",
+            "locals": {
+              "self": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "__repr__",
+                "args": {
+                  "self": {
+                    "repr": "Temp(21)",
+                    "type": "Temp",
+                    "ref": "o2"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "__repr__",
+                "value": {
+                  "repr": "'Temp(21)'",
+                  "type": "str",
+                  "text": "Temp(21)"
+                }
+              }
+            ]
+          },
+          {
+            "line": 11,
+            "stdout": "[Temp(21)]\n",
+            "vars": {
+              "Temp": {
+                "repr": "<class 'Temp'>",
+                "type": "type",
+                "ref": "o1"
+              },
+              "today": {
+                "repr": "Temp(21)",
+                "type": "Temp",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "class",
+                "type": "type",
+                "name": "Temp",
+                "bases": [],
+                "baseRefs": [],
+                "attrs": {},
+                "methods": [
+                  "__init__",
+                  "__str__",
+                  "__repr__"
+                ]
+              },
+              "o2": {
+                "kind": "object",
+                "type": "Temp",
+                "cls": "Temp",
+                "classRef": "o1",
+                "attrs": {
+                  "degrees": {
+                    "repr": "21",
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 6,
+      "q": "Which line made Python run __str__ the first time?",
+      "options": [
+        "Line 8, print(spot)",
+        "Line 7, Point(2, 5)",
+        "Line 5, the def",
+        "No line: __str__ runs when the class is made"
+      ],
+      "answer": 0,
+      "why": "print needed spot as text. The call stack says called from line 8."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 9,
+      "q": "What is in text after line 9?",
+      "options": [
+        "'(2, 5)'",
+        "'Point(2, 5)'",
+        "None",
+        "'spot'"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 9,
+        "name": "text"
+      },
+      "why": "str(spot) runs __str__ and keeps the string."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 9,
+      "q": "Why does line 9 show Card(7, 'hearts') inside the list?",
+      "options": [
+        "A list shows each item with its __repr__",
+        "print always uses __repr__",
+        "Cards cannot have __str__",
+        "The list made a copy of each card"
+      ],
+      "answer": 0,
+      "why": "Lists use the repr of their items."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 10,
+      "q": "What does line 10 print?",
+      "options": [
+        "Temp(21)",
+        "21 C",
+        "21",
+        "repr(today)"
+      ],
+      "answer": 0,
+      "why": "repr() uses __repr__."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks so print shows a friendly text. The program prints:\nPet called Rex",
+      "code": [
+        "class Pet:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "    def ___(self):",
+        "        ___ \"Pet called \" + self.name",
+        "",
+        "",
+        "print(Pet(\"Rex\"))"
+      ],
+      "answers": [
+        "__str__",
+        "return"
+      ],
+      "gen": {
+        "hash": "f275e84edc7ad63a5758c4f1fac8ba0fbbbbcd9f6562d3006193a9d5b8cdda0d",
+        "expected": {
+          "stdout": "Pet called Rex",
+          "vars": {
+            "Pet": {
+              "repr": "<class 'Pet'>",
+              "type": "type"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks so a list of sizes prints nicely. The program prints:\n[Size(2, 3), Size(4, 1)]",
+      "code": [
+        "class Size:",
+        "    def __init__(self, w, h):",
+        "        self.w = w",
+        "        self.h = h",
+        "",
+        "    def __repr__(self):",
+        "        return f\"Size({self.w}, {self.___})\"",
+        "",
+        "",
+        "print([Size(2, 3), ___(4, 1)])"
+      ],
+      "answers": [
+        "h",
+        "Size"
+      ],
+      "gen": {
+        "hash": "36e1ba505de545befebbc10ee09e42a753e0a64d421c57f6cbc769d6ecb7b487",
+        "expected": {
+          "stdout": "[Size(2, 3), Size(4, 1)]",
+          "vars": {
+            "Size": {
+              "repr": "<class 'Size'>",
+              "type": "type"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order and indent them. The program prints:\nEmma (1815)",
+      "lines": [
+        "class Book:",
+        "    def __init__(self, title, year):",
+        "        self.title = title",
+        "        self.year = year",
+        "    def __str__(self):",
+        "        return f\"{self.title} ({self.year})\"",
+        "print(Book(\"Emma\", 1815))"
+      ],
+      "gen": {
+        "hash": "f9b32ad57a449c695233552bc281e7ee39a1a0acc973da67c7bab3139034ca0f",
+        "expected": {
+          "stdout": "Emma (1815)",
+          "vars": {
+            "Book": {
+              "repr": "<class 'Book'>",
+              "type": "type"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\nHi, I am Kim\nIt stops with a TypeError. Fix __str__.",
+      "code": [
+        "class Badge:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "    def __str__(self):",
+        "        print(\"Hi, I am \" + self.name)",
+        "",
+        "",
+        "print(Badge(\"Kim\"))"
+      ],
+      "solution": [
+        "class Badge:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "    def __str__(self):",
+        "        return \"Hi, I am \" + self.name",
+        "",
+        "",
+        "print(Badge(\"Kim\"))"
+      ],
+      "tests": [
+        {
+          "name": "prints the badge",
+          "stdout": "Hi, I am Kim"
+        }
+      ],
+      "hint": "__str__ must give the text back with return, not print it. print(Badge(...)) prints it.",
+      "gen": {
+        "hash": "5226fc5cbe90aa58224d088a65e9fe67646652138b23027e862c32b7070def86",
+        "error": "TypeError: __str__ returned non-string (type NoneType)"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "Add a __str__ method so print(s) shows the same text, and use print(s) instead of building the text outside. It prints:\nIda: 12",
+      "code": [
+        "class Score:",
+        "    def __init__(self, player, points):",
+        "        self.player = player",
+        "        self.points = points",
+        "",
+        "",
+        "s = Score(\"Ida\", 12)",
+        "print(s.player + \": \" + str(s.points))"
+      ],
+      "solution": [
+        "class Score:",
+        "    def __init__(self, player, points):",
+        "        self.player = player",
+        "        self.points = points",
+        "",
+        "    def __str__(self):",
+        "        return self.player + \": \" + str(self.points)",
+        "",
+        "",
+        "s = Score(\"Ida\", 12)",
+        "print(s)"
+      ],
+      "tests": [
+        {
+          "name": "prints the score",
+          "stdout": "Ida: 12"
+        },
+        {
+          "name": "every score has the text",
+          "post": "assert str(Score(\"Al\", 3)) == \"Al: 3\", \"str(Score('Al', 3)) should be Al: 3\""
+        }
+      ],
+      "hint": "def __str__(self): return self.player + \": \" + str(self.points)",
+      "gen": {
+        "hash": "6379407449f68ce3ac6a385575b5b4788d219a59d2f26f1a43bf8bab548c1ad3"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "This list of dots prints the default text with memory addresses, because a list uses __repr__ for its items. Change the class so the list prints:\n[Dot(1), Dot(2)]",
+      "code": [
+        "class Dot:",
+        "    def __init__(self, n):",
+        "        self.n = n",
+        "",
+        "    def __str__(self):",
+        "        return f\"Dot({self.n})\"",
+        "",
+        "",
+        "print([Dot(1), Dot(2)])"
+      ],
+      "solution": [
+        "class Dot:",
+        "    def __init__(self, n):",
+        "        self.n = n",
+        "",
+        "    def __repr__(self):",
+        "        return f\"Dot({self.n})\"",
+        "",
+        "",
+        "print([Dot(1), Dot(2)])"
+      ],
+      "tests": [
+        {
+          "name": "the list shows each dot",
+          "stdout": "[Dot(1), Dot(2)]"
+        }
+      ],
+      "hint": "Rename __str__ to __repr__. print still works, and lists use it too.",
+      "gen": {
+        "hash": "a5e96f338012f48c1272fc0cde879790719446f8799a8c227c9678423d388d3c"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 0
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a class Money that keeps an amount. Its __str__ gives back the amount with a $ and 2 decimal places, like $3.50. Its __repr__ gives back Money(3.5). Print Money(3.5), then print a list holding Money(1). It prints:\n$3.50\n[Money(1)]",
+      "solution": [
+        "class Money:",
+        "    def __init__(self, amount):",
+        "        self.amount = amount",
+        "",
+        "    def __str__(self):",
+        "        return f\"${self.amount:.2f}\"",
+        "",
+        "    def __repr__(self):",
+        "        return f\"Money({self.amount})\"",
+        "",
+        "",
+        "print(Money(3.5))",
+        "print([Money(1)])"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "$3.50\n[Money(1)]"
+        },
+        {
+          "name": "both texts",
+          "post": "assert str(Money(12)) == \"$12.00\", \"str(Money(12)) should be $12.00\"\nassert repr(Money(0.25)) == \"Money(0.25)\", \"repr(Money(0.25)) should be Money(0.25)\""
+        }
+      ],
+      "hints": [
+        "An f-string with :.2f gives 2 decimal places: f\"${self.amount:.2f}\"",
+        "__repr__ gives back f\"Money({self.amount})\""
+      ],
+      "gen": {
+        "hash": "a77915e1b75e7e3c400f77ab52621326808f8634edce319965f8d4be88060082"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A class has no __str__ and no __repr__. What does print(obj) show?",
+      "options": [
+        "Something like <__main__.Point object at 0x10a3b2c50>",
+        "The object's attributes",
+        "Nothing",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "The default text is the class and the place in memory, which changes every run."
+    },
+    {
+      "q": "What must __str__ give back?",
+      "options": [
+        "A string",
+        "Anything: print converts it",
+        "None",
+        "The object itself"
+      ],
+      "answer": 0,
+      "why": "Anything else is a TypeError."
+    },
+    {
+      "q": "print([p]) shows the item p with which method?",
+      "options": [
+        "__repr__",
+        "__str__",
+        "__init__",
+        "Neither: lists show addresses"
+      ],
+      "answer": 0,
+      "why": "A list shows its items with their repr."
+    },
+    {
+      "q": "A class has only __repr__. What does print(p) use?",
+      "options": [
+        "__repr__",
+        "The default address text",
+        "__str__, which Python writes for you",
+        "It is an error"
+      ],
+      "answer": 0,
+      "why": "print falls back to __repr__ when there is no __str__."
+    },
+    {
+      "q": "Who calls __str__ in print(spot)?",
+      "options": [
+        "Python, because print needs text",
+        "You must call spot.__str__() first",
+        "__init__",
+        "Nobody: print reads the attributes"
+      ],
+      "answer": 0,
+      "why": "Methods with two underscores on each side are called by Python at the right moment."
+    },
+    {
+      "q": "What does a good __repr__ for a point at 2, 5 look like?",
+      "options": [
+        "Point(2, 5)",
+        "a point",
+        "2 5",
+        "<Point object>"
+      ],
+      "answer": 0,
+      "why": "Like the code that would make the same object."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Printing inside __str__",
+      "code": [
+        "class Badge:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "    def __str__(self):",
+        "        print(self.name)",
+        "",
+        "",
+        "print(Badge(\"Kim\"))"
+      ],
+      "explain": "__str__ printed the name but gave back nothing (None). Python needs a string back. Use return.",
+      "fix": [
+        "class Badge:",
+        "    def __init__(self, name):",
+        "        self.name = name",
+        "",
+        "    def __str__(self):",
+        "        return self.name",
+        "",
+        "",
+        "print(Badge(\"Kim\"))"
+      ],
+      "gen": {
+        "hash": "1d429d411f093d66e3136186c86f4a47adae822af2fb5ba7ba35908867bfc393",
+        "error": "TypeError: __str__ returned non-string (type NoneType)",
+        "line": 9
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Giving back a number",
+      "code": [
+        "class Cart:",
+        "    def __init__(self, total):",
+        "        self.total = total",
+        "",
+        "    def __str__(self):",
+        "        return self.total",
+        "",
+        "",
+        "print(Cart(30))"
+      ],
+      "explain": "The text must be a str. Turn the number into text, for example with an f-string.",
+      "fix": [
+        "class Cart:",
+        "    def __init__(self, total):",
+        "        self.total = total",
+        "",
+        "    def __str__(self):",
+        "        return f\"Cart: {self.total}\"",
+        "",
+        "",
+        "print(Cart(30))"
+      ],
+      "gen": {
+        "hash": "df163c998afed7ca503ebfd60172e63471c7db95e4412d33fbd8bf089018c46e",
+        "error": "TypeError: __str__ returned non-string (type int)",
+        "line": 9
+      }
+    },
+    {
+      "id": "c3",
+      "title": "No self in __str__",
+      "code": [
+        "class Point:",
+        "    def __str__():",
+        "        return \"a point\"",
+        "",
+        "",
+        "print(Point())"
+      ],
+      "explain": "Python passes the object to __str__, like any method. Put self first.",
+      "fix": [
+        "class Point:",
+        "    def __str__(self):",
+        "        return \"a point\"",
+        "",
+        "",
+        "print(Point())"
+      ],
+      "gen": {
+        "hash": "9ac4080fb47e3c8e71e4cd284b86ac65b5ce10bb7c468250ec52465e3c166e44",
+        "error": "TypeError: Point.__str__() takes 0 positional arguments but 1 was given",
+        "line": 6
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Data model: object.__str__",
+      "url": "https://docs.python.org/3/reference/datamodel.html#object.__str__"
+    },
+    {
+      "title": "Data model: object.__repr__",
+      "url": "https://docs.python.org/3/reference/datamodel.html#object.__repr__"
+    },
+    {
+      "title": "Built-in functions: repr()",
+      "url": "https://docs.python.org/3/library/functions.html#repr"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 30. Operator Overloading"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 28. A More Realistic Example"
+    }
+  ]
+}

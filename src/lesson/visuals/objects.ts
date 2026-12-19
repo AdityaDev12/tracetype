@@ -443,6 +443,12 @@ export function objectsAt(trace: TraceStep[], index: number, code: string[] = []
     }
   }
 
+  if (top && selfRef && (top.func === '__str__' || top.func === '__repr__')) {
+    const label = labels.get(selfRef) ?? 'object'
+    const caller = frames.length > 1 ? frames[frames.length - 2].line : (step.main ?? null)
+    const why = top.func === '__str__' ? 'print() and str() need text for it' : 'repr(), a list being shown, or print() with no __str__ needs text for it'
+    notes.push(`${caller ? `Line ${caller}: ` : ''}${why}, so Python runs ${top.func}() with self = the ${label}. The string it gives back is the text you see.`)
+  }
   for (const l of lookups) notes.push(lookupNote(l, heap))
   if (top && selfRef && heap[selfRef]?.kind === 'object') {
     const label = labels.get(selfRef) ?? 'object'

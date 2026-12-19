@@ -60,3 +60,17 @@ test('a method runs with self as the object before the dot, and the lookup finds
   await page.keyboard.press('ArrowRight')
   await expect(objs.locator('.obj-note').first()).toHaveText('self.add: not in the Basket object, found in class Basket.')
 })
+
+test('print runs __str__ on the object, and a list uses __repr__', async ({ page }) => {
+  await page.goto('#/lesson/py-69-str-repr/examples')
+  await stepForward(page, 5)
+  const objs = page.locator('.viz-objects')
+  await expect(objs.locator('.obj-method.running')).toContainText('__str__()')
+  await expect(objs.locator('.obj-note').first()).toContainText('Line 8: print() and str() need text for it, so Python runs __str__() with self = the Point object')
+  await expect(page.locator('.stack-frame:not(.main) .frame-head')).toContainText('called from line 8')
+  await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.toutput')).toContainText('(2, 5)')
+  await openExample(page, 'py-69-str-repr', 2)
+  await stepForward(page, 11)
+  await expect(page.locator('.toutput')).toContainText("[Card(7, 'hearts'), Card(2, 'clubs')]")
+})
