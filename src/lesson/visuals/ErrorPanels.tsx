@@ -169,7 +169,7 @@ export function ErrorFlowPanel({
   )
 }
 
-const ICON = { pass: '✓', fail: '✗', waiting: '○', never: '–' }
+const ICON = { pass: '✓', fail: '✗', waiting: '○', never: '·' }
 
 /** Tests checklist: each assert as a row, green when it passed, red when it failed, with the values compared. */
 export function TestsPanel({ trace, index, code, error }: { trace: TraceStep[]; index: number; code: string[]; error?: RunError | null }) {
