@@ -1,0 +1,1466 @@
+{
+  "id": "py-66-objects-everywhere",
+  "track": "python",
+  "unit": "py-u12",
+  "order": 66,
+  "title": "Objects you already use",
+  "summary": "Every value in Python is an object with a type: see a value's type with type(), reach its methods with the dot, and tell methods that make a new value from methods that change the object.",
+  "language": "python",
+  "minutes": 18,
+  "visual": "memory",
+  "visuals": [
+    "objects",
+    "memory"
+  ],
+  "intro": {
+    "text": "You have used objects since the first lesson. Every value in Python is an **object**: a number, a piece of text, a list, even a function.\n\n```\npet = \"tortoise\"\nprint(type(pet))\nprint(pet.upper())\n```\n\n- Every object has a **type**. `type(pet)` tells you which one: `<class 'str'>`. The type decides what the object can do.\n- A **method** is a function that belongs to an object. You reach it with a dot: `pet.upper()`. The object before the dot is the one the method works on.\n- `len(pet)` is a plain function: the value goes in the brackets. `pet.upper()` is a method: the value goes before the dot.\n- Some methods give back a **new value** and leave the object alone (text never changes, so every str method makes new text). Some **change the object itself** and give back None, like `list.append` and `list.sort`.\n- Two names can point at one object. A method that changes it shows through both names.\n\nThe objects panel shows each value as an object: its type and some of its methods, with the one the line uses lit up. In the next lessons you will make your own types of objects with `class`.",
+    "analogy": "An object is like a gadget, and its type is the model. Every phone of one model has the same buttons (methods). Pressing a button (the dot and brackets) makes that one phone do something."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "visuals": [
+        "objects",
+        "memory"
+      ],
+      "code": [
+        "city = \"paris\"",
+        "print(type(city))"
+      ],
+      "kind": "choice",
+      "options": [
+        "<class 'str'>",
+        "str",
+        "paris",
+        "<class 'city'>"
+      ],
+      "why": "type() gives back the object's type. Printed, it shows as <class 'str'>.",
+      "gen": {
+        "hash": "5cd90a9eb74dd8889f23660cc73e7a717f51874f74082d532538f111c7baca42",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "city": {
+                "repr": "'paris'",
+                "type": "str",
+                "text": "paris"
+              }
+            },
+            "types": {
+              "str": [
+                "capitalize",
+                "casefold",
+                "center",
+                "count",
+                "encode",
+                "endswith",
+                "expandtabs",
+                "find",
+                "format",
+                "format_map",
+                "index",
+                "isalnum",
+                "isalpha",
+                "isascii",
+                "isdecimal",
+                "isdigit",
+                "isidentifier",
+                "islower",
+                "isnumeric",
+                "isprintable",
+                "isspace",
+                "istitle",
+                "isupper",
+                "join",
+                "ljust",
+                "lower",
+                "lstrip",
+                "maketrans",
+                "partition",
+                "removeprefix",
+                "removesuffix",
+                "replace",
+                "rfind",
+                "rindex",
+                "rjust",
+                "rpartition",
+                "rsplit",
+                "rstrip",
+                "split",
+                "splitlines",
+                "startswith",
+                "strip",
+                "swapcase",
+                "title",
+                "translate",
+                "upper",
+                "zfill"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "<class 'str'>\n",
+            "vars": {
+              "city": {
+                "repr": "'paris'",
+                "type": "str",
+                "text": "paris"
+              }
+            }
+          }
+        ],
+        "output": "<class 'str'>",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "visuals": [
+        "objects",
+        "memory"
+      ],
+      "code": [
+        "nums = [4, 2, 9]",
+        "nums.sort()",
+        "print(nums)"
+      ],
+      "kind": "choice",
+      "options": [
+        "[2, 4, 9]",
+        "[4, 2, 9]",
+        "None",
+        "[9, 4, 2]"
+      ],
+      "why": "sort is a list method that changes the list object itself.",
+      "gen": {
+        "hash": "0c6aa4f23f72b24f01fd78ea78a72d2b86fbcf17548f144f77b968b33fc7b7e0",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[4, 2, 9]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            },
+            "types": {
+              "list": [
+                "append",
+                "clear",
+                "copy",
+                "count",
+                "extend",
+                "index",
+                "insert",
+                "pop",
+                "remove",
+                "reverse",
+                "sort"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "nums": {
+                "repr": "[2, 4, 9]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[2, 4, 9]\n",
+            "vars": {
+              "nums": {
+                "repr": "[2, 4, 9]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "9",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[2, 4, 9]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "visuals": [
+        "objects",
+        "memory"
+      ],
+      "code": [
+        "song = \"hey jude\"",
+        "loud = song.upper()",
+        "print(song)",
+        "print(loud)"
+      ],
+      "kind": "choice",
+      "options": [
+        "hey jude\nHEY JUDE",
+        "HEY JUDE\nHEY JUDE",
+        "hey jude\nhey jude",
+        "HEY JUDE\nhey jude"
+      ],
+      "why": "upper makes a new str. The text in song never changes.",
+      "gen": {
+        "hash": "626ac57df6c74e391246839fefebec94669455fcb30815800105106f2fdee186",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "song": {
+                "repr": "'hey jude'",
+                "type": "str",
+                "text": "hey jude"
+              }
+            },
+            "types": {
+              "str": [
+                "capitalize",
+                "casefold",
+                "center",
+                "count",
+                "encode",
+                "endswith",
+                "expandtabs",
+                "find",
+                "format",
+                "format_map",
+                "index",
+                "isalnum",
+                "isalpha",
+                "isascii",
+                "isdecimal",
+                "isdigit",
+                "isidentifier",
+                "islower",
+                "isnumeric",
+                "isprintable",
+                "isspace",
+                "istitle",
+                "isupper",
+                "join",
+                "ljust",
+                "lower",
+                "lstrip",
+                "maketrans",
+                "partition",
+                "removeprefix",
+                "removesuffix",
+                "replace",
+                "rfind",
+                "rindex",
+                "rjust",
+                "rpartition",
+                "rsplit",
+                "rstrip",
+                "split",
+                "splitlines",
+                "startswith",
+                "strip",
+                "swapcase",
+                "title",
+                "translate",
+                "upper",
+                "zfill"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "song": {
+                "repr": "'hey jude'",
+                "type": "str",
+                "text": "hey jude"
+              },
+              "loud": {
+                "repr": "'HEY JUDE'",
+                "type": "str",
+                "text": "HEY JUDE"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "hey jude\n",
+            "vars": {
+              "song": {
+                "repr": "'hey jude'",
+                "type": "str",
+                "text": "hey jude"
+              },
+              "loud": {
+                "repr": "'HEY JUDE'",
+                "type": "str",
+                "text": "HEY JUDE"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "HEY JUDE\n",
+            "vars": {
+              "song": {
+                "repr": "'hey jude'",
+                "type": "str",
+                "text": "hey jude"
+              },
+              "loud": {
+                "repr": "'HEY JUDE'",
+                "type": "str",
+                "text": "HEY JUDE"
+              }
+            }
+          }
+        ],
+        "output": "hey jude\nHEY JUDE",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "objects",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "n = 42",
+        "print(\"start\")",
+        "print(n.upper())"
+      ],
+      "kind": "choice",
+      "options": [
+        "start\nAttributeError",
+        "start\n42",
+        "start\nNameError",
+        "AttributeError"
+      ],
+      "why": "42 is an int. The int type has no method called upper, so the dot fails.",
+      "gen": {
+        "hash": "07216a09a3e3e59302f550dc2a4f1a4761f69d75c847c8142fcd7a8d07152526",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "n": {
+                "repr": "42",
+                "type": "int"
+              }
+            },
+            "types": {
+              "int": [
+                "as_integer_ratio",
+                "bit_count",
+                "bit_length",
+                "conjugate",
+                "from_bytes",
+                "is_integer",
+                "to_bytes"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "start\n",
+            "vars": {
+              "n": {
+                "repr": "42",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "output": "start\nAttributeError",
+        "error": {
+          "type": "AttributeError",
+          "message": "AttributeError: 'int' object has no attribute 'upper'",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "AttributeError",
+              "message": "AttributeError: 'int' object has no attribute 'upper'",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "AttributeError",
+            "message": "AttributeError: 'int' object has no attribute 'upper'",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A value, its type and its methods",
+      "visuals": [
+        "objects",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "pet = \"tortoise\"",
+          "explain": "pet points at a str object. The objects panel shows its type, str, and some of its methods. A str has 47 of them.",
+          "task": "Store the text tortoise in pet."
+        },
+        {
+          "code": "print(type(pet))",
+          "explain": "<class 'str'>: type() tells you what kind of object this is.",
+          "task": "Print the type of pet.",
+          "note": "what kind?"
+        },
+        {
+          "code": "big = pet.upper()",
+          "explain": "The dot reaches upper, a method of the str. It works on pet, the object before the dot, and gives back new text: TORTOISE. pet itself does not change.",
+          "task": "Store pet in upper case in big.",
+          "circle": "pet.upper()",
+          "note": "method: value before the dot"
+        },
+        {
+          "code": "print(len(pet), pet.count(\"t\"))",
+          "explain": "len is a plain function: pet goes in the brackets. count is a method: pet goes before the dot. 8 letters, 2 of them t.",
+          "task": "Print the length of pet and how many t letters it has.",
+          "circle": "len(pet)"
+        },
+        {
+          "code": "print(pet, big)",
+          "explain": "tortoise TORTOISE: two different str objects.",
+          "task": "Print pet and big."
+        }
+      ],
+      "gen": {
+        "hash": "e5ea5ddc3df23829bce0737d223ee17d8224d547807e5c57238066e32f843794",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "pet": {
+                "repr": "'tortoise'",
+                "type": "str",
+                "text": "tortoise"
+              }
+            },
+            "types": {
+              "str": [
+                "capitalize",
+                "casefold",
+                "center",
+                "count",
+                "encode",
+                "endswith",
+                "expandtabs",
+                "find",
+                "format",
+                "format_map",
+                "index",
+                "isalnum",
+                "isalpha",
+                "isascii",
+                "isdecimal",
+                "isdigit",
+                "isidentifier",
+                "islower",
+                "isnumeric",
+                "isprintable",
+                "isspace",
+                "istitle",
+                "isupper",
+                "join",
+                "ljust",
+                "lower",
+                "lstrip",
+                "maketrans",
+                "partition",
+                "removeprefix",
+                "removesuffix",
+                "replace",
+                "rfind",
+                "rindex",
+                "rjust",
+                "rpartition",
+                "rsplit",
+                "rstrip",
+                "split",
+                "splitlines",
+                "startswith",
+                "strip",
+                "swapcase",
+                "title",
+                "translate",
+                "upper",
+                "zfill"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "<class 'str'>\n",
+            "vars": {
+              "pet": {
+                "repr": "'tortoise'",
+                "type": "str",
+                "text": "tortoise"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "pet": {
+                "repr": "'tortoise'",
+                "type": "str",
+                "text": "tortoise"
+              },
+              "big": {
+                "repr": "'TORTOISE'",
+                "type": "str",
+                "text": "TORTOISE"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "8 2\n",
+            "vars": {
+              "pet": {
+                "repr": "'tortoise'",
+                "type": "str",
+                "text": "tortoise"
+              },
+              "big": {
+                "repr": "'TORTOISE'",
+                "type": "str",
+                "text": "TORTOISE"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "tortoise TORTOISE\n",
+            "vars": {
+              "pet": {
+                "repr": "'tortoise'",
+                "type": "str",
+                "text": "tortoise"
+              },
+              "big": {
+                "repr": "'TORTOISE'",
+                "type": "str",
+                "text": "TORTOISE"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A method that changes the object",
+      "visuals": [
+        "objects",
+        "refs"
+      ],
+      "lines": [
+        {
+          "code": "scores = [7, 3]",
+          "explain": "A list object with two items. Its type is list, and a list has 11 methods.",
+          "task": "Make a list scores with 7 and 3."
+        },
+        {
+          "code": "same = scores",
+          "explain": "No new list: same points at the same list object. The refs panel shows two arrows to one object.",
+          "task": "Make same point at the same list.",
+          "note": "one object, two names"
+        },
+        {
+          "code": "scores.append(5)",
+          "explain": "append is a list method that changes the object itself. It gives back None, so there is nothing to store.",
+          "task": "Add 5 to the end of scores.",
+          "circle": "scores.append"
+        },
+        {
+          "code": "print(same)",
+          "explain": "[7, 3, 5]: the change shows through the other name too, because it is one object.",
+          "task": "Print same."
+        },
+        {
+          "code": "print(type(same) == list)",
+          "explain": "True: type gives back the list type itself, so you can compare it.",
+          "task": "Print whether the type of same is list."
+        }
+      ],
+      "gen": {
+        "hash": "fc36c5b7ea722fa4910962213f1311507685cfa02f8a3eaeb8129038af94506e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[7, 3]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int",
+                    "id": "o3"
+                  }
+                ]
+              }
+            },
+            "types": {
+              "list": [
+                "append",
+                "clear",
+                "copy",
+                "count",
+                "extend",
+                "index",
+                "insert",
+                "pop",
+                "remove",
+                "reverse",
+                "sort"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[7, 3]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "same": {
+                "repr": "[7, 3]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int",
+                    "id": "o3"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "scores": {
+                "repr": "[7, 3, 5]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "same": {
+                "repr": "[7, 3, 5]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o4"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "[7, 3, 5]\n",
+            "vars": {
+              "scores": {
+                "repr": "[7, 3, 5]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "same": {
+                "repr": "[7, 3, 5]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o4"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "True\n",
+            "vars": {
+              "scores": {
+                "repr": "[7, 3, 5]",
+                "type": "list",
+                "ref": "o1"
+              },
+              "same": {
+                "repr": "[7, 3, 5]",
+                "type": "list",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "7",
+                    "type": "int",
+                    "id": "o2"
+                  },
+                  {
+                    "repr": "3",
+                    "type": "int",
+                    "id": "o3"
+                  },
+                  {
+                    "repr": "5",
+                    "type": "int",
+                    "id": "o4"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Numbers and functions are objects too",
+      "visuals": [
+        "objects",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "price = 2.5",
+          "explain": "A float object. Numbers have methods too, just fewer of them.",
+          "task": "Store 2.5 in price."
+        },
+        {
+          "code": "print(price.is_integer())",
+          "explain": "False: is_integer is a float method that checks for a whole number.",
+          "task": "Print whether price is a whole number.",
+          "circle": "price.is_integer()"
+        },
+        {
+          "code": "whole = 4.0",
+          "explain": "Another float object, with its own value.",
+          "task": "Store 4.0 in whole."
+        },
+        {
+          "code": "print(whole.is_integer())",
+          "explain": "True: the same method, asked of a different object, gives a different answer.",
+          "task": "Print whether whole is a whole number."
+        },
+        {
+          "code": "def double(n):",
+          "explain": "A def makes a function object and gives it the name double.",
+          "task": "Define a function double with a parameter n."
+        },
+        {
+          "code": "    return n * 2",
+          "explain": "The body runs only when double is called.",
+          "task": "Give back n times 2."
+        },
+        {
+          "code": "print(type(double))",
+          "explain": "<class 'function'>: a function is an object too, with its own type.",
+          "task": "Print the type of double.",
+          "note": "everything is an object"
+        }
+      ],
+      "gen": {
+        "hash": "bec9fc14454e1ecde9d80a97af73ab3e7bf5f4d6e6170f70c3327c0fc5fc5f34",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "price": {
+                "repr": "2.5",
+                "type": "float"
+              }
+            },
+            "types": {
+              "float": [
+                "as_integer_ratio",
+                "conjugate",
+                "from_number",
+                "fromhex",
+                "hex",
+                "is_integer"
+              ]
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "False\n",
+            "vars": {
+              "price": {
+                "repr": "2.5",
+                "type": "float"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "price": {
+                "repr": "2.5",
+                "type": "float"
+              },
+              "whole": {
+                "repr": "4.0",
+                "type": "float"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "True\n",
+            "vars": {
+              "price": {
+                "repr": "2.5",
+                "type": "float"
+              },
+              "whole": {
+                "repr": "4.0",
+                "type": "float"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "price": {
+                "repr": "2.5",
+                "type": "float"
+              },
+              "whole": {
+                "repr": "4.0",
+                "type": "float"
+              },
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "<class 'function'>\n",
+            "vars": {
+              "price": {
+                "repr": "2.5",
+                "type": "float"
+              },
+              "whole": {
+                "repr": "4.0",
+                "type": "float"
+              },
+              "double": {
+                "repr": "<function double>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "double",
+                "params": [
+                  "n"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What is in big after line 3?",
+      "options": [
+        "'TORTOISE'",
+        "'tortoise'",
+        "None",
+        "'Tortoise'"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "big"
+      },
+      "why": "upper gives back new text in capitals."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 3,
+      "q": "Which object does upper work on in line 3?",
+      "options": [
+        "pet, the object before the dot",
+        "big",
+        "Every str in the program",
+        "None: upper needs brackets with a value"
+      ],
+      "answer": 0,
+      "why": "A method always works on the object before the dot."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 3,
+      "q": "What does same hold after line 3?",
+      "options": [
+        "[7, 3, 5]",
+        "[7, 3]",
+        "None",
+        "[5]"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "same"
+      },
+      "why": "same and scores are one list object. append changed it."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 2,
+      "q": "What does line 2 print?",
+      "options": [
+        "False",
+        "True",
+        "2.5",
+        "AttributeError"
+      ],
+      "answer": 0,
+      "why": "2.5 is not a whole number."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blanks to print the type of animal, then animal in capitals. The program prints:\n<class 'str'>\nZEBRA",
+      "code": [
+        "animal = \"zebra\"",
+        "print(___(animal))",
+        "print(animal.___())"
+      ],
+      "answers": [
+        "type",
+        "upper"
+      ],
+      "gen": {
+        "hash": "5afe7c99af44988632af97d8bff1a3eeb11dcc75cab916b8e7404100618e6d11",
+        "expected": {
+          "stdout": "<class 'str'>\nZEBRA",
+          "vars": {
+            "animal": {
+              "repr": "'zebra'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks: add 2 to the end of the list with a list method, then print how many 2s it has with another one. The program prints:\n[1, 2, 2]\n2",
+      "code": [
+        "stack = [1, 2]",
+        "stack.___(2)",
+        "print(stack)",
+        "print(stack.___(2))"
+      ],
+      "answers": [
+        "append",
+        "count"
+      ],
+      "gen": {
+        "hash": "282bbffa84675d73ea662f48b9f383e3f9cba96cf012df22fd26653ff3962f23",
+        "expected": {
+          "stdout": "[1, 2, 2]\n2",
+          "vars": {
+            "stack": {
+              "repr": "[1, 2, 2]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": false,
+      "prompt": "Put the lines in order. The program prints:\n<class 'str'>\nKIWI",
+      "lines": [
+        "fruit = \"kiwi\"",
+        "print(type(fruit))",
+        "shout = fruit.upper()",
+        "print(shout)"
+      ],
+      "gen": {
+        "hash": "07c08ddb4f23a935bb8639fc2e94a3d048ba9461c401b416f7660782cb40321a",
+        "expected": {
+          "stdout": "<class 'str'>\nKIWI",
+          "vars": {
+            "fruit": {
+              "repr": "'kiwi'",
+              "type": "str"
+            },
+            "shout": {
+              "repr": "'KIWI'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should sort the names and print:\n['al', 'bo', 'cy']\nIt prints None instead. Fix it.",
+      "code": [
+        "names = [\"cy\", \"al\", \"bo\"]",
+        "names = names.sort()",
+        "print(names)"
+      ],
+      "solution": [
+        "names = [\"cy\", \"al\", \"bo\"]",
+        "names.sort()",
+        "print(names)"
+      ],
+      "tests": [
+        {
+          "name": "prints the sorted list",
+          "stdout": "['al', 'bo', 'cy']"
+        }
+      ],
+      "hint": "sort changes the list itself and gives back None. Do not store what it gives back.",
+      "gen": {
+        "hash": "102185f4e3ec378a0351a0e7a2b71a08cfcaeca7a608b6e05c6dd37ad992c959",
+        "error": null
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program prints the city in capitals. Change it so it also prints the city with only its first letter in capitals, using the str method capitalize. It prints:\nROME\nRome",
+      "code": [
+        "city = \"rome\"",
+        "print(city.upper())"
+      ],
+      "solution": [
+        "city = \"rome\"",
+        "print(city.upper())",
+        "print(city.capitalize())"
+      ],
+      "tests": [
+        {
+          "name": "capitals, then a capital first letter",
+          "stdout": "ROME\nRome"
+        }
+      ],
+      "hint": "Add print(city.capitalize()) at the end.",
+      "gen": {
+        "hash": "4c5a3038698362b9af69fd1264b7dc0274bb34e9efb38637ba3ef6a31ca26c32"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program prints how many jobs are in the list. Change it so it first adds \"shop\" to the end of the list with a list method, then prints the length and the list. It prints:\n3\n['wash', 'cook', 'shop']",
+      "code": [
+        "todo = [\"wash\", \"cook\"]",
+        "print(len(todo))"
+      ],
+      "solution": [
+        "todo = [\"wash\", \"cook\"]",
+        "todo.append(\"shop\")",
+        "print(len(todo))",
+        "print(todo)"
+      ],
+      "tests": [
+        {
+          "name": "the length, then the list",
+          "stdout": "3\n['wash', 'cook', 'shop']"
+        }
+      ],
+      "hint": "todo.append(\"shop\") before the print, then print(todo) at the end.",
+      "gen": {
+        "hash": "fbcf21c8739c4040e3c646611616503f86ea8f8be5370d4f110ea893cfcb12d9"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 0
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Store the text the hobbit in a variable title. Print the type of title, then title in capitals, then how many times the letter h is in it (use the count method). It prints:\n<class 'str'>\nTHE HOBBIT\n2",
+      "solution": [
+        "title = \"the hobbit\"",
+        "print(type(title))",
+        "print(title.upper())",
+        "print(title.count(\"h\"))"
+      ],
+      "tests": [
+        {
+          "name": "type, capitals and the count",
+          "stdout": "<class 'str'>\nTHE HOBBIT\n2",
+          "post": "assert title == \"the hobbit\", \"title should still be the hobbit: upper makes new text\""
+        }
+      ],
+      "hints": [
+        "type(title) gives the type",
+        "title.upper() and title.count(\"h\")"
+      ],
+      "gen": {
+        "hash": "41e77c06bca5306ccf934d5998259e577faa661de6c23e1b083b5117949f5419"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does print(type(\"7\")) show?",
+      "options": [
+        "<class 'str'>",
+        "<class 'int'>",
+        "7",
+        "str"
+      ],
+      "answer": 0,
+      "why": "\"7\" is in quotes, so it is a str object."
+    },
+    {
+      "q": "In word.upper(), what does upper work on?",
+      "options": [
+        "word, the object before the dot",
+        "Nothing: it needs a value in the brackets",
+        "Every str in the program",
+        "The str type itself"
+      ],
+      "answer": 0,
+      "why": "A method works on the object before the dot."
+    },
+    {
+      "q": "nums = [3, 1, 2]. What does nums.sort() give back?",
+      "options": [
+        "None, and nums is now sorted",
+        "A new sorted list, and nums stays the same",
+        "[1, 2, 3], and nums is now sorted",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "sort changes the list object itself and gives back None."
+    },
+    {
+      "q": "Which line calls a method?",
+      "options": [
+        "text.strip()",
+        "len(text)",
+        "print(text)",
+        "str(text)"
+      ],
+      "answer": 0,
+      "why": "A method is reached with a dot after the object."
+    },
+    {
+      "q": "Which of these are objects in Python?",
+      "options": [
+        "All of them: numbers, text, lists and functions",
+        "Only lists and dicts",
+        "Only things made with class",
+        "Only text"
+      ],
+      "answer": 0,
+      "why": "Every value in Python is an object with a type."
+    },
+    {
+      "q": "a = [1]. b = a. b.append(2). What is a now?",
+      "options": [
+        "[1, 2]",
+        "[1]",
+        "[2]",
+        "None"
+      ],
+      "answer": 0,
+      "why": "a and b point at one list object, and append changed it."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "A method the type does not have",
+      "code": [
+        "items = [\"tea\", \"jam\"]",
+        "print(items.upper())"
+      ],
+      "explain": "upper is a str method, but items is a list. Use it on one item, which is a str.",
+      "fix": [
+        "items = [\"tea\", \"jam\"]",
+        "print(items[0].upper())"
+      ],
+      "gen": {
+        "hash": "edadad9ec097e7371d5567e665ed7ee81e75c46ad5679d6cea958eb718c23a64",
+        "error": "AttributeError: 'list' object has no attribute 'upper'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Calling a method like a plain function",
+      "code": [
+        "word = \"hello\"",
+        "print(upper(word))"
+      ],
+      "explain": "upper is not a name on its own: it lives inside str objects. Put the object before the dot.",
+      "fix": [
+        "word = \"hello\"",
+        "print(word.upper())"
+      ],
+      "gen": {
+        "hash": "0bb95da1fa7daf8f9a3a526db30e54bd7e0c77843ab1daeb03875c9b16b34ec5",
+        "error": "NameError: name 'upper' is not defined. Did you mean: 'super'?",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Storing what sort gives back",
+      "code": [
+        "nums = [3, 1]",
+        "nums = nums.sort()",
+        "print(nums[0])"
+      ],
+      "explain": "sort changes the list and gives back None, so nums is None now. Just call nums.sort() on its own line.",
+      "fix": [
+        "nums = [3, 1]",
+        "nums.sort()",
+        "print(nums[0])"
+      ],
+      "gen": {
+        "hash": "8b70278b43270481dd31688c2bdbb13453b91bee6f75066f0f4fe480c5f0979f",
+        "error": "TypeError: 'NoneType' object is not subscriptable",
+        "line": 3
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: a first look at classes",
+      "url": "https://docs.python.org/3/tutorial/classes.html#a-first-look-at-classes"
+    },
+    {
+      "title": "Built-in functions: type()",
+      "url": "https://docs.python.org/3/library/functions.html#type"
+    },
+    {
+      "title": "String methods",
+      "url": "https://docs.python.org/3/library/stdtypes.html#string-methods"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 4. Introducing Python Object Types"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 26. OOP: The Big Picture"
+    }
+  ]
+}

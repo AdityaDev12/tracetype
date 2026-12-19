@@ -648,3 +648,57 @@ class DottedImports(unittest.TestCase):
         r = trace("from importlib.util import find_spec\n")
         ev = events(r, "import")[0]
         self.assertEqual(r["steps"][0]["heap"][ev["ref"]]["name"], "importlib.util")
+
+
+class Objects(unittest.TestCase):
+    SRC = (
+        "class Pet:\n"
+        "    kind = 'pet'\n"
+        "\n"
+        "    def __init__(self, name):\n"
+        "        self.name = name\n"
+        "\n"
+        "    def hello(self):\n"
+        "        return 'hi ' + self.name\n"
+        "\n"
+        "\n"
+        "class Cat(Pet):\n"
+        "    def hello(self):\n"
+        "        return 'meow'\n"
+        "\n"
+        "\n"
+        "tom = Cat('Tom')\n"
+        "said = tom.hello()\n"
+    )
+
+    def test_class_and_instance_in_the_heap(self):
+        r = trace(self.SRC)
+        heap = r["steps"][-1]["heap"]
+        tom = heap[r["steps"][-1]["vars"]["tom"]["ref"]]
+        self.assertEqual((tom["kind"], tom["cls"], tom["attrs"]["name"]["repr"]), ("object", "Cat", "'Tom'"))
+        cat = heap[tom["classRef"]]
+        self.assertEqual((cat["name"], cat["bases"], cat["methods"]), ("Cat", ["Pet"], ["hello"]))
+        pet = heap[cat["baseRefs"][0]]
+        self.assertEqual((pet["name"], pet["methods"], pet["baseRefs"]), ("Pet", ["__init__", "hello"], []))
+        self.assertEqual(pet["attrs"]["kind"]["repr"], "'pet'")
+
+    def test_self_is_the_new_object_inside_init(self):
+        r = trace(self.SRC)
+        inside = [s for s in r["steps"] if s.get("func") == "__init__"]
+        self.assertEqual(len(inside), 1)
+        me = inside[0]["locals"]["self"]["ref"]
+        self.assertEqual(me, r["steps"][-1]["vars"]["tom"]["ref"])
+        self.assertEqual(inside[0]["main"], 16)
+
+    def test_a_class_body_line_is_one_step(self):
+        r = trace(self.SRC)
+        self.assertEqual(lines(r)[:2], [1, 11])
+
+    def test_methods_option_records_each_built_in_type_once(self):
+        r = trace("word = 'hi'\nn = 3\nloud = word.upper()\nnums = [n]\n", methods=True)
+        types = [s.get("types", {}) for s in r["steps"]]
+        self.assertEqual([sorted(t) for t in types], [["str"], ["int"], [], ["list"]])
+        self.assertIn("upper", types[0]["str"])
+        self.assertIn("append", types[3]["list"])
+        self.assertFalse(any(m.startswith("_") for m in types[0]["str"]))
+        self.assertNotIn("types", trace("word = 'hi'\n")["steps"][0])

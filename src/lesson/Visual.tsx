@@ -9,6 +9,7 @@ import { loopRunAt, pairedNames } from './visuals/loops.ts'
 import { ScopePanel, StackPanel } from './visuals/CallPanels.tsx'
 import { FilesPanel } from './visuals/FilesPanel.tsx'
 import { ModulesPanel } from './visuals/ModulesPanel.tsx'
+import { ObjectsPanel } from './visuals/ObjectsPanel.tsx'
 import { PipelinePanel } from './visuals/PipelinePanel.tsx'
 import { ErrorFlowPanel, TestsPanel } from './visuals/ErrorPanels.tsx'
 import { DictPanel, MatrixGrid, TreePanel, UnpackStrip, VennPanel } from './visuals/CollectionPanels.tsx'
@@ -94,6 +95,8 @@ export function Visual({ view, kinds, file = 'main.py', trace, error, stdin, fil
         return <FilesPanel key={k} trace={t} index={view.index} seed={files} />
       case 'modules':
         return <ModulesPanel key={k} trace={t} index={view.index} code={code} seed={files} />
+      case 'objects':
+        return <ObjectsPanel key={k} trace={t} index={view.index} code={code} />
     }
   })
   return (

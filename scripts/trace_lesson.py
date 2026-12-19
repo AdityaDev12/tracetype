@@ -68,6 +68,8 @@ def options(item, code_lines=None):
         opts["ids"] = True  # the refs panel follows objects by id
     if "pipeline" in item.get("visuals", []):
         opts["pipes"] = True  # the pipeline panel follows items through comprehensions
+    if "objects" in item.get("visuals", []):
+        opts["methods"] = True  # the objects panel lists the methods of built-in values
     return opts
 
 

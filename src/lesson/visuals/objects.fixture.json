@@ -1,0 +1,2115 @@
+{
+ "pets": {
+  "code": [
+   "class Pet:",
+   "    sound = '...'",
+   "",
+   "    def __init__(self, name):",
+   "        self.name = name",
+   "",
+   "    def speak(self):",
+   "        return self.name + ' says ' + self.sound",
+   "",
+   "",
+   "class Cat(Pet):",
+   "    sound = 'meow'",
+   "",
+   "    def __init__(self, name, lives):",
+   "        super().__init__(name)",
+   "        self.lives = lives",
+   "",
+   "",
+   "tom = Cat('Tom', 9)",
+   "said = tom.speak()",
+   "tom.lives = 8",
+   "kind = tom.color"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     }
+    }
+   },
+   {
+    "line": 11,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     }
+    }
+   },
+   {
+    "line": 5,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "__init__",
+      "line": 15,
+      "locals": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       },
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "func": "__init__",
+      "line": 5,
+      "locals": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       },
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       }
+      }
+     }
+    ],
+    "main": 19,
+    "func": "__init__",
+    "locals": {
+     "self": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     },
+     "name": {
+      "repr": "'Tom'",
+      "type": "str",
+      "text": "Tom"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "__init__",
+      "args": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       },
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     },
+     {
+      "kind": "call",
+      "func": "__init__",
+      "args": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       },
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "__init__",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 15,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "__init__",
+      "line": 15,
+      "locals": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       },
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 19,
+    "func": "__init__",
+    "locals": {
+     "self": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     },
+     "name": {
+      "repr": "'Tom'",
+      "type": "str",
+      "text": "Tom"
+     },
+     "lives": {
+      "repr": "9",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 16,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "__init__",
+      "line": 16,
+      "locals": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       },
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     }
+    ],
+    "main": 19,
+    "func": "__init__",
+    "locals": {
+     "self": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     },
+     "name": {
+      "repr": "'Tom'",
+      "type": "str",
+      "text": "Tom"
+     },
+     "lives": {
+      "repr": "9",
+      "type": "int"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "return",
+      "func": "__init__",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 19,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "tom": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 8,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "tom": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     }
+    },
+    "stack": [
+     {
+      "func": "speak",
+      "line": 8,
+      "locals": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       }
+      }
+     }
+    ],
+    "main": 20,
+    "func": "speak",
+    "locals": {
+     "self": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "speak",
+      "args": {
+       "self": {
+        "repr": "<Cat object>",
+        "type": "Cat",
+        "ref": "o3"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "speak",
+      "value": {
+       "repr": "'Tom says meow'",
+       "type": "str",
+       "text": "Tom says meow"
+      }
+     }
+    ]
+   },
+   {
+    "line": 20,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "tom": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     },
+     "said": {
+      "repr": "'Tom says meow'",
+      "type": "str",
+      "text": "Tom says meow"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "9",
+        "type": "int"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 21,
+    "stdout": "",
+    "vars": {
+     "Pet": {
+      "repr": "<class 'Pet'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Cat": {
+      "repr": "<class 'Cat'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "tom": {
+      "repr": "<Cat object>",
+      "type": "Cat",
+      "ref": "o3"
+     },
+     "said": {
+      "repr": "'Tom says meow'",
+      "type": "str",
+      "text": "Tom says meow"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Pet",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {
+       "sound": {
+        "repr": "'...'",
+        "type": "str",
+        "text": "..."
+       }
+      },
+      "methods": [
+       "__init__",
+       "speak"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Cat",
+      "bases": [
+       "Pet"
+      ],
+      "baseRefs": [
+       "o1"
+      ],
+      "attrs": {
+       "sound": {
+        "repr": "'meow'",
+        "type": "str",
+        "text": "meow"
+       }
+      },
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Cat",
+      "cls": "Cat",
+      "classRef": "o2",
+      "attrs": {
+       "name": {
+        "repr": "'Tom'",
+        "type": "str",
+        "text": "Tom"
+       },
+       "lives": {
+        "repr": "8",
+        "type": "int"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "error": {
+   "type": "AttributeError",
+   "message": "AttributeError: 'Cat' object has no attribute 'color'",
+   "line": 22,
+   "tb": [
+    {
+     "line": 22,
+     "func": "<module>"
+    }
+   ],
+   "events": [
+    {
+     "kind": "raise",
+     "type": "AttributeError",
+     "message": "AttributeError: 'Cat' object has no attribute 'color'",
+     "line": 22,
+     "func": "<module>"
+    }
+   ]
+  }
+ },
+ "values": {
+  "code": [
+   "word = 'hi'",
+   "loud = word.upper()",
+   "nums = [3, 1]",
+   "nums.sort()"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "word": {
+      "repr": "'hi'",
+      "type": "str",
+      "text": "hi"
+     }
+    },
+    "types": {
+     "str": [
+      "capitalize",
+      "casefold",
+      "center",
+      "count",
+      "encode",
+      "endswith",
+      "expandtabs",
+      "find",
+      "format",
+      "format_map",
+      "index",
+      "isalnum",
+      "isalpha",
+      "isascii",
+      "isdecimal",
+      "isdigit",
+      "isidentifier",
+      "islower",
+      "isnumeric",
+      "isprintable",
+      "isspace",
+      "istitle",
+      "isupper",
+      "join",
+      "ljust",
+      "lower",
+      "lstrip",
+      "maketrans",
+      "partition",
+      "removeprefix",
+      "removesuffix",
+      "replace",
+      "rfind",
+      "rindex",
+      "rjust",
+      "rpartition",
+      "rsplit",
+      "rstrip",
+      "split",
+      "splitlines",
+      "startswith",
+      "strip",
+      "swapcase",
+      "title",
+      "translate",
+      "upper",
+      "zfill"
+     ]
+    }
+   },
+   {
+    "line": 2,
+    "stdout": "",
+    "vars": {
+     "word": {
+      "repr": "'hi'",
+      "type": "str",
+      "text": "hi"
+     },
+     "loud": {
+      "repr": "'HI'",
+      "type": "str",
+      "text": "HI"
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "word": {
+      "repr": "'hi'",
+      "type": "str",
+      "text": "hi"
+     },
+     "loud": {
+      "repr": "'HI'",
+      "type": "str",
+      "text": "HI"
+     },
+     "nums": {
+      "repr": "[3, 1]",
+      "type": "list",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "3",
+        "type": "int"
+       },
+       {
+        "repr": "1",
+        "type": "int"
+       }
+      ]
+     }
+    },
+    "types": {
+     "list": [
+      "append",
+      "clear",
+      "copy",
+      "count",
+      "extend",
+      "index",
+      "insert",
+      "pop",
+      "remove",
+      "reverse",
+      "sort"
+     ]
+    }
+   },
+   {
+    "line": 4,
+    "stdout": "",
+    "vars": {
+     "word": {
+      "repr": "'hi'",
+      "type": "str",
+      "text": "hi"
+     },
+     "loud": {
+      "repr": "'HI'",
+      "type": "str",
+      "text": "HI"
+     },
+     "nums": {
+      "repr": "[1, 3]",
+      "type": "list",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "1",
+        "type": "int"
+       },
+       {
+        "repr": "3",
+        "type": "int"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "error": null
+ },
+ "nested": {
+  "code": [
+   "class Book:",
+   "    def __init__(self, title):",
+   "        self.title = title",
+   "",
+   "",
+   "class Shelf:",
+   "    def __init__(self):",
+   "        self.books = []",
+   "",
+   "    def add(self, book):",
+   "        self.books.append(book)",
+   "",
+   "",
+   "shelf = Shelf()",
+   "shelf.add(Book('Dune'))",
+   "shelf.add(Book('Emma'))"
+  ],
+  "trace": [
+   {
+    "line": 1,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     }
+    }
+   },
+   {
+    "line": 6,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     }
+    }
+   },
+   {
+    "line": 8,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     }
+    },
+    "stack": [
+     {
+      "func": "__init__",
+      "line": 8,
+      "locals": {
+       "self": {
+        "repr": "<Shelf object>",
+        "type": "Shelf",
+        "ref": "o3"
+       }
+      }
+     }
+    ],
+    "main": 14,
+    "func": "__init__",
+    "locals": {
+     "self": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": []
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "__init__",
+      "args": {
+       "self": {
+        "repr": "<Shelf object>",
+        "type": "Shelf",
+        "ref": "o3"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "__init__",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 14,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": []
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "stack": [
+     {
+      "func": "__init__",
+      "line": 3,
+      "locals": {
+       "self": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       },
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     }
+    ],
+    "main": 15,
+    "func": "__init__",
+    "locals": {
+     "self": {
+      "repr": "<Book object>",
+      "type": "Book",
+      "ref": "o5"
+     },
+     "title": {
+      "repr": "'Dune'",
+      "type": "str",
+      "text": "Dune"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o5": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": []
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "__init__",
+      "args": {
+       "self": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       },
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "__init__",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 11,
+      "locals": {
+       "self": {
+        "repr": "<Shelf object>",
+        "type": "Shelf",
+        "ref": "o3"
+       },
+       "book": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       }
+      }
+     }
+    ],
+    "main": 15,
+    "func": "add",
+    "locals": {
+     "self": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     },
+     "book": {
+      "repr": "<Book object>",
+      "type": "Book",
+      "ref": "o5"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[<Book object>]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o5": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       }
+      ]
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "self": {
+        "repr": "<Shelf object>",
+        "type": "Shelf",
+        "ref": "o3"
+       },
+       "book": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 15,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[<Book object>]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       }
+      ]
+     },
+     "o5": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     }
+    }
+   },
+   {
+    "line": 3,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "stack": [
+     {
+      "func": "__init__",
+      "line": 3,
+      "locals": {
+       "self": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o6"
+       },
+       "title": {
+        "repr": "'Emma'",
+        "type": "str",
+        "text": "Emma"
+       }
+      }
+     }
+    ],
+    "main": 16,
+    "func": "__init__",
+    "locals": {
+     "self": {
+      "repr": "<Book object>",
+      "type": "Book",
+      "ref": "o6"
+     },
+     "title": {
+      "repr": "'Emma'",
+      "type": "str",
+      "text": "Emma"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[<Book object>]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o6": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Emma'",
+        "type": "str",
+        "text": "Emma"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       }
+      ]
+     },
+     "o5": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "__init__",
+      "args": {
+       "self": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o6"
+       },
+       "title": {
+        "repr": "'Emma'",
+        "type": "str",
+        "text": "Emma"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "__init__",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 11,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "stack": [
+     {
+      "func": "add",
+      "line": 11,
+      "locals": {
+       "self": {
+        "repr": "<Shelf object>",
+        "type": "Shelf",
+        "ref": "o3"
+       },
+       "book": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o6"
+       }
+      }
+     }
+    ],
+    "main": 16,
+    "func": "add",
+    "locals": {
+     "self": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     },
+     "book": {
+      "repr": "<Book object>",
+      "type": "Book",
+      "ref": "o6"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[<Book object>, <Book object>]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o6": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Emma'",
+        "type": "str",
+        "text": "Emma"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       },
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o6"
+       }
+      ]
+     },
+     "o5": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     }
+    },
+    "events": [
+     {
+      "kind": "call",
+      "func": "add",
+      "args": {
+       "self": {
+        "repr": "<Shelf object>",
+        "type": "Shelf",
+        "ref": "o3"
+       },
+       "book": {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o6"
+       }
+      }
+     },
+     {
+      "kind": "return",
+      "func": "add",
+      "value": {
+       "repr": "None",
+       "type": "NoneType"
+      }
+     }
+    ]
+   },
+   {
+    "line": 16,
+    "stdout": "",
+    "vars": {
+     "Book": {
+      "repr": "<class 'Book'>",
+      "type": "type",
+      "ref": "o1"
+     },
+     "Shelf": {
+      "repr": "<class 'Shelf'>",
+      "type": "type",
+      "ref": "o2"
+     },
+     "shelf": {
+      "repr": "<Shelf object>",
+      "type": "Shelf",
+      "ref": "o3"
+     }
+    },
+    "heap": {
+     "o1": {
+      "kind": "class",
+      "type": "type",
+      "name": "Book",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__"
+      ]
+     },
+     "o2": {
+      "kind": "class",
+      "type": "type",
+      "name": "Shelf",
+      "bases": [],
+      "baseRefs": [],
+      "attrs": {},
+      "methods": [
+       "__init__",
+       "add"
+      ]
+     },
+     "o3": {
+      "kind": "object",
+      "type": "Shelf",
+      "cls": "Shelf",
+      "classRef": "o2",
+      "attrs": {
+       "books": {
+        "repr": "[<Book object>, <Book object>]",
+        "type": "list",
+        "ref": "o4"
+       }
+      }
+     },
+     "o4": {
+      "kind": "list",
+      "type": "list",
+      "items": [
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o5"
+       },
+       {
+        "repr": "<Book object>",
+        "type": "Book",
+        "ref": "o6"
+       }
+      ]
+     },
+     "o5": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Dune'",
+        "type": "str",
+        "text": "Dune"
+       }
+      }
+     },
+     "o6": {
+      "kind": "object",
+      "type": "Book",
+      "cls": "Book",
+      "classRef": "o1",
+      "attrs": {
+       "title": {
+        "repr": "'Emma'",
+        "type": "str",
+        "text": "Emma"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "error": null
+ }
+}

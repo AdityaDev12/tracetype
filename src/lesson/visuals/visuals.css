@@ -3250,3 +3250,308 @@
   color: var(--chalk);
   word-break: break-all;
 }
+
+/* ---------------------------------------------------------------- objects panel (Unit 12) */
+
+.obj-notes {
+  padding: 8px 16px 0;
+}
+
+.obj-note {
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--phosphor);
+}
+
+.obj-section {
+  padding: 8px 16px 4px;
+}
+
+.obj-classes,
+.obj-insts,
+.obj-values,
+.obj-lookups {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.obj-values {
+  padding: 8px 16px 4px;
+}
+
+.obj-class,
+.obj-inst,
+.obj-value {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color var(--mid) var(--ease), box-shadow var(--mid) var(--ease);
+}
+
+.obj-class {
+  border-style: dashed;
+  border-color: rgba(134, 182, 255, 0.45);
+}
+
+.obj-class.fresh,
+.obj-inst.fresh {
+  border-color: rgba(255, 181, 71, 0.6);
+  box-shadow: 0 0 0 3px var(--phosphor-glow);
+}
+
+.obj-inst.self {
+  border-color: rgba(139, 227, 139, 0.6);
+}
+
+.obj-value.used,
+.obj-value[data-hl='on'] {
+  border-color: rgba(255, 181, 71, 0.6);
+}
+
+.obj-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 5px 10px;
+  background: var(--panel-bar);
+  font-size: 12px;
+}
+
+.obj-kw {
+  font-family: var(--mono);
+  color: var(--syn-keyword);
+}
+
+.obj-name {
+  font-family: var(--mono);
+  font-size: 14px;
+  color: var(--chalk);
+}
+
+.obj-parent,
+.obj-type {
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(134, 182, 255, 0.4);
+  color: var(--pen-blue);
+}
+
+.obj-count {
+  margin-left: auto;
+  color: var(--chalk-dim);
+}
+
+.obj-arrow-class {
+  color: var(--pen-blue);
+}
+
+.obj-self {
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--on-phosphor);
+  background: var(--ok);
+}
+
+.obj-methods {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.obj-method {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--chalk-dim);
+}
+
+.obj-method.running {
+  color: var(--ok);
+  border-color: rgba(139, 227, 139, 0.55);
+}
+
+.obj-method.used {
+  color: var(--on-phosphor);
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+}
+
+.obj-method-tag {
+  font-size: 11px;
+}
+
+.obj-more {
+  align-self: center;
+  font-size: 12px;
+  color: var(--ghost);
+}
+
+.obj-names {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 6px 10px 0;
+  font-size: 12.5px;
+}
+
+.obj-prog-name {
+  color: var(--chalk);
+}
+
+[data-hl='on'] > .obj-prog-name,
+.obj-prog-name[data-hl='on'] {
+  color: var(--phosphor);
+}
+
+.obj-held {
+  color: var(--pen-yellow);
+}
+
+.obj-names-arrow,
+.obj-value-arrow {
+  font-size: 12px;
+  color: var(--chalk-dim);
+}
+
+.obj-attrs {
+  list-style: none;
+  margin: 0;
+  padding: 6px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 13px;
+}
+
+.obj-attrs.class-attrs {
+  padding-top: 0;
+}
+
+.obj-attr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 1px 4px;
+  border-radius: 3px;
+}
+
+.obj-attr.fresh {
+  background: var(--phosphor-glow);
+}
+
+.obj-attr.used {
+  background: var(--phosphor-soft);
+}
+
+.obj-attr-name {
+  color: var(--chalk);
+}
+
+.obj-attr-eq {
+  color: var(--ghost);
+}
+
+.obj-attr-value {
+  color: var(--syn-number);
+  word-break: break-all;
+}
+
+.obj-points {
+  font-size: 12px;
+  color: var(--pen-yellow);
+}
+
+.obj-empty {
+  margin: 6px 10px 10px;
+  font-size: 12px;
+  color: var(--ghost);
+}
+
+.obj-lookup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 12.5px;
+}
+
+.obj-lookup-code {
+  color: var(--phosphor);
+}
+
+.obj-path {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+
+.obj-stop {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.obj-stop-label {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--chalk-dim);
+}
+
+.obj-stop.class .obj-stop-label {
+  border-style: dashed;
+}
+
+.obj-stop.has .obj-stop-label {
+  color: var(--on-phosphor);
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+}
+
+.obj-stop-mark {
+  font-size: 11px;
+  color: var(--ghost);
+}
+
+.obj-stop.has .obj-stop-mark {
+  color: var(--phosphor);
+}
+
+.obj-lookup.missing .obj-stop-mark {
+  color: var(--pen-red);
+}
+
+.obj-stop-arrow {
+  color: var(--chalk-dim);
+}
+
+@media (max-width: 640px) {
+  .obj-section,
+  .obj-values,
+  .obj-notes {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}

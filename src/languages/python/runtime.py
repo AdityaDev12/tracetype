@@ -33,6 +33,9 @@ Options (all optional), the same for trace, run and tests:
   pipes   true                   record how items go through comprehensions,
                                  sorted/min/max with a key, map and filter
                                  (events pipe, pipeitem, piperesult)
+  methods true                   record the methods of built-in types (str,
+                                 list...) as "types" on the step where a value
+                                 of that type first shows up (objects panel)
 """
 
 import ast
@@ -164,6 +167,14 @@ def _heap_kind(value):
     return None
 
 
+_METHOD_TYPES = (str, int, float, bool, list, dict, tuple, set)
+
+
+def type_methods(t):
+    """The public methods of a built-in type, sorted (str: capitalize, center...)."""
+    return sorted(k for k in dir(t) if not k.startswith("_") and callable(getattr(t, k, None)))
+
+
 def describe(value):
     """A value as v1 knew it: repr and type name. Kept for old callers."""
     return {"repr": safe_repr(value), "type": type(value).__name__}
@@ -263,6 +274,8 @@ class Heap:
         elif kind == "class":
             o["name"] = v.__qualname__
             o["bases"] = [b.__qualname__ for b in v.__bases__ if b is not object]
+            # The learner's own parent classes, by heap id (the lookup path climbs them).
+            o["baseRefs"] = [self.value(b, todo)["ref"] for b in v.__bases__ if _is_user_class(b)]
             attrs, methods = {}, []
             for k, x in v.__dict__.items():
                 if isinstance(x, (types.FunctionType, staticmethod, classmethod, property)):
@@ -959,6 +972,7 @@ def run_trace(source, options=None):
     gen_frames = set()
     records = {}  # frame id -> [(expr node id, repr)]
     loaded = []  # modules imported so far, in order (kept in the heap every step)
+    typed = set()  # built-in types whose methods were recorded (methods option)
     lines = source.split("\n")
 
     try:
@@ -1237,6 +1251,18 @@ def run_trace(source, options=None):
                 pass
         if evs:
             step["events"] = evs
+        if options.get("methods"):
+            values = [v for k, v in list(namespace.items()) if not k.startswith(("__", "."))]
+            for f in frames:
+                values.extend(v for k, v in dict(f.f_locals).items() if not k.startswith(("__", ".")))
+            fresh = {}
+            for v in values:
+                t = type(v)
+                if t in _METHOD_TYPES and t not in typed:
+                    typed.add(t)
+                    fresh[t.__name__] = type_methods(t)
+            if fresh:
+                step["types"] = fresh
         files = box.files(heap.keep)
         if files is not None and files != state["files"]:
             step["files"] = files

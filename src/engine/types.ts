@@ -63,7 +63,11 @@ export type HeapObject =
       type: string
       name: string
       bases: string[]
+      /** Heap ids of the parent classes that are classes of your own (the lookup path climbs them). */
+      baseRefs?: string[]
+      /** Class attributes (not methods), in the order the class made them. */
       attrs: Record<string, VarValue>
+      /** Names made with def inside the class, in order. */
       methods: string[]
     }
   | { kind: 'object'; type: string; cls: string; classRef: string; attrs: Record<string, VarValue> }
@@ -192,6 +196,8 @@ export interface TraceStep {
   events?: TraceEvent[]
   /** The virtual folder, only on steps where it changed. */
   files?: Record<string, string>
+  /** Methods option: the methods of a built-in type (str, list...), on the step where a value of that type first shows up. */
+  types?: Record<string, string[]>
 }
 
 /** The error a traced program stopped with. */
@@ -217,6 +223,8 @@ export interface RunOptions {
   ids?: boolean
   /** Record items going through comprehensions, keys, map and filter (the pipeline panel). */
   pipes?: boolean
+  /** Record the methods of built-in types (the objects panel). */
+  methods?: boolean
 }
 
 /** Lines of code. */
@@ -408,7 +416,7 @@ export interface Mistake extends WithRunOptions {
 }
 
 /** Visual panels (docs: content/syllabus.md "Visuals"). Output is always shown. */
-export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests', 'files', 'modules'] as const
+export const VISUAL_KINDS = ['memory', 'history', 'expr', 'halt', 'types', 'stdin', 'cells', 'branch', 'loop', 'tracetable', 'grid', 'format', 'refs', 'dict', 'venn', 'tree', 'stack', 'scope', 'pipeline', 'errorflow', 'tests', 'files', 'modules', 'objects'] as const
 export type VisualKind = (typeof VISUAL_KINDS)[number]
 
 /** What the project folder looks like after a shell command. */

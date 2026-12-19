@@ -117,7 +117,7 @@ export async function gradeRecall(
 }
 
 /** Only the run options from an item (stdin, files, expr, ids for the refs panel,
- * pipes for the pipeline panel), or undefined. */
+ * pipes for the pipeline panel, methods for the objects panel), or undefined. */
 export function runOptions(item?: RunOptions & { visuals?: string[]; lines?: unknown[] }): RunOptions | undefined {
   if (!item) return undefined
   const out: RunOptions = {}
@@ -128,6 +128,7 @@ export function runOptions(item?: RunOptions & { visuals?: string[]; lines?: unk
   if (expr.length) out.expr = expr
   if (item.ids || item.visuals?.includes('refs')) out.ids = true
   if (item.pipes || item.visuals?.includes('pipeline')) out.pipes = true
+  if (item.methods || item.visuals?.includes('objects')) out.methods = true
   return Object.keys(out).length ? out : undefined
 }
 

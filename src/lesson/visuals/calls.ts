@@ -10,8 +10,9 @@ type ReturnEvent = Extract<TraceEvent, { kind: 'return' | 'yield' }>
 type FunctionObject = Extract<HeapObject, { kind: 'function' }>
 
 /** How a parameter got its value: by position, by name, from its default, or
- * passed in a way the code could not be read (a starred call). */
-export type ArgHow = 'position' | 'keyword' | 'default' | 'passed'
+ * passed in a way the code could not be read (a starred call). A method's self
+ * is the object before the dot (self), or the new object for __init__ (new). */
+export type ArgHow = 'position' | 'keyword' | 'default' | 'passed' | 'self' | 'new'
 
 export interface ArgFlow {
   param: string
@@ -65,14 +66,15 @@ const KEYWORDS = new Set(
 
 /** Names Python finds in the built-in scope (the ones a beginner meets). */
 export const BUILTINS = new Set(
-  'abs all any bool dict divmod enumerate filter float format help input int isinstance len list map max min open ord chr pow print range repr reversed round set sorted str sum tuple type zip'.split(' '),
+  'abs all any bool dict divmod enumerate filter float format help input int isinstance len list map max min object open ord chr pow print range repr reversed round set sorted str sum super tuple type zip'.split(' '),
 )
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
-/** The text between the brackets of the first call of `func` on a line. */
-export function callArgsText(line: string, func: string): string | null {
-  const m = new RegExp(`(?<![\\w.])${esc(func)}\\s*\\(`).exec(line)
+/** The text between the brackets of the first call of `func` on a line
+ * (method: a call after a dot, like rex.speak()). */
+export function callArgsText(line: string, func: string, method = false): string | null {
+  const m = new RegExp(method ? `\\.${esc(func)}\\s*\\(` : `(?<![\\w.])${esc(func)}\\s*\\(`).exec(line)
   if (!m) return null
   let depth = 0
   let quote = ''
@@ -121,9 +123,9 @@ export function splitArgs(text: string): string[] {
 }
 
 /** How a call on a line passes its arguments: how many by position, which by name. */
-export function parseCall(line: string | undefined, func: string): { positional: number; keywords: string[] } | null {
+export function parseCall(line: string | undefined, func: string, method = false): { positional: number; keywords: string[] } | null {
   if (line === undefined) return null
-  const text = callArgsText(line, func)
+  const text = callArgsText(line, func, method)
   if (text === null) return null
   let positional = 0
   const keywords: string[] = []
@@ -159,13 +161,22 @@ export function functionNamed(step: TraceStep | undefined, func: string): Functi
 /** How each parameter of a call got its value. */
 export function argFlows(call: CallEvent, callLine: string | undefined, fn: FunctionObject | null): ArgFlow[] {
   const params = fn?.params ?? Object.keys(call.args)
-  const parsed = parseCall(callLine, call.func)
+  // A method: self is not written in the brackets. rex.speak() and
+  // super().__init__(x) put it before the dot; Dog("Rex") runs __init__ on a new object.
+  const self = params[0] === 'self' && call.args.self?.ref ? call.args.self : null
+  let parsed = self ? null : parseCall(callLine, call.func)
+  let shift = 0
+  if (self) {
+    parsed = parseCall(callLine, call.func, true) ?? (call.func === '__init__' ? parseCall(callLine, self.type) : null)
+    shift = 1
+  }
   return params
     .filter((p) => call.args[p] !== undefined)
     .map((param, i) => {
       let how: ArgHow = 'passed'
-      if (parsed) {
-        if (i < parsed.positional) how = 'position'
+      if (self && i === 0) how = call.func === '__init__' && !callArgsText(callLine ?? '', '__init__', true) ? 'new' : 'self'
+      else if (parsed) {
+        if (i - shift < parsed.positional) how = 'position'
         else if (parsed.keywords.includes(param)) how = 'keyword'
         else if (fn?.defaults?.[param]) how = 'default'
       }

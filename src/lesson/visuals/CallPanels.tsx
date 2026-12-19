@@ -11,6 +11,8 @@ const HOW: Record<ArgFlow['how'], string> = {
   keyword: 'by name',
   default: 'its default',
   passed: 'passed in',
+  self: 'the object before the dot',
+  new: 'the new object',
 }
 
 function Name({ name, value, isNew, was }: { name: string; value: string; isNew?: boolean; was?: string }) {
