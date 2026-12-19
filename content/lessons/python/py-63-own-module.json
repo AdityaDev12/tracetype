@@ -1,0 +1,1799 @@
+{
+  "id": "py-63-own-module",
+  "track": "python",
+  "unit": "py-u11",
+  "order": 63,
+  "title": "Your own module",
+  "summary": "Put functions in a .py file of your own and import it from another file, see that a module runs only once, and use if __name__ == \"__main__\": for code that runs only when the file is run directly.",
+  "language": "python",
+  "minutes": 22,
+  "visual": "memory",
+  "visuals": [
+    "modules",
+    "memory"
+  ],
+  "intro": {
+    "text": "Any `.py` file you write is a module too. Keep useful functions in one file, and use them from another:\n\n```\n# shapes.py\ndef square(side):\n    return side * side\n```\n\n```\n# main.py (in the same folder)\nimport shapes\n\nprint(shapes.square(4))\n```\n\n- `import shapes` finds **shapes.py** in the same folder as your program. Leave out the `.py`: you import a module by its name.\n- The first import **runs the whole file**, top to bottom. Every name it makes (with def or =) goes into the module box. A print at the top of the file shows up right then.\n- A second `import shapes` in the same run does **not** run the file again. Python reuses the box it made. A module runs once.\n- Every file has a name `__name__`. In the file you run, it is `\"__main__\"`. In a file that was imported, it is the module's name, like `\"shapes\"`.\n- So `if __name__ == \"__main__\":` at the bottom of a module holds code that runs only when you run that file itself (a quick test), not when another file imports it.\n\nIn these examples the module file sits in the folder next to the program. The modules panel shows it as a second file, with the names it made.",
+    "analogy": "A module is a recipe card in your kitchen drawer. The first time you need it, you read it top to bottom and set out what it makes. Asking for it again does not make you read it again: it is already on the counter."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "files": {
+        "greet.py": "def hello(name):\n    return \"Hi \" + name\n"
+      },
+      "code": [
+        "import greet",
+        "print(greet.hello(\"Ada\"))"
+      ],
+      "kind": "choice",
+      "options": [
+        "Hi Ada",
+        "hello Ada",
+        "greet.hello(\"Ada\")",
+        "Ada"
+      ],
+      "why": "import greet runs greet.py, which makes hello. greet.hello calls it.",
+      "gen": {
+        "hash": "e2dca1a062b00e002f889bfac029e69769350d3a929708cf337018cb63c19fb1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "greet": {
+                "repr": "<module 'greet'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "greet",
+                "source": "yours",
+                "file": "greet.py",
+                "attrs": {
+                  "hello": {
+                    "repr": "<function hello>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "greet"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "hello",
+                "params": [
+                  "name"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "greet",
+                "ref": "o1",
+                "first": true
+              }
+            ],
+            "files": {
+              "greet.py": "def hello(name):\n    return \"Hi \" + name\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Hi Ada\n",
+            "vars": {
+              "greet": {
+                "repr": "<module 'greet'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "greet",
+                "source": "yours",
+                "file": "greet.py",
+                "attrs": {
+                  "hello": {
+                    "repr": "<function hello>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "greet"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "hello",
+                "params": [
+                  "name"
+                ]
+              }
+            }
+          }
+        ],
+        "output": "Hi Ada",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "files": {
+        "config.py": "print(\"config loaded\")\nlimit = 3\n"
+      },
+      "code": [
+        "import config",
+        "import config",
+        "print(config.limit)"
+      ],
+      "kind": "choice",
+      "options": [
+        "config loaded\n3",
+        "config loaded\nconfig loaded\n3",
+        "3",
+        "limit"
+      ],
+      "why": "The file runs on the first import only. The second import reuses the module.",
+      "gen": {
+        "hash": "9ad135ad2c5bccb16b5d069a8a2bc7cf6f0116bdc8ea44f594ffb37bd6b50eba",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "config loaded\n",
+            "vars": {
+              "config": {
+                "repr": "<module 'config'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "config",
+                "source": "yours",
+                "file": "config.py",
+                "attrs": {
+                  "limit": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "modname": "config"
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "config",
+                "ref": "o1",
+                "first": true
+              }
+            ],
+            "files": {
+              "config.py": "print(\"config loaded\")\nlimit = 3\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "config": {
+                "repr": "<module 'config'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "config",
+                "source": "yours",
+                "file": "config.py",
+                "attrs": {
+                  "limit": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "modname": "config"
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 2,
+                "module": "config",
+                "ref": "o1",
+                "first": false
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "3\n",
+            "vars": {
+              "config": {
+                "repr": "<module 'config'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "config",
+                "source": "yours",
+                "file": "config.py",
+                "attrs": {
+                  "limit": {
+                    "repr": "3",
+                    "type": "int"
+                  }
+                },
+                "modname": "config"
+              }
+            }
+          }
+        ],
+        "output": "config loaded\n3",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "files": {
+        "tool.py": "def run():\n    return 1\n\n\nprint(__name__)\n"
+      },
+      "code": [
+        "import tool",
+        "print(__name__)"
+      ],
+      "kind": "choice",
+      "options": [
+        "tool\n__main__",
+        "__main__\n__main__",
+        "tool\ntool",
+        "__main__\ntool"
+      ],
+      "why": "Inside the imported file, __name__ is its module name. In the file you run, it is __main__.",
+      "gen": {
+        "hash": "89d3b9677089b61a604bb5332cd4ad23c73f4db5c05f64dcd637b3fcd8612ec5",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "tool\n",
+            "vars": {
+              "tool": {
+                "repr": "<module 'tool'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "tool",
+                "source": "yours",
+                "file": "tool.py",
+                "attrs": {
+                  "run": {
+                    "repr": "<function run>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "tool"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "run",
+                "params": []
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "tool",
+                "ref": "o1",
+                "first": true
+              }
+            ],
+            "files": {
+              "tool.py": "def run():\n    return 1\n\n\nprint(__name__)\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "__main__\n",
+            "vars": {
+              "tool": {
+                "repr": "<module 'tool'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "tool",
+                "source": "yours",
+                "file": "tool.py",
+                "attrs": {
+                  "run": {
+                    "repr": "<function run>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "tool"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "run",
+                "params": []
+              }
+            }
+          }
+        ],
+        "output": "tool\n__main__",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "files": {
+        "tools.py": "x = 1\n"
+      },
+      "visuals": [
+        "modules",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "print(\"start\")",
+        "import tools.py",
+        "print(tools.x)"
+      ],
+      "kind": "choice",
+      "options": [
+        "start\nModuleNotFoundError",
+        "start\n1",
+        "start\nNameError",
+        "SyntaxError"
+      ],
+      "why": "You import a module by its name, without .py. Python looked for a module called tools.py.",
+      "gen": {
+        "hash": "96e1d5723c47b81cde3f5047e12767f33073b7bbdaec22dd5ee47b85f61d842b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "start\n",
+            "vars": {},
+            "files": {
+              "tools.py": "x = 1\n"
+            }
+          }
+        ],
+        "output": "start\nModuleNotFoundError",
+        "error": {
+          "type": "ModuleNotFoundError",
+          "message": "ModuleNotFoundError: No module named 'tools.py'; 'tools' is not a package",
+          "line": 2,
+          "tb": [
+            {
+              "line": 2,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "ModuleNotFoundError",
+              "message": "ModuleNotFoundError: No module named 'tools.py'; 'tools' is not a package",
+              "line": 2,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "ModuleNotFoundError",
+            "message": "ModuleNotFoundError: No module named 'tools.py'; 'tools' is not a package",
+            "line": 2,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Import your own file",
+      "files": {
+        "shapes.py": "def square(side):\n    return side * side\n\n\ndef rectangle(w, h):\n    return w * h\n"
+      },
+      "lines": [
+        {
+          "code": "import shapes",
+          "explain": "Python finds shapes.py in the folder and runs it. The two def lines make square and rectangle, and they land in the shapes box. The panel shows the file and its names.",
+          "task": "Import your module shapes.",
+          "note": "no .py here"
+        },
+        {
+          "code": "a = shapes.square(4)",
+          "explain": "The dot reaches square inside shapes, just like math.sqrt: 16.",
+          "task": "Store shapes.square of 4 in a."
+        },
+        {
+          "code": "b = shapes.rectangle(2, 5)",
+          "explain": "2 times 5: 10.",
+          "task": "Store shapes.rectangle of 2 and 5 in b."
+        },
+        {
+          "code": "print(a, b)",
+          "explain": "16 10",
+          "task": "Print a and b."
+        }
+      ],
+      "gen": {
+        "hash": "8fb19cce7773082988f65ba37cafe8095be785874255c7ad36d8d958223d1d5e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "shapes": {
+                "repr": "<module 'shapes'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "shapes",
+                "source": "yours",
+                "file": "shapes.py",
+                "attrs": {
+                  "square": {
+                    "repr": "<function square>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "rectangle": {
+                    "repr": "<function rectangle>",
+                    "type": "function",
+                    "ref": "o3"
+                  }
+                },
+                "modname": "shapes"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "side"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "rectangle",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "shapes",
+                "ref": "o1",
+                "first": true
+              }
+            ],
+            "files": {
+              "shapes.py": "def square(side):\n    return side * side\n\n\ndef rectangle(w, h):\n    return w * h\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "shapes": {
+                "repr": "<module 'shapes'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "16",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "shapes",
+                "source": "yours",
+                "file": "shapes.py",
+                "attrs": {
+                  "square": {
+                    "repr": "<function square>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "rectangle": {
+                    "repr": "<function rectangle>",
+                    "type": "function",
+                    "ref": "o3"
+                  }
+                },
+                "modname": "shapes"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "side"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "rectangle",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "shapes": {
+                "repr": "<module 'shapes'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "16",
+                "type": "int"
+              },
+              "b": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "shapes",
+                "source": "yours",
+                "file": "shapes.py",
+                "attrs": {
+                  "square": {
+                    "repr": "<function square>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "rectangle": {
+                    "repr": "<function rectangle>",
+                    "type": "function",
+                    "ref": "o3"
+                  }
+                },
+                "modname": "shapes"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "side"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "rectangle",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "16 10\n",
+            "vars": {
+              "shapes": {
+                "repr": "<module 'shapes'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "a": {
+                "repr": "16",
+                "type": "int"
+              },
+              "b": {
+                "repr": "10",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "shapes",
+                "source": "yours",
+                "file": "shapes.py",
+                "attrs": {
+                  "square": {
+                    "repr": "<function square>",
+                    "type": "function",
+                    "ref": "o2"
+                  },
+                  "rectangle": {
+                    "repr": "<function rectangle>",
+                    "type": "function",
+                    "ref": "o3"
+                  }
+                },
+                "modname": "shapes"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "square",
+                "params": [
+                  "side"
+                ]
+              },
+              "o3": {
+                "kind": "function",
+                "type": "function",
+                "name": "rectangle",
+                "params": [
+                  "w",
+                  "h"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "A module runs once",
+      "files": {
+        "settings.py": "print(\"loading settings\")\nvolume = 7\ntheme = \"dark\"\n"
+      },
+      "lines": [
+        {
+          "code": "import settings",
+          "explain": "The first import runs settings.py: its print shows loading settings, then volume and theme go in the box.",
+          "task": "Import your module settings.",
+          "note": "the file runs now"
+        },
+        {
+          "code": "print(settings.theme)",
+          "explain": "dark",
+          "task": "Print the theme from settings."
+        },
+        {
+          "code": "import settings",
+          "explain": "settings is loaded already, so nothing runs: no second loading settings. Python reuses the same box.",
+          "task": "Import settings again.",
+          "note": "reused"
+        },
+        {
+          "code": "settings.volume = 9",
+          "explain": "You can change a name inside the module with the dot. The box now has volume = 9.",
+          "task": "Set volume in settings to 9."
+        },
+        {
+          "code": "import settings",
+          "explain": "Still the same box. The file does not run again, so volume is not set back to 7.",
+          "task": "Import settings again."
+        },
+        {
+          "code": "print(settings.volume)",
+          "explain": "9: the change stayed.",
+          "task": "Print the volume from settings."
+        }
+      ],
+      "gen": {
+        "hash": "bf787aecb798bd319667ae69dd16f4475221e7f3542ae85f1b3a546c32516270",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "loading settings\n",
+            "vars": {
+              "settings": {
+                "repr": "<module 'settings'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "settings",
+                "source": "yours",
+                "file": "settings.py",
+                "attrs": {
+                  "volume": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "theme": {
+                    "repr": "'dark'",
+                    "type": "str",
+                    "text": "dark"
+                  }
+                },
+                "modname": "settings"
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "settings",
+                "ref": "o1",
+                "first": true
+              }
+            ],
+            "files": {
+              "settings.py": "print(\"loading settings\")\nvolume = 7\ntheme = \"dark\"\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "dark\n",
+            "vars": {
+              "settings": {
+                "repr": "<module 'settings'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "settings",
+                "source": "yours",
+                "file": "settings.py",
+                "attrs": {
+                  "volume": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "theme": {
+                    "repr": "'dark'",
+                    "type": "str",
+                    "text": "dark"
+                  }
+                },
+                "modname": "settings"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "settings": {
+                "repr": "<module 'settings'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "settings",
+                "source": "yours",
+                "file": "settings.py",
+                "attrs": {
+                  "volume": {
+                    "repr": "7",
+                    "type": "int"
+                  },
+                  "theme": {
+                    "repr": "'dark'",
+                    "type": "str",
+                    "text": "dark"
+                  }
+                },
+                "modname": "settings"
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 3,
+                "module": "settings",
+                "ref": "o1",
+                "first": false
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "settings": {
+                "repr": "<module 'settings'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "settings",
+                "source": "yours",
+                "file": "settings.py",
+                "attrs": {
+                  "volume": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "theme": {
+                    "repr": "'dark'",
+                    "type": "str",
+                    "text": "dark"
+                  }
+                },
+                "modname": "settings"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "settings": {
+                "repr": "<module 'settings'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "settings",
+                "source": "yours",
+                "file": "settings.py",
+                "attrs": {
+                  "volume": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "theme": {
+                    "repr": "'dark'",
+                    "type": "str",
+                    "text": "dark"
+                  }
+                },
+                "modname": "settings"
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 5,
+                "module": "settings",
+                "ref": "o1",
+                "first": false
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "9\n",
+            "vars": {
+              "settings": {
+                "repr": "<module 'settings'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "settings",
+                "source": "yours",
+                "file": "settings.py",
+                "attrs": {
+                  "volume": {
+                    "repr": "9",
+                    "type": "int"
+                  },
+                  "theme": {
+                    "repr": "'dark'",
+                    "type": "str",
+                    "text": "dark"
+                  }
+                },
+                "modname": "settings"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "__name__ when imported",
+      "files": {
+        "temps.py": "def to_f(c):\n    return c * 9 / 5 + 32\n\n\nif __name__ == \"__main__\":\n    print(\"testing:\", to_f(100))\n"
+      },
+      "lines": [
+        {
+          "code": "import temps",
+          "explain": "temps.py runs. Inside it, __name__ is \"temps\", so its if test is False and the testing line does not print.",
+          "task": "Import your module temps.",
+          "note": "the test is skipped"
+        },
+        {
+          "code": "print(temps.__name__)",
+          "explain": "temps: an imported module's __name__ is its own name.",
+          "task": "Print the __name__ of temps."
+        },
+        {
+          "code": "print(__name__)",
+          "explain": "__main__: this is the file being run.",
+          "task": "Print __name__."
+        },
+        {
+          "code": "print(temps.to_f(20))",
+          "explain": "20 degrees C is 68.0 degrees F.",
+          "task": "Print temps.to_f of 20."
+        }
+      ],
+      "gen": {
+        "hash": "0d7276037858befd885d165f865e14bc3e5c0c4d202eb02e4b4a32c3b850c2f3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "temps": {
+                "repr": "<module 'temps'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "temps",
+                "source": "yours",
+                "file": "temps.py",
+                "attrs": {
+                  "to_f": {
+                    "repr": "<function to_f>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "temps"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "temps",
+                "ref": "o1",
+                "first": true
+              }
+            ],
+            "files": {
+              "temps.py": "def to_f(c):\n    return c * 9 / 5 + 32\n\n\nif __name__ == \"__main__\":\n    print(\"testing:\", to_f(100))\n"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "temps\n",
+            "vars": {
+              "temps": {
+                "repr": "<module 'temps'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "temps",
+                "source": "yours",
+                "file": "temps.py",
+                "attrs": {
+                  "to_f": {
+                    "repr": "<function to_f>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "temps"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "__main__\n",
+            "vars": {
+              "temps": {
+                "repr": "<module 'temps'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "temps",
+                "source": "yours",
+                "file": "temps.py",
+                "attrs": {
+                  "to_f": {
+                    "repr": "<function to_f>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "temps"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "68.0\n",
+            "vars": {
+              "temps": {
+                "repr": "<module 'temps'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "temps",
+                "source": "yours",
+                "file": "temps.py",
+                "attrs": {
+                  "to_f": {
+                    "repr": "<function to_f>",
+                    "type": "function",
+                    "ref": "o2"
+                  }
+                },
+                "modname": "temps"
+              },
+              "o2": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "Running the module file itself",
+      "visuals": [
+        "branch",
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "def to_f(c):",
+          "explain": "This is temps.py again, but now it is the file being run (python temps.py), not imported.",
+          "task": "Define a function to_f with a parameter c."
+        },
+        {
+          "code": "    return c * 9 / 5 + 32",
+          "explain": "The body only runs when to_f is called.",
+          "task": "Give back c times 9 divided by 5, plus 32."
+        },
+        {
+          "code": "print(\"my name is\", __name__)",
+          "explain": "my name is __main__: the file you run is always __main__.",
+          "task": "Print my name is and __name__."
+        },
+        {
+          "code": "if __name__ == \"__main__\":",
+          "explain": "True this time, so the test below runs.",
+          "task": "Check whether __name__ is \"__main__\".",
+          "note": "True when run"
+        },
+        {
+          "code": "    print(\"testing:\", to_f(100))",
+          "explain": "testing: 212.0. A quick check of the function, which stays quiet when another file imports temps.",
+          "task": "Print testing: and to_f of 100."
+        }
+      ],
+      "gen": {
+        "hash": "22cbd7efbe490f29618e12a31a6baa94d702ac83dcaa70810a5856b18773180f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "to_f": {
+                "repr": "<function to_f>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "my name is __main__\n",
+            "vars": {
+              "to_f": {
+                "repr": "<function to_f>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "to_f": {
+                "repr": "<function to_f>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 4,
+                "stmt": "if",
+                "result": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "to_f": {
+                "repr": "<function to_f>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "stack": [
+              {
+                "func": "to_f",
+                "line": 2,
+                "locals": {
+                  "c": {
+                    "repr": "100",
+                    "type": "int"
+                  }
+                }
+              }
+            ],
+            "main": 5,
+            "func": "to_f",
+            "locals": {
+              "c": {
+                "repr": "100",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "call",
+                "func": "to_f",
+                "args": {
+                  "c": {
+                    "repr": "100",
+                    "type": "int"
+                  }
+                }
+              },
+              {
+                "kind": "return",
+                "func": "to_f",
+                "value": {
+                  "repr": "212.0",
+                  "type": "float"
+                }
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "testing: 212.0\n",
+            "vars": {
+              "to_f": {
+                "repr": "<function to_f>",
+                "type": "function",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "function",
+                "type": "function",
+                "name": "to_f",
+                "params": [
+                  "c"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 2,
+      "q": "What is in a after line 2?",
+      "options": [
+        "16",
+        "8",
+        "4",
+        "44"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "a"
+      },
+      "why": "square(4) gives back 4 times 4."
+    },
+    {
+      "id": "i2",
+      "example": 1,
+      "line": 3,
+      "q": "What happens on line 3?",
+      "options": [
+        "Nothing runs: settings is loaded, so Python reuses it",
+        "settings.py runs again and prints loading settings",
+        "An error: settings is already imported",
+        "volume goes back to 7"
+      ],
+      "answer": 0,
+      "why": "A module runs on its first import only."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 6,
+      "q": "What does line 6 print?",
+      "options": [
+        "9",
+        "7",
+        "loading settings\n9",
+        "settings.volume"
+      ],
+      "answer": 0,
+      "why": "Line 5 did not run the file again, so the change from line 4 stayed."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 1,
+      "q": "Why does line 1 not print testing:?",
+      "options": [
+        "Inside temps.py, __name__ is \"temps\", not \"__main__\"",
+        "Imports never print anything",
+        "to_f was not called yet",
+        "The if is a syntax error"
+      ],
+      "answer": 0,
+      "why": "The test only runs when temps.py is the file being run."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "files": {
+        "money.py": "def add_tax(price):\n    return round(price * 1.2, 2)\n"
+      },
+      "prompt": "money.py has a function add_tax(price). Fill in the blanks to import the module and call it. The program prints:\n12.0",
+      "code": [
+        "___ money",
+        "print(money.___(10))"
+      ],
+      "answers": [
+        "import",
+        "add_tax"
+      ],
+      "gen": {
+        "hash": "0e42258a189fafedd9bcd930c24b9a0357e9cc38a759dfc0d197066fcbabdfb3",
+        "expected": {
+          "stdout": "12.0",
+          "vars": {
+            "money": {
+              "repr": "<module 'money'>",
+              "type": "module"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "files": {
+        "words.py": "def shout(text):\n    return text.upper() + \"!\"\n"
+      },
+      "prompt": "words.py has a function shout(text). Fill in the blanks to copy shout out of the module, so it works with no dot. The program prints:\nHEY!",
+      "code": [
+        "from ___ import ___",
+        "print(shout(\"hey\"))"
+      ],
+      "answers": [
+        "words",
+        "shout"
+      ],
+      "gen": {
+        "hash": "1ecdf6f4811c73bc2355cc40f6ac398a0a3d7ee0a5b2161ab11d71a1411b2120",
+        "expected": {
+          "stdout": "HEY!",
+          "vars": {
+            "shout": {
+              "repr": "<function shout>",
+              "type": "function"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": false,
+      "files": {
+        "pets.py": "def describe(name, kind):\n    return name + \" is a \" + kind\n"
+      },
+      "prompt": "pets.py has a function describe(name, kind). Put the lines in order. The program prints:\nRex is a dog",
+      "lines": [
+        "import pets",
+        "name = \"Rex\"",
+        "line = pets.describe(name, \"dog\")",
+        "print(line)"
+      ],
+      "gen": {
+        "hash": "39a29536870f29086ea563174ee24c530d6a7f63ce7b6e6d4322d05a1ba49c04",
+        "expected": {
+          "stdout": "Rex is a dog",
+          "vars": {
+            "pets": {
+              "repr": "<module 'pets'>",
+              "type": "module"
+            },
+            "name": {
+              "repr": "'Rex'",
+              "type": "str"
+            },
+            "line": {
+              "repr": "'Rex is a dog'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "files": {
+        "calc.py": "def double(n):\n    return n * 2\n"
+      },
+      "prompt": "calc.py has a function double(n). This program should print:\n42\nIt stops with a ModuleNotFoundError. Fix the import line.",
+      "code": [
+        "import calc.py",
+        "print(calc.double(21))"
+      ],
+      "solution": [
+        "import calc",
+        "print(calc.double(21))"
+      ],
+      "tests": [
+        {
+          "name": "prints 42",
+          "files": {
+            "calc.py": "def double(n):\n    return n * 2\n"
+          },
+          "stdout": "42"
+        }
+      ],
+      "hint": "Import a module by its name, without .py.",
+      "gen": {
+        "hash": "d0159387730aa7c5c3b0a64675944fb972cf196fbdda897423c3417824887f12",
+        "error": "ModuleNotFoundError: No module named 'calc.py'; 'calc' is not a package"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "shop.py is in the folder:\n\nTAX = 0.2\n\ndef total(price):\n    return round(price * (1 + TAX), 2)\n\nThe program prints the total for 50. Change it to first print the tax rate from the module, like Tax: 0.2. It prints:\nTax: 0.2\n60.0",
+      "code": [
+        "import shop",
+        "print(shop.total(50))"
+      ],
+      "solution": [
+        "import shop",
+        "print(\"Tax:\", shop.TAX)",
+        "print(shop.total(50))"
+      ],
+      "tests": [
+        {
+          "name": "tax rate, then the total",
+          "files": {
+            "shop.py": "TAX = 0.2\n\n\ndef total(price):\n    return round(price * (1 + TAX), 2)\n"
+          },
+          "stdout": "Tax: 0.2\n60.0"
+        },
+        {
+          "name": "uses the rate from shop.py",
+          "files": {
+            "shop.py": "TAX = 0.1\n\n\ndef total(price):\n    return round(price * (1 + TAX), 2)\n"
+          },
+          "stdout": "Tax: 0.1\n55.0"
+        }
+      ],
+      "hint": "print(\"Tax:\", shop.TAX) before the other print.",
+      "gen": {
+        "hash": "10087ddcce51d201a4637452fdf10e3c6ec5289a4f95dd4b62c3396c1861f4e5"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "greet.py has a function hello(name) that gives back Hi and the name. Change the program to copy hello out with from greet import hello, call it with no dot, and greet Kim too. It prints:\nHi Sam\nHi Lee\nHi Kim",
+      "code": [
+        "import greet",
+        "print(greet.hello(\"Sam\"))",
+        "print(greet.hello(\"Lee\"))"
+      ],
+      "solution": [
+        "from greet import hello",
+        "print(hello(\"Sam\"))",
+        "print(hello(\"Lee\"))",
+        "print(hello(\"Kim\"))"
+      ],
+      "tests": [
+        {
+          "name": "three greetings, with from",
+          "files": {
+            "greet.py": "def hello(name):\n    return \"Hi \" + name\n"
+          },
+          "stdout": "Hi Sam\nHi Lee\nHi Kim",
+          "post": "assert \"hello\" in dir(), \"use from greet import hello, so the name hello is in your program\""
+        }
+      ],
+      "hint": "The first line becomes from greet import hello, then print(hello(\"Kim\")) at the end.",
+      "gen": {
+        "hash": "d419dfe004420fcc044da5494f08d1ed517b961659a071122d07ac40f625dd5d"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "units.py is in the folder:\n\ndef km_to_miles(km):\n    return round(km * 0.621, 1)\n\nWrite a program that imports units and, for each distance in the list [5, 10, 21], prints a line like 5 km is 3.1 miles, using km_to_miles from the module. It prints:\n5 km is 3.1 miles\n10 km is 6.2 miles\n21 km is 13.0 miles",
+      "solution": [
+        "import units",
+        "for km in [5, 10, 21]:",
+        "    print(km, \"km is\", units.km_to_miles(km), \"miles\")"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "files": {
+            "units.py": "def km_to_miles(km):\n    return round(km * 0.621, 1)\n"
+          },
+          "stdout": "5 km is 3.1 miles\n10 km is 6.2 miles\n21 km is 13.0 miles"
+        },
+        {
+          "name": "uses the function from units.py",
+          "files": {
+            "units.py": "def km_to_miles(km):\n    return km * 2\n"
+          },
+          "stdout": "5 km is 10 miles\n10 km is 20 miles\n21 km is 42 miles"
+        }
+      ],
+      "hints": [
+        "import units on the first line",
+        "for km in [5, 10, 21]: then print(km, \"km is\", units.km_to_miles(km), \"miles\")"
+      ],
+      "gen": {
+        "hash": "c25a4552c4a00fd77117a5aa60f9c2f46bc1dce75dcf8ce66b8ff151082f4a02"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Your file is called my_tools.py. How do you import it?",
+      "options": [
+        "import my_tools",
+        "import my_tools.py",
+        "import \"my_tools.py\"",
+        "from my_tools.py import *"
+      ],
+      "answer": 0,
+      "why": "Import by the module name, without .py."
+    },
+    {
+      "q": "A module has print(\"hi\") at the top. Your program imports it twice. How many times is hi printed?",
+      "options": [
+        "Once",
+        "Twice",
+        "Never",
+        "It is an error"
+      ],
+      "answer": 0,
+      "why": "The file runs on the first import. Later imports reuse the module."
+    },
+    {
+      "q": "What is __name__ in the file you run?",
+      "options": [
+        "\"__main__\"",
+        "The file's name",
+        "None",
+        "\"main.py\""
+      ],
+      "answer": 0,
+      "why": "The file Python starts with is always __main__."
+    },
+    {
+      "q": "What is __name__ inside shapes.py when another file imports it?",
+      "options": [
+        "\"shapes\"",
+        "\"__main__\"",
+        "\"shapes.py\"",
+        "\"import\""
+      ],
+      "answer": 0,
+      "why": "An imported module's __name__ is its own name."
+    },
+    {
+      "q": "What is if __name__ == \"__main__\": for?",
+      "options": [
+        "Code that runs only when the file is run directly, not when imported",
+        "Code that runs only when the file is imported",
+        "Making the file the main module",
+        "It is needed before any def"
+      ],
+      "answer": 0,
+      "why": "It keeps tests and demos quiet when another file imports the module."
+    },
+    {
+      "q": "Where does import shapes look for shapes.py first?",
+      "options": [
+        "In the folder of the program you run",
+        "On the internet",
+        "Only in Python's own library",
+        "In every folder on the computer"
+      ],
+      "answer": 0,
+      "why": "The program's own folder comes first, so keep your modules next to it."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Writing .py in the import",
+      "files": {
+        "calc.py": "def double(n):\n    return n * 2\n"
+      },
+      "code": [
+        "import calc.py"
+      ],
+      "explain": "Python reads the dot as \"a module called py inside calc\". Leave the ending off: import calc.",
+      "fix": [
+        "import calc"
+      ],
+      "gen": {
+        "hash": "a340bf4ffefd449177794f6c69b233d5e6ec1d1749ef9c4ed369261bb1d41bc9",
+        "error": "ModuleNotFoundError: No module named 'calc.py'; 'calc' is not a package",
+        "line": 1
+      }
+    },
+    {
+      "id": "c2",
+      "title": "A different name than the file",
+      "files": {
+        "helper.py": "def tip(bill):\n    return bill * 0.15\n"
+      },
+      "code": [
+        "import helpers"
+      ],
+      "explain": "The file is helper.py, so the module is helper. The import must match the file name exactly.",
+      "fix": [
+        "import helper"
+      ],
+      "gen": {
+        "hash": "36efb8ea04a388db0dc149c1c8d54e3ff74fd0006e4504c62cb65fa2f68a12fe",
+        "error": "ModuleNotFoundError: No module named 'helpers'",
+        "line": 1
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Using a module's name without the module",
+      "files": {
+        "shapes.py": "def square(side):\n    return side * side\n"
+      },
+      "code": [
+        "import shapes",
+        "print(square(3))"
+      ],
+      "explain": "square lives in the shapes box. Use shapes.square, or copy it with from shapes import square.",
+      "fix": [
+        "import shapes",
+        "print(shapes.square(3))"
+      ],
+      "gen": {
+        "hash": "86ad5b49bc2674e27f3e3d79a5b151a333974ef4aa1a6d0457e001acb4b51dfc",
+        "error": "NameError: name 'square' is not defined",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: executing modules as scripts",
+      "url": "https://docs.python.org/3/tutorial/modules.html#executing-modules-as-scripts"
+    },
+    {
+      "title": "Python tutorial: more on modules",
+      "url": "https://docs.python.org/3/tutorial/modules.html#more-on-modules"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 23. Module Coding Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 25. Advanced Module Topics"
+    }
+  ]
+}
