@@ -146,7 +146,8 @@
       "title": "Modules",
       "summary": "Use code from other files and from Python's library: import and from, handy modules like random, math and statistics, your own module file, exploring a module with dir() and help(), and installing packages with pip in a virtual environment.",
       "lessons": [
-        "py-61-import"
+        "py-61-import",
+        "py-62-handy-modules"
       ]
     }
   ]

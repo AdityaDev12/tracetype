@@ -32,3 +32,16 @@ test('from copies names into the program, and as reuses the box', async ({ page 
   await expect(mods.locator('.mod-note')).toContainText('reused the same module and called it m')
   await expect(mods.locator('.mod-prog-row')).toHaveCount(2)
 })
+
+test('the seed knob: the same seed gives the same rolls, a new seed new ones', async ({ page }) => {
+  test.setTimeout(150_000)
+  await page.goto('#/lesson/py-62-handy-modules/examples')
+  await stepForward(page, 3)
+  const mods = page.locator('.viz-modules')
+  await expect(mods.locator('.mod-chip.used')).toHaveText('randint')
+  await expect(page.locator('.mem-box', { hasText: 'roll' }).first()).toContainText('5')
+  await page.locator('.knob-num').fill('11')
+  await expect(page.locator('.tcode')).toContainText('random.seed(11)', { timeout: 120_000 })
+  await page.getByRole('button', { name: 'Next →' }).click()
+  await expect(page.locator('.toutput')).toContainText('first roll: 4', { timeout: 120_000 })
+})

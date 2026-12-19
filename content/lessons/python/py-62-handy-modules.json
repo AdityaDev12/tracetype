@@ -1,0 +1,2898 @@
+{
+  "id": "py-62-handy-modules",
+  "track": "python",
+  "unit": "py-u11",
+  "order": 62,
+  "title": "Handy modules: random, math, statistics",
+  "summary": "Roll dice and pick items with random (and a seed so runs repeat), find the mean and median with statistics, and round up or down with math.ceil and math.floor.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "modules",
+    "memory"
+  ],
+  "intro": {
+    "text": "Python comes with a big library of modules. Three of them are useful all the time:\n\n```\nimport random\nimport statistics\nimport math\n```\n\n**random** makes random choices:\n- `random.randint(1, 6)` gives a whole number from 1 to 6. **Both ends are included** (range stops before its end, randint does not).\n- `random.choice(items)` picks one item from a list.\n- `random.shuffle(items)` mixes a list in place. It gives back None, like sort().\n- `random.seed(7)` sets the starting point. With the same seed, the same \"random\" numbers come out every run. That is how lessons and tests can check random code. Leave the seed out in a real game.\n\n**statistics** sums up a list of numbers:\n- `statistics.mean(nums)`: the average (the total divided by how many).\n- `statistics.median(nums)`: the middle value once they are sorted. With an even count, the mean of the two middle ones.\n\n**math** has rounding in a fixed direction:\n- `math.floor(3.7)` is 3: always down. `math.ceil(3.2)` is 4: always up. (round() goes to the nearest.)\n\nThe modules panel shows each box, and lights the name a line uses.",
+    "analogy": "A seed is like the page number in a book of random numbers. Open the book at page 7 and you read the same numbers every time. A new page number gives new numbers."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "import random",
+        "random.seed(5)",
+        "n = random.randint(1, 3)",
+        "print(n in [1, 2, 3])"
+      ],
+      "kind": "choice",
+      "options": [
+        "True",
+        "False",
+        "3",
+        "It changes every run"
+      ],
+      "why": "randint(1, 3) always gives 1, 2 or 3: both ends are included.",
+      "gen": {
+        "hash": "1baefef47eaaa231e34afe3ee89d46996b35c096d0bf293134fbeec8d6dd3f38",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "random",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "True\n",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "n": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          }
+        ],
+        "output": "True",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "import statistics",
+        "print(statistics.mean([2, 4, 9]))"
+      ],
+      "kind": "choice",
+      "options": [
+        "5",
+        "4",
+        "15",
+        "9"
+      ],
+      "why": "2 + 4 + 9 is 15, and 15 divided by 3 is 5.",
+      "gen": {
+        "hash": "2df447e3c23d2bd24140b16dd1fd56982dc0cdfbcdb33fa8c8fe9e3de2717776",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "itemgetter",
+                  "mean"
+                ],
+                "more": 28
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "statistics",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "5\n",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "itemgetter",
+                  "mean"
+                ],
+                "more": 28
+              }
+            }
+          }
+        ],
+        "output": "5",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "import math",
+        "print(math.floor(7.9), math.ceil(7.1))"
+      ],
+      "kind": "choice",
+      "options": [
+        "7 8",
+        "8 7",
+        "8 8",
+        "7 7"
+      ],
+      "why": "floor always goes down, ceil always goes up.",
+      "gen": {
+        "hash": "089886ebafc1f28efda4ff6ad8550060b598f15900105815b1608dbf7e8ebb13",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "7 8\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ],
+        "output": "7 8",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "import statistics",
+        "print(statistics.median([5, 1, 9, 3]))"
+      ],
+      "kind": "choice",
+      "options": [
+        "4.0",
+        "9",
+        "1",
+        "4.5"
+      ],
+      "why": "Sorted: 1, 3, 5, 9. Four numbers, so the middle is the mean of 3 and 5: 4.0.",
+      "gen": {
+        "hash": "8ca0abf5062fe1d485f933498007bc6da22e1eec6eb26c155aa65846d8daf04b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "itemgetter",
+                  "median"
+                ],
+                "more": 28
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "statistics",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "4.0\n",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "itemgetter",
+                  "median"
+                ],
+                "more": 28
+              }
+            }
+          }
+        ],
+        "output": "4.0",
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "A seed makes random repeatable",
+      "knobs": [
+        {
+          "line": 2,
+          "find": "10",
+          "label": "the seed",
+          "kind": "number",
+          "min": 0,
+          "max": 99
+        }
+      ],
+      "lines": [
+        {
+          "code": "import random",
+          "explain": "The random module, with randint, choice, shuffle, seed and more.",
+          "task": "Import the random module."
+        },
+        {
+          "code": "random.seed(10)",
+          "explain": "Seed 10: every run from here gives the same rolls. Change the seed with the knob and the rolls change, but each seed always gives its own rolls.",
+          "task": "Set the random seed to 10.",
+          "note": "try other seeds"
+        },
+        {
+          "code": "roll = random.randint(1, 6)",
+          "explain": "A whole number from 1 to 6, both included. With seed 10 the first roll is 5.",
+          "task": "Store a random whole number from 1 to 6 in roll.",
+          "circle": "random.randint(1, 6)"
+        },
+        {
+          "code": "print(\"first roll:\", roll)",
+          "explain": "first roll: 5",
+          "task": "Print first roll: and roll."
+        },
+        {
+          "code": "roll = random.randint(1, 6)",
+          "explain": "The same line again gives the next number from the seed: 1.",
+          "task": "Store another random number from 1 to 6 in roll."
+        },
+        {
+          "code": "print(\"second roll:\", roll)",
+          "explain": "second roll: 1. Run it again with seed 10 and you get 5 and 1 again.",
+          "task": "Print second roll: and roll."
+        }
+      ],
+      "gen": {
+        "hash": "00092db6cb15cdc412ba6a1ffc63adf4d2b1c3b8c9d504508ba25d0be3f2fd9a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "random",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "roll": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "first roll: 5\n",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "roll": {
+                "repr": "5",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "roll": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "second roll: 1\n",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "roll": {
+                "repr": "1",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "choice picks one item",
+      "lines": [
+        {
+          "code": "import random",
+          "explain": "The random module.",
+          "task": "Import the random module."
+        },
+        {
+          "code": "random.seed(4)",
+          "explain": "A fixed seed, so the pick is the same every run.",
+          "task": "Set the random seed to 4."
+        },
+        {
+          "code": "snacks = [\"apple\", \"nuts\", \"yogurt\", \"grapes\"]",
+          "explain": "Four snacks to pick from.",
+          "task": "Store the list apple, nuts, yogurt, grapes in snacks."
+        },
+        {
+          "code": "pick = random.choice(snacks)",
+          "explain": "choice picks one item of the list. With seed 4 it is nuts.",
+          "task": "Store a random item of snacks in pick.",
+          "note": "one item"
+        },
+        {
+          "code": "print(\"Today:\", pick)",
+          "explain": "Today: nuts",
+          "task": "Print Today: and pick."
+        }
+      ],
+      "gen": {
+        "hash": "13aab85602263964fd56124e877f50c0cb8c80c131d29b736233ee2c7f6964b6",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "random",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "snacks": {
+                "repr": "['apple', 'nuts', 'yogurt', 'grapes']",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'apple'",
+                    "type": "str",
+                    "text": "apple"
+                  },
+                  {
+                    "repr": "'nuts'",
+                    "type": "str",
+                    "text": "nuts"
+                  },
+                  {
+                    "repr": "'yogurt'",
+                    "type": "str",
+                    "text": "yogurt"
+                  },
+                  {
+                    "repr": "'grapes'",
+                    "type": "str",
+                    "text": "grapes"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "snacks": {
+                "repr": "['apple', 'nuts', 'yogurt', 'grapes']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "pick": {
+                "repr": "'nuts'",
+                "type": "str",
+                "text": "nuts"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'apple'",
+                    "type": "str",
+                    "text": "apple"
+                  },
+                  {
+                    "repr": "'nuts'",
+                    "type": "str",
+                    "text": "nuts"
+                  },
+                  {
+                    "repr": "'yogurt'",
+                    "type": "str",
+                    "text": "yogurt"
+                  },
+                  {
+                    "repr": "'grapes'",
+                    "type": "str",
+                    "text": "grapes"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "Today: nuts\n",
+            "vars": {
+              "random": {
+                "repr": "<module 'random'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "snacks": {
+                "repr": "['apple', 'nuts', 'yogurt', 'grapes']",
+                "type": "list",
+                "ref": "o2"
+              },
+              "pick": {
+                "repr": "'nuts'",
+                "type": "str",
+                "text": "nuts"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "random",
+                "source": "python",
+                "names": [
+                  "BPF",
+                  "LOG4",
+                  "NV_MAGICCONST",
+                  "RECIP_BPF",
+                  "Random",
+                  "SG_MAGICCONST",
+                  "SystemRandom",
+                  "TWOPI",
+                  "betavariate",
+                  "binomialvariate",
+                  "choice",
+                  "choices",
+                  "expovariate",
+                  "gammavariate",
+                  "gauss",
+                  "getrandbits",
+                  "getstate",
+                  "lognormvariate",
+                  "main",
+                  "normalvariate",
+                  "paretovariate",
+                  "randbytes",
+                  "randint",
+                  "random",
+                  "randrange",
+                  "sample",
+                  "seed",
+                  "setstate",
+                  "shuffle",
+                  "triangular"
+                ],
+                "more": 3
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'apple'",
+                    "type": "str",
+                    "text": "apple"
+                  },
+                  {
+                    "repr": "'nuts'",
+                    "type": "str",
+                    "text": "nuts"
+                  },
+                  {
+                    "repr": "'yogurt'",
+                    "type": "str",
+                    "text": "yogurt"
+                  },
+                  {
+                    "repr": "'grapes'",
+                    "type": "str",
+                    "text": "grapes"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "mean and median",
+      "knobs": [
+        {
+          "line": 2,
+          "find": "40",
+          "label": "the slow time",
+          "kind": "number",
+          "min": 0,
+          "max": 100
+        }
+      ],
+      "lines": [
+        {
+          "code": "import statistics",
+          "explain": "The statistics module, for summing up numbers.",
+          "task": "Import the statistics module."
+        },
+        {
+          "code": "times = [12, 15, 11, 40, 13]",
+          "explain": "Five times in minutes. One of them, 40, is much slower than the rest.",
+          "task": "Store the list 12, 15, 11, 40, 13 in times."
+        },
+        {
+          "code": "avg = statistics.mean(times)",
+          "explain": "The total is 91, divided by 5: 18.2. The 40 pulls it up.",
+          "task": "Store the mean of times in avg."
+        },
+        {
+          "code": "mid = statistics.median(times)",
+          "explain": "Sorted, the times are 11, 12, 13, 15, 40. The middle one is 13. One slow time does not move it. Try the knob.",
+          "task": "Store the median of times in mid.",
+          "note": "the middle one"
+        },
+        {
+          "code": "print(\"mean:\", avg)",
+          "explain": "mean: 18.2",
+          "task": "Print mean: and avg."
+        },
+        {
+          "code": "print(\"median:\", mid)",
+          "explain": "median: 13",
+          "task": "Print median: and mid."
+        }
+      ],
+      "gen": {
+        "hash": "71d179900fb6f78134664ae91ba3ce6a39c3be0742bcbce0c540f764d1672e8e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "mean",
+                  "median"
+                ],
+                "more": 28
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "statistics",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "times": {
+                "repr": "[12, 15, 11, 40, 13]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "mean",
+                  "median"
+                ],
+                "more": 28
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "11",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "40",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "13",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "times": {
+                "repr": "[12, 15, 11, 40, 13]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "avg": {
+                "repr": "18.2",
+                "type": "float"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "mean",
+                  "median"
+                ],
+                "more": 28
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "11",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "40",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "13",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "times": {
+                "repr": "[12, 15, 11, 40, 13]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "avg": {
+                "repr": "18.2",
+                "type": "float"
+              },
+              "mid": {
+                "repr": "13",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "mean",
+                  "median"
+                ],
+                "more": 28
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "11",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "40",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "13",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "mean: 18.2\n",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "times": {
+                "repr": "[12, 15, 11, 40, 13]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "avg": {
+                "repr": "18.2",
+                "type": "float"
+              },
+              "mid": {
+                "repr": "13",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "mean",
+                  "median"
+                ],
+                "more": 28
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "11",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "40",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "13",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "median: 13\n",
+            "vars": {
+              "statistics": {
+                "repr": "<module 'statistics'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "times": {
+                "repr": "[12, 15, 11, 40, 13]",
+                "type": "list",
+                "ref": "o2"
+              },
+              "avg": {
+                "repr": "18.2",
+                "type": "float"
+              },
+              "mid": {
+                "repr": "13",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "statistics",
+                "source": "python",
+                "names": [
+                  "Counter",
+                  "Decimal",
+                  "Fraction",
+                  "LinearRegression",
+                  "NormalDist",
+                  "StatisticsError",
+                  "acos",
+                  "asin",
+                  "atan",
+                  "bisect_left",
+                  "bisect_right",
+                  "correlation",
+                  "cos",
+                  "cosh",
+                  "count",
+                  "covariance",
+                  "defaultdict",
+                  "erfc",
+                  "exp",
+                  "fabs",
+                  "fmean",
+                  "fsum",
+                  "geometric_mean",
+                  "groupby",
+                  "harmonic_mean",
+                  "hypot",
+                  "isfinite",
+                  "isinf",
+                  "mean",
+                  "median"
+                ],
+                "more": 28
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "12",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "15",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "11",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "40",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "13",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "floor and ceil",
+      "knobs": [
+        {
+          "line": 2,
+          "find": "23",
+          "label": "guests",
+          "kind": "number",
+          "min": 1,
+          "max": 60
+        }
+      ],
+      "lines": [
+        {
+          "code": "import math",
+          "explain": "The math module, for floor and ceil.",
+          "task": "Import the math module."
+        },
+        {
+          "code": "guests = 23",
+          "explain": "23 people are coming.",
+          "task": "Store 23 in guests."
+        },
+        {
+          "code": "per_table = 6",
+          "explain": "Each table seats 6.",
+          "task": "Store 6 in per_table."
+        },
+        {
+          "code": "tables = math.ceil(guests / per_table)",
+          "explain": "23 / 6 is 3.83. You cannot have part of a table, and 3 is not enough, so round up: 4.",
+          "task": "Store guests divided by per_table, rounded up, in tables.",
+          "note": "always up"
+        },
+        {
+          "code": "full = math.floor(guests / per_table)",
+          "explain": "Rounded down: 3 tables are full.",
+          "task": "Store guests divided by per_table, rounded down, in full."
+        },
+        {
+          "code": "print(tables, \"tables,\", full, \"of them full\")",
+          "explain": "4 tables, 3 of them full",
+          "task": "Print tables, tables, full and of them full."
+        }
+      ],
+      "gen": {
+        "hash": "b066f9eec6cf0220ed9702f479d6df9118d35fa9c4c2e8afdff8ad61303b3100",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            },
+            "events": [
+              {
+                "kind": "import",
+                "line": 1,
+                "module": "math",
+                "ref": "o1",
+                "first": true
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "guests": {
+                "repr": "23",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "guests": {
+                "repr": "23",
+                "type": "int"
+              },
+              "per_table": {
+                "repr": "6",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "guests": {
+                "repr": "23",
+                "type": "int"
+              },
+              "per_table": {
+                "repr": "6",
+                "type": "int"
+              },
+              "tables": {
+                "repr": "4",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "guests": {
+                "repr": "23",
+                "type": "int"
+              },
+              "per_table": {
+                "repr": "6",
+                "type": "int"
+              },
+              "tables": {
+                "repr": "4",
+                "type": "int"
+              },
+              "full": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "4 tables, 3 of them full\n",
+            "vars": {
+              "math": {
+                "repr": "<module 'math'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "guests": {
+                "repr": "23",
+                "type": "int"
+              },
+              "per_table": {
+                "repr": "6",
+                "type": "int"
+              },
+              "tables": {
+                "repr": "4",
+                "type": "int"
+              },
+              "full": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "math",
+                "source": "python",
+                "names": [
+                  "acos",
+                  "acosh",
+                  "asin",
+                  "asinh",
+                  "atan",
+                  "atan2",
+                  "atanh",
+                  "cbrt",
+                  "ceil",
+                  "comb",
+                  "copysign",
+                  "cos",
+                  "cosh",
+                  "degrees",
+                  "dist",
+                  "e",
+                  "erf",
+                  "erfc",
+                  "exp",
+                  "exp2",
+                  "expm1",
+                  "fabs",
+                  "factorial",
+                  "floor",
+                  "fma",
+                  "fmod",
+                  "frexp",
+                  "fsum",
+                  "gamma",
+                  "gcd"
+                ],
+                "more": 32
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What is in roll after line 3?",
+      "options": [
+        "5",
+        "10",
+        "6",
+        "1"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 3,
+        "name": "roll"
+      },
+      "why": "Seed 10 always gives 5 as its first roll from 1 to 6."
+    },
+    {
+      "id": "i2",
+      "example": 2,
+      "line": 4,
+      "q": "What is in mid after line 4?",
+      "options": [
+        "13",
+        "40",
+        "18.2",
+        "11"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "mid"
+      },
+      "why": "Sorted: 11, 12, 13, 15, 40. 13 is in the middle."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 3,
+      "q": "Why is the mean (18.2) bigger than the median (13)?",
+      "options": [
+        "The one slow time, 40, pulls the mean up",
+        "mean always gives a bigger number",
+        "median rounds down",
+        "mean leaves out the first time"
+      ],
+      "answer": 0,
+      "why": "The mean uses every value. The median only looks at the middle, so one big value barely moves it."
+    },
+    {
+      "id": "i4",
+      "example": 3,
+      "line": 4,
+      "q": "What is in tables after line 4?",
+      "options": [
+        "4",
+        "3",
+        "3.83",
+        "23"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 4,
+        "name": "tables"
+      },
+      "why": "ceil rounds 3.83 up to 4."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank to print the average (the mean) of the marks. The program prints:\n8",
+      "code": [
+        "import statistics",
+        "marks = [6, 7, 11]",
+        "print(statistics.___(marks))"
+      ],
+      "answers": [
+        "mean"
+      ],
+      "gen": {
+        "hash": "01c10979cb3de5087591fe03756913b497d2824bc5e09bd116f6fd65ef455270",
+        "expected": {
+          "stdout": "8",
+          "vars": {
+            "statistics": {
+              "repr": "<module 'statistics'>",
+              "type": "module"
+            },
+            "marks": {
+              "repr": "[6, 7, 11]",
+              "type": "list"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blanks to import the right module and round 4.2 up. The program prints:\n5",
+      "code": [
+        "import ___",
+        "print(math.___(4.2))"
+      ],
+      "answers": [
+        "math",
+        "ceil"
+      ],
+      "gen": {
+        "hash": "dabee49282a68a7bb03408184b037524fd1b1fd223ffe897d0ac4464e89a5b4d",
+        "expected": {
+          "stdout": "5",
+          "vars": {
+            "math": {
+              "repr": "<module 'math'>",
+              "type": "module"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": false,
+      "prompt": "Put the lines in order: import random, set the seed to 1, then pick a color. The program prints:\nred",
+      "lines": [
+        "import random",
+        "random.seed(1)",
+        "colors = [\"red\", \"blue\", \"green\"]",
+        "print(random.choice(colors))"
+      ],
+      "gen": {
+        "hash": "039e71a14c91ba48b2dff4c6a8f6fcb2fbf3ef6d7915d6cf92085d116b22fd4d",
+        "expected": {
+          "stdout": "red",
+          "vars": {
+            "random": {
+              "repr": "<module 'random'>",
+              "type": "module"
+            },
+            "colors": {
+              "repr": "['red', 'blue', 'green']",
+              "type": "list"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the average price:\n6\nIt stops with an AttributeError. Fix the name of the function.",
+      "code": [
+        "import statistics",
+        "prices = [3, 5, 10]",
+        "print(statistics.average(prices))"
+      ],
+      "solution": [
+        "import statistics",
+        "prices = [3, 5, 10]",
+        "print(statistics.mean(prices))"
+      ],
+      "tests": [
+        {
+          "name": "prints 6",
+          "stdout": "6"
+        }
+      ],
+      "hint": "In statistics, the average is called mean.",
+      "gen": {
+        "hash": "fc34d3f55d6648464de00f7152a9ed048da29422e49ada55626957ea62f84c7d",
+        "error": "AttributeError: module 'statistics' has no attribute 'average'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program rolls a normal die three times. Change it to roll a 20-sided die (1 to 20) five times, keeping seed 8. It prints:\n8\n12\n13\n5\n7",
+      "code": [
+        "import random",
+        "random.seed(8)",
+        "for i in range(3):",
+        "    print(random.randint(1, 6))"
+      ],
+      "solution": [
+        "import random",
+        "random.seed(8)",
+        "for i in range(5):",
+        "    print(random.randint(1, 20))"
+      ],
+      "tests": [
+        {
+          "name": "five rolls of a 20-sided die",
+          "stdout": "8\n12\n13\n5\n7"
+        }
+      ],
+      "hint": "range(5) for five rolls, and randint(1, 20).",
+      "gen": {
+        "hash": "c7e8c004bf128a7a7fa43f624bea1d5f8855f5fd9eb4087f1073e4a5ff654abf"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "The program prints the mean of four temperatures. Change it to print the median on a second line too. It prints:\n22\n20.0",
+      "code": [
+        "import statistics",
+        "temps = [18, 21, 19, 30]",
+        "print(statistics.mean(temps))"
+      ],
+      "solution": [
+        "import statistics",
+        "temps = [18, 21, 19, 30]",
+        "print(statistics.mean(temps))",
+        "print(statistics.median(temps))"
+      ],
+      "tests": [
+        {
+          "name": "mean and median",
+          "stdout": "22\n20.0"
+        }
+      ],
+      "hint": "Add print(statistics.median(temps)).",
+      "gen": {
+        "hash": "aa7ff5c416cba28bc5047f02e94b699f1a18df3e9d3a02c47beeb7e0e1194755"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 3
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function boxes_needed(items, per_box) that gives back how many boxes you need to pack all the items: items divided by per_box, rounded up with math.ceil. Then print boxes_needed(10, 4) and boxes_needed(12, 4). It prints:\n3\n3",
+      "solution": [
+        "import math",
+        "",
+        "",
+        "def boxes_needed(items, per_box):",
+        "    return math.ceil(items / per_box)",
+        "",
+        "",
+        "print(boxes_needed(10, 4))",
+        "print(boxes_needed(12, 4))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "3\n3"
+        },
+        {
+          "name": "one item",
+          "post": "assert boxes_needed(1, 10) == 1, \"one item still needs a box: boxes_needed(1, 10) should be 1\""
+        },
+        {
+          "name": "nothing to pack",
+          "post": "assert boxes_needed(0, 5) == 0, \"boxes_needed(0, 5) should be 0\""
+        }
+      ],
+      "hints": [
+        "import math at the top",
+        "return math.ceil(items / per_box)"
+      ],
+      "gen": {
+        "hash": "3125c9413f393ac8d239a42ad5eae30acee45fcf5e67df4fd02fa54c74c4c1ed"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Which numbers can random.randint(1, 6) give?",
+      "options": [
+        "1, 2, 3, 4, 5 or 6",
+        "1 to 5 only",
+        "0 to 6",
+        "Any number, with decimals"
+      ],
+      "answer": 0,
+      "why": "randint includes both ends."
+    },
+    {
+      "q": "Why call random.seed(7) at the start?",
+      "options": [
+        "So the same random numbers come out every run",
+        "To make the numbers more random",
+        "To pick a number up to 7",
+        "random needs it before it works"
+      ],
+      "answer": 0,
+      "why": "The seed fixes the starting point. That makes random code testable."
+    },
+    {
+      "q": "What is statistics.median([1, 2, 10])?",
+      "options": [
+        "2",
+        "4.333333333333333",
+        "10",
+        "13"
+      ],
+      "answer": 0,
+      "why": "The middle value of the sorted list is 2."
+    },
+    {
+      "q": "What is math.ceil(2.1)?",
+      "options": [
+        "3",
+        "2",
+        "2.1",
+        "2.0"
+      ],
+      "answer": 0,
+      "why": "ceil always rounds up, to a whole number."
+    },
+    {
+      "q": "What is math.floor(-1.5)?",
+      "options": [
+        "-2",
+        "-1",
+        "-1.5",
+        "1"
+      ],
+      "answer": 0,
+      "why": "floor goes down, toward minus: below -1.5 is -2."
+    },
+    {
+      "q": "What does random.choice([\"a\", \"b\", \"c\"]) give?",
+      "options": [
+        "One of the items, picked at random",
+        "The whole list, mixed",
+        "A random index like 1",
+        "Always the first item"
+      ],
+      "answer": 0,
+      "why": "choice picks one item. shuffle mixes the whole list."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "The mean of an empty list",
+      "code": [
+        "import statistics",
+        "scores = []",
+        "print(statistics.mean(scores))"
+      ],
+      "explain": "There is nothing to take the average of. Check the list is not empty first: if scores:.",
+      "fix": [
+        "import statistics",
+        "scores = []",
+        "if scores:",
+        "    print(statistics.mean(scores))"
+      ],
+      "gen": {
+        "hash": "37fa8ac4e700007d9121ae3a7c9ab0737feb77b19c705dc034af62e06cbf55c3",
+        "error": "statistics.StatisticsError: mean requires at least one data point",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Keeping what shuffle gives back",
+      "code": [
+        "import random",
+        "random.seed(3)",
+        "cards = [1, 2, 3]",
+        "cards = random.shuffle(cards)",
+        "print(cards[0])"
+      ],
+      "explain": "shuffle mixes the list in place and gives back None, so cards became None. Call it on its own line and keep using cards.",
+      "fix": [
+        "import random",
+        "random.seed(3)",
+        "cards = [1, 2, 3]",
+        "random.shuffle(cards)",
+        "print(cards[0])"
+      ],
+      "gen": {
+        "hash": "1d12bb17196bd8fb1d27d75772c4004333897f15ccefd4db901428b5f071a984",
+        "error": "TypeError: 'NoneType' object is not subscriptable",
+        "line": 5
+      }
+    },
+    {
+      "id": "c3",
+      "title": "A capital letter in the name",
+      "code": [
+        "import random",
+        "n = random.randInt(1, 6)"
+      ],
+      "explain": "Names in a module are case sensitive. The function is randint, all lowercase. Python even suggests it.",
+      "fix": [
+        "import random",
+        "n = random.randint(1, 6)"
+      ],
+      "gen": {
+        "hash": "6b5d0a9ec2f2f5db95e6022ebe8212804ee8fe4b39ee294d5d2f625a7679ef0f",
+        "error": "AttributeError: module 'random' has no attribute 'randInt'. Did you mean: 'randint'?",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "The random module",
+      "url": "https://docs.python.org/3/library/random.html"
+    },
+    {
+      "title": "The statistics module",
+      "url": "https://docs.python.org/3/library/statistics.html"
+    },
+    {
+      "title": "Python tutorial: a tour of the standard library",
+      "url": "https://docs.python.org/3/tutorial/stdlib.html"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 5. Numeric Types"
+    }
+  ]
+}
