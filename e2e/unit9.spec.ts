@@ -29,3 +29,22 @@ test('the knob makes the traceback go away', async ({ page }) => {
   await page.getByRole('radio', { name: 'str(price)' }).click()
   await expect(page.locator('.viz-errorflow .tb-type')).toHaveCount(0, { timeout: 120_000 })
 })
+
+test('a failing line jumps to the except that catches it', async ({ page }) => {
+  await page.goto('#/lesson/py-51-try-except/examples')
+  await stepForward(page, 4)
+  const flow = page.locator('.viz-errorflow')
+  await expect(flow.locator('.ef-clause.try')).toContainText('line 3 failed')
+  await expect(flow.locator('.ef-clause.except')).toHaveClass(/caught/)
+  await expect(flow.locator('.ef-clause.except')).toContainText('caught it here')
+  await expect(flow.locator('.term-label')).toHaveText('ValueError caught')
+})
+
+test('asking again: each round of the loop starts a fresh try', async ({ page }) => {
+  await openExample(page, 'py-51-try-except', 3)
+  await stepForward(page, 5)
+  await expect(page.locator('.viz-errorflow .ef-hop.caught')).toBeVisible()
+  for (let i = 0; i < 13; i++) await page.keyboard.press('ArrowRight')
+  await expect(page.locator('.viz-errorflow .term-label')).toHaveText('no error yet')
+  await expect(page.locator('.viz-errorflow .ef-clause.except')).toHaveClass(/skipped/)
+})

@@ -1,0 +1,1663 @@
+{
+  "id": "py-51-try-except",
+  "track": "python",
+  "unit": "py-u9",
+  "order": 51,
+  "title": "try and except",
+  "summary": "Catch an error you expect with try and except, read it with as e, and keep asking until the answer is valid.",
+  "language": "python",
+  "minutes": 22,
+  "visual": "memory",
+  "visuals": [
+    "errorflow",
+    "memory"
+  ],
+  "intro": {
+    "text": "Some lines can fail even when your code is right. `int(input(...))` fails if the user types `ten`. Instead of letting the program stop, you can **catch** the error:\n\n```\ntry:\n    number = int(text)\nexcept ValueError:\n    print(\"That is not a number\")\n```\n\n- Python runs the **try** block.\n- If a line in it fails with a **ValueError**, Python leaves the try block at once (the rest of it is skipped) and **jumps** to the except block.\n- If nothing fails, the except block is skipped.\n- Either way, the program carries on **after** the whole try statement. It never goes back to the line that failed.\n\nName the error you expect. Other errors are not caught, so real bugs still show up.\n\n`except ValueError as e:` also puts the error in the name `e`. `print(e)` shows its message.\n\nA common pattern: ask again until the answer is valid.\n\n```\nwhile True:\n    text = input(\"Age? \")\n    try:\n        age = int(text)\n        break\n    except ValueError:\n        print(\"Please type a number\")\n```",
+    "analogy": "A trapeze act with a safety net. The artist (the try block) does the trick. If they slip, they drop straight into the net (the except block) instead of hitting the floor, and the show goes on. Nobody climbs back up to finish the trick in the middle."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "code": [
+        "try:",
+        "    n = int(\"7\")",
+        "    print(\"A\")",
+        "except ValueError:",
+        "    print(\"B\")",
+        "print(\"C\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "A\nC",
+        "B\nC",
+        "A\nB\nC",
+        "C"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "int(\"7\") works, so the whole try block runs and the except block is skipped.",
+      "gen": {
+        "hash": "c770092a0fced64ec7fa713d7bc14f0c71d9f8e119c7629b2e109318c0b98e4e",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "A\n",
+            "vars": {
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "C\n",
+            "vars": {
+              "n": {
+                "repr": "7",
+                "type": "int"
+              }
+            }
+          }
+        ],
+        "output": "A\nC",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "code": [
+        "try:",
+        "    n = int(\"seven\")",
+        "    print(\"A\")",
+        "except ValueError:",
+        "    print(\"B\")",
+        "print(\"C\")"
+      ],
+      "kind": "choice",
+      "options": [
+        "B\nC",
+        "A\nC",
+        "A\nB\nC",
+        "ValueError"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "Line 2 fails, so print(\"A\") is skipped and Python jumps to the except block. Then it carries on after the try.",
+      "gen": {
+        "hash": "135a974b254c8f24c16d38d8d251fd0a88d1991d8c5a97a99de268f4d57e0503",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: 'seven'",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 4
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "B\n",
+            "vars": {}
+          },
+          {
+            "line": 6,
+            "stdout": "C\n",
+            "vars": {}
+          }
+        ],
+        "output": "B\nC",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "code": [
+        "try:",
+        "    x = [1, 2][5]",
+        "except ValueError:",
+        "    print(\"caught\")",
+        "print(\"end\")"
+      ],
+      "kind": "choice",
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "options": [
+        "IndexError",
+        "caught\nend",
+        "end",
+        "caught"
+      ],
+      "visuals": [
+        "errorflow"
+      ],
+      "why": "The error is an IndexError. except ValueError only catches ValueError, so nothing catches it and the program stops.",
+      "gen": {
+        "hash": "a0a6bf4ea2eb7f5b816027ba40840bbf8587059bb92b54356bd68ec737b5979f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "IndexError",
+                "message": "IndexError: list index out of range",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {}
+          }
+        ],
+        "output": "IndexError",
+        "error": {
+          "type": "IndexError",
+          "message": "IndexError: list index out of range",
+          "line": 2,
+          "tb": [
+            {
+              "line": 2,
+              "func": "<module>"
+            }
+          ]
+        },
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "code": [
+        "try:",
+        "    total = 10 / 0",
+        "except ZeroDivisionError as e:",
+        "    print(\"Oops:\", e)"
+      ],
+      "kind": "typed",
+      "q": "What does this print? Type it exactly.",
+      "visuals": [
+        "errorflow",
+        "memory"
+      ],
+      "why": "as e puts the error in e, and printing it shows its message: division by zero.",
+      "gen": {
+        "hash": "645bf11a7153667e6803e2be5ae5ccd8b6aa733a14a8d817d4380dd97b27f4be",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ZeroDivisionError",
+                "message": "ZeroDivisionError: division by zero",
+                "line": 2,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "e": {
+                "repr": "ZeroDivisionError('division by zero')",
+                "type": "ZeroDivisionError"
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ZeroDivisionError",
+                "line": 3
+              }
+            ]
+          },
+          {
+            "line": 4,
+            "stdout": "Oops: division by zero\n",
+            "vars": {}
+          }
+        ],
+        "output": "Oops: division by zero"
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Catch it and keep going",
+      "visuals": [
+        "errorflow",
+        "memory"
+      ],
+      "knobs": [
+        {
+          "line": 1,
+          "find": "\"12x\"",
+          "label": "the text",
+          "kind": "text"
+        }
+      ],
+      "lines": [
+        {
+          "code": "text = \"12x\"",
+          "explain": "Text that looks almost like a number.",
+          "task": "Store 12x in text."
+        },
+        {
+          "code": "try:",
+          "explain": "Start the risky part. The error flow panel shows the try statement and its parts.",
+          "task": "Start a try block.",
+          "note": "the risky part"
+        },
+        {
+          "code": "    number = int(text)",
+          "explain": "int() cannot read 12x, so this line fails with a ValueError. Python leaves the try block straight away.",
+          "task": "Store int of text in number.",
+          "circle": "int(text)"
+        },
+        {
+          "code": "    print(\"Got\", number)",
+          "explain": "Skipped: the line above failed. Try the knob with 12 to see this line run instead.",
+          "task": "Print Got and number."
+        },
+        {
+          "code": "except ValueError:",
+          "explain": "The except line is checked: it is a ValueError, so it catches it.",
+          "task": "Catch a ValueError.",
+          "note": "caught here"
+        },
+        {
+          "code": "    print(\"Not a number:\", text)",
+          "explain": "Prints Not a number: 12x.",
+          "task": "Print Not a number: and text."
+        },
+        {
+          "code": "print(\"Still running\")",
+          "explain": "The program did not stop. It carries on after the whole try statement.",
+          "task": "Print Still running."
+        }
+      ],
+      "gen": {
+        "hash": "ee9e6184807c03c4177da0aa83d62aabd1f5c8c7016176f7844371c34565d26f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'12x'",
+                "type": "str",
+                "text": "12x"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'12x'",
+                "type": "str",
+                "text": "12x"
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'12x'",
+                "type": "str",
+                "text": "12x"
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: '12x'",
+                "line": 3,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "text": {
+                "repr": "'12x'",
+                "type": "str",
+                "text": "12x"
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 5
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "Not a number: 12x\n",
+            "vars": {
+              "text": {
+                "repr": "'12x'",
+                "type": "str",
+                "text": "12x"
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "Still running\n",
+            "vars": {
+              "text": {
+                "repr": "'12x'",
+                "type": "str",
+                "text": "12x"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Read the error with as e",
+      "visuals": [
+        "errorflow",
+        "dict"
+      ],
+      "lines": [
+        {
+          "code": "prices = {\"tea\": 2, \"cake\": 3}",
+          "explain": "A small menu.",
+          "task": "Store tea 2 and cake 3 in a dictionary called prices."
+        },
+        {
+          "code": "item = \"pie\"",
+          "explain": "Not on the menu.",
+          "task": "Store pie in item."
+        },
+        {
+          "code": "try:",
+          "explain": "Try the lookup.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "    cost = prices[item]",
+          "explain": "No key pie: a KeyError. The rest of the try block is skipped.",
+          "task": "Store the price of item in cost."
+        },
+        {
+          "code": "    print(item, \"costs\", cost)",
+          "explain": "Skipped this time.",
+          "task": "Print item, costs and cost."
+        },
+        {
+          "code": "except KeyError as e:",
+          "explain": "Catches the KeyError and puts the error itself in e.",
+          "task": "Catch a KeyError as e.",
+          "circle": "as e"
+        },
+        {
+          "code": "    print(\"No price for\", e)",
+          "explain": "Printing a KeyError shows the missing key: No price for 'pie'.",
+          "task": "Print No price for and e."
+        },
+        {
+          "code": "print(\"Next customer\")",
+          "explain": "Carries on as normal.",
+          "task": "Print Next customer."
+        }
+      ],
+      "gen": {
+        "hash": "28dc978d7521b2f57fa09c9b7079935a52ee9fe5ad0ca0671440eef02e84e1a4",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "item": {
+                "repr": "'pie'",
+                "type": "str",
+                "text": "pie"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "item": {
+                "repr": "'pie'",
+                "type": "str",
+                "text": "pie"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "item": {
+                "repr": "'pie'",
+                "type": "str",
+                "text": "pie"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "KeyError",
+                "message": "KeyError: 'pie'",
+                "line": 4,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "item": {
+                "repr": "'pie'",
+                "type": "str",
+                "text": "pie"
+              },
+              "e": {
+                "repr": "KeyError('pie')",
+                "type": "KeyError"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "KeyError",
+                "line": 6
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "No price for 'pie'\n",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "item": {
+                "repr": "'pie'",
+                "type": "str",
+                "text": "pie"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 8,
+            "stdout": "Next customer\n",
+            "vars": {
+              "prices": {
+                "repr": "{'tea': 2, 'cake': 3}",
+                "type": "dict",
+                "ref": "o1"
+              },
+              "item": {
+                "repr": "'pie'",
+                "type": "str",
+                "text": "pie"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'tea'",
+                      "type": "str",
+                      "text": "tea"
+                    },
+                    {
+                      "repr": "2",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'cake'",
+                      "type": "str",
+                      "text": "cake"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "Ask again until the answer is valid",
+      "visuals": [
+        "errorflow",
+        "stdin"
+      ],
+      "stdin": [
+        "ten",
+        "-",
+        "3"
+      ],
+      "lines": [
+        {
+          "code": "while True:",
+          "explain": "Keep going until a break.",
+          "task": "Loop forever with while True."
+        },
+        {
+          "code": "    answer = input(\"How many tickets? \")",
+          "explain": "Takes the next typed answer from the input tape.",
+          "task": "Ask How many tickets? and store the answer in answer."
+        },
+        {
+          "code": "    try:",
+          "explain": "Try to turn it into a number.",
+          "task": "Start a try block."
+        },
+        {
+          "code": "        tickets = int(answer)",
+          "explain": "ten and - fail with a ValueError. 3 works.",
+          "task": "Store int of answer in tickets.",
+          "circle": "int(answer)"
+        },
+        {
+          "code": "        break",
+          "explain": "Only reached when int() worked: leave the loop.",
+          "task": "Leave the loop."
+        },
+        {
+          "code": "    except ValueError:",
+          "explain": "Catches the bad answer.",
+          "task": "Catch a ValueError."
+        },
+        {
+          "code": "        print(\"Please type a whole number.\")",
+          "explain": "Then the loop goes round and asks again.",
+          "task": "Print Please type a whole number."
+        },
+        {
+          "code": "print(\"Booked\", tickets, \"tickets\")",
+          "explain": "Prints Booked 3 tickets. However often the user got it wrong, the program never crashed.",
+          "task": "Print Booked, tickets and tickets.",
+          "note": "never crashes"
+        }
+      ],
+      "gen": {
+        "hash": "8cbf8d4a9eb6211493dcb2361f5a6184b3cec8238bcb17cd2b1550e53c9667e3",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {},
+            "events": [
+              {
+                "kind": "test",
+                "line": 1,
+                "stmt": "while",
+                "result": true
+              },
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "while",
+                "round": 1
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "How many tickets? ten\n",
+            "vars": {
+              "answer": {
+                "repr": "'ten'",
+                "type": "str",
+                "text": "ten"
+              }
+            },
+            "events": [
+              {
+                "kind": "input",
+                "prompt": "How many tickets? ",
+                "value": "ten",
+                "index": 0
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'ten'",
+                "type": "str",
+                "text": "ten"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'ten'",
+                "type": "str",
+                "text": "ten"
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: 'ten'",
+                "line": 4,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'ten'",
+                "type": "str",
+                "text": "ten"
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 6
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Please type a whole number.\n",
+            "vars": {
+              "answer": {
+                "repr": "'ten'",
+                "type": "str",
+                "text": "ten"
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'ten'",
+                "type": "str",
+                "text": "ten"
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 1,
+                "stmt": "while",
+                "result": true
+              },
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "while",
+                "round": 2
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "How many tickets? -\n",
+            "vars": {
+              "answer": {
+                "repr": "'-'",
+                "type": "str",
+                "text": "-"
+              }
+            },
+            "events": [
+              {
+                "kind": "input",
+                "prompt": "How many tickets? ",
+                "value": "-",
+                "index": 1
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'-'",
+                "type": "str",
+                "text": "-"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'-'",
+                "type": "str",
+                "text": "-"
+              }
+            },
+            "events": [
+              {
+                "kind": "raise",
+                "type": "ValueError",
+                "message": "ValueError: invalid literal for int() with base 10: '-'",
+                "line": 4,
+                "func": "<module>"
+              }
+            ]
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'-'",
+                "type": "str",
+                "text": "-"
+              }
+            },
+            "events": [
+              {
+                "kind": "caught",
+                "type": "ValueError",
+                "line": 6
+              }
+            ]
+          },
+          {
+            "line": 7,
+            "stdout": "Please type a whole number.\n",
+            "vars": {
+              "answer": {
+                "repr": "'-'",
+                "type": "str",
+                "text": "-"
+              }
+            }
+          },
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'-'",
+                "type": "str",
+                "text": "-"
+              }
+            },
+            "events": [
+              {
+                "kind": "test",
+                "line": 1,
+                "stmt": "while",
+                "result": true
+              },
+              {
+                "kind": "loop",
+                "line": 1,
+                "stmt": "while",
+                "round": 3
+              }
+            ]
+          },
+          {
+            "line": 2,
+            "stdout": "How many tickets? 3\n",
+            "vars": {
+              "answer": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              }
+            },
+            "events": [
+              {
+                "kind": "input",
+                "prompt": "How many tickets? ",
+                "value": "3",
+                "index": 2
+              }
+            ]
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              },
+              "tickets": {
+                "repr": "3",
+                "type": "int"
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "answer": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              },
+              "tickets": {
+                "repr": "3",
+                "type": "int"
+              }
+            },
+            "events": [
+              {
+                "kind": "break",
+                "line": 5,
+                "loop": 1
+              }
+            ]
+          },
+          {
+            "line": 8,
+            "stdout": "Booked 3 tickets\n",
+            "vars": {
+              "answer": {
+                "repr": "'3'",
+                "type": "str",
+                "text": "3"
+              },
+              "tickets": {
+                "repr": "3",
+                "type": "int"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "Line 3 fails. Which line runs right after it?",
+      "options": [
+        "Line 5, the except line",
+        "Line 4",
+        "Line 7",
+        "Line 1"
+      ],
+      "answer": 0,
+      "why": "Python leaves the try block at once and checks the except line."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 4,
+      "q": "Which line never runs with the text 12x?",
+      "options": [
+        "Line 4",
+        "Line 6",
+        "Line 7",
+        "Line 2"
+      ],
+      "answer": 0,
+      "why": "It comes after the failing line inside the try block, so it is skipped."
+    },
+    {
+      "id": "i3",
+      "example": 1,
+      "line": 7,
+      "q": "What does line 7 print?",
+      "options": [
+        "No price for 'pie'",
+        "No price for pie",
+        "KeyError: 'pie'",
+        "No price for 2"
+      ],
+      "answer": 0,
+      "why": "Printing a KeyError shows the missing key in quotes."
+    },
+    {
+      "id": "i4",
+      "example": 2,
+      "line": 7,
+      "q": "The answers typed are ten, - and 3. How many times does line 7 run?",
+      "options": [
+        "2",
+        "1",
+        "3",
+        "0"
+      ],
+      "answer": 0,
+      "why": "ten and - both fail. 3 works, so the loop breaks before the except."
+    },
+    {
+      "id": "i5",
+      "example": 1,
+      "line": 2,
+      "q": "What is stored in item after line 2?",
+      "options": [
+        "'pie'",
+        "'tea'",
+        "2",
+        "None"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "item"
+      },
+      "why": "item holds the text pie."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank so the error is caught and the program prints:\n0",
+      "code": [
+        "try:",
+        "    age = int(\"abc\")",
+        "___ ValueError:",
+        "    age = 0",
+        "print(age)"
+      ],
+      "answers": [
+        "except"
+      ],
+      "gen": {
+        "hash": "5eff402b84c2e2484d5f10fbc7521ed934f8dfbaa0face83a086f9760055ad86",
+        "expected": {
+          "stdout": "0",
+          "vars": {
+            "age": {
+              "repr": "0",
+              "type": "int"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "prompt": "Fill in the blank so the error goes into e and the program prints:\nProblem: division by zero",
+      "code": [
+        "try:",
+        "    print(10 / 0)",
+        "except ZeroDivisionError ___ e:",
+        "    print(\"Problem:\", e)"
+      ],
+      "answers": [
+        "as"
+      ],
+      "gen": {
+        "hash": "440dfb2f69c04ca390f70a8d9d1be94e94ad8819459b5d1b41887cd830a5ee17",
+        "expected": {
+          "stdout": "Problem: division by zero",
+          "vars": {}
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "prompt": "Put the lines in order (and indent them) so a bad number gives -1. The program prints:\n-1",
+      "lines": [
+        "text = \"4.5\"",
+        "try:",
+        "    value = int(text)",
+        "except ValueError:",
+        "    value = -1",
+        "print(value)"
+      ],
+      "gen": {
+        "hash": "c477abce55ce77a3f7cff891f68fe5305e0114e6819740a8bd63a522d8262023",
+        "expected": {
+          "stdout": "-1",
+          "vars": {
+            "text": {
+              "repr": "'4.5'",
+              "type": "str"
+            },
+            "value": {
+              "repr": "-1",
+              "type": "int"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print:\ntoo short\nIt stops with an error instead. Read which error it is and fix the except line.",
+      "code": [
+        "word = \"abc\"",
+        "try:",
+        "    print(word[10])",
+        "except KeyError:",
+        "    print(\"too short\")"
+      ],
+      "solution": [
+        "word = \"abc\"",
+        "try:",
+        "    print(word[10])",
+        "except IndexError:",
+        "    print(\"too short\")"
+      ],
+      "tests": [
+        {
+          "name": "prints too short",
+          "stdout": "too short"
+        }
+      ],
+      "hint": "A position past the end of text is an IndexError, not a KeyError.",
+      "gen": {
+        "hash": "72187811e3ee79e9821b842cdf1d31194e4c0bdf472f6e0d74f4ad3da5e4eb3a",
+        "error": "IndexError: string index out of range"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "This program stops with a ValueError. Change it so that when the text is not a whole number, count becomes 0. The program should print:\nCount: 0",
+      "code": [
+        "text = \"3 apples\"",
+        "count = int(text)",
+        "print(\"Count:\", count)"
+      ],
+      "solution": [
+        "text = \"3 apples\"",
+        "try:",
+        "    count = int(text)",
+        "except ValueError:",
+        "    count = 0",
+        "print(\"Count:\", count)"
+      ],
+      "tests": [
+        {
+          "name": "prints Count: 0",
+          "stdout": "Count: 0"
+        }
+      ],
+      "hint": "Put count = int(text) inside try:, and count = 0 inside except ValueError:.",
+      "gen": {
+        "hash": "c0eedb27b92520b88a4998096680e0680119bad2ae06ca61a3c3f12914b46159"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "Change the program so it keeps asking Score? until the answer is a whole number, printing Not a number after each wrong answer. Typed x then 4, it shows:\nScore? x\nNot a number\nScore? 4\nDouble: 8",
+      "code": [
+        "answer = input(\"Score? \")",
+        "score = int(answer)",
+        "print(\"Double:\", score * 2)"
+      ],
+      "solution": [
+        "while True:",
+        "    answer = input(\"Score? \")",
+        "    try:",
+        "        score = int(answer)",
+        "        break",
+        "    except ValueError:",
+        "        print(\"Not a number\")",
+        "print(\"Double:\", score * 2)"
+      ],
+      "tests": [
+        {
+          "name": "a wrong answer, then a right one",
+          "stdin": [
+            "x",
+            "4"
+          ],
+          "stdout": "Score? x\nNot a number\nScore? 4\nDouble: 8"
+        },
+        {
+          "name": "right the first time",
+          "stdin": [
+            "5"
+          ],
+          "stdout": "Score? 5\nDouble: 10"
+        },
+        {
+          "name": "two wrong answers",
+          "stdin": [
+            "",
+            "2.5",
+            "1"
+          ],
+          "stdout": "Score? \nNot a number\nScore? 2.5\nNot a number\nScore? 1\nDouble: 2"
+        }
+      ],
+      "hint": "while True: around the input, try: int(answer) then break, except ValueError: print the message.",
+      "gen": {
+        "hash": "b461bce5b8e5a80c2312401724e02d30e2e5b142239eb8393f0524f9929c551a"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 2
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "Write a function to_int(text, default) that gives back int(text), or default when text is not a whole number. Then print to_int(\"42\", 0) and to_int(\"4 2\", 0) on one line. The program should print:\n42 0",
+      "solution": [
+        "def to_int(text, default):",
+        "    try:",
+        "        return int(text)",
+        "    except ValueError:",
+        "        return default",
+        "",
+        "print(to_int(\"42\", 0), to_int(\"4 2\", 0))"
+      ],
+      "tests": [
+        {
+          "name": "the example",
+          "stdout": "42 0"
+        },
+        {
+          "name": "a negative number",
+          "post": "assert to_int(\"-7\", 0) == -7, 'to_int(\"-7\", 0) should give back -7'"
+        },
+        {
+          "name": "empty text",
+          "post": "assert to_int(\"\", 99) == 99, 'to_int(\"\", 99) should give back 99'"
+        },
+        {
+          "name": "a decimal is not whole",
+          "post": "assert to_int(\"1.5\", None) is None, 'to_int(\"1.5\", None) should give back None'"
+        }
+      ],
+      "hints": [
+        "Put return int(text) inside a try block",
+        "except ValueError: return default"
+      ],
+      "gen": {
+        "hash": "dc4cee60587c5566ad22f88b241aef44e3eb5fcf0188c31fdf1490af08cbf644"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "A line in the try block fails with an error the except names. What happens next?",
+      "options": [
+        "Python jumps to the except block",
+        "Python runs the rest of the try block first",
+        "The program stops",
+        "Python retries the line"
+      ],
+      "answer": 0,
+      "why": "The rest of the try block is skipped and the except block runs."
+    },
+    {
+      "q": "Nothing in the try block fails. What happens to the except block?",
+      "options": [
+        "It is skipped",
+        "It runs anyway",
+        "It runs first",
+        "Python asks the user"
+      ],
+      "answer": 0,
+      "why": "except only runs when its error happened."
+    },
+    {
+      "q": "After the except block finishes, where does the program go?",
+      "options": [
+        "To the line after the whole try statement",
+        "Back to the line that failed",
+        "Back to the try line",
+        "It stops"
+      ],
+      "answer": 0,
+      "why": "The error is handled, so the program carries on after the try statement."
+    },
+    {
+      "q": "The try block raises an IndexError, but the only clause is `except ValueError:`. What happens?",
+      "options": [
+        "The program stops with the IndexError",
+        "The except block runs",
+        "Nothing, the error is ignored",
+        "It becomes a ValueError"
+      ],
+      "answer": 0,
+      "why": "Only the named type is caught. Other errors pass by."
+    },
+    {
+      "q": "What does `e` hold in `except ValueError as e:`?",
+      "options": [
+        "The error itself, whose message print shows",
+        "The line number",
+        "The text that was typed",
+        "True or False"
+      ],
+      "answer": 0,
+      "why": "as gives the error a name so you can print or check it."
+    },
+    {
+      "q": "Why is `except ValueError:` better than a bare `except:`?",
+      "options": [
+        "Other mistakes, like a misspelled name, still show up",
+        "It runs faster",
+        "A bare except is a SyntaxError",
+        "It catches more errors"
+      ],
+      "answer": 0,
+      "why": "A bare except hides every error, even your own bugs."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Catching the wrong type",
+      "code": [
+        "try:",
+        "    n = int(\"x\")",
+        "except TypeError:",
+        "    n = 0"
+      ],
+      "explain": "int() of bad text is a ValueError. Read the traceback to see the real type and name that one.",
+      "fix": [
+        "try:",
+        "    n = int(\"x\")",
+        "except ValueError:",
+        "    n = 0"
+      ],
+      "gen": {
+        "hash": "c751213f35e890eb434637187b50c6039df1bcd9db0eed725464d7e05f96669f",
+        "error": "ValueError: invalid literal for int() with base 10: 'x'",
+        "line": 2
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Using a name the failed line never stored",
+      "code": [
+        "try:",
+        "    n = int(\"x\")",
+        "except ValueError:",
+        "    print(\"bad\")",
+        "print(n)"
+      ],
+      "explain": "The line failed, so n was never stored. Give it a value in the except block too.",
+      "fix": [
+        "try:",
+        "    n = int(\"x\")",
+        "except ValueError:",
+        "    print(\"bad\")",
+        "    n = 0",
+        "print(n)"
+      ],
+      "gen": {
+        "hash": "511dfbddbf16d60a313def4b342cce8e29853c2dd157830614b9ba682d07a4f3",
+        "error": "NameError: name 'n' is not defined",
+        "line": 5
+      }
+    },
+    {
+      "id": "c3",
+      "title": "Forgetting the colon after try",
+      "code": [
+        "try",
+        "    x = int(\"5\")",
+        "except ValueError:",
+        "    x = 0"
+      ],
+      "explain": "try, except, else and finally all end with a colon, like if and while.",
+      "fix": [
+        "try:",
+        "    x = int(\"5\")",
+        "except ValueError:",
+        "    x = 0"
+      ],
+      "gen": {
+        "hash": "578c099b20c5fb0c17b4663c2f3c2f9d166776eb474661a1bd2aae76b53ca7fe",
+        "error": "SyntaxError: expected ':'",
+        "line": 1
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: handling exceptions",
+      "url": "https://docs.python.org/3/tutorial/errors.html#handling-exceptions"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 33. Exception Basics"
+    },
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 34. Exception Coding Details"
+    }
+  ]
+}
