@@ -10,6 +10,8 @@ import { PracticeItem, PracticeProvider, type Outcome, type PracticeKind } from 
 import { CodeTaskView } from '../lesson/steps/CodeTaskStep.tsx'
 import { addDays, completeProject, completeUnitReview, dayKey, dueCards, interleave, reviewCard, type Card } from '../progress/model.ts'
 import { updateProgress, useProgress } from '../progress/store.ts'
+import { isCapstone } from '../engine/types.ts'
+import { CapstonePage } from './CapstonePage.tsx'
 import { NotFound } from './NotFound.tsx'
 
 const KIND_LABEL: Record<PracticeKind, string> = {
@@ -158,8 +160,15 @@ export function UnitReviewPage({ id }: { id: string }) {
   )
 }
 
-/** The unit's mini project: a bigger Make task with step by step hints. */
+/** A project page: the core capstone has its own page with tests per step. */
 export function ProjectPage({ id }: { id: string }) {
+  const project = findProject(id)
+  if (project && isCapstone(project)) return <CapstonePage project={project} />
+  return <MiniProjectPage id={id} />
+}
+
+/** The unit's mini project: a bigger Make task with step by step hints. */
+function MiniProjectPage({ id }: { id: string }) {
   const project = findProject(id)
   const p = useProgress()
   const found = project ? findUnit(project.unit) : undefined

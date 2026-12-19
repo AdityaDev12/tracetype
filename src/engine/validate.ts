@@ -323,11 +323,59 @@ export function validateLesson(data: unknown): string[] {
   return c.errors
 }
 
+/** Capstone: 6 to 8 steps, each with its own code, tests and three hints (docs/PLAN.md). */
+export const CAPSTONE_STEPS = { min: 6, max: 8 }
+export const CAPSTONE_LINES = { min: 80, max: 150 }
+
+function validateCapstone(c: Checker, data: Obj) {
+  c.need(Number.isInteger(data.minutes) && (data.minutes as number) > 0, '"minutes" must be a positive whole number')
+  const steps = Array.isArray(data.steps) ? data.steps : []
+  c.need(
+    steps.length >= CAPSTONE_STEPS.min && steps.length <= CAPSTONE_STEPS.max,
+    `a capstone needs ${CAPSTONE_STEPS.min} to ${CAPSTONE_STEPS.max} steps (has ${steps.length})`,
+  )
+  const ids = new Set<string>()
+  steps.forEach((s, i) => {
+    const w = `steps[${i}]`
+    if (!c.need(isObj(s), `${w} must be an object`)) return
+    if (c.need(nonEmpty(s.id), `${w}.id is missing`)) {
+      c.need(!ids.has(s.id as string), `${w}.id "${String(s.id)}" is used twice`)
+      ids.add(s.id as string)
+    }
+    c.need(nonEmpty(s.text), `${w} needs text`)
+    c.need(nonEmpty(s.nudge) && nonEmpty(s.hint), `${w} needs a nudge and a bigger hint`)
+    checkCode(c, s.code, `${w}.code`)
+    checkTests(c, s.tests, w)
+  })
+  checkCode(c, data.solution, 'solution')
+  const solution = isCode(data.solution) ? data.solution : []
+  c.need(
+    solution.length >= CAPSTONE_LINES.min && solution.length <= CAPSTONE_LINES.max,
+    `a capstone solution should be ${CAPSTONE_LINES.min} to ${CAPSTONE_LINES.max} lines (has ${solution.length})`,
+  )
+  const built = [...(isCode(data.starter) ? data.starter : []), ...steps.flatMap((s) => (isObj(s) && isCode(s.code) ? s.code : []))]
+  c.need(built.join('\n') === solution.join('\n'), 'solution must be the starter followed by every step\'s code in order')
+  c.need(Array.isArray(data.tests) && data.tests.length === 0, 'a capstone keeps its tests in its steps, so "tests" must be []')
+  if (c.need(Array.isArray(data.visuals) && data.visuals.every((v) => (VISUAL_KINDS as readonly unknown[]).includes(v)), `"visuals" must be a list of: ${VISUAL_KINDS.join(', ')}`)) {
+    if ((data.visuals as string[]).includes('files')) c.need(isObj(data.sample) && isObj(data.sample.files), 'the files panel needs "sample.files" (the seeded folder, {} for an empty one)')
+  }
+  if (data.sample !== undefined) {
+    const sm = data.sample
+    c.need(isObj(sm) && (sm.stdin === undefined || (Array.isArray(sm.stdin) && sm.stdin.every(isStr))) && (sm.files === undefined || isObj(sm.files)), '"sample" may only hold stdin (a list of strings) and files')
+  }
+}
+
 export function validateProject(data: unknown): string[] {
   const c = new Checker()
   if (!isObj(data)) return ['project must be a JSON object']
   for (const key of ['id', 'unit', 'title', 'summary', 'language', 'prompt'] as const) {
     c.need(nonEmpty(data[key]), `"${key}" must be a non-empty string`)
+  }
+  if (data.kind !== undefined) {
+    if (c.need(data.kind === 'capstone', '"kind" may only be "capstone"')) validateCapstone(c, data)
+    checkGen(c, data, 'project')
+    c.need(!DASHES.test(JSON.stringify(stripGen(data))), 'project text contains an em dash or en dash')
+    return c.errors
   }
   const steps = Array.isArray(data.steps) ? data.steps : []
   c.need(steps.length >= 2, '"steps" needs at least 2 steps')

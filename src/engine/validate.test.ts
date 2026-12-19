@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import project from '../../content/projects/py-u1-project.json'
+import capstone from '../../content/projects/py-capstone.json'
 import lesson from '../../content/lessons/python/py-01-variables.json'
 import { authored, canonicalJson } from './hash.ts'
 import { validateLesson, validateProject } from './validate.ts'
@@ -119,5 +120,23 @@ describe('canonical hash input', () => {
     expect(canonicalJson(authored({ b: 1, a: ['x', { d: 2, c: 'é' }], gen: { hash: 'z' } }))).toBe(
       '{"a":["x",{"c":"é","d":2}],"b":1}',
     )
+  })
+})
+
+describe('validateProject for a capstone', () => {
+  it('accepts the core capstone', () => {
+    expect(validateProject(capstone)).toEqual([])
+  })
+
+  it('needs a nudge, a bigger hint, code and tests on every step', () => {
+    const steps = capstone.steps.map((s, i) => (i === 2 ? { ...s, nudge: '', tests: [] } : s))
+    const errors = validateProject({ ...capstone, steps }).join('\n')
+    expect(errors).toMatch(/steps\[2\] needs a nudge/)
+    expect(errors).toMatch(/steps\[2\]\.tests needs at least one test/)
+  })
+
+  it('needs 6 to 8 steps and a solution built from them', () => {
+    expect(validateProject({ ...capstone, steps: capstone.steps.slice(0, 5) }).join()).toMatch(/6 to 8 steps/)
+    expect(validateProject({ ...capstone, solution: [...capstone.solution, 'print(1)'] }).join()).toMatch(/starter followed by every step/)
   })
 })

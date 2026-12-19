@@ -1,0 +1,500 @@
+{
+  "id": "py-capstone",
+  "kind": "capstone",
+  "unit": "py-u12",
+  "title": "Expense tracker",
+  "summary": "Build a whole program from everything in the core: Expense and Ledger classes, checks that raise errors on bad data, a JSON file that is loaded and saved, try and except around the file and the typing, and a monthly report with aligned columns and totals per category.",
+  "language": "python",
+  "minutes": 120,
+  "prompt": "Build an expense tracker in 8 steps.\n\nEach step adds code to the end of your program, and has its own hidden tests: press Check step to test it. Stuck? Each step has a nudge, then a bigger hint, then the step's code.\n\nThe ledger is kept in expenses.json, in the folder your program runs in. Press run to watch the objects, the file and any errors.",
+  "visuals": [
+    "objects",
+    "files",
+    "errorflow"
+  ],
+  "sample": {
+    "files": {
+      "expenses.json": "[\n  {\"day\": \"2026-03-01\", \"category\": \"rent\", \"amount\": 450, \"note\": \"March\"},\n  {\"day\": \"2026-03-04\", \"category\": \"food\", \"amount\": 23.4, \"note\": \"shop\"},\n  {\"day\": \"2026-03-06\", \"category\": \"food\", \"amount\": 0, \"note\": \"free sample\"},\n  {\"day\": \"2026-02-27\", \"category\": \"fun\", \"amount\": 12, \"note\": \"film\"}\n]\n"
+    },
+    "stdin": [
+      "2026-03-08,Fun,15,concert",
+      "2026-03-09,food,lots,cake",
+      "2026-03-10,bus",
+      "2026-03-11,bus,2.80,to town",
+      "",
+      "2026-03"
+    ]
+  },
+  "output": "Skipped a bad row: the amount must be more than 0, not 0.0\nLoaded 3 expenses\nType day,category,amount,note (empty line to stop)\n> 2026-03-08,Fun,15,concert\nAdded: 2026-03-08  fun          15.00  concert\n> 2026-03-09,food,lots,cake\nNot added: could not convert string to float: 'lots'\n> 2026-03-10,bus\nNot added: use day,category,amount,note\n> 2026-03-11,bus,2.80,to town\nAdded: 2026-03-11  bus           2.80  to town\n>\nMonth (YYYY-MM): 2026-03\nReport for 2026-03\n----------------------------------\n2026-03-01  rent        450.00  March\n2026-03-04  food         23.40  shop\n2026-03-08  fun          15.00  concert\n2026-03-11  bus           2.80  to town\n----------------------------------\nbus             2.80\nfood           23.40\nfun            15.00\nrent          450.00\ntotal         491.20",
+  "starter": [
+    "# Expense tracker",
+    "import json"
+  ],
+  "solution": [
+    "# Expense tracker",
+    "import json",
+    "",
+    "",
+    "class Expense:",
+    "    def __init__(self, day, category, amount, note):",
+    "        if len(day) != 10 or day[4] != \"-\" or day[7] != \"-\":",
+    "            raise ValueError(f\"bad date {day}, use YYYY-MM-DD\")",
+    "        category = category.strip().lower()",
+    "        if category == \"\":",
+    "            raise ValueError(\"the category is empty\")",
+    "        amount = float(amount)",
+    "        if amount <= 0:",
+    "            raise ValueError(f\"the amount must be more than 0, not {amount}\")",
+    "        self.day = day",
+    "        self.category = category",
+    "        self.amount = amount",
+    "        self.note = note",
+    "",
+    "    def month(self):",
+    "        return self.day[:7]",
+    "",
+    "    def to_dict(self):",
+    "        return {\"day\": self.day, \"category\": self.category, \"amount\": self.amount, \"note\": self.note}",
+    "",
+    "    def __str__(self):",
+    "        return f\"{self.day}  {self.category:<10}{self.amount:>8.2f}  {self.note}\"",
+    "",
+    "",
+    "class Ledger:",
+    "    def __init__(self, path):",
+    "        self.path = path",
+    "        self.expenses = []",
+    "",
+    "    def add(self, expense):",
+    "        self.expenses.append(expense)",
+    "",
+    "    def add_text(self, text):",
+    "        parts = text.split(\",\")",
+    "        if len(parts) != 4:",
+    "            raise ValueError(\"use day,category,amount,note\")",
+    "        expense = Expense(parts[0].strip(), parts[1], parts[2], parts[3].strip())",
+    "        self.add(expense)",
+    "        return expense",
+    "",
+    "    def load(self):",
+    "        try:",
+    "            with open(self.path) as f:",
+    "                rows = json.load(f)",
+    "        except FileNotFoundError:",
+    "            print(\"No saved expenses yet\")",
+    "            return 0",
+    "        except ValueError:",
+    "            print(f\"{self.path} is broken, starting empty\")",
+    "            return 0",
+    "        skipped = 0",
+    "        for row in rows:",
+    "            try:",
+    "                self.add(Expense(row[\"day\"], row[\"category\"], row[\"amount\"], row[\"note\"]))",
+    "            except KeyError as e:",
+    "                print(f\"Skipped a row with no {e}\")",
+    "                skipped = skipped + 1",
+    "            except ValueError as e:",
+    "                print(f\"Skipped a bad row: {e}\")",
+    "                skipped = skipped + 1",
+    "        print(f\"Loaded {len(self.expenses)} expenses\")",
+    "        return skipped",
+    "",
+    "    def save(self):",
+    "        rows = [e.to_dict() for e in self.expenses]",
+    "        with open(self.path, \"w\") as f:",
+    "            json.dump(rows, f, indent=2)",
+    "",
+    "    def totals(self, month):",
+    "        totals = {}",
+    "        for e in self.expenses:",
+    "            if e.month() == month:",
+    "                totals[e.category] = totals.get(e.category, 0) + e.amount",
+    "        return totals",
+    "",
+    "    def report(self, month):",
+    "        rows = [e for e in self.expenses if e.month() == month]",
+    "        if len(rows) == 0:",
+    "            print(f\"Nothing spent in {month}\")",
+    "            return",
+    "        print(f\"Report for {month}\")",
+    "        print(\"-\" * 34)",
+    "        for e in sorted(rows, key=lambda e: e.day):",
+    "            print(e)",
+    "        print(\"-\" * 34)",
+    "        totals = self.totals(month)",
+    "        for category in sorted(totals):",
+    "            print(f\"{category:<10}{totals[category]:>10.2f}\")",
+    "        label = \"total\"",
+    "        print(f\"{label:<10}{sum(totals.values()):>10.2f}\")",
+    "",
+    "",
+    "ledger = Ledger(\"expenses.json\")",
+    "ledger.load()",
+    "print(\"Type day,category,amount,note (empty line to stop)\")",
+    "while True:",
+    "    text = input(\"> \")",
+    "    if text == \"\":",
+    "        break",
+    "    try:",
+    "        e = ledger.add_text(text)",
+    "        print(\"Added:\", e)",
+    "    except ValueError as err:",
+    "        print(\"Not added:\", err)",
+    "ledger.save()",
+    "month = input(\"Month (YYYY-MM): \")",
+    "ledger.report(month)"
+  ],
+  "steps": [
+    {
+      "id": "expense-checks",
+      "text": "Write class Expense. Its __init__(self, day, category, amount, note) checks the data first and raises a ValueError with a clear message when it is bad: a day that is not like 2026-03-14, an empty category, or an amount that is not more than 0. Then it keeps day, category (stripped and in lowercase), amount (as a float) and note.",
+      "nudge": "Do the checks at the top of __init__, before any self.something = line. A raise stops __init__, so a bad expense is never made.",
+      "hint": "A good day has 10 characters with a dash at index 4 and index 7. Use category = category.strip().lower(), then check category == \"\". Use amount = float(amount) (it raises a ValueError by itself for text like abc), then check amount <= 0.",
+      "code": [
+        "",
+        "",
+        "class Expense:",
+        "    def __init__(self, day, category, amount, note):",
+        "        if len(day) != 10 or day[4] != \"-\" or day[7] != \"-\":",
+        "            raise ValueError(f\"bad date {day}, use YYYY-MM-DD\")",
+        "        category = category.strip().lower()",
+        "        if category == \"\":",
+        "            raise ValueError(\"the category is empty\")",
+        "        amount = float(amount)",
+        "        if amount <= 0:",
+        "            raise ValueError(f\"the amount must be more than 0, not {amount}\")",
+        "        self.day = day",
+        "        self.category = category",
+        "        self.amount = amount",
+        "        self.note = note"
+      ],
+      "tests": [
+        {
+          "name": "a good expense keeps its data",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "e = Expense(\"2026-03-14\", \" Food \", \"12.5\", \"lunch\")\nassert e.day == \"2026-03-14\" and e.note == \"lunch\", \"day and note should be kept as they are\"\nassert e.category == \"food\", \"the category should be stripped and in lowercase: ' Food ' becomes food\"\nassert e.amount == 12.5, \"the amount should be kept as a float: '12.5' becomes 12.5\""
+        },
+        {
+          "name": "bad data raises a ValueError",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "def __raises(*args):\n    try:\n        Expense(*args)\n    except ValueError:\n        return True\n    return False\nassert __raises(\"14/03/2026\", \"food\", 5, \"\"), \"a day like 14/03/2026 should raise a ValueError\"\nassert __raises(\"2026-3-4\", \"food\", 5, \"\"), \"a day like 2026-3-4 (too short) should raise a ValueError\"\nassert __raises(\"2026-03-14\", \"   \", 5, \"\"), \"an empty category should raise a ValueError\"\nassert __raises(\"2026-03-14\", \"food\", 0, \"\"), \"an amount of 0 should raise a ValueError\"\nassert __raises(\"2026-03-14\", \"food\", -3, \"\"), \"a negative amount should raise a ValueError\"\nassert __raises(\"2026-03-14\", \"food\", \"ten\", \"\"), \"an amount like ten should raise a ValueError\""
+        }
+      ]
+    },
+    {
+      "id": "expense-methods",
+      "text": "Inside Expense (indented under the class, below __init__), add three methods. month() gives back the first 7 characters of day, like 2026-03. to_dict() gives back a dict with the keys day, category, amount and note. __str__ gives back one line for the report: the day, two spaces, the category padded to 10, the amount right aligned in 8 with 2 decimals, two spaces and the note.",
+      "nudge": "month is a slice of self.day. to_dict builds a dict from the four attributes. __str__ is one f-string with format specs, the ones from the formatting lesson.",
+      "hint": "return self.day[:7] for month. For __str__: f\"{self.day}  {self.category:<10}{self.amount:>8.2f}  {self.note}\". :<10 pads on the right, :>8.2f pads on the left and shows 2 decimals.",
+      "code": [
+        "",
+        "    def month(self):",
+        "        return self.day[:7]",
+        "",
+        "    def to_dict(self):",
+        "        return {\"day\": self.day, \"category\": self.category, \"amount\": self.amount, \"note\": self.note}",
+        "",
+        "    def __str__(self):",
+        "        return f\"{self.day}  {self.category:<10}{self.amount:>8.2f}  {self.note}\""
+      ],
+      "tests": [
+        {
+          "name": "month and to_dict",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "e = Expense(\"2026-04-02\", \"bus\", 2, \"to work\")\nassert e.month() == \"2026-04\", \"month() of 2026-04-02 should be 2026-04\"\nassert e.to_dict() == {\"day\": \"2026-04-02\", \"category\": \"bus\", \"amount\": 2.0, \"note\": \"to work\"}, \"to_dict() should give back day, category, amount and note\""
+        },
+        {
+          "name": "one aligned line",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "e = Expense(\"2026-04-02\", \"bus\", 2, \"to work\")\nassert str(e) == \"2026-04-02  bus           2.00  to work\", \"str() should give 2026-04-02, two spaces, bus padded to 10, 2.00 right aligned in 8, two spaces, to work\""
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "text": "Below the Expense class (not indented), write class Ledger. __init__(self, path) keeps the file name in path and starts an empty list expenses. add(expense) appends an Expense object. add_text(text) takes one typed line like 2026-03-14,food,12.50,lunch: it splits it on commas, raises a ValueError if there are not exactly 4 parts, makes an Expense from the parts, adds it and gives it back.",
+      "nudge": "Ledger has an Expense list, the way the library had a list of books. add_text does not check the data itself: Expense already does that.",
+      "hint": "parts = text.split(\",\"). If len(parts) != 4, raise ValueError(\"use day,category,amount,note\"). Then expense = Expense(parts[0].strip(), parts[1], parts[2], parts[3].strip()), self.add(expense) and return expense.",
+      "code": [
+        "",
+        "",
+        "class Ledger:",
+        "    def __init__(self, path):",
+        "        self.path = path",
+        "        self.expenses = []",
+        "",
+        "    def add(self, expense):",
+        "        self.expenses.append(expense)",
+        "",
+        "    def add_text(self, text):",
+        "        parts = text.split(\",\")",
+        "        if len(parts) != 4:",
+        "            raise ValueError(\"use day,category,amount,note\")",
+        "        expense = Expense(parts[0].strip(), parts[1], parts[2], parts[3].strip())",
+        "        self.add(expense)",
+        "        return expense"
+      ],
+      "tests": [
+        {
+          "name": "a new ledger and add",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "x = Ledger(\"test.json\")\nassert x.path == \"test.json\", \"path should keep the file name\"\nassert x.expenses == [], \"a new ledger should start with an empty expenses list\"\nx.add(Expense(\"2026-03-01\", \"food\", 4, \"\"))\nassert len(x.expenses) == 1 and isinstance(x.expenses[0], Expense), \"add should put the Expense object in expenses\""
+        },
+        {
+          "name": "add_text",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "x = Ledger(\"test.json\")\ne = x.add_text(\"2026-03-14,Food,12.50,lunch\")\nassert isinstance(e, Expense), \"add_text should give back the new Expense\"\nassert x.expenses == [e], \"add_text should add the Expense to expenses\"\nassert e.category == \"food\" and e.amount == 12.5 and e.note == \"lunch\", \"the parts should become day, category, amount and note\"\ntry:\n    x.add_text(\"2026-03-14,food,12.50\")\n    __ok = False\nexcept ValueError:\n    __ok = True\nassert __ok, \"a line with 3 parts should raise a ValueError\"\ntry:\n    x.add_text(\"2026-03-14,food,-1,oops\")\n    __ok = False\nexcept ValueError:\n    __ok = True\nassert __ok, \"a line with a bad amount should raise a ValueError (from Expense)\"\nassert len(x.expenses) == 1, \"bad lines should not be added\""
+        }
+      ]
+    },
+    {
+      "id": "load",
+      "text": "Inside Ledger, add load(). It opens the file at self.path and reads the list of rows with json.load. If the file is not there yet (FileNotFoundError), it prints No saved expenses yet and gives back 0. If the file is not valid JSON (that is a ValueError too), it prints that the file is broken and gives back 0. Otherwise it turns each row into an Expense and adds it, but skips a row with bad data or a missing key and prints why. At the end it prints Loaded N expenses and gives back how many rows it skipped.",
+      "nudge": "Two try statements: one around opening and reading the file, and one inside the loop around making each Expense, so one bad row does not stop the others.",
+      "hint": "The first try has with open(self.path) as f: rows = json.load(f), then except FileNotFoundError: and except ValueError:. In the loop: try: self.add(Expense(row[\"day\"], row[\"category\"], row[\"amount\"], row[\"note\"])), then except KeyError as e: (a missing key) and except ValueError as e: (bad data), each printing a message and adding 1 to skipped.",
+      "code": [
+        "",
+        "    def load(self):",
+        "        try:",
+        "            with open(self.path) as f:",
+        "                rows = json.load(f)",
+        "        except FileNotFoundError:",
+        "            print(\"No saved expenses yet\")",
+        "            return 0",
+        "        except ValueError:",
+        "            print(f\"{self.path} is broken, starting empty\")",
+        "            return 0",
+        "        skipped = 0",
+        "        for row in rows:",
+        "            try:",
+        "                self.add(Expense(row[\"day\"], row[\"category\"], row[\"amount\"], row[\"note\"]))",
+        "            except KeyError as e:",
+        "                print(f\"Skipped a row with no {e}\")",
+        "                skipped = skipped + 1",
+        "            except ValueError as e:",
+        "                print(f\"Skipped a bad row: {e}\")",
+        "                skipped = skipped + 1",
+        "        print(f\"Loaded {len(self.expenses)} expenses\")",
+        "        return skipped"
+      ],
+      "tests": [
+        {
+          "name": "loading good and bad rows",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "files": {
+            "test.json": "[\n  {\"day\": \"2026-03-01\", \"category\": \"food\", \"amount\": 4.5, \"note\": \"bread\"},\n  {\"day\": \"2026-03-02\", \"category\": \"fun\", \"amount\": -2, \"note\": \"oops\"},\n  {\"day\": \"2026-03-03\", \"category\": \"bus\", \"amount\": 2},\n  {\"day\": \"2026-03-04\", \"category\": \"bus\", \"amount\": 2, \"note\": \"\"}\n]\n"
+          },
+          "post": "x = Ledger(\"test.json\")\n__skipped = x.load()\nassert len(x.expenses) == 2, \"2 of the 4 rows are good, so 2 expenses should be loaded\"\nassert all(isinstance(e, Expense) for e in x.expenses), \"each loaded row should become an Expense object\"\nassert x.expenses[0].note == \"bread\" and x.expenses[1].day == \"2026-03-04\", \"the good rows should be loaded in order\"\nassert __skipped == 2, \"load should give back 2: one row has a bad amount, one has no note\""
+        },
+        {
+          "name": "no file yet",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "x = Ledger(\"missing.json\")\nassert x.load() == 0, \"with no file, load should give back 0 and not stop with an error\"\nassert x.expenses == [], \"with no file, expenses should stay empty\""
+        },
+        {
+          "name": "a broken file",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "files": {
+            "broken.json": "[{\"day\": \"2026-03-01\","
+          },
+          "post": "x = Ledger(\"broken.json\")\nassert x.load() == 0, \"a file that is not valid JSON should not stop the program: catch the ValueError and give back 0\"\nassert x.expenses == [], \"with a broken file, expenses should stay empty\""
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "text": "Inside Ledger, add save(). It turns every Expense into a dict with to_dict() and writes the list to the file at self.path with json.dump, with indent=2 so the file is easy to read.",
+      "nudge": "JSON cannot save an Expense object, only plain data. That is what to_dict() is for.",
+      "hint": "rows = [e.to_dict() for e in self.expenses], then with open(self.path, \"w\") as f: json.dump(rows, f, indent=2).",
+      "code": [
+        "",
+        "    def save(self):",
+        "        rows = [e.to_dict() for e in self.expenses]",
+        "        with open(self.path, \"w\") as f:",
+        "            json.dump(rows, f, indent=2)"
+      ],
+      "tests": [
+        {
+          "name": "save writes the rows",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "x = Ledger(\"out.json\")\nx.add(Expense(\"2026-03-01\", \"food\", 4.5, \"bread\"))\nx.save()\nwith open(\"out.json\") as __f:\n    __text = __f.read()\nassert json.loads(__text) == [{\"day\": \"2026-03-01\", \"category\": \"food\", \"amount\": 4.5, \"note\": \"bread\"}], \"out.json should hold a list with one dict per expense\"\nassert \"\\n  \" in __text, \"use indent=2 so each item is on its own line\""
+        },
+        {
+          "name": "save, then load it back",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "x = Ledger(\"round.json\")\nx.add_text(\"2026-05-01,rent,500,May\")\nx.add_text(\"2026-05-03,food,7.25,soup\")\nx.save()\ny = Ledger(\"round.json\")\ny.load()\nassert [str(e) for e in y.expenses] == [str(e) for e in x.expenses], \"loading a saved ledger should give back the same expenses\""
+        }
+      ]
+    },
+    {
+      "id": "totals",
+      "text": "Inside Ledger, add totals(month). It gives back a dict from each category to the total spent on it in that month, only counting the expenses whose month() is month.",
+      "nudge": "Start with an empty dict and add each matching expense's amount to its category's total.",
+      "hint": "for e in self.expenses: if e.month() == month: totals[e.category] = totals.get(e.category, 0) + e.amount. get gives 0 the first time a category is seen.",
+      "code": [
+        "",
+        "    def totals(self, month):",
+        "        totals = {}",
+        "        for e in self.expenses:",
+        "            if e.month() == month:",
+        "                totals[e.category] = totals.get(e.category, 0) + e.amount",
+        "        return totals"
+      ],
+      "tests": [
+        {
+          "name": "totals per category",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "x = Ledger(\"t.json\")\nfor __line in [\"2026-03-01,food,4,a\", \"2026-03-09,food,6.5,b\", \"2026-03-10,bus,2,c\", \"2026-04-01,food,100,d\"]:\n    x.add_text(__line)\nassert x.totals(\"2026-03\") == {\"food\": 10.5, \"bus\": 2.0}, \"totals for 2026-03 should be food 10.5 and bus 2.0 (the April one is not counted)\"\nassert x.totals(\"2026-07\") == {}, \"a month with nothing spent should give back an empty dict\""
+        }
+      ]
+    },
+    {
+      "id": "report",
+      "text": "Inside Ledger, add report(month). If nothing was spent that month it prints Nothing spent in 2026-07 (with the month asked for). Otherwise it prints Report for the month, a line of 34 dashes, each expense of that month sorted by day (print(e) uses __str__), another line of dashes, then each category in A to Z order with its total, and last a total line. A category or total line is the name padded to 10 and the number right aligned in 10 with 2 decimals.",
+      "nudge": "Build a list of that month's expenses first. Then the parts are prints: a title, the expenses, and the totals from totals(month).",
+      "hint": "rows = [e for e in self.expenses if e.month() == month]. Sort with sorted(rows, key=lambda e: e.day). For the totals: for category in sorted(totals): print(f\"{category:<10}{totals[category]:>10.2f}\"). The last line uses label = \"total\" and sum(totals.values()).",
+      "code": [
+        "",
+        "    def report(self, month):",
+        "        rows = [e for e in self.expenses if e.month() == month]",
+        "        if len(rows) == 0:",
+        "            print(f\"Nothing spent in {month}\")",
+        "            return",
+        "        print(f\"Report for {month}\")",
+        "        print(\"-\" * 34)",
+        "        for e in sorted(rows, key=lambda e: e.day):",
+        "            print(e)",
+        "        print(\"-\" * 34)",
+        "        totals = self.totals(month)",
+        "        for category in sorted(totals):",
+        "            print(f\"{category:<10}{totals[category]:>10.2f}\")",
+        "        label = \"total\"",
+        "        print(f\"{label:<10}{sum(totals.values()):>10.2f}\")"
+      ],
+      "tests": [
+        {
+          "name": "the report for a month",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "import io as __io\nimport contextlib as __cl\nx = Ledger(\"t.json\")\nfor __line in [\"2026-03-09,food,6.5,soup\", \"2026-03-01,food,4,bread\", \"2026-04-01,food,100,party\", \"2026-03-05,bus,2,town\"]:\n    x.add_text(__line)\n__buf = __io.StringIO()\nwith __cl.redirect_stdout(__buf):\n    x.report(\"2026-03\")\n__want = \"Report for 2026-03\\n\" + \"-\" * 34 + \"\\n2026-03-01  food          4.00  bread\\n2026-03-05  bus           2.00  town\\n2026-03-09  food          6.50  soup\\n\" + \"-\" * 34 + \"\\nbus             2.00\\nfood           10.50\\ntotal          12.50\\n\"\nassert __buf.getvalue() == __want, \"report(\\\"2026-03\\\") should print:\\n\" + __want"
+        },
+        {
+          "name": "a month with nothing spent",
+          "stdin": [
+            "",
+            "2026-03"
+          ],
+          "post": "import io as __io\nimport contextlib as __cl\nx = Ledger(\"t.json\")\nx.add_text(\"2026-03-01,food,4,bread\")\n__buf = __io.StringIO()\nwith __cl.redirect_stdout(__buf):\n    x.report(\"2026-07\")\nassert __buf.getvalue() == \"Nothing spent in 2026-07\\n\", \"report(\\\"2026-07\\\") should print Nothing spent in 2026-07\""
+        }
+      ]
+    },
+    {
+      "id": "main",
+      "text": "At the bottom of the file (not indented), write the main part. Make a Ledger for expenses.json and load it. Print Type day,category,amount,note (empty line to stop). Then ask with input(\"> \") again and again until the answer is empty: add each line with add_text and print Added: and the expense, or, if it raises a ValueError, print Not added: and the message. Then save, ask Month (YYYY-MM): and print the report for that month.",
+      "nudge": "A while True loop with input inside, a break when the text is empty, and a try around add_text so a typing mistake does not stop the program.",
+      "hint": "Inside the loop: try: e = ledger.add_text(text) and print(\"Added:\", e), then except ValueError as err: print(\"Not added:\", err). After the loop: ledger.save(), month = input(\"Month (YYYY-MM): \") and ledger.report(month).",
+      "code": [
+        "",
+        "",
+        "ledger = Ledger(\"expenses.json\")",
+        "ledger.load()",
+        "print(\"Type day,category,amount,note (empty line to stop)\")",
+        "while True:",
+        "    text = input(\"> \")",
+        "    if text == \"\":",
+        "        break",
+        "    try:",
+        "        e = ledger.add_text(text)",
+        "        print(\"Added:\", e)",
+        "    except ValueError as err:",
+        "        print(\"Not added:\", err)",
+        "ledger.save()",
+        "month = input(\"Month (YYYY-MM): \")",
+        "ledger.report(month)"
+      ],
+      "tests": [
+        {
+          "name": "the whole program",
+          "files": {
+            "expenses.json": "[\n  {\"day\": \"2026-03-01\", \"category\": \"rent\", \"amount\": 450, \"note\": \"March\"},\n  {\"day\": \"2026-03-04\", \"category\": \"food\", \"amount\": 23.4, \"note\": \"shop\"},\n  {\"day\": \"2026-03-06\", \"category\": \"food\", \"amount\": 0, \"note\": \"free sample\"},\n  {\"day\": \"2026-02-27\", \"category\": \"fun\", \"amount\": 12, \"note\": \"film\"}\n]\n"
+          },
+          "stdin": [
+            "2026-03-08,Fun,15,concert",
+            "2026-03-09,food,lots,cake",
+            "2026-03-10,bus",
+            "2026-03-11,bus,2.80,to town",
+            "",
+            "2026-03"
+          ],
+          "stdout": "Skipped a bad row: the amount must be more than 0, not 0.0\nLoaded 3 expenses\nType day,category,amount,note (empty line to stop)\n> 2026-03-08,Fun,15,concert\nAdded: 2026-03-08  fun          15.00  concert\n> 2026-03-09,food,lots,cake\nNot added: could not convert string to float: 'lots'\n> 2026-03-10,bus\nNot added: use day,category,amount,note\n> 2026-03-11,bus,2.80,to town\nAdded: 2026-03-11  bus           2.80  to town\n>\nMonth (YYYY-MM): 2026-03\nReport for 2026-03\n----------------------------------\n2026-03-01  rent        450.00  March\n2026-03-04  food         23.40  shop\n2026-03-08  fun          15.00  concert\n2026-03-11  bus           2.80  to town\n----------------------------------\nbus             2.80\nfood           23.40\nfun            15.00\nrent          450.00\ntotal         491.20"
+        },
+        {
+          "name": "the file is saved",
+          "files": {
+            "expenses.json": "[\n  {\"day\": \"2026-03-01\", \"category\": \"rent\", \"amount\": 450, \"note\": \"March\"},\n  {\"day\": \"2026-03-04\", \"category\": \"food\", \"amount\": 23.4, \"note\": \"shop\"},\n  {\"day\": \"2026-03-06\", \"category\": \"food\", \"amount\": 0, \"note\": \"free sample\"},\n  {\"day\": \"2026-02-27\", \"category\": \"fun\", \"amount\": 12, \"note\": \"film\"}\n]\n"
+          },
+          "stdin": [
+            "2026-03-08,Fun,15,concert",
+            "2026-03-09,food,lots,cake",
+            "2026-03-10,bus",
+            "2026-03-11,bus,2.80,to town",
+            "",
+            "2026-03"
+          ],
+          "post": "with open(\"expenses.json\") as __f:\n    __rows = json.load(__f)\nassert len(__rows) == 5, \"expenses.json should hold 5 rows: the 3 good ones loaded and the 2 added\"\nassert __rows[-1] == {\"day\": \"2026-03-11\", \"category\": \"bus\", \"amount\": 2.8, \"note\": \"to town\"}, \"the last row should be the bus to town that was typed in\""
+        },
+        {
+          "name": "starting with no file",
+          "stdin": [
+            "2026-01-05,food,3,tea",
+            "",
+            "2026-01"
+          ],
+          "post": "with open(\"expenses.json\") as __f:\n    __rows = json.load(__f)\nassert __rows == [{\"day\": \"2026-01-05\", \"category\": \"food\", \"amount\": 3.0, \"note\": \"tea\"}], \"with no file at the start, the program should still run and save the one expense typed in\""
+        }
+      ]
+    }
+  ],
+  "tests": [],
+  "gen": {
+    "hash": "42e652f2093c604b4430eb92bde7524c897c09a604636589140862c18d8f279e"
+  }
+}

@@ -47,7 +47,7 @@ export function Dashboard() {
               </>
             ) : here?.kind === 'project' ? (
               <>
-                <span className="box-label">mini project</span>
+                <span className="box-label">{findProject(here.id)?.kind === 'capstone' ? 'core capstone' : 'mini project'}</span>
                 <h2 className="dash-title">{findProject(here.id)?.title}</h2>
                 <a className="tt-btn primary" href={`#/project/${here.id}`}>
                   Start the project →

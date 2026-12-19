@@ -106,6 +106,13 @@ for (const track of tracks) {
       if (!allProjects.has(u.project)) errors.push(`unit ${u.id}: project "${u.project}" does not exist`)
       listedProjects.add(u.project)
     }
+    if (u.capstone) {
+      const file = allProjects.get(u.capstone)
+      if (!file) errors.push(`unit ${u.id}: capstone "${u.capstone}" does not exist`)
+      else if (readJson(file).kind !== 'capstone') errors.push(`unit ${u.id}: "${u.capstone}" is not a capstone (it needs "kind": "capstone")`)
+      else if (readJson(file).unit !== u.id) errors.push(`${u.capstone}: its "unit" should be ${u.id}, the unit it comes after`)
+      listedProjects.add(u.capstone)
+    }
   })
   report(unitsFile, errors)
 }

@@ -166,7 +166,8 @@
         "py-70-inheritance",
         "py-71-composition"
       ],
-      "project": "py-u12-project"
+      "project": "py-u12-project",
+      "capstone": "py-capstone"
     }
   ]
 }

@@ -446,6 +446,99 @@ a.track-name:hover {
   padding: 12px 16px;
 }
 
+/* ---------- Core capstone ---------- */
+
+.capstone-unit .unit-no {
+  color: var(--phosphor);
+}
+
+.capstone-link {
+  color: var(--chalk);
+  text-decoration: none;
+}
+
+.capstone-link:hover,
+.capstone-link:focus-visible {
+  color: var(--phosphor);
+  text-decoration: underline;
+}
+
+.capstone-meter {
+  margin: -6px 0 18px;
+}
+
+.capstone-complete {
+  margin-bottom: 22px;
+}
+
+.capstone-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.capstone-tab {
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--chalk-dim);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition:
+    border-color var(--fast) var(--ease),
+    color var(--fast) var(--ease);
+}
+
+.capstone-tab:hover,
+.capstone-tab:focus-visible {
+  border-color: var(--phosphor);
+  color: var(--chalk);
+}
+
+.capstone-tab.done {
+  color: var(--ok);
+  border-color: var(--ok);
+  background: var(--ok-soft);
+}
+
+.capstone-tab.current {
+  color: var(--on-phosphor);
+  background: var(--phosphor);
+  border-color: var(--phosphor);
+}
+
+.capstone-step {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.capstone-text {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.hint-code .term {
+  margin-top: 8px;
+}
+
+.capstone-output {
+  margin: 0;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
+
 /* ---------- Settings ---------- */
 
 .settings-page {
@@ -693,4 +786,18 @@ a.track-name:hover {
   .hd-test {
     opacity: 1;
   }
+}
+
+/* A long program scrolls inside its editor, so the step and the run buttons stay close. */
+.capstone-page .code-editor .cm-editor {
+  max-height: 70vh;
+}
+
+.capstone-page .code-editor .cm-scroller {
+  overflow: auto;
+}
+
+/* Tips under the editor wrap on a phone instead of widening the page. */
+.step-body > p.box-label {
+  white-space: normal;
 }

@@ -5,6 +5,7 @@ import {
   addDays,
   cardsFor,
   completeLesson,
+  completeProjectStep,
   completeStep,
   dayKey,
   dueCards,
@@ -33,6 +34,27 @@ describe('steps and XP', () => {
     p = completeStep(p, 'l1', 'intro', day('2026-11-20'))
     expect(p.xp).toBe(XP.step)
     expect(p.days).toEqual(['2026-11-20'])
+  })
+})
+
+describe('capstone steps', () => {
+  it('records each step once and completes the project when every step has passed', () => {
+    const all = ['a', 'b']
+    let p = completeProjectStep(emptyProgress(), 'cap', 'a', all, day('2026-11-20'))
+    p = completeProjectStep(p, 'cap', 'a', all, day('2026-11-21'))
+    expect(Object.keys(p.projectSteps.cap)).toEqual(['a'])
+    expect(p.projects.cap).toBeUndefined()
+    expect(p.xp).toBe(XP.step)
+    p = completeProjectStep(p, 'cap', 'b', all, day('2026-11-21'))
+    expect(p.projects.cap).toBeDefined()
+    expect(p.xp).toBe(2 * XP.step + XP.project)
+    expect(importProgress(exportProgress(p))).toEqual(p)
+  })
+
+  it('reads older saved progress without capstone steps', () => {
+    const old = JSON.parse(exportProgress(emptyProgress()))
+    delete old.projectSteps
+    expect(importProgress(JSON.stringify(old)).projectSteps).toEqual({})
   })
 })
 

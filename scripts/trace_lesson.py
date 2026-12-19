@@ -20,6 +20,7 @@ never typed by hand. For each code-bearing item it writes a "gen" field:
     fix          gen.error (what the buggy code does)
     mistakes     gen.error (the real error message)
     fix, modify, make, projects: tests are run and must make sense
+    capstone     every step's tests pass after that step and fail before it
     every item   gen.hash of its authored fields, so stale data is caught
 
 It also checks the exercises make sense, and stops with an error if not:
@@ -181,7 +182,34 @@ def gen_lesson(lesson):
     return out
 
 
+def gen_capstone(project):
+    """A capstone is built step by step: each step adds its code to the end of
+    the program. The program up to step k must pass the tests of steps 1 to k,
+    the program before step k must fail step k's tests (so every step has
+    something to do), and the solution must be the starter plus every step's
+    code in order."""
+    label = f"capstone {project['id']}"
+    steps = project["steps"]
+    built = list(project.get("starter") or [])
+    if built + [line for s in steps for line in s["code"]] != project["solution"]:
+        raise LessonError(f"{label}: solution must be the starter followed by every step's code in order")
+    for k, s in enumerate(steps):
+        check_tests(f"{label} before step {k + 1}", rt.source_of(built), s["tests"], should_pass=False)
+        built = built + s["code"]
+        for j, earlier in enumerate(steps[: k + 1]):
+            check_tests(f"{label} after step {k + 1} (tests of step {j + 1})", rt.source_of(built), earlier["tests"], should_pass=True)
+    if project.get("output") is not None:
+        sample = project.get("sample") or {}
+        r = rt.run_program(rt.source_of(project["solution"]), "", "", {k: sample[k] for k in ("stdin", "files") if k in sample})
+        if r["error"] or rt.normalize_output(r["stdout"]) != rt.normalize_output(project["output"]):
+            raise LessonError(f"{label}: output must be what the solution prints with the sample files and typed answers")
+    project["gen"] = {"hash": rt.canonical_hash(authored(project))}
+    return project
+
+
 def gen_project(project):
+    if project.get("kind") == "capstone":
+        return gen_capstone(project)
     label = f"project {project['id']}"
     check_tests(label, rt.source_of(project["solution"]), project["tests"], should_pass=True)
     if project.get("starter"):

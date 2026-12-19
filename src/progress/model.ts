@@ -43,6 +43,8 @@ export interface Progress {
   version: 2
   lessons: Record<string, LessonState>
   projects: Record<string, number>
+  /** Capstone steps whose tests passed: project id to step id to time. */
+  projectSteps: Record<string, Record<string, number>>
   unitReviews: Record<string, number>
   cards: Record<string, Card>
   xp: number
@@ -57,6 +59,7 @@ export const emptyProgress = (): Progress => ({
   version: 2,
   lessons: {},
   projects: {},
+  projectSteps: {},
   unitReviews: {},
   cards: {},
   xp: 0,
@@ -198,6 +201,15 @@ export function completeProject(p: Progress, id: string, now: Date): Progress {
   return markDay({ ...p, projects: { ...p.projects, [id]: now.getTime() }, xp: p.xp + XP.project }, now)
 }
 
+/** A capstone step passed its tests. When every step has passed, the project is complete. */
+export function completeProjectStep(p: Progress, id: string, stepId: string, allSteps: string[], now: Date): Progress {
+  const before = p.projectSteps[id] ?? {}
+  const steps = before[stepId] ? before : { ...before, [stepId]: now.getTime() }
+  let next = steps === before ? p : markDay({ ...p, projectSteps: { ...p.projectSteps, [id]: steps }, xp: p.xp + XP.step }, now)
+  if (allSteps.every((s) => steps[s])) next = completeProject(next, id, now)
+  return next
+}
+
 export function completeUnitReview(p: Progress, unitId: string, now: Date): Progress {
   const first = !p.unitReviews[unitId]
   const next = { ...p, unitReviews: { ...p.unitReviews, [unitId]: now.getTime() }, xp: p.xp + (first ? XP.unitReview : 0) }
@@ -261,6 +273,7 @@ export function importProgress(text: string): Progress {
     version: 2,
     lessons: d.lessons ?? {},
     projects: d.projects ?? {},
+    projectSteps: d.projectSteps ?? {},
     unitReviews: d.unitReviews ?? {},
     cards: d.cards ?? {},
     xp: d.xp,

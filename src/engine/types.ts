@@ -475,15 +475,38 @@ export interface Lesson {
   bookRefs: BookRef[]
 }
 
+/** One step of a capstone: its own code, hidden tests and three hints. */
+export interface CapstoneStep {
+  id: string
+  text: string
+  /** First hint: a small push in the right direction. */
+  nudge: string
+  /** Second hint: says more about how. */
+  hint: string
+  /** The code this step adds to the end of the program (the last hint). */
+  code: Code
+  tests: CodeTest[]
+}
+
 export interface Project {
   id: string
+  /** "capstone": a bigger project built step by step, each step with its own tests. */
+  kind?: 'capstone'
+  /** The unit it belongs to (for a capstone: the unit it comes after). */
   unit: string
   title: string
   summary: string
   language: string
   prompt: string
-  /** Step by step instructions, each with a hint that can be revealed. */
-  steps: { text: string; hint: string }[]
+  /** Step by step instructions, each with a hint that can be revealed.
+   * A capstone's steps are CapstoneSteps. */
+  steps: { text: string; hint: string }[] | CapstoneStep[]
+  /** Capstone only: about how long it takes. */
+  minutes?: number
+  /** Capstone only: the panels shown when the program runs (the output is always shown). */
+  visuals?: VisualKind[]
+  /** Capstone only: the files and typed answers a plain run uses. */
+  sample?: { stdin?: string[]; files?: Record<string, string> }
   /** Exact output the program should print, shown to the learner. */
   output?: string
   starter?: Code
@@ -492,6 +515,10 @@ export interface Project {
   gen: Gen
 }
 
+export type Capstone = Project & { kind: 'capstone'; steps: CapstoneStep[] }
+
+export const isCapstone = (p: Project): p is Capstone => p.kind === 'capstone'
+
 export interface Unit {
   id: string
   title: string
@@ -499,6 +526,8 @@ export interface Unit {
   lessons: string[]
   /** Id of the mini project, if written. */
   project?: string
+  /** Id of a capstone project that comes after this unit. */
+  capstone?: string
 }
 
 export interface Track {
