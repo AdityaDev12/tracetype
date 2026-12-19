@@ -1,0 +1,4397 @@
+{
+  "id": "py-60-json",
+  "track": "python",
+  "unit": "py-u10",
+  "order": 60,
+  "title": "Saving structured data: JSON",
+  "summary": "Save dicts and lists as JSON text and get them back: json.dumps and json.loads for strings, json.dump and json.load for files, what JSON can hold, and a word on pickle.",
+  "language": "python",
+  "minutes": 20,
+  "visual": "memory",
+  "visuals": [
+    "tree",
+    "files"
+  ],
+  "intro": {
+    "text": "A CSV file holds a flat table. For nested data, like a dict with a list inside, use **JSON**: a text format that almost every language can read, and that looks a lot like Python's own dicts and lists.\n\n```\nimport json\n\npet = {\"name\": \"Rex\", \"tricks\": [\"sit\", \"roll\"]}\ntext = json.dumps(pet)      # data to JSON text\nback = json.loads(text)     # JSON text to data\n```\n\n- `json.dumps(data)` makes a **s**tring. `json.loads(text)` reads one. The s is for string.\n- `json.dump(data, f)` writes to a file, `json.load(f)` reads from one. `indent=2` puts each item on its own line so the file is easy to read.\n- JSON can hold dicts, lists, strings, numbers, True and False (written `true` and `false`) and None (written `null`).\n- Some things change on the way: a tuple comes back as a list, and a number key comes back as a string key. A set cannot be saved at all (TypeError).\n- JSON text always uses double quotes.\n\n**pickle** is another module that saves almost any Python value, but only Python can read it, and loading a pickle you did not make yourself is not safe. JSON is the shared, safe choice.\n\nThe tree shows the data, and the files panel shows the JSON text it was saved as.",
+    "analogy": "Packing for a move. dump packs your things into labelled boxes (the text in the file). load unpacks them in the new house, back into the same rooms and shelves."
+  },
+  "predict": [
+    {
+      "id": "p1",
+      "visuals": [
+        "memory"
+      ],
+      "code": [
+        "import json",
+        "print(json.dumps({\"ok\": True, \"n\": None}))"
+      ],
+      "kind": "choice",
+      "options": [
+        "{\"ok\": true, \"n\": null}",
+        "{'ok': True, 'n': None}",
+        "{\"ok\": True, \"n\": None}",
+        "{ok: true, n: null}"
+      ],
+      "why": "JSON writes true, false and null, and always double quotes.",
+      "gen": {
+        "hash": "68cb547bdd44cef66c537a6df29696894b66532ea9b2f090b27c62f239d62fe8",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "{\"ok\": true, \"n\": null}\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          }
+        ],
+        "output": "{\"ok\": true, \"n\": null}",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p2",
+      "visuals": [
+        "memory"
+      ],
+      "code": [
+        "import json",
+        "nums = json.loads(\"[1, 2]\")",
+        "print(nums[0] + 1)"
+      ],
+      "kind": "choice",
+      "options": [
+        "2",
+        "11",
+        "[1, 2]1",
+        "TypeError"
+      ],
+      "why": "loads makes a real list of numbers, so nums[0] is the number 1.",
+      "gen": {
+        "hash": "7b2f93ef87b8faf2a54f77c590999ab043424991505f5af21cc7ba36a7d5e14b",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "nums": {
+                "repr": "[1, 2]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "2\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "nums": {
+                "repr": "[1, 2]",
+                "type": "list",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "1",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "2",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "2",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p3",
+      "visuals": [
+        "memory"
+      ],
+      "code": [
+        "import json",
+        "spot = (4, 7)",
+        "print(json.loads(json.dumps(spot)))"
+      ],
+      "kind": "choice",
+      "options": [
+        "[4, 7]",
+        "(4, 7)",
+        "'(4, 7)'",
+        "4 7"
+      ],
+      "why": "JSON has no tuples, so a tuple is saved as a list and comes back as one.",
+      "gen": {
+        "hash": "f04607709bd7c31dd89dfdecb2a2d8d1b13c4d30e088d0299f3d172c7f7c69ba",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "(4, 7)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "[4, 7]\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "spot": {
+                "repr": "(4, 7)",
+                "type": "tuple",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "output": "[4, 7]",
+        "answer": 0
+      }
+    },
+    {
+      "id": "p4",
+      "visuals": [
+        "memory",
+        "halt"
+      ],
+      "raises": true,
+      "q": "What does this show? If Python stops with an error, the last line is the error's name.",
+      "code": [
+        "import json",
+        "print(\"Saving\")",
+        "text = json.dumps({\"red\", \"blue\"})"
+      ],
+      "kind": "choice",
+      "options": [
+        "Saving\nTypeError",
+        "Saving",
+        "[\"blue\", \"red\"]",
+        "Saving\nValueError"
+      ],
+      "why": "JSON cannot hold a set. Turn it into a list first.",
+      "gen": {
+        "hash": "a20d2c4ddfae06f680bbe77d45aa2c3888c3eaf41c35347a78b988b80e78d61a",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "Saving\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          }
+        ],
+        "output": "Saving\nTypeError",
+        "error": {
+          "type": "TypeError",
+          "message": "TypeError: Object of type set is not JSON serializable",
+          "line": 3,
+          "tb": [
+            {
+              "line": 3,
+              "func": "<module>"
+            }
+          ],
+          "events": [
+            {
+              "kind": "raise",
+              "type": "TypeError",
+              "message": "TypeError: Object of type set is not JSON serializable",
+              "line": 3,
+              "func": "<module>"
+            }
+          ]
+        },
+        "events": [
+          {
+            "kind": "raise",
+            "type": "TypeError",
+            "message": "TypeError: Object of type set is not JSON serializable",
+            "line": 3,
+            "func": "<module>"
+          }
+        ],
+        "answer": 0
+      }
+    }
+  ],
+  "examples": [
+    {
+      "id": "e1",
+      "title": "Data to text and back",
+      "visuals": [
+        "tree",
+        "memory"
+      ],
+      "focus": [
+        "pet"
+      ],
+      "lines": [
+        {
+          "code": "import json",
+          "explain": "json comes with Python but is not built in. This line brings it in (Unit 11 explains import).",
+          "task": "Bring in the json module.",
+          "note": "copy this line"
+        },
+        {
+          "code": "pet = {\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}",
+          "explain": "A dict with a list inside. The tree shows its shape.",
+          "task": "Store a dictionary in pet: name Rex, age 3, and tricks sit and roll."
+        },
+        {
+          "code": "text = json.dumps(pet)",
+          "explain": "One string of JSON text. It looks like the dict, but it is just text now.",
+          "task": "Store pet as JSON text in text.",
+          "note": "data to text"
+        },
+        {
+          "code": "print(text)",
+          "explain": "Double quotes all through.",
+          "task": "Print text."
+        },
+        {
+          "code": "back = json.loads(text)",
+          "explain": "Reads the text and builds a new dict with the same contents.",
+          "task": "Store the data read from text in back.",
+          "note": "text to data"
+        },
+        {
+          "code": "print(back[\"tricks\"][1])",
+          "explain": "It is real data again, so indexing works: roll.",
+          "task": "Print item 1 of the tricks in back."
+        },
+        {
+          "code": "print(back == pet)",
+          "explain": "True: the same contents, even though it is a new dict.",
+          "task": "Print whether back equals pet."
+        }
+      ],
+      "gen": {
+        "hash": "ea79736b8a54eb26eec41034891cb1409eab05832fc8a00b6919d450f2003b6c",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "pet": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "pet": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}'",
+                "type": "str",
+                "text": "{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "pet": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}'",
+                "type": "str",
+                "text": "{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "pet": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}'",
+                "type": "str",
+                "text": "{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}"
+              },
+              "back": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o5"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "roll\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "pet": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}'",
+                "type": "str",
+                "text": "{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}"
+              },
+              "back": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o5"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "True\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "pet": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}'",
+                "type": "str",
+                "text": "{\"name\": \"Rex\", \"age\": 3, \"tricks\": [\"sit\", \"roll\"]}"
+              },
+              "back": {
+                "repr": "{'name': 'Rex', 'age': 3, 'tricks': ['sit', 'roll']}",
+                "type": "dict",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'Rex'",
+                      "type": "str",
+                      "text": "Rex"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'age'",
+                      "type": "str",
+                      "text": "age"
+                    },
+                    {
+                      "repr": "3",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'tricks'",
+                      "type": "str",
+                      "text": "tricks"
+                    },
+                    {
+                      "repr": "['sit', 'roll']",
+                      "type": "list",
+                      "ref": "o5"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "'sit'",
+                    "type": "str",
+                    "text": "sit"
+                  },
+                  {
+                    "repr": "'roll'",
+                    "type": "str",
+                    "text": "roll"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e2",
+      "title": "Save to a file and load it back",
+      "files": {},
+      "visuals": [
+        "tree",
+        "files"
+      ],
+      "focus": [
+        "shop",
+        "loaded"
+      ],
+      "lines": [
+        {
+          "code": "import json",
+          "explain": "json comes with Python but is not built in. This line brings it in (Unit 11 explains import).",
+          "task": "Bring in the json module."
+        },
+        {
+          "code": "shop = {\"open\": True, \"items\": [{\"name\": \"pen\", \"price\": 1.5}, {\"name\": \"ink\", \"price\": 4}], \"owner\": None}",
+          "explain": "Nested data: a dict holding a list of dicts. The tree shows each level.",
+          "task": "Store the shop data in shop: open True, two items with a name and a price, owner None."
+        },
+        {
+          "code": "with open(\"shop.json\", \"w\") as f:",
+          "explain": "A new file for the JSON text.",
+          "task": "Open shop.json for writing as f in a with block."
+        },
+        {
+          "code": "    json.dump(shop, f, indent=2)",
+          "explain": "dump writes JSON into the file. indent=2 puts each item on its own line: true and null in the text.",
+          "task": "Write shop as JSON into f, with an indent of 2.",
+          "note": "no s: a file"
+        },
+        {
+          "code": "with open(\"shop.json\") as f:",
+          "explain": "Open it again to read.",
+          "task": "Open shop.json as f in a with block."
+        },
+        {
+          "code": "    loaded = json.load(f)",
+          "explain": "Reads all the JSON text and builds the data again.",
+          "task": "Store the data read from f in loaded."
+        },
+        {
+          "code": "print(loaded[\"items\"][0][\"name\"])",
+          "explain": "The same path into the data as before: pen.",
+          "task": "Print the name of the first item in loaded."
+        }
+      ],
+      "gen": {
+        "hash": "4e322aef22d5aa05d2096e943b437a1c219754be515239932e99ce2851c4408f",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            },
+            "files": {}
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o6": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "w",
+                "closed": false
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "files": {
+              "shop.json": ""
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o6": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 156
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "files": {
+              "shop.json": "{\n  \"open\": true,\n  \"items\": [\n    {\n      \"name\": \"pen\",\n      \"price\": 1.5\n    },\n    {\n      \"name\": \"ink\",\n      \"price\": 4\n    }\n  ],\n  \"owner\": null\n}"
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o6"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o6": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "w",
+                "closed": true
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o7"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o7": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o7"
+              },
+              "loaded": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o8"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o7": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "r",
+                "closed": false,
+                "pos": 156,
+                "read": 156
+              },
+              "o8": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o9"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o11"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o10": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o11": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o7"
+              },
+              "loaded": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o8"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o7": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "r",
+                "closed": true,
+                "read": 156
+              },
+              "o8": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o9"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o11"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o10": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o11": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "pen\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "shop": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='shop.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o7"
+              },
+              "loaded": {
+                "repr": "{'open': True, 'items': [{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}], 'owner': None}",
+                "type": "dict",
+                "ref": "o8"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o3"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o7": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "shop.json",
+                "mode": "r",
+                "closed": true,
+                "read": 156
+              },
+              "o8": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'open'",
+                      "type": "str",
+                      "text": "open"
+                    },
+                    {
+                      "repr": "True",
+                      "type": "bool"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'items'",
+                      "type": "str",
+                      "text": "items"
+                    },
+                    {
+                      "repr": "[{'name': 'pen', 'price': 1.5}, {'name': 'ink', 'price': 4}]",
+                      "type": "list",
+                      "ref": "o9"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'owner'",
+                      "type": "str",
+                      "text": "owner"
+                    },
+                    {
+                      "repr": "None",
+                      "type": "NoneType"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o4"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o5"
+                  }
+                ]
+              },
+              "o9": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "{'name': 'pen', 'price': 1.5}",
+                    "type": "dict",
+                    "ref": "o10"
+                  },
+                  {
+                    "repr": "{'name': 'ink', 'price': 4}",
+                    "type": "dict",
+                    "ref": "o11"
+                  }
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o5": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              },
+              "o10": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'pen'",
+                      "type": "str",
+                      "text": "pen"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "1.5",
+                      "type": "float"
+                    }
+                  ]
+                ]
+              },
+              "o11": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'name'",
+                      "type": "str",
+                      "text": "name"
+                    },
+                    {
+                      "repr": "'ink'",
+                      "type": "str",
+                      "text": "ink"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'price'",
+                      "type": "str",
+                      "text": "price"
+                    },
+                    {
+                      "repr": "4",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e3",
+      "title": "What changes on the way",
+      "visuals": [
+        "memory"
+      ],
+      "lines": [
+        {
+          "code": "import json",
+          "explain": "json comes with Python but is not built in. This line brings it in (Unit 11 explains import).",
+          "task": "Bring in the json module."
+        },
+        {
+          "code": "data = {1: \"gold\", \"spot\": (4, 7)}",
+          "explain": "A number key and a tuple.",
+          "task": "Store a dictionary in data: key 1 with gold, and key spot with the tuple 4, 7."
+        },
+        {
+          "code": "text = json.dumps(data)",
+          "explain": "JSON keys are always strings, and JSON has no tuples.",
+          "task": "Store data as JSON text in text."
+        },
+        {
+          "code": "print(text)",
+          "explain": "{\"1\": \"gold\", \"spot\": [4, 7]}: the key 1 became \"1\", the tuple became a list.",
+          "task": "Print text.",
+          "note": "1 became \"1\""
+        },
+        {
+          "code": "again = json.loads(text)",
+          "explain": "Back to data, but it does not remember the old types.",
+          "task": "Store the data read from text in again."
+        },
+        {
+          "code": "print(again)",
+          "explain": "{'1': 'gold', 'spot': [4, 7]}. Not the same as data.",
+          "task": "Print again."
+        }
+      ],
+      "gen": {
+        "hash": "03d8a3907f975569d6f55fcbe3d887e0801550e3e6529c1da436cb2343ead710",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "data": {
+                "repr": "{1: 'gold', 'spot': (4, 7)}",
+                "type": "dict",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "(4, 7)",
+                      "type": "tuple",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "data": {
+                "repr": "{1: 'gold', 'spot': (4, 7)}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"1\": \"gold\", \"spot\": [4, 7]}'",
+                "type": "str",
+                "text": "{\"1\": \"gold\", \"spot\": [4, 7]}"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "(4, 7)",
+                      "type": "tuple",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "{\"1\": \"gold\", \"spot\": [4, 7]}\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "data": {
+                "repr": "{1: 'gold', 'spot': (4, 7)}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"1\": \"gold\", \"spot\": [4, 7]}'",
+                "type": "str",
+                "text": "{\"1\": \"gold\", \"spot\": [4, 7]}"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "(4, 7)",
+                      "type": "tuple",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "data": {
+                "repr": "{1: 'gold', 'spot': (4, 7)}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"1\": \"gold\", \"spot\": [4, 7]}'",
+                "type": "str",
+                "text": "{\"1\": \"gold\", \"spot\": [4, 7]}"
+              },
+              "again": {
+                "repr": "{'1': 'gold', 'spot': [4, 7]}",
+                "type": "dict",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "(4, 7)",
+                      "type": "tuple",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'1'",
+                      "type": "str",
+                      "text": "1"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "[4, 7]",
+                      "type": "list",
+                      "ref": "o5"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "{'1': 'gold', 'spot': [4, 7]}\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "data": {
+                "repr": "{1: 'gold', 'spot': (4, 7)}",
+                "type": "dict",
+                "ref": "o2"
+              },
+              "text": {
+                "repr": "'{\"1\": \"gold\", \"spot\": [4, 7]}'",
+                "type": "str",
+                "text": "{\"1\": \"gold\", \"spot\": [4, 7]}"
+              },
+              "again": {
+                "repr": "{'1': 'gold', 'spot': [4, 7]}",
+                "type": "dict",
+                "ref": "o4"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "1",
+                      "type": "int"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "(4, 7)",
+                      "type": "tuple",
+                      "ref": "o3"
+                    }
+                  ]
+                ]
+              },
+              "o4": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'1'",
+                      "type": "str",
+                      "text": "1"
+                    },
+                    {
+                      "repr": "'gold'",
+                      "type": "str",
+                      "text": "gold"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'spot'",
+                      "type": "str",
+                      "text": "spot"
+                    },
+                    {
+                      "repr": "[4, 7]",
+                      "type": "list",
+                      "ref": "o5"
+                    }
+                  ]
+                ]
+              },
+              "o3": {
+                "kind": "tuple",
+                "type": "tuple",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              },
+              "o5": {
+                "kind": "list",
+                "type": "list",
+                "items": [
+                  {
+                    "repr": "4",
+                    "type": "int"
+                  },
+                  {
+                    "repr": "7",
+                    "type": "int"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "e4",
+      "title": "Load, change, save",
+      "files": {
+        "scores.json": "{\"Ana\": 120, \"Raj\": 95}"
+      },
+      "visuals": [
+        "files",
+        "dict"
+      ],
+      "focus": [
+        "scores"
+      ],
+      "lines": [
+        {
+          "code": "import json",
+          "explain": "json comes with Python but is not built in. This line brings it in (Unit 11 explains import).",
+          "task": "Bring in the json module."
+        },
+        {
+          "code": "with open(\"scores.json\") as f:",
+          "explain": "High scores saved last time.",
+          "task": "Open scores.json as f in a with block."
+        },
+        {
+          "code": "    scores = json.load(f)",
+          "explain": "A dict again, ready to change.",
+          "task": "Store the data read from f in scores."
+        },
+        {
+          "code": "scores[\"Zed\"] = 140",
+          "explain": "A new player, only in memory so far.",
+          "task": "Store 140 under the key Zed in scores."
+        },
+        {
+          "code": "with open(\"scores.json\", \"w\") as f:",
+          "explain": "\"w\" empties the file: the new text replaces the old.",
+          "task": "Open scores.json for writing as f in a with block."
+        },
+        {
+          "code": "    json.dump(scores, f)",
+          "explain": "The whole dict, Zed included, goes back in the file.",
+          "task": "Write scores as JSON into f."
+        },
+        {
+          "code": "print(len(scores), \"players saved\")",
+          "explain": "3 players saved. Next time the program loads all three.",
+          "task": "Print the number of players and players saved."
+        }
+      ],
+      "gen": {
+        "hash": "81de44ed0ae8b126c6c4274927bf036be405fe3f594960b9e61f3ad8da8829a1",
+        "traceVersion": 2,
+        "trace": [
+          {
+            "line": 1,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              }
+            },
+            "files": {
+              "scores.json": "{\"Ana\": 120, \"Raj\": 95}"
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "r",
+                "closed": false,
+                "pos": 0,
+                "read": 0
+              }
+            }
+          },
+          {
+            "line": 3,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "r",
+                "closed": false,
+                "pos": 23,
+                "read": 23
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 2,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "r",
+                "closed": true,
+                "read": 23
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 4,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='r' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o2"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95, 'Zed': 140}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o2": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "r",
+                "closed": true,
+                "read": 23
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Zed'",
+                      "type": "str",
+                      "text": "Zed"
+                    },
+                    {
+                      "repr": "140",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o4"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95, 'Zed': 140}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o4": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "w",
+                "closed": false
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Zed'",
+                      "type": "str",
+                      "text": "Zed"
+                    },
+                    {
+                      "repr": "140",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "files": {
+              "scores.json": ""
+            }
+          },
+          {
+            "line": 6,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o4"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95, 'Zed': 140}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o4": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "w",
+                "closed": false,
+                "unsaved": 35
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Zed'",
+                      "type": "str",
+                      "text": "Zed"
+                    },
+                    {
+                      "repr": "140",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            },
+            "files": {
+              "scores.json": "{\"Ana\": 120, \"Raj\": 95, \"Zed\": 140}"
+            }
+          },
+          {
+            "line": 5,
+            "stdout": "",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o4"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95, 'Zed': 140}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o4": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "w",
+                "closed": true
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Zed'",
+                      "type": "str",
+                      "text": "Zed"
+                    },
+                    {
+                      "repr": "140",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "line": 7,
+            "stdout": "3 players saved\n",
+            "vars": {
+              "json": {
+                "repr": "<module 'json'>",
+                "type": "module",
+                "ref": "o1"
+              },
+              "f": {
+                "repr": "<_io.TextIOWrapper name='scores.json' mode='w' encoding='utf-8'>",
+                "type": "TextIOWrapper",
+                "ref": "o4"
+              },
+              "scores": {
+                "repr": "{'Ana': 120, 'Raj': 95, 'Zed': 140}",
+                "type": "dict",
+                "ref": "o3"
+              }
+            },
+            "heap": {
+              "o1": {
+                "kind": "module",
+                "type": "module",
+                "name": "json"
+              },
+              "o4": {
+                "kind": "file",
+                "type": "TextIOWrapper",
+                "name": "scores.json",
+                "mode": "w",
+                "closed": true
+              },
+              "o3": {
+                "kind": "dict",
+                "type": "dict",
+                "items": [
+                  [
+                    {
+                      "repr": "'Ana'",
+                      "type": "str",
+                      "text": "Ana"
+                    },
+                    {
+                      "repr": "120",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Raj'",
+                      "type": "str",
+                      "text": "Raj"
+                    },
+                    {
+                      "repr": "95",
+                      "type": "int"
+                    }
+                  ],
+                  [
+                    {
+                      "repr": "'Zed'",
+                      "type": "str",
+                      "text": "Zed"
+                    },
+                    {
+                      "repr": "140",
+                      "type": "int"
+                    }
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "investigate": [
+    {
+      "id": "i1",
+      "example": 0,
+      "line": 3,
+      "q": "What type is text after line 3?",
+      "options": [
+        "str",
+        "dict",
+        "list",
+        "json"
+      ],
+      "answer": 0,
+      "why": "dumps gives back a string of JSON text."
+    },
+    {
+      "id": "i2",
+      "example": 0,
+      "line": 7,
+      "q": "What does line 7 print?",
+      "options": [
+        "True",
+        "False",
+        "None",
+        "It stops with an error"
+      ],
+      "answer": 0,
+      "why": "The loaded dict has the same contents."
+    },
+    {
+      "id": "i3",
+      "example": 2,
+      "line": 2,
+      "q": "What is stored in data after line 2?",
+      "options": [
+        "{1: 'gold', 'spot': (4, 7)}",
+        "{'1': 'gold', 'spot': [4, 7]}",
+        "{1: 'gold', 'spot': [4, 7]}",
+        "'{1: gold}'"
+      ],
+      "answer": 0,
+      "verify": {
+        "line": 2,
+        "name": "data"
+      },
+      "why": "Before saving it is plain Python data, with its number key and tuple."
+    },
+    {
+      "id": "i4",
+      "example": 3,
+      "line": 7,
+      "q": "What does line 7 print?",
+      "options": [
+        "3 players saved",
+        "2 players saved",
+        "140 players saved",
+        "1 players saved"
+      ],
+      "answer": 0,
+      "why": "Ana and Raj from the file, plus Zed."
+    }
+  ],
+  "faded": [
+    {
+      "id": "f1",
+      "prompt": "Fill in the blank to turn the dict into JSON text. The program prints:\n{\"tea\": 2, \"jam\": 3}",
+      "code": [
+        "import json",
+        "prices = {\"tea\": 2, \"jam\": 3}",
+        "text = json.___(prices)",
+        "print(text)"
+      ],
+      "answers": [
+        "dumps"
+      ],
+      "gen": {
+        "hash": "e7fd84b0fea388493b2513ea738a5afb257f7f79a381225a60fe1759046ae5d8",
+        "expected": {
+          "stdout": "{\"tea\": 2, \"jam\": 3}",
+          "vars": {
+            "json": {
+              "repr": "<module 'json'>",
+              "type": "module"
+            },
+            "prices": {
+              "repr": "{'tea': 2, 'jam': 3}",
+              "type": "dict"
+            },
+            "text": {
+              "repr": "'{\"tea\": 2, \"jam\": 3}'",
+              "type": "str"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "f2",
+      "files": {
+        "cfg.json": "{\"size\": 12}"
+      },
+      "prompt": "Fill in the blank to read the JSON in the file. The program prints:\n12",
+      "code": [
+        "import json",
+        "with open(\"cfg.json\") as f:",
+        "    cfg = json.___(f)",
+        "print(cfg[\"size\"])"
+      ],
+      "answers": [
+        "load"
+      ],
+      "gen": {
+        "hash": "2074ed70dd24cf41b6fa1a5ea950c65a8400652d65f21e2f8c01a23c48b7c53f",
+        "expected": {
+          "stdout": "12",
+          "vars": {
+            "json": {
+              "repr": "<module 'json'>",
+              "type": "module"
+            },
+            "f": {
+              "repr": "<_io.TextIOWrapper name='cfg.json' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            },
+            "cfg": {
+              "repr": "{'size': 12}",
+              "type": "dict"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "parsons": [
+    {
+      "id": "s1",
+      "indent": true,
+      "files": {},
+      "prompt": "Put the lines in the right order (and indent them) to save a list in a file, then load it and print its length. The program prints:\n3",
+      "lines": [
+        "import json",
+        "colours = [\"red\", \"teal\", \"gold\"]",
+        "with open(\"colours.json\", \"w\") as f:",
+        "    json.dump(colours, f)",
+        "with open(\"colours.json\") as f:",
+        "    print(len(json.load(f)))"
+      ],
+      "gen": {
+        "hash": "6270e343dd629487a0841c264970fcaf3dc47ae4bdfbc431e153b1596f41a8b1",
+        "expected": {
+          "stdout": "3",
+          "vars": {
+            "json": {
+              "repr": "<module 'json'>",
+              "type": "module"
+            },
+            "colours": {
+              "repr": "['red', 'teal', 'gold']",
+              "type": "list"
+            },
+            "f": {
+              "repr": "<_io.TextIOWrapper name='colours.json' mode='r' encoding='utf-8'>",
+              "type": "TextIOWrapper"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "fix": [
+    {
+      "id": "x1",
+      "prompt": "This program should print the JSON text:\n{\"city\": \"Lima\"}\nIt stops with a TypeError. Fix it.",
+      "code": [
+        "import json",
+        "info = {\"city\": \"Lima\"}",
+        "text = json.dump(info)",
+        "print(text)"
+      ],
+      "solution": [
+        "import json",
+        "info = {\"city\": \"Lima\"}",
+        "text = json.dumps(info)",
+        "print(text)"
+      ],
+      "tests": [
+        {
+          "name": "prints the JSON",
+          "stdout": "{\"city\": \"Lima\"}"
+        }
+      ],
+      "hint": "dump writes to a file. The one that gives back a string ends in s.",
+      "gen": {
+        "hash": "e21dc13a6cd1e60210df706010af951e4dc1e7a8cb457aa46cf6df31ab60a1f6",
+        "error": "TypeError: dump() missing 1 required positional argument: 'fp'"
+      }
+    }
+  ],
+  "modify": [
+    {
+      "id": "m1",
+      "prompt": "The program saves the settings. Change it so it also stores volume 7 in the settings before saving.",
+      "code": [
+        "import json",
+        "settings = {\"theme\": \"dark\"}",
+        "with open(\"settings.json\", \"w\") as f:",
+        "    json.dump(settings, f)"
+      ],
+      "solution": [
+        "import json",
+        "settings = {\"theme\": \"dark\"}",
+        "settings[\"volume\"] = 7",
+        "with open(\"settings.json\", \"w\") as f:",
+        "    json.dump(settings, f)"
+      ],
+      "tests": [
+        {
+          "name": "the saved settings",
+          "files": {},
+          "post": "import json\nassert json.load(open(\"settings.json\")) == {\"theme\": \"dark\", \"volume\": 7}, \"settings.json should hold theme dark and volume 7\""
+        }
+      ],
+      "hint": "settings[\"volume\"] = 7 before the with block.",
+      "gen": {
+        "hash": "27994428a72dac7cc07b8f6dc6c54a8300381bc33328ecdc12e5438fbac7ef11"
+      }
+    },
+    {
+      "id": "m2",
+      "prompt": "visits.json holds a count like {\"visits\": 4}. The program only prints it. Change it so it adds 1 to the count, saves it back, and prints the new count, like Visits: 5.",
+      "code": [
+        "import json",
+        "with open(\"visits.json\") as f:",
+        "    data = json.load(f)",
+        "print(\"Visits:\", data[\"visits\"])"
+      ],
+      "solution": [
+        "import json",
+        "with open(\"visits.json\") as f:",
+        "    data = json.load(f)",
+        "data[\"visits\"] += 1",
+        "with open(\"visits.json\", \"w\") as f:",
+        "    json.dump(data, f)",
+        "print(\"Visits:\", data[\"visits\"])"
+      ],
+      "tests": [
+        {
+          "name": "4 becomes 5",
+          "files": {
+            "visits.json": "{\"visits\": 4}"
+          },
+          "stdout": "Visits: 5",
+          "post": "import json\nassert json.load(open(\"visits.json\")) == {\"visits\": 5}, \"visits.json should now hold 5\""
+        },
+        {
+          "name": "0 becomes 1",
+          "files": {
+            "visits.json": "{\"visits\": 0}"
+          },
+          "stdout": "Visits: 1"
+        }
+      ],
+      "hint": "Add 1, then open the file with \"w\" and json.dump the dict back.",
+      "gen": {
+        "hash": "70eb2d78f92f214a964b575a43fc50ba598dac79e91eb18568c2a11c847b055f"
+      }
+    }
+  ],
+  "recall": [
+    {
+      "example": 1
+    }
+  ],
+  "make": [
+    {
+      "id": "k1",
+      "prompt": "todo.json holds a list of tasks. Write a program that loads it, adds the task water plants at the end, saves the list back to todo.json, and prints how many tasks there are, like 3 tasks.",
+      "solution": [
+        "import json",
+        "with open(\"todo.json\") as f:",
+        "    tasks = json.load(f)",
+        "tasks.append(\"water plants\")",
+        "with open(\"todo.json\", \"w\") as f:",
+        "    json.dump(tasks, f)",
+        "print(len(tasks), \"tasks\")"
+      ],
+      "tests": [
+        {
+          "name": "two tasks before",
+          "files": {
+            "todo.json": "[\"shop\", \"cook\"]"
+          },
+          "stdout": "3 tasks",
+          "post": "import json\nassert json.load(open(\"todo.json\")) == [\"shop\", \"cook\", \"water plants\"], \"todo.json should end with water plants\""
+        },
+        {
+          "name": "an empty list",
+          "files": {
+            "todo.json": "[]"
+          },
+          "stdout": "1 tasks",
+          "post": "import json\nassert json.load(open(\"todo.json\")) == [\"water plants\"], \"todo.json should hold only water plants\""
+        }
+      ],
+      "hints": [
+        "json.load(f) inside a with block gives the list",
+        "append, then json.dump(tasks, f) in a second with block opened with \"w\""
+      ],
+      "gen": {
+        "hash": "0772215ede94ef72b6cb5979686d4ec32fcc156cc0b843702635a4ce09d74dc2"
+      }
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What is the difference between json.dumps and json.dump?",
+      "options": [
+        "dumps gives a string, dump writes to a file",
+        "dump gives a string, dumps writes to a file",
+        "They are the same",
+        "dumps is for lists only"
+      ],
+      "answer": 0,
+      "why": "The s stands for string."
+    },
+    {
+      "q": "How is Python's None written in JSON text?",
+      "options": [
+        "null",
+        "None",
+        "none",
+        "nil"
+      ],
+      "answer": 0,
+      "why": "And True and False become true and false."
+    },
+    {
+      "q": "You save the tuple (1, 2) as JSON and load it back. What do you get?",
+      "options": [
+        "[1, 2]",
+        "(1, 2)",
+        "'(1, 2)'",
+        "An error"
+      ],
+      "answer": 0,
+      "why": "JSON has lists, not tuples."
+    },
+    {
+      "q": "Which of these cannot be saved as JSON?",
+      "options": [
+        "A set",
+        "A list of dicts",
+        "A string",
+        "None"
+      ],
+      "answer": 0,
+      "why": "json.dumps of a set is a TypeError."
+    },
+    {
+      "q": "What does indent=2 do in json.dump(data, f, indent=2)?",
+      "options": [
+        "Puts each item on its own line, indented",
+        "Saves two copies",
+        "Only saves the first two items",
+        "Adds two spaces at the end"
+      ],
+      "answer": 0,
+      "why": "It makes the file easy for people to read."
+    },
+    {
+      "q": "Why prefer JSON over pickle for sharing data?",
+      "options": [
+        "Any language can read JSON, and loading it is safe",
+        "pickle cannot save dicts",
+        "JSON is always smaller",
+        "pickle needs the internet"
+      ],
+      "answer": 0,
+      "why": "pickle is Python only, and unsafe to load from strangers."
+    }
+  ],
+  "mistakes": [
+    {
+      "id": "c1",
+      "title": "Saving a set",
+      "files": {},
+      "code": [
+        "import json",
+        "tags = {\"fun\", \"easy\"}",
+        "text = json.dumps(tags)"
+      ],
+      "explain": "JSON has no sets. Save a sorted list instead: json.dumps(sorted(tags)).",
+      "fix": [
+        "import json",
+        "tags = {\"fun\", \"easy\"}",
+        "text = json.dumps(sorted(tags))"
+      ],
+      "gen": {
+        "hash": "de5c6c081ea9dfdcd44fec6aaecdab38514747c291c4a05660e4d72c4a6aa35c",
+        "error": "TypeError: Object of type set is not JSON serializable",
+        "line": 3
+      }
+    },
+    {
+      "id": "c2",
+      "title": "Single quotes in JSON text",
+      "files": {},
+      "code": [
+        "import json",
+        "data = json.loads(\"{'a': 1}\")"
+      ],
+      "explain": "JSON text must use double quotes. Text made by json.dumps is always right.",
+      "fix": [
+        "import json",
+        "data = json.loads('{\"a\": 1}')"
+      ],
+      "gen": {
+        "hash": "8d523fedfdb10d326167ba20c42d593b6e2b701d57ba9d7a2ca7c4f50cdcd6fc",
+        "error": "json.decoder.JSONDecodeError: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)",
+        "line": 2
+      }
+    },
+    {
+      "id": "c3",
+      "title": "dump without a file",
+      "files": {},
+      "code": [
+        "import json",
+        "text = json.dump([1, 2])"
+      ],
+      "explain": "dump writes into a file, so it needs one. For a string, use dumps.",
+      "fix": [
+        "import json",
+        "text = json.dumps([1, 2])"
+      ],
+      "gen": {
+        "hash": "26a8069d906c4a30a9dfe9cbf438da1e81901187389c0dd5f8c17a0f6d6ed341",
+        "error": "TypeError: dump() missing 1 required positional argument: 'fp'",
+        "line": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "title": "Python tutorial: saving structured data with json",
+      "url": "https://docs.python.org/3/tutorial/inputoutput.html#saving-structured-data-with-json"
+    },
+    {
+      "title": "json module",
+      "url": "https://docs.python.org/3/library/json.html"
+    }
+  ],
+  "bookRefs": [
+    {
+      "book": "learning-python",
+      "chapter": "Chapter 9. Tuples, Files, and Everything Else"
+    }
+  ]
+}

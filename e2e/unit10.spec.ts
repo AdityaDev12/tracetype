@@ -107,3 +107,13 @@ test('csv lines turn into rows of the grid', async ({ page }) => {
   await expect(page.locator('.viz-grid .mgrid tbody tr')).toHaveCount(2)
   await expect(page.locator('.viz-grid .mgrid')).toContainText('Ava')
 })
+
+test('json: the data as a tree and the JSON text in the file', async ({ page }) => {
+  await openExample(page, 'py-60-json', 2)
+  await stepForward(page, 4)
+  await expect(page.locator('.viz-tree')).toContainText('pen')
+  const files = page.locator('.viz-files')
+  await expect(files.locator('.file-name')).toHaveText('shop.json')
+  await expect(files.locator('.file-lines')).toContainText('"open": true')
+  await expect(files.locator('.file-lines')).toContainText('"owner": null')
+})

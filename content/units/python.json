@@ -136,7 +136,8 @@
         "py-56-writing-files",
         "py-57-with-blocks",
         "py-58-pathlib",
-        "py-59-csv"
+        "py-59-csv",
+        "py-60-json"
       ]
     }
   ]
